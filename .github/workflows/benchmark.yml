@@ -1,0 +1,48 @@
+name: DRF-PDRF benchmark
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - ".github/workflows/**"
+      - "data/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install compiler and Python
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ python3
+
+      - name: Verify dataset
+        run: |
+          test -s data/cpu_memory_demands_2.csv
+          sha256sum data/cpu_memory_demands_2.csv
+
+      - name: Compile
+        run: g++ -O3 -std=c++17 -Wall -Wextra -pedantic src/drf_pdrf_compare.cpp -o drf_pdrf_compare
+
+      - name: Run benchmark
+        env:
+          CAPACITY_SCALES: "0.25,0.5,1.0"
+        run: python3 scripts/benchmark.py data/cpu_memory_demands_2.csv ./drf_pdrf_compare
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: drf-pdrf-results-${{ github.run_number }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
