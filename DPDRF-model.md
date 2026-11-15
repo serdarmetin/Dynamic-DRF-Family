@@ -55,7 +55,7 @@ Any remaining shared pool can temporarily subsidize arrivals and may shrink to z
 
 ## Global rebalance and capacity limits
 
-A global rebalance redistributes the entire cluster capacity from scratch among the configured partitions using their current demand sets, including the newcomer. It is considered when the designated partition cannot fund its new first subcycle locally, including any available subsidy.
+A global rebalance redistributes the entire cluster capacity from scratch among the configured partitions using their current demand sets, including the newcomer. A global rebalance is triggered if the designated partition cannot serve the newcomer with at least one full subcycle for the enlarged demand set after local recomputation, including any available subsidy.
 
 When a newcomer raises the global \(ds^*\), it also raises the highest partition's \(ds_c^*\). This adds the newcomer's task and can increase incumbent task counts in the first subcycle. If the highest partition is running more than one subcycle, try local recomputation. If it is running one, the proposed shortcut is to trigger a global rebalance directly. Unused budget can occasionally make a local allocation feasible even in the one-subcycle regime.
 
