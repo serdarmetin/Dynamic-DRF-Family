@@ -6,7 +6,7 @@ Assume the partition can allocate at least one full round of subcycle iteration 
 
 ## Temporal setting
 
-The cluster has fixed capacities \(R_r\). User \(i\) is active from arrival \(a_i\) until departure \(b_i\). While active, the user is allocated maximum available resource for a fixed per-task demand vector \(d_i\), according to the Precomputed Dominant Resource Fair (PDRF) allocation. Each task has dominant share \(ds_i=\max_r d_{ir}/R_r\). A departure releases the user's entire allocation. Allocations are constant between events.
+The cluster has fixed capacities \(R_r\). User \(i\) is active from arrival \(a_i\) until departure \(b_i\). While active, the user has a fixed per-task demand vector \(d_i\) and no upper bound on the number of tasks they can request. The PDRF allocation determines how many tasks the user receives, subject to the cluster's finite capacities. Each task has dominant share \(ds_i=\max_r d_{ir}/R_r\). A departure releases the user's entire allocation. Allocations are constant between events.
 
 ## Allocation rule
 
