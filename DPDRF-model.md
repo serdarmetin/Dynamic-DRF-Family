@@ -35,17 +35,17 @@ When a full PDRF allocation uses $g_i=\lfloor h/ds_i\rfloor$, arrivals and depar
 
 Group users into logical partitions by fixed intervals of cluster-wide dominant share $ds_i=\max_r d_{ir}/R_r$. Use this normalization within every partition. Choose the number and boundaries at initialization and revisit them only during explicit reconfiguration. The highest interval covers larger demands, including newcomers above the current global maximum. Users stay in their designated partition. Logical partitions can share physical machines.
 
-For a nonempty partition $c$, let $ds_c^*=\max_{i\in c}ds_i$. Its first full subcycle requires:
+For a nonempty partition $c$, let $ds_c^{\ast}=\max_{i\in c}ds_i$. Its first full subcycle requires:
 
-$F_{cr}=\sum_{i\in c}\left\lfloor\frac{ds_c^*}{ds_i}\right\rfloor d_{ir}.$
+$F_{cr}=\sum_{i\in c}\left\lfloor\frac{ds_c^{\ast}}{ds_i}\right\rfloor d_{ir}.$
 
-This is the cost of one task per user plus the extra tasks required by the subcycle. The extra task count increases at integer thresholds of $ds_c^*/ds_i$. If the largest share is less than twice the smallest, the first subcycle gives exactly one task per user. Use this sensitivity to guide interval selection and test candidate boundaries by checking $\sum_c F_{cr}\le R_r$ for each resource. One full subcycle is a minimum, and partitions can receive capacity for more.
+This is the cost of one task per user plus the extra tasks required by the subcycle. The extra task count increases at integer thresholds of $ds_c^{\ast}/ds_i$. If the largest share is less than twice the smallest, the first subcycle gives exactly one task per user. Use this sensitivity to guide interval selection and test candidate boundaries by checking $\sum_c F_{cr}\le R_r$ for each resource. One full subcycle is a minimum, and partitions can receive capacity for more.
 
 ## Assigning partition budgets
 
 Reserve the first-subcycle vectors $F_c$ when jointly feasible. A proposed upper-level rule treats each partition as a PDRF participant, with $F_c$ as its demand vector for allocating capacity beyond the minimum. A heuristic at this level can tighten the packing of partition budgets. Keep ordinary PDRF within each partition so unused capacity remains available for arrivals.
 
-Equal subcycle counts give higher continuous per-user dominant shares to partitions with larger $ds_c^*$. Upper-level PDRF would balance dominant shares of additional capacity across partitions. A fairness criterion for total budgets and for comparing users across partitions remains open.
+Equal subcycle counts give higher continuous per-user dominant shares to partitions with larger $ds_c^{\ast}$. Upper-level PDRF would balance dominant shares of additional capacity across partitions. A fairness criterion for total budgets and for comparing users across partitions remains open.
 
 ## Arrivals, departures, and local reallocations
 
@@ -57,7 +57,7 @@ Any remaining shared pool can temporarily subsidize arrivals and may shrink to z
 
 A global rebalance redistributes the entire cluster capacity from scratch among the configured partitions using their current demand sets, including the newcomer. A global rebalance is triggered if the designated partition cannot serve the newcomer with at least one full subcycle for the enlarged demand set after local recomputation, including any available subsidy.
 
-When a newcomer raises the global $ds^*$, it also raises the highest partition's $ds_c^*$. This adds the newcomer's task and can increase incumbent task counts in the first subcycle. If the highest partition is running more than one subcycle, try local recomputation. If it is running one, the proposed shortcut is to trigger a global rebalance directly. Unused budget can occasionally make a local allocation feasible even in the one-subcycle regime.
+When a newcomer raises the global $ds^{\ast}$, it also raises the highest partition's $ds_c^{\ast}$. This adds the newcomer's task and can increase incumbent task counts in the first subcycle. If the highest partition is running more than one subcycle, try local recomputation. If it is running one, the proposed shortcut is to trigger a global rebalance directly. Unused budget can occasionally make a local allocation feasible even in the one-subcycle regime.
 
 If the first-subcycle minima do not fit under the configured intervals, consider explicit reconfiguration. If $\sum_i d_{ir}>R_r$ for any resource, even one task per user is infeasible under pooled capacity, regardless of the partition boundaries. Admission or waiting policy under infeasibility remains open.
 
@@ -84,7 +84,7 @@ w_j(\ell)=
 ```
 with $\sigma_{ds}>0$. Set $d_{ij}=\ell$ and $ds_i=\ell/R_j$. For every $r\ne j$, independently sample
 ```math
-d_{ir}\sim\operatorname{Unif}\{0,\ldots,\lceil R_rds_i\rceil-1\}.
+d_{ir}\sim\mathrm{Unif}\{0,\ldots,\lceil R_rds_i\rceil-1\}.
 ```
 The strict inequality $d_{ir}<R_rds_i$ ensures a unique dominant resource.
 
@@ -102,7 +102,7 @@ The state $S$ includes the active users and their demands and task counts, the c
 ```math
 L_r=B_r-\sum_{i=1}^{n}g_i d_{ir}.
 ```
-Between full allocations, $g_i=\lfloor h/ds_i\rfloor$. Here $h=kds^*$ when the last full allocation used $k$ subcycles. The newcomer task count is
+Between full allocations, $g_i=\lfloor h/ds_i\rfloor$. Here $h=kds^{\ast}$ when the last full allocation used $k$ subcycles. The newcomer task count is
 ```math
 g(d;h)=\left\lfloor h/ds(d)\right\rfloor.
 ```
