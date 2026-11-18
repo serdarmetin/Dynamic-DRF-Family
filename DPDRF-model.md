@@ -36,9 +36,7 @@ When a full PDRF allocation uses $g_i=\lfloor h/ds_i\rfloor$, arrivals and depar
 Group users into logical partitions by fixed intervals of cluster-wide dominant share $ds_i=\max_r d_{ir}/R_r$. Use this normalization within every partition. Choose the number and boundaries at initialization and revisit them only during explicit reconfiguration. The highest interval covers larger demands, including newcomers above the current global maximum. Users stay in their designated partition. Logical partitions can share physical machines.
 
 For a nonempty partition $c$, let $ds_c^*=\max_{i\in c}ds_i$. Its first full subcycle requires
-$$
-F_{cr}=\sum_{i\in c}\left\lfloor\frac{ds_c^*}{ds_i}\right\rfloor d_{ir}.
-$$
+$$F_{cr}=\sum_{i\in c}\left\lfloor\frac{ds_c^*}{ds_i}\right\rfloor d_{ir}.$$
 This is the cost of one task per user plus the extra tasks required by the subcycle. The extra task count increases at integer thresholds of $ds_c^*/ds_i$. If the largest share is less than twice the smallest, the first subcycle gives exactly one task per user. Use this sensitivity to guide interval selection and test candidate boundaries by checking $\sum_c F_{cr}\le R_r$ for each resource. One full subcycle is a minimum, and partitions can receive capacity for more.
 
 ## Assigning partition budgets
