@@ -64,6 +64,8 @@ Verify that $B_{cr}\ge F_{cr}$ for every nonempty partition and resource. If thi
 
 Within each resulting budget, run ordinary PDRF. Its residual capacity provides room for arrivals and is replenished by departures.
 
+The likely upper-level mechanism is Weighted Extended PDRF. Derive its partition weights from the intended individual-user fairness criterion, validate the weighted allocation model, and assess how the extension's heuristic affects its fairness guarantees. This mechanism remains a design candidate pending that analysis.
+
 ## Fairness of the nested allocation
 
 Pointwise dominant-share parity within a partition follows from its common target. Global parity between individual users in different partitions requires separate analysis. Equal subcycle counts favor partitions with larger $ds_c^{\ast}$ in the continuous abstraction. Upper-level unweighted dominant-share fairness also treats a partition as one participant regardless of its user count.
