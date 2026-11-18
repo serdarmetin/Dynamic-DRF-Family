@@ -41,11 +41,38 @@ $F_{cr}=\sum_{i\in c}\left\lfloor\frac{ds_c^{\ast}}{ds_i}\right\rfloor d_{ir}.$
 
 This is the cost of one task per user plus the extra tasks required by the subcycle. The extra task count increases at integer thresholds of $ds_c^{\ast}/ds_i$. If the largest share is less than twice the smallest, the first subcycle gives exactly one task per user. Use this sensitivity to guide interval selection and test candidate boundaries by checking $\sum_c F_{cr}\le R_r$ for each resource. One full subcycle is a minimum, and partitions can receive capacity for more.
 
+## Iterative initialization
+
+Start with one partition containing all current users. Let $D=ds^{\ast}$ for this initialization. Test the single partition first. If necessary, repeatedly bisect every interval, producing candidate counts $C=1,2,4,8,\ldots$ over $[0,D]$. Assign each user to exactly one interval, including users on boundaries, and include $D$ in the highest interval. Empty intervals have zero first-subcycle cost and take no part in the upper-level allocation.
+
+For each candidate configuration:
+
+1. Compute $F_c$ for each nonempty partition.
+2. Check $\sum_c F_{cr}\le R_r$ for every resource $r$.
+3. If the check passes, allocate partition budgets using Extended PDRF as described below.
+4. Accept the configuration only if the resulting budgets support at least one full subcycle for every nonempty partition. If either the feasibility check or capacity allocation fails, take another bisection iteration and repeat.
+
+Each split preserves existing boundaries. A child partition's maximum dominant share cannot exceed its parent's, so each user's first-subcycle task count can only stay the same or decrease. Consequently the total first-subcycle requirement is componentwise nonincreasing under refinement. Success of the Extended PDRF budget allocation still requires its own check at each iteration.
+
+After initialization, keep the accepted boundaries fixed during ordinary operation and global budget rebalancing. Extend the highest interval upward to accommodate future demands. Revisit boundaries during explicit reconfiguration. A stopping rule for repeated refinements that do not separate additional distinct dominant shares remains to be specified.
+
 ## Assigning partition budgets
 
-Reserve the first-subcycle vectors $F_c$ when jointly feasible. A proposed upper-level rule treats each partition as a PDRF participant, with $F_c$ as its demand vector for allocating capacity beyond the minimum. A heuristic at this level can tighten the packing of partition budgets. Keep ordinary PDRF within each partition so unused capacity remains available for arrivals.
+Treat each nonempty partition as one upper-level participant whose demand vector is its first-subcycle total $F_c=(F_{cr})_r$. Run Extended PDRF over the total cluster capacities to obtain the partition budgets $B_c$. Its heuristic aims to make the upper-level allocation tight.
 
-Equal subcycle counts give higher continuous per-user dominant shares to partitions with larger $ds_c^{\ast}$. Upper-level PDRF would balance dominant shares of additional capacity across partitions. A fairness criterion for total budgets and for comparing users across partitions remains open.
+Verify that $B_{cr}\ge F_{cr}$ for every nonempty partition and resource. If this condition fails, refine the partitioning and repeat both the feasibility check and upper-level allocation. The exact Extended PDRF variant and heuristic need to be specified for implementation.
+
+Within each resulting budget, run ordinary PDRF. Its residual capacity provides room for arrivals and is replenished by departures.
+
+## Fairness of the nested allocation
+
+Pointwise dominant-share parity within a partition follows from its common target. Global parity between individual users in different partitions requires separate analysis. Equal subcycle counts favor partitions with larger $ds_c^{\ast}$ in the continuous abstraction. Upper-level unweighted dominant-share fairness also treats a partition as one participant regardless of its user count.
+
+For an example isolating the nesting effect, take one resource of capacity $100$. Partition $a$ has one user demanding $1$ unit per task. Partition $b$ has ten users each demanding $2$ units per task. Their first-subcycle vectors are $F_a=1$ and $F_b=20$, and the minima fit jointly. Ideal continuous unweighted DRF across these partition vectors assigns $50$ units to each partition. Continuous fairness within the partitions then gives the user in $a$ dominant share $0.5$ and each user in $b$ dominant share $0.05$. Global continuous DRF across all eleven users would give each dominant share $1/11$.
+
+This example concerns an ideal continuous upper-level allocation. Exact Extended PDRF results additionally depend on integer allocation and its heuristic. The example identifies a potential population-size bias from nesting, with factor ten in this instance.
+
+The next fairness analysis should derive individual dominant shares in the continuous nested model, examine whether partition weights recover global DRF fairness, and then assess integer rounding, the first-subcycle service minimum, and the Extended PDRF heuristic. Retaining budgets between global rebalances introduces a further temporal comparison. Appropriate weights, guarantees, and discrepancy bounds remain open.
 
 ## Arrivals, departures, and local reallocations
 
