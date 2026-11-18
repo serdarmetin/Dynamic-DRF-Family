@@ -69,7 +69,7 @@ This analysis treats one partition with fixed capacities \(B_r\), \(m\) resource
 
 ## Arrival and departure model
 
-Arrivals form a Poisson process with rate \(\lambda>0\). Each user's session is the time from arrival to departure and has an independent exponential duration with mean \(\tau=1/\mu\), where \(\mu>0\). Demand vectors are independent draws, independent of arrival times and session durations, and remain fixed throughout each session. Departures release the departing user's entire allocation.
+Arrivals form a Poisson process with rate \(\lambda>0\). Each user's session is the time from arrival to departure and has an independent exponential duration with mean \(\tau=1/\delta\), where \(\delta>0\). Demand vectors are independent draws, independent of arrival times and session durations, and remain fixed throughout each session. Departures release the departing user's entire allocation.
 
 ## Integer demand generation
 
@@ -118,20 +118,20 @@ An arrival in \(A(h,L)\) subtracts \(g(d;h)d_r\) from \(L_r\). A departure of us
 
 ## Event probabilities and resource changes
 
-With \(n\) current users, the expected time to the next event is \(1/(\lambda+n\mu)\). The next-event probabilities are
+With \(n\) current users, the expected time to the next event is \(1/(\lambda+n\delta)\). The next-event probabilities are
 \[
-\Pr(\text{arrival served from residual})=\frac{\lambda p(h,L)}{\lambda+n\mu},
+\Pr(\text{arrival served from residual})=\frac{\lambda p(h,L)}{\lambda+n\delta},
 \]
 \[
-\Pr(\text{arrival triggering recomputation})=\frac{\lambda[1-p(h,L)]}{\lambda+n\mu},
+\Pr(\text{arrival triggering recomputation})=\frac{\lambda[1-p(h,L)]}{\lambda+n\delta},
 \qquad
-\Pr(\text{departure})=\frac{n\mu}{\lambda+n\mu}.
+\Pr(\text{departure})=\frac{n\delta}{\lambda+n\delta}.
 \]
 Thus the current recomputation intensity is \(\lambda[1-p(h,L)]\).
 
 The current expected residual change per unit time contributed by departures and arrivals served from residual is
 \[
-\mu(B_r-L_r)-\lambda\sum_{d\in A(h,L)}\pi(d)g(d;h)d_r.
+\delta(B_r-L_r)-\lambda\sum_{d\in A(h,L)}\pi(d)g(d;h)d_r.
 \]
 Recomputation contributes an additional change to residual capacity. This expression accounts for ordinary events only.
 
@@ -142,8 +142,8 @@ Let \(S^{+d}\) denote the state after serving a newcomer of vector \(d\) from re
 T(S)=
 \frac{
 1+\lambda\sum_{d\in A(h,L)}\pi(d)T(S^{+d})
-+\mu\sum_{i=1}^{n}T(S^{-i})
-}{\lambda+n\mu}.
++\delta\sum_{i=1}^{n}T(S^{-i})
+}{\lambda+n\delta}.
 \]
 An arrival triggering recomputation ends this waiting period and has zero continuation time. The full active user state is required because departing users release different resource vectors.
 
@@ -152,8 +152,8 @@ Let \(Q_r(S)\) be expected accumulated utilization of resource \(r\) until that 
 Q_r(S)=
 \frac{
 1-L_r/B_r+\lambda\sum_{d\in A(h,L)}\pi(d)Q_r(S^{+d})
-+\mu\sum_{i=1}^{n}Q_r(S^{-i})
-}{\lambda+n\mu}.
++\delta\sum_{i=1}^{n}Q_r(S^{-i})
+}{\lambda+n\delta}.
 \]
 These are first-event equations for nonnegative expected quantities. Existence of finite solutions and their numerical evaluation remain to be established.
 
