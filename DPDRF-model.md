@@ -76,42 +76,42 @@ Arrivals form a Poisson process with rate $\lambda>0$. Each user's session is th
 Use $d_{ir}$ for absolute integer per-task demands, $d_{ir}/R_r$ for normalized demands, and $ds_i=\max_r d_{ir}/R_r$. Choose the unique dominant resource $j$ with probability $1/m$. Assume $R_r\ge1$ in the chosen resource units.
 
 Conditional on $j$, sample its positive integer demand $\ell$ with normal-shaped probabilities on the dominant-share scale,
-$$
+```math
 w_j(\ell)=
 \frac{\exp[-(\ell/R_j-\mu_{ds})^2/(2\sigma_{ds}^2)]}
 {\sum_{v=1}^{\lfloor R_j\rfloor}\exp[-(v/R_j-\mu_{ds})^2/(2\sigma_{ds}^2)]},
 \qquad \ell=1,\ldots,\lfloor R_j\rfloor,
-$$
+```
 with $\sigma_{ds}>0$. Set $d_{ij}=\ell$ and $ds_i=\ell/R_j$. For every $r\ne j$, independently sample
-$$
+```math
 d_{ir}\sim\operatorname{Unif}\{0,\ldots,\lceil R_rds_i\rceil-1\}.
-$$
+```
 The strict inequality $d_{ir}<R_rds_i$ ensures a unique dominant resource.
 
 The parameters $\mu_{ds}$ and $\sigma_{ds}$ control the distribution's center and spread. Discretization and restriction to feasible values change its actual mean and variance. The finite discrete model is the specification used in the sums below. A continuous normal density with negligible out-of-range probability can be used as an approximation, with its error assessed separately.
 
 Let $\mathcal D$ be the finite support of generated vectors. With $M_r(x)=\lceil R_rx\rceil$, a vector $d$ with unique dominant resource $j$ has probability
-$$
+```math
 \pi(d)=\frac1m w_j(d_j)\prod_{r\ne j}\frac1{M_r(ds(d))}.
-$$
+```
 Each vector identifies its dominant resource uniquely, so these probabilities sum to one.
 
 ## Current state and fit probability
 
 The state $S$ includes the active users and their demands and task counts, the current common target $h$, and residual capacities
-$$
+```math
 L_r=B_r-\sum_{i=1}^{n}g_i d_{ir}.
-$$
+```
 Between full allocations, $g_i=\lfloor h/ds_i\rfloor$. Here $h=kds^*$ when the last full allocation used $k$ subcycles. The newcomer task count is
-$$
+```math
 g(d;h)=\left\lfloor h/ds(d)\right\rfloor.
-$$
+```
 The analysis assumes this count is positive for arriving users. Its fit set and fit probability are
-$$
+```math
 A(h,L)=\{d\in\mathcal D:g(d;h)d_r\le L_r\ \forall r\},
 \qquad
 p(h,L)=\sum_{d\in A(h,L)}\pi(d).
-$$
+```
 The positive-service premise must hold for the arrival distribution in the states to which these formulas are applied.
 
 An arrival in $A(h,L)$ subtracts $g(d;h)d_r$ from $L_r$. A departure of user $i$ adds $g_i d_{ir}$. Both keep $h$ fixed. An arrival outside $A(h,L)$ triggers recomputation.
@@ -119,48 +119,48 @@ An arrival in $A(h,L)$ subtracts $g(d;h)d_r$ from $L_r$. A departure of user $i$
 ## Event probabilities and resource changes
 
 With $n$ current users, the expected time to the next event is $1/(\lambda+n\delta)$. The next-event probabilities are
-$$
+```math
 \Pr(\text{arrival served from residual})=\frac{\lambda p(h,L)}{\lambda+n\delta},
-$$
-$$
+```
+```math
 \Pr(\text{arrival triggering recomputation})=\frac{\lambda[1-p(h,L)]}{\lambda+n\delta},
 \qquad
 \Pr(\text{departure})=\frac{n\delta}{\lambda+n\delta}.
-$$
+```
 Thus the current recomputation intensity is $\lambda[1-p(h,L)]$.
 
 The current expected residual change per unit time contributed by departures and arrivals served from residual is
-$$
+```math
 \delta(B_r-L_r)-\lambda\sum_{d\in A(h,L)}\pi(d)g(d;h)d_r.
-$$
+```
 Recomputation contributes an additional change to residual capacity. This expression accounts for ordinary events only.
 
 ## Expected time and utilization until recomputation
 
 Let $S^{+d}$ denote the state after serving a newcomer of vector $d$ from residual capacity. Let $S^{-i}$ denote the state after user $i$ departs. Let $T(S)$ be the expected time to the next recomputation. Conditioning on the next event gives
-$$
+```math
 T(S)=
 \frac{
 1+\lambda\sum_{d\in A(h,L)}\pi(d)T(S^{+d})
 +\delta\sum_{i=1}^{n}T(S^{-i})
 }{\lambda+n\delta}.
-$$
+```
 An arrival triggering recomputation ends this waiting period and has zero continuation time. The full active user state is required because departing users release different resource vectors.
 
 Let $Q_r(S)$ be expected accumulated utilization of resource $r$ until that recomputation. Since instantaneous utilization is $u_r(S)=1-L_r/B_r$,
-$$
+```math
 Q_r(S)=
 \frac{
 1-L_r/B_r+\lambda\sum_{d\in A(h,L)}\pi(d)Q_r(S^{+d})
 +\delta\sum_{i=1}^{n}Q_r(S^{-i})
 }{\lambda+n\delta}.
-$$
+```
 These are first-event equations for nonnegative expected quantities. Existence of finite solutions and their numerical evaluation remain to be established.
 
 For a rolling window of duration $W$, with $s$ a dummy time variable,
-$$
+```math
 \bar u_r(t;W)=1-\frac1{WB_r}\int_{t-W}^{t}L_r(s)\,ds,
-$$
+```
 and its expectation is obtained by replacing $L_r(s)$ with $\mathbb E[L_r(s)]$. Computing these expectations requires the state evolution, including allocation resets.
 
 Under an appropriate stationary or regenerative description with finite mean intervals, the ratio of expected accumulated utilization to expected interval duration gives time-weighted utilization. Successive recomputations can have different starting states, so their starting-state distribution must be accounted for.
