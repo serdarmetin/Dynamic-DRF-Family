@@ -486,3 +486,36 @@ Under an appropriate stationary or regenerative description with finite mean int
 ## Remaining analysis
 
 Evaluate the fit probabilities and the first-event equations, establish conditions for finite expected recomputation times, and derive expected starts and stops at recomputation. The computational budget of global rebalancing follows after the single-partition behavior is understood.
+
+# 4. Checkpoint on bound tightness and the next investigation
+
+## Tightness investigation
+
+The tighter integer discrepancy bounds in Section 2 remain valid. Synthetic exact-rational checks indicate that they can be loose. Empirical ranges are experiment-specific.
+
+A finite exhaustive sweep considered one resource, user counts from two to five, nondecreasing task demands from 1 through 6, and integer capacities from the sum of demands through 40. This produced 11,746 settings. In 8,645 settings the scaled first subcycle fit without partitioning, so ordinary PDRF could operate directly on the full capacity. Of the remaining settings, 2,261 passed the nested initialization and 840 failed the upper-level allocation and service check even after distinct dominant shares were separated. The accepted partitioned settings contained 10,399 user allocations, with discrepancies from minus two through plus two and mean integer-bound width approximately 2.06 tasks. A separate exploratory sample of 1,500 two- or three-resource settings also checked both raw and weight-adjusted sorting conventions. These experiments provide finite evidence.
+
+For all comparisons, greedy DRF selects minimum allocated dominant share, breaks ties by user index, and terminates when its selected user's next task is infeasible.
+
+## Families with growing task discrepancy
+
+For integer $t\ge2$, take one resource with capacity $14t$ and demands $(1,1,2t,4t+1)$. The initial first-subcycle cost is $16t+3>14t$. The first bisection groups the first three users and leaves the fourth alone. Their first-subcycle totals are $6t$ and $4t+1$. Upper-level allocation and the single-pass extension give those same budgets, satisfying the local service checks. Nested allocations are $(2t,2t,1,1)$ and global greedy DRF allocations are $(3t,3t-1,2,1)$. Thus discrepancies are $(-t,1-t,-1,0)$. All final partition factors $\alpha_c$ equal one. Residual capacity is $4t-1$, approaching a fraction $2/7$ of the total. The first user's tighter bound is $[-2t-1,\lfloor3t/2\rfloor]$.
+
+For integer $t\ge1$, take capacity $30t$ and demands $(1,6t+1,12t)$. The initial partition fails. The first bisection fails the subsequent scaled-demand service check, and the next separates all three users. Nested allocations are $(10t+1,1,1)$ and global greedy DRF allocations are $(6t+2,1,1)$. The first user's discrepancy is $4t-1$, enclosed by $[-1,6t+1]$. Again $\alpha_c=1$ in the final partitions. Residual capacity is $2t-2$, approaching a fraction $1/15$.
+
+These families demonstrate growing negative and positive task discrepancies for the current nested scheme. They are compatible with bounds depending on dominant-share ratios. Both families were checked under the two candidate sorting conventions.
+
+## Initialization limitation
+
+With one resource of capacity 4 and demands $(1,3)$, one task per user fits. After splitting into singleton partitions, the weighted upper-level PDRF base allocation gives budgets 2 and 0. The residual of 2 cannot fund another copy of the second partition's demand 3. The single-pass extension therefore cannot supply its service minimum. Further refinement cannot separate singleton partitions. Failure of this procedure consequently does not establish a shortage of total resources.
+
+## Proposed compositional lower bound
+
+The user proposed composing the ordinary PDRF lower bound of minus one task across the two levels. An upper-level task represents a partition subcycle, suggesting a candidate bound
+$ p_i-g_i\ge-\lfloor ds_c^{\ast}/ds_i\rfloor-1 $.
+
+This is a conjecture pending a proof that the upper- and lower-level DRF benchmarks compose appropriately. Converting a subcycle difference into task counts also requires checking the exact rounding convention. No violations were found among 10,399 accepted exhaustive user allocations or 1,272 accepted random user allocations under each of the two sorting conventions. These finite checks do not prove the conjecture.
+
+## Next investigation
+
+Temporarily set PDRF aside and analyze DRF at both allocation levels. First establish the continuous effect of aggregation and the correction weights, then study discrete upper-level and local greedy DRF. Compare the resulting nested allocation directly with global greedy DRF. The aim is to identify discrepancies caused by nesting itself before reintroducing the PDRF approximation at each level.
