@@ -152,17 +152,79 @@ Using $w_c=\widetilde D_c/ds_c^{\ast}$ makes the individual dominant-share targe
 
 The following discrete derivation uses the original correction $w_c=D_c/ds_c^{\ast}$ with the integer upper-level vector $F_c(1)$ and the scaled local calculation above. The previously explored correction $D_c/\beta_c$ and the local two-candidate subcycle procedure are superseded by this specification.
 
-### Local target displacement
+### Self-contained derivation of the tighter discrete discrepancy bounds
+
+Fix a nonempty finite user set, a fixed partitioning, and finite positive resource capacities $R_r$. User $i$ has a nonzero, nonnegative integer demand vector $d_i$ and dominant share $ds_i=\max_r d_{ir}/R_r>0$. All shares are normalized by total system capacity. For partition $c$, write $ds_c^{\ast}=\max_{i\in c}ds_i$.
+
+The benchmark $g_i$ is the task count produced by global greedy DRF starting from zero, selecting a user of minimum current allocated dominant share, and terminating immediately when that selected user's next task is infeasible. The nested task count is $p_i$. Ties may use any fixed rule. The discrepancy is $p_i-g_i$.
+
+**Scaled demands and integer upper-level demands.** Define
+
+```math
+S_{cr}=\sum_{i\in c}\frac{ds_c^{\ast}}{ds_i}d_{ir},
+\qquad
+F_{cr}(1)=\sum_{i\in c}
+\left\lfloor\frac{ds_c^{\ast}}{ds_i}\right\rfloor d_{ir}.
+```
+
+The upper-level demand is $F_c(1)$. Define its dominant share, the largest such share, and the correction policy by
+
+```math
+D_c=\max_r\frac{F_{cr}(1)}{R_r},
+\qquad
+D^{\ast}=\max_cD_c,
+\qquad
+w_c=\frac{D_c}{ds_c^{\ast}}.
+```
+
+The corrected scaled vector is
+
+```math
+\widehat F_{cr}=w_c\frac{D^{\ast}}{D_c}F_{cr}(1)
+=\frac{D^{\ast}}{ds_c^{\ast}}F_{cr}(1).
+```
+
+Calculate $K=\min_{r:\,\sum_c\widehat F_{cr}>0}R_r/\sum_c\widehat F_{cr}$, without flooring $K$, and set $H=KD^{\ast}$. Upper-level final-task rounding gives
+
+```math
+y_c=\left\lfloor\frac{H}{ds_c^{\ast}}\right\rfloor.
+```
+
+A single additive heuristic pass grants at most one further copy of each partition's demand vector when it fits. Write $z_c\in\{0,1\}$ for its decision. The resulting budget is
+
+```math
+B_{cr}=(y_c+z_c)F_{cr}(1).
+```
+
+The bounds hold for any ordering of this feasible single pass. Sorting and tie choices affect the realized $z_c$.
+
+**Exact local target and its interval.** Local PDRF computes
+
+```math
+k_c=\min_{r:S_{cr}>0}\frac{B_{cr}}{S_{cr}},
+\qquad
+h_c=k_cds_c^{\ast},
+\qquad
+p_i=\left\lfloor\frac{h_c}{ds_i}\right\rfloor.
+```
+
+Keep $k_c$ unrounded. The resulting integer allocations satisfy $\sum_{i\in c}p_i d_{ir}\le k_cS_{cr}\le B_{cr}$.
 
 Define
 
 ```math
-\alpha_c=\min_{r:S_{cr}>0}\frac{F_{cr}(1)}{S_{cr}},
-\qquad
-h_c=k_cds_c^{\ast}.
+\alpha_c=\min_{r:S_{cr}>0}\frac{F_{cr}(1)}{S_{cr}}.
 ```
 
-Substitution of the assigned budget gives
+For $x\ge1$, put $n=\lfloor x\rfloor\ge1$. Since $x<n+1\le2n$, $x/2<\lfloor x\rfloor\le x$. Apply this with $x=ds_c^{\ast}/ds_i$, multiply by $d_{ir}$, and sum. For each demanded resource,
+
+```math
+\frac12 S_{cr}<F_{cr}(1)\le S_{cr}.
+```
+
+At least one positive demand makes the lower inequality strict. Thus $1/2<\alpha_c\le1$. This is a universal bound; the actual $\alpha_c$ is directly computable.
+
+Substitution of $B_c$ gives exactly
 
 ```math
 k_c=(y_c+z_c)\alpha_c,
@@ -170,71 +232,138 @@ k_c=(y_c+z_c)\alpha_c,
 h_c=\alpha_cds_c^{\ast}(y_c+z_c).
 ```
 
-For $x\ge1$, $x/2<\lfloor x\rfloor\le x$. Hence $1/2<\alpha_c\le1$. Since $y_c=\lfloor H/ds_c^{\ast}\rfloor$ and $z_c\in\{0,1\}$,
+From $H/ds_c^{\ast}-1<y_c\le H/ds_c^{\ast}$, define the endpoints
 
 ```math
-\alpha_c(H-ds_c^{\ast})<h_c
-\le\alpha_c(H+ds_c^{\ast}).
+a_c=\alpha_c[H+(z_c-1)ds_c^{\ast}],
+\qquad
+b_c=\alpha_c[H+z_cds_c^{\ast}].
 ```
 
-Final task rounding gives $h_c-ds_i<p_i ds_i\le h_c$.
-
-### Comparison with greedy DRF
-
-Introduce the auxiliary reference quantity
+Then
 
 ```math
-h_0=
-\min_{r:\,\sum_cS_{cr}/ds_c^{\ast}>0}
-\frac{R_r}{\sum_cS_{cr}/ds_c^{\ast}}.
+a_c<h_c\le b_c.
 ```
 
-This uses the scaled totals and is only a proof reference. The implemented allocations remain the integer task counts defined above.
+These endpoints retain the realized heuristic decision. Their width is $\alpha_cds_c^{\ast}$, compared with $2\alpha_cds_c^{\ast}$ when both decisions are enclosed in the previous common interval.
 
-For global greedy DRF starting from zero, selecting a user of minimum current allocated dominant share, and terminating when that selected user's next task is infeasible, write $\ell=\min_i g_i ds_i$. Its allocated shares satisfy $\ell\le g_i ds_i\le\ell+ds_i$. Feasibility gives $\ell\le h_0$.
-
-For the user $j$ selected at termination, $g_jds_j=\ell$. At a blocking resource, its next infeasible task implies
+Since $p_i=\lfloor h_c/ds_i\rfloor$ is nonnegative,
 
 ```math
-R_r<
-\sum_i g_i d_{ir}+d_{jr}
-\le\ell\sum_i\frac{d_{ir}}{ds_i}+\sum_i d_{ir}
-\le(\ell+ds^{\ast})\sum_i\frac{d_{ir}}{ds_i},
+\max\left(0,\left\lfloor\frac{a_c}{ds_i}\right\rfloor\right)
+\le p_i
+\le
+\left\lfloor\frac{b_c}{ds_i}\right\rfloor.
 ```
 
-where $ds^{\ast}=\max_i ds_i$ over all users. Therefore $\ell>h_0-ds^{\ast}$, yielding
+The strict lower target inequality does not generally increase its floored endpoint by one. Two distinct real values can have the same floor.
+
+**Bounding the actual discrete DRF allocation.** For this proof define the aggregate coefficients and two reference quantities
 
 ```math
-h_0-ds^{\ast}<g_i ds_i\le h_0+ds_i.
+T_r=\sum_c\frac{S_{cr}}{ds_c^{\ast}}
+=\sum_i\frac{d_{ir}}{ds_i},
+\qquad
+h_0=\min_{r:T_r>0}\frac{R_r}{T_r},
+\qquad
+h_-=\min_{r:T_r>0}
+\frac{R_r-\sum_i d_{ir}}{T_r}.
 ```
 
-Combining the benchmark and local bounds gives
+These are auxiliary arithmetic quantities. The comparison remains between integer allocations $p_i$ and $g_i$. Resources with $T_r=0$ have no demand and are omitted from these minima. The value $h_-$ may be negative.
+
+At greedy DRF termination, write $\ell=\min_i g_i ds_i$. Then
 
 ```math
-\frac{h_c-h_0}{ds_i}-2
-<p_i-g_i
-<
-\frac{h_c-h_0+ds^{\ast}}{ds_i}.
+\ell\le g_i ds_i\le\ell+ds_i.
 ```
 
-Substituting the target-displacement bounds establishes
+For a user receiving a task, its share immediately before its last assignment was a minimum and cannot exceed the final minimum $\ell$. Its last task raises the share by $ds_i$. Users receiving zero tasks also satisfy the inequality.
+
+Feasibility implies, for each resource,
+
+```math
+\ell T_r
+\le\sum_i(g_i ds_i)\frac{d_{ir}}{ds_i}
+=\sum_i g_i d_{ir}
+\le R_r.
+```
+
+Hence $\ell\le h_0$.
+
+Let $j$ be the user selected when DRF terminates, and let $r$ be a blocking resource. Its current share is exactly $g_jds_j=\ell$. Splitting out that user's term gives
+
+```math
+\begin{aligned}
+R_r
+&<\sum_i g_i d_{ir}+d_{jr}\\
+&=\ell\frac{d_{jr}}{ds_j}+d_{jr}
++\sum_{i\ne j}(g_i ds_i)\frac{d_{ir}}{ds_i}\\
+&\le\ell T_r+\sum_i d_{ir}.
+\end{aligned}
+```
+
+Therefore
+
+```math
+\ell>
+\frac{R_r-\sum_i d_{ir}}{T_r}
+\ge h_-.
+```
+
+Combining the estimates gives $h_-<g_i ds_i\le h_0+ds_i$. Since $g_i$ is a nonnegative integer,
+
+```math
+\max\left(0,\left\lfloor\frac{h_-}{ds_i}\right\rfloor+1\right)
+\le g_i
+\le
+\left\lfloor\frac{h_0}{ds_i}\right\rfloor+1.
+```
+
+The strict inequality $g_i>h_-/ds_i$ justifies the added one in the lower endpoint.
+
+This DRF estimate improves the previous $h_0-ds^{\ast}$ reference. Indeed, $\sum_i d_{ir}\le ds^{\ast}T_r$ implies
+
+```math
+h_-\ge h_0-ds^{\ast}.
+```
+
+**Subtracting the integer bounds.** To bound $p_i-g_i$ from below, subtract the upper DRF endpoint from the lower nested endpoint. For the upper bound, subtract the lower DRF endpoint from the upper nested endpoint. This gives
 
 ```math
 \boxed{
+\begin{aligned}
+p_i-g_i
+&\ge
+\max\left(0,\left\lfloor\frac{a_c}{ds_i}\right\rfloor\right)
+-\left\lfloor\frac{h_0}{ds_i}\right\rfloor-1,\\[2mm]
+p_i-g_i
+&\le
+\left\lfloor\frac{b_c}{ds_i}\right\rfloor
+-\max\left(0,\left\lfloor\frac{h_-}{ds_i}\right\rfloor+1\right).
+\end{aligned}
+}
+```
+
+Both bounds are inclusive integers. They account for upper-level task rounding, the original correction policy, scaled-demand local PDRF with unrounded $k_c$, final user-task rounding, and the realized single-pass extension decision.
+
+For reference, discarding the realized $z_c$, replacing $h_-$ with $h_0-ds^{\ast}$, and relaxing the floors recovers the earlier valid real-valued enclosure
+
+```math
 \frac{\alpha_c(H-ds_c^{\ast})-h_0}{ds_i}-2
 <p_i-g_i
 <
-\frac{\alpha_c(H+ds_c^{\ast})-h_0+ds^{\ast}}{ds_i}
-}.
+\frac{\alpha_c(H+ds_c^{\ast})-h_0+ds^{\ast}}{ds_i}.
 ```
 
-These bounds include upper-level rounding, integer first-subcycle costs, local final-task rounding, and the single-pass extension. Their tightness and practical magnitude remain to be assessed. The original ordinary-PDRF lower bound of minus one task is motivation for the extension, while the nested bounds account for both allocation levels.
+The new integer interval is contained in the integer interval implied by that enclosure. It supplies a sharper guarantee without changing the allocation algorithm. Worst-case attainability and practical acceptable ranges remain to be established. Residual resource capacity continues to serve as the arrival buffer.
 
 ### Verification and remaining work
 
-Exact-rational calculations on 500 generated multi-resource cases checked budget feasibility, target bounds, and the stated discrepancies against a direct greedy DRF implementation, including a one-pass additive extension. The derivation supplies the general argument.
+Exact-rational checks on 500 generated multi-resource cases verified the strict target interval and inclusive discrepancy endpoints against direct global greedy DRF, totaling 3,504 user-level comparisons. The checks cover algebraic states independently of the global service guarantee. The proof above supplies the general result.
 
-Remaining work includes tightening the bounds, determining useful parameter ranges and their practical meaning, fixing the weighted sorting convention and tie policy, and studying retained budgets between rebalances. Rolling utilization and recomputation analysis should assess residual capacity together with its buffer role.
+Remaining work includes worst-case attainability, useful parameter ranges, the weighted sorting convention and tie policy, and the temporal effects of retaining partition budgets between rebalances. Empirical claims about initialization or workload behavior require their own experiment specification.
 
 ## Arrivals, departures, and local reallocations
 
