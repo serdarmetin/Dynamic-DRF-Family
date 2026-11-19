@@ -70,11 +70,68 @@ The likely upper-level mechanism is Weighted Extended PDRF. Derive its partition
 
 Pointwise dominant-share parity within a partition follows from its common target. Global parity between individual users in different partitions requires separate analysis. Equal subcycle counts favor partitions with larger $ds_c^{\ast}$ in the continuous abstraction. Upper-level unweighted dominant-share fairness also treats a partition as one participant regardless of its user count.
 
-For an example isolating the nesting effect, take one resource of capacity $100$. Partition $a$ has one user demanding $1$ unit per task. Partition $b$ has ten users each demanding $2$ units per task. Their first-subcycle vectors are $F_a=1$ and $F_b=20$, and the minima fit jointly. Ideal continuous unweighted DRF across these partition vectors assigns $50$ units to each partition. Continuous fairness within the partitions then gives the user in $a$ dominant share $0.5$ and each user in $b$ dominant share $0.05$. Global continuous DRF across all eleven users would give each dominant share $1/11$.
+### Example produced by iterative initialization
 
-This example concerns an ideal continuous upper-level allocation. Exact Extended PDRF results additionally depend on integer allocation and its heuristic. The example identifies a potential population-size bias from nesting, with factor ten in this instance.
+Take one resource with capacity $100$, twenty users demanding $1$ unit per task, and one user demanding $10$. The single partition's first subcycle costs $20(10)+10=210$, so it fails. The first bisection at dominant share $0.05$ separates the groups. Their first-subcycle totals are $F_a=20$ and $F_b=10$, costing $30$ jointly.
 
-The next fairness analysis should derive individual dominant shares in the continuous nested model, examine whether partition weights recover global DRF fairness, and then assess integer rounding, the first-subcycle service minimum, and the Extended PDRF heuristic. Retaining budgets between global rebalances introduces a further temporal comparison. Appropriate weights, guarantees, and discrepancy bounds remain open.
+At the upper level, unweighted full-subcycle PDRF assigns one copy of $F_a$ and two copies of $F_b$ per subcycle, costing $40$. Two full subcycles give budgets $40$ and $40$, leaving $20$. Ordinary PDRF within these budgets gives each small-demand user two tasks, with dominant share $0.02$, and the large-demand user four tasks, with dominant share $0.40$.
+
+An extension that retains these allocations and only adds capacity cannot eliminate the disparity. Even assigning all remaining capacity to $a$ gives at most three tasks per small-demand user, while the large-demand user retains at least four. The ratio of individual dominant shares is at least $0.40/0.03=40/3$. Both partitions meet the service minimum, so this configuration passes initialization under the stated full-subcycle variant and an additive extension. Exact output depends on the chosen heuristic.
+
+For comparison, global continuous DRF gives each of the twenty-one users dominant share $1/21$. The earlier example with one user demanding $1$ and ten demanding $2$ had a feasible global first subcycle of cost $22$, so it would stay unpartitioned and was unsuitable as a counterexample to initialization.
+
+### Weights that recover global DRF in the continuous model
+
+For this derivation, allow fractional tasks and fractional subcycles at both levels, use fixed cluster-wide dominant shares, and fill from zero until a resource saturates. Set aside the first-subcycle service constraint and the extension heuristic during this continuous comparison.
+
+Define
+```math
+T_{cr}=\sum_{i\in c}\frac{d_{ir}}{ds_i},
+\qquad
+\widetilde F_{cr}=ds_c^{\ast}T_{cr},
+\qquad
+\widetilde D_c=\max_r\frac{\widetilde F_{cr}}{R_r}.
+
+```
+
+The tilde distinguishes the continuous first-subcycle vector from the integer vector $F_c$ defined earlier. At a common individual dominant-share level $q$, partition $c$ uses $qT_{cr}$ units of resource $r$.
+
+Use the weighted convention that partition $c$'s allocated dominant share divided by $w_c$ is equal across partitions. If this common value is $H$ and $y_c$ is its number of continuous subcycles, then
+```math
+y_c\widetilde D_c=Hw_c,
+\qquad
+q_c=y_cds_c^{\ast}
+=\frac{Hw_cds_c^{\ast}}{\widetilde D_c}.
+
+```
+
+Choosing
+```math
+w_c=\frac{\widetilde D_c}{ds_c^{\ast}}
+=\max_r\frac{T_{cr}}{R_r}
+
+```
+
+gives $q_c=H$ for every partition. Its budget is exactly $B_{cr}=HT_{cr}$. Resource saturation therefore occurs at
+```math
+H=\min_{r:\,\sum_cT_{cr}>0}
+\frac{R_r}{\sum_cT_{cr}}
+=\min_{r:\,\sum_i d_{ir}/ds_i>0}
+\frac{R_r}{\sum_i d_{ir}/ds_i}.
+
+```
+
+This is the common dominant-share level of global continuous DRF. Thus these weights recover the same individual continuous allocation for any fixed grouping under the stated assumptions.
+
+With one resource, $d_{ir}/(R_rds_i)=1$, so the weight reduces to the user count $n_c$. More generally $w_c\le n_c$, with equality when all users share some dominant resource. Complementary demands can make it smaller. For two users with equal dominant shares and demands on separate resources, the weight is $1$, while two users demanding only the same resource have weight $2$. User count alone therefore does not generally recover global continuous fairness.
+
+### Limits of the continuous result
+
+The actual upper-level demand is $F_{cr}=\sum_i\lfloor ds_c^{\ast}/ds_i\rfloor d_{ir}$. Rounding can change its direction as well as its magnitude, so $F_c$ need not be proportional to $T_c$. For instance, with $R=(10,10)$ and users demanding $(3,1)$ and $(2,2)$, the integer first-subcycle vector is $(5,3)$, while the continuous vector is $(6,4)$.
+
+Consequently the continuous proof does not establish exact fairness for the implemented nested scheme using $F_c$. We still need to analyze integer upper-level allocation, ordinary PDRF within the resulting budgets, the first-subcycle minimum, and the Extended PDRF heuristic. Appropriate discrete weights and discrepancy bounds remain open. Retaining budgets between rebalances also requires a temporal comparison.
+
+The continuous algebra was checked with exact rational arithmetic on 200 generated multi-resource examples, alongside the counterexample arithmetic. These checks supplement the derivation.
 
 ## Arrivals, departures, and local reallocations
 
