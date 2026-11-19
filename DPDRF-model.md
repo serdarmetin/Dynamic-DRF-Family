@@ -39,7 +39,7 @@ For a nonempty partition $c$, let $ds_c^{\ast}=\max_{i\in c}ds_i$. Its first ful
 
 $F_{cr}=\sum_{i\in c}\left\lfloor\frac{ds_c^{\ast}}{ds_i}\right\rfloor d_{ir}.$
 
-This is the cost of one task per user plus the extra tasks required by the subcycle. The extra task count increases at integer thresholds of $ds_c^{\ast}/ds_i$. If the largest share is less than twice the smallest, the first subcycle gives exactly one task per user. Use this sensitivity to guide interval selection and test candidate boundaries by checking $\sum_c F_{cr}\le R_r$ for each resource. One full subcycle is a minimum, and partitions can receive capacity for more.
+This is the cost of the first integer task assignments, consisting of one task per user plus any extra tasks required by the subcycle. The extra task count increases at integer thresholds of $ds_c^{\ast}/ds_i$. If the largest share is less than twice the smallest, the first subcycle gives exactly one task per user. Use this sensitivity to guide interval selection and test candidate boundaries by checking $\sum_c F_{cr}\le R_r$ for each resource. One full subcycle is a minimum, and partitions can receive capacity for more.
 
 ## Iterative initialization
 
@@ -50,7 +50,7 @@ For each candidate configuration:
 1. Compute $F_c$ for each nonempty partition.
 2. Check $\sum_c F_{cr}\le R_r$ for every resource $r$.
 3. If the check passes, allocate partition budgets using Extended PDRF as described below.
-4. Accept the configuration only if the resulting budgets support at least one full subcycle for every nonempty partition. If either the feasibility check or capacity allocation fails, take another bisection iteration and repeat.
+4. Accept the configuration only if every nonempty partition's resulting budget passes the scaled-demand check $k_c\ge1$, equivalently $B_{cr}\ge S_{cr}$ for every resource, as defined below. If either the preliminary feasibility check or capacity allocation fails, take another bisection iteration and repeat.
 
 Each split preserves existing boundaries. A child partition's maximum dominant share cannot exceed its parent's, so each user's first-subcycle task count can only stay the same or decrease. Consequently the total first-subcycle requirement is componentwise nonincreasing under refinement. Success of the Extended PDRF budget allocation still requires its own check at each iteration.
 
@@ -58,80 +58,183 @@ After initialization, keep the accepted boundaries fixed during ordinary operati
 
 ## Assigning partition budgets
 
-Treat each nonempty partition as one upper-level participant whose demand vector is its first-subcycle total $F_c=(F_{cr})_r$. Run Extended PDRF over the total cluster capacities to obtain the partition budgets $B_c$. Its heuristic aims to make the upper-level allocation tight.
+The upper-level participants are the nonempty partitions, with integer first-subcycle demand vectors $F_c(1)$. Here $F_{cr}(1)$ is the quantity previously denoted $F_{cr}$. Use Weighted Extended PDRF with the correction policy
 
-Verify that $B_{cr}\ge F_{cr}$ for every nonempty partition and resource. If this condition fails, refine the partitioning and repeat both the feasibility check and upper-level allocation. The exact Extended PDRF variant and heuristic need to be specified for implementation.
-
-Within each resulting budget, run ordinary PDRF. Its residual capacity provides room for arrivals and is replenished by departures.
-
-The likely upper-level mechanism is Weighted Extended PDRF. Derive its partition weights from the intended individual-user fairness criterion, validate the weighted allocation model, and assess how the extension's heuristic affects its fairness guarantees. This mechanism remains a design candidate pending that analysis.
-
-## Fairness of the nested allocation
-
-Pointwise dominant-share parity within a partition follows from its common target. Global parity between individual users in different partitions requires separate analysis. Equal subcycle counts favor partitions with larger $ds_c^{\ast}$ in the continuous abstraction. Upper-level unweighted dominant-share fairness also treats a partition as one participant regardless of its user count.
-
-### Example produced by iterative initialization
-
-Take one resource with capacity $100$, twenty users demanding $1$ unit per task, and one user demanding $10$. The single partition's first subcycle costs $20(10)+10=210$, so it fails. The first bisection at dominant share $0.05$ separates the groups. Their first-subcycle totals are $F_a=20$ and $F_b=10$, costing $30$ jointly.
-
-At the upper level, unweighted full-subcycle PDRF assigns one copy of $F_a$ and two copies of $F_b$ per subcycle, costing $40$. Two full subcycles give budgets $40$ and $40$, leaving $20$. Ordinary PDRF within these budgets gives each small-demand user two tasks, with dominant share $0.02$, and the large-demand user four tasks, with dominant share $0.40$.
-
-An extension that retains these allocations and only adds capacity cannot eliminate the disparity. Even assigning all remaining capacity to $a$ gives at most three tasks per small-demand user, while the large-demand user retains at least four. The ratio of individual dominant shares is at least $0.40/0.03=40/3$. Both partitions meet the service minimum, so this configuration passes initialization under the stated full-subcycle variant and an additive extension. Exact output depends on the chosen heuristic.
-
-For comparison, global continuous DRF gives each of the twenty-one users dominant share $1/21$. The earlier example with one user demanding $1$ and ten demanding $2$ had a feasible global first subcycle of cost $22$, so it would stay unpartitioned and was unsuitable as a counterexample to initialization.
-
-### Weights that recover global DRF in the continuous model
-
-For this derivation, allow fractional tasks and fractional subcycles at both levels, use fixed cluster-wide dominant shares, and fill from zero until a resource saturates. Set aside the first-subcycle service constraint and the extension heuristic during this continuous comparison.
-
-Define
 ```math
-T_{cr}=\sum_{i\in c}\frac{d_{ir}}{ds_i},
+D_c=\max_r\frac{F_{cr}(1)}{R_r},
+\qquad D^{\ast}=\max_cD_c,
+\qquad w_c=\frac{D_c}{ds_c^{\ast}}.
+```
+
+Scale the upper-level demand vectors and calculate the upper-level multiplier without flooring it:
+
+```math
+\widehat F_{cr}=w_c\frac{D^{\ast}}{D_c}F_{cr}(1)
+=\frac{D^{\ast}}{ds_c^{\ast}}F_{cr}(1),
 \qquad
-\widetilde F_{cr}=ds_c^{\ast}T_{cr},
+K=\min_{r:\,\sum_c\widehat F_{cr}>0}\frac{R_r}{\sum_c\widehat F_{cr}}.
+```
+
+Let $H=KD^{\ast}$. The base allocation assigns
+
+```math
+y_c=\left\lfloor Kw_c\frac{D^{\ast}}{D_c}\right\rfloor
+=\left\lfloor\frac{H}{ds_c^{\ast}}\right\rfloor
+```
+
+copies of $F_c(1)$ to partition $c$.
+
+The extension sorts the base allocations in ascending order of allocated dominant share and visits each partition once. If one additional copy of its demand vector fits in every residual resource, grant it and update the residual. Thus $z_c\in\{0,1\}$ and
+
+```math
+B_{cr}=(y_c+z_c)F_{cr}(1).
+```
+
+The exact sorting key under weighted allocation and the tie policy remain implementation details to settle. The bounds below hold for any such ordering, provided this is a single additive pass with componentwise feasibility checks. The heuristic is motivated by the ordinary PDRF discrepancy lower bound of minus one task relative to DRF. At the upper level that task is a whole partition demand vector, so individual-user discrepancy requires the nested analysis below.
+
+## Scaled-demand local allocation and service check
+
+For each partition calculate
+
+```math
+S_{cr}=\sum_{i\in c}\frac{ds_c^{\ast}}{ds_i}d_{ir},
+\qquad
+k_c=\min_{r:S_{cr}>0}\frac{B_{cr}}{S_{cr}},
+\qquad
+p_i=\left\lfloor k_c\frac{ds_c^{\ast}}{ds_i}\right\rfloor.
+```
+
+Keep $k_c$ unrounded. Floor only the final user task count. These allocations satisfy
+
+```math
+\sum_{i\in c}p_i d_{ir}\le k_cS_{cr}\le B_{cr}.
+```
+
+The exact cost of using a given subcycle multiplier $k$ is
+
+```math
+F_{cr}(k)=\sum_{i\in c}
+\left\lfloor k\frac{ds_c^{\ast}}{ds_i}\right\rfloor d_{ir}.
+```
+
+The upper-level vector remains $F_c(1)$, and local $k_c$ is computed from $S_c$ and the assigned budget. Multiplying $F_c(1)$ by an upper-level copy count does not imply that the same count can be used directly as the local multiplier.
+
+Under this rounding order, the one-full-subcycle regime is $k_c\ge1$, equivalently $B_{cr}\ge S_{cr}$ for every resource. Use this check after upper-level allocation in initialization and reconfiguration. A budget covering $F_c(1)$ establishes feasibility of those first integer task counts, but can be insufficient for this scaled-demand calculation to return $k_c\ge1$.
+
+Set $g_i=p_i$ as the current task counts after full local allocation in the operational notation. Departures and subsequent arrivals then follow Section 1. Local residual capacity is $L_{cr}=B_{cr}-\sum_{i\in c}p_i d_{ir}\ge0$ and serves as the arrival buffer.
+
+## Fairness benchmark and nested discrepancy
+
+Compare the nested task allocation with global greedy DRF on the same users and total capacities. Use discrepancy $p_i-g_i$, where within this comparison $p_i$ is the nested allocation and $g_i$ is the benchmark DRF allocation. Positive discrepancy is overallocation relative to DRF. The target is bounded discrepancy of acceptable magnitude. Residual capacity is assessed alongside its dynamic use as a buffer.
+
+### Unweighted example produced by initialization
+
+Take one resource with capacity $100$, twenty users demanding $1$ unit per task, and one demanding $10$. The single partition's integer first subcycle costs $210$, so it fails. Bisection at dominant share $0.05$ separates the groups, with first-subcycle totals $F_a(1)=20$ and $F_b(1)=10$.
+
+For illustration, unweighted upper-level PDRF scales these totals to $20$ and $20$, giving $K=2.5$. Flooring only the final upper-level task counts gives $y_a=2$ and $y_b=5$, hence budgets $40$ and $50$. Of the remaining $10$, an extra copy of $F_a(1)$ cannot fit, while one of $F_b(1)$ can. The one-pass extension gives final budgets $40$ and $60$.
+
+Local PDRF gives two tasks per small-demand user and six to the large-demand user, with individual dominant shares $0.02$ and $0.60$. Both partitions pass the scaled-demand one-subcycle service check. This motivates the correction policy.
+
+The earlier example with one user demanding $1$ and ten demanding $2$ would stay unpartitioned because its global first subcycle costs only $22$. It was unsuitable as a counterexample to the initialization rule.
+
+### Continuous comparison for the correction policy
+
+In a wholly continuous comparison, the subcycle vector is
+
+```math
+\widetilde F_{cr}=S_{cr}
+=ds_c^{\ast}\sum_{i\in c}\frac{d_{ir}}{ds_i},
 \qquad
 \widetilde D_c=\max_r\frac{\widetilde F_{cr}}{R_r}.
-
 ```
 
-The tilde distinguishes the continuous first-subcycle vector from the integer vector $F_c$ defined earlier. At a common individual dominant-share level $q$, partition $c$ uses $qT_{cr}$ units of resource $r$.
+Using $w_c=\widetilde D_c/ds_c^{\ast}$ makes the individual dominant-share targets agree across partitions, and resource saturation reproduces global continuous DRF. User count weights arise for a single resource, or when all users in a partition share some dominant resource. With complementary multi-resource demands, the correction also depends on demand composition.
 
-Use the weighted convention that partition $c$'s allocated dominant share divided by $w_c$ is equal across partitions. If this common value is $H$ and $y_c$ is its number of continuous subcycles, then
+The following discrete derivation uses the original correction $w_c=D_c/ds_c^{\ast}$ with the integer upper-level vector $F_c(1)$ and the scaled local calculation above. The previously explored correction $D_c/\beta_c$ and the local two-candidate subcycle procedure are superseded by this specification.
+
+### Local target displacement
+
+Define
+
 ```math
-y_c\widetilde D_c=Hw_c,
+\alpha_c=\min_{r:S_{cr}>0}\frac{F_{cr}(1)}{S_{cr}},
 \qquad
-q_c=y_cds_c^{\ast}
-=\frac{Hw_cds_c^{\ast}}{\widetilde D_c}.
-
+h_c=k_cds_c^{\ast}.
 ```
 
-Choosing
+Substitution of the assigned budget gives
+
 ```math
-w_c=\frac{\widetilde D_c}{ds_c^{\ast}}
-=\max_r\frac{T_{cr}}{R_r}
-
+k_c=(y_c+z_c)\alpha_c,
+\qquad
+h_c=\alpha_cds_c^{\ast}(y_c+z_c).
 ```
 
-gives $q_c=H$ for every partition. Its budget is exactly $B_{cr}=HT_{cr}$. Resource saturation therefore occurs at
+For $x\ge1$, $x/2<\lfloor x\rfloor\le x$. Hence $1/2<\alpha_c\le1$. Since $y_c=\lfloor H/ds_c^{\ast}\rfloor$ and $z_c\in\{0,1\}$,
+
 ```math
-H=\min_{r:\,\sum_cT_{cr}>0}
-\frac{R_r}{\sum_cT_{cr}}
-=\min_{r:\,\sum_i d_{ir}/ds_i>0}
-\frac{R_r}{\sum_i d_{ir}/ds_i}.
-
+\alpha_c(H-ds_c^{\ast})<h_c
+\le\alpha_c(H+ds_c^{\ast}).
 ```
 
-This is the common dominant-share level of global continuous DRF. Thus these weights recover the same individual continuous allocation for any fixed grouping under the stated assumptions.
+Final task rounding gives $h_c-ds_i<p_i ds_i\le h_c$.
 
-With one resource, $d_{ir}/(R_rds_i)=1$, so the weight reduces to the user count $n_c$. More generally $w_c\le n_c$, with equality when all users share some dominant resource. Complementary demands can make it smaller. For two users with equal dominant shares and demands on separate resources, the weight is $1$, while two users demanding only the same resource have weight $2$. User count alone therefore does not generally recover global continuous fairness.
+### Comparison with greedy DRF
 
-### Limits of the continuous result
+Introduce the auxiliary reference quantity
 
-The actual upper-level demand is $F_{cr}=\sum_i\lfloor ds_c^{\ast}/ds_i\rfloor d_{ir}$. Rounding can change its direction as well as its magnitude, so $F_c$ need not be proportional to $T_c$. For instance, with $R=(10,10)$ and users demanding $(3,1)$ and $(2,2)$, the integer first-subcycle vector is $(5,3)$, while the continuous vector is $(6,4)$.
+```math
+h_0=
+\min_{r:\,\sum_cS_{cr}/ds_c^{\ast}>0}
+\frac{R_r}{\sum_cS_{cr}/ds_c^{\ast}}.
+```
 
-Consequently the continuous proof does not establish exact fairness for the implemented nested scheme using $F_c$. We still need to analyze integer upper-level allocation, ordinary PDRF within the resulting budgets, the first-subcycle minimum, and the Extended PDRF heuristic. Appropriate discrete weights and discrepancy bounds remain open. Retaining budgets between rebalances also requires a temporal comparison.
+This uses the scaled totals and is only a proof reference. The implemented allocations remain the integer task counts defined above.
 
-The continuous algebra was checked with exact rational arithmetic on 200 generated multi-resource examples, alongside the counterexample arithmetic. These checks supplement the derivation.
+For global greedy DRF starting from zero, selecting a user of minimum current allocated dominant share, and terminating when that selected user's next task is infeasible, write $\ell=\min_i g_i ds_i$. Its allocated shares satisfy $\ell\le g_i ds_i\le\ell+ds_i$. Feasibility gives $\ell\le h_0$.
+
+For the user $j$ selected at termination, $g_jds_j=\ell$. At a blocking resource, its next infeasible task implies
+
+```math
+R_r<
+\sum_i g_i d_{ir}+d_{jr}
+\le\ell\sum_i\frac{d_{ir}}{ds_i}+\sum_i d_{ir}
+\le(\ell+ds^{\ast})\sum_i\frac{d_{ir}}{ds_i},
+```
+
+where $ds^{\ast}=\max_i ds_i$ over all users. Therefore $\ell>h_0-ds^{\ast}$, yielding
+
+```math
+h_0-ds^{\ast}<g_i ds_i\le h_0+ds_i.
+```
+
+Combining the benchmark and local bounds gives
+
+```math
+\frac{h_c-h_0}{ds_i}-2
+<p_i-g_i
+<
+\frac{h_c-h_0+ds^{\ast}}{ds_i}.
+```
+
+Substituting the target-displacement bounds establishes
+
+```math
+\boxed{
+\frac{\alpha_c(H-ds_c^{\ast})-h_0}{ds_i}-2
+<p_i-g_i
+<
+\frac{\alpha_c(H+ds_c^{\ast})-h_0+ds^{\ast}}{ds_i}
+}.
+```
+
+These bounds include upper-level rounding, integer first-subcycle costs, local final-task rounding, and the single-pass extension. Their tightness and practical magnitude remain to be assessed. The original ordinary-PDRF lower bound of minus one task is motivation for the extension, while the nested bounds account for both allocation levels.
+
+### Verification and remaining work
+
+Exact-rational calculations on 500 generated multi-resource cases checked budget feasibility, target bounds, and the stated discrepancies against a direct greedy DRF implementation, including a one-pass additive extension. The derivation supplies the general argument.
+
+Remaining work includes tightening the bounds, determining useful parameter ranges and their practical meaning, fixing the weighted sorting convention and tie policy, and studying retained budgets between rebalances. Rolling utilization and recomputation analysis should assess residual capacity together with its buffer role.
 
 ## Arrivals, departures, and local reallocations
 
