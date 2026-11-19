@@ -1,5 +1,20 @@
 # DPDRF model
 
+# Global objectives and scope
+
+The primary objective is to use the capacity left unallocated by PDRF as a buffer for arrivals. A newcomer can receive the allocation implied by the current target without changing incumbent allocations. Departures replenish the buffer. Full PDRF recomputation is needed when the newcomer cannot be served under the current allocation. The intended benefit is fewer recomputations and fewer task starts and stops, while retaining PDRF's fast allocation mechanism.
+
+The core contribution is a standalone dynamic model for a single resource pool. Section 1 describes this operation; it also applies inside each partition if the optional partitioned extension is used. For the standalone model, assume sufficient capacity to run at least one full subcycle iteration and guarantee positive service. Addressing that capacity requirement through partitioning is a separate extension, rather than a prerequisite for developing the core model.
+
+Fairness is evaluated within allocation intervals. The model does not promise compensation for past allocations or fairness accumulated across successive full recomputations. Its primary evaluation compares dynamic operation with fresh static PDRF allocations on the same event trace. Rolling utilization, recomputation cost, and the task changes needed to apply allocations are central outcomes. Residual capacity has a useful buffering role; the objective is to characterize the utilization and computational trade-off.
+
+For the partitioned extension, pursue two complementary fairness arguments:
+
+- **Fairness at the two levels.** State the upper-level guarantees among partitions under the chosen weighting policy, together with the within-partition guarantees among users. This defines a hierarchical fairness claim. The applicable PDRF results must be matched to the actual weighted and extended mechanisms; per-level guarantees alone do not establish equivalence to unpartitioned individual DRF.
+- **Comparison with unpartitioned DRF.** Retain the discrete discrepancy bounds and nesting investigations as an additional quantitative argument. These bounds depend on the demand configuration and can allow growing task discrepancies. Their tightness and useful operating ranges remain open. Sharpening them is not a prerequisite for the standalone dynamic model.
+
+Partitioning remains preliminary. If its complexity or fairness trade-offs prove unattractive, the single-pool model remains a complete research direction under its explicit minimum-capacity assumption. The next work is organized in the roadmap at the end of this document.
+
 # 1. Within-partition operation
 
 Assume the partition can allocate at least one full round of subcycle iteration and every admitted user receives at least one task. A proposed allocation of zero tasks does not satisfy this service assumption.
@@ -516,6 +531,59 @@ $ p_i-g_i\ge-\lfloor ds_c^{\ast}/ds_i\rfloor-1 $.
 
 This is a conjecture pending a proof that the upper- and lower-level DRF benchmarks compose appropriately. Converting a subcycle difference into task counts also requires checking the exact rounding convention. No violations were found among 10,399 accepted exhaustive user allocations or 1,272 accepted random user allocations under each of the two sorting conventions. These finite checks do not prove the conjecture.
 
-## Next investigation
+## DRF nesting investigation checkpoint
+
+This records the investigation opened before the change of priorities in the roadmap below. It is a complementary line of work and no longer the immediate next step.
 
 Temporarily set PDRF aside and analyze DRF at both allocation levels. First establish the continuous effect of aggregation and the correction weights, then study discrete upper-level and local greedy DRF. Compare the resulting nested allocation directly with global greedy DRF. The aim is to identify discrepancies caused by nesting itself before reintroducing the PDRF approximation at each level.
+
+
+# 5. Global roadmap
+
+## Priority 1: Consolidate the standalone dynamic unit
+
+Use Sections 1 and 3 as the starting point. Keep the unit independent of partition design: one pool, fixed resource capacities, fixed per-user Leontief demands during each session, event-driven arrivals and departures, and a common target retained between full allocations.
+
+State the minimum-capacity and positive-service premises precisely, including the states and arriving demands to which the stochastic analysis applies. A fixed finite pool with unrestricted Poisson arrivals and independent session durations does not automatically satisfy these premises for every possible population. Distinguish results conditional on feasible operation from any admission or capacity policy needed outside it; that policy remains to be determined.
+
+Consolidate the allocation, departure, recomputation, and empty-system conventions before extending the analysis. Retain final-task rounding: do not floor the subcycle multiplier before scaling user ratios.
+
+## Priority 2: Analyze dynamic operation against static PDRF
+
+Continue the single-partition arrival-departure analysis before constructing the global structure.
+
+1. Evaluate the fit probability and characterize how demand spread, arrival rate, session duration, and capacity affect use of the residual buffer.
+2. Develop the first-event equations into usable results for the time between recomputations and time-weighted resource utilization. Establish the conditions under which the required expectations are finite.
+3. Derive the expected task starts and stops needed at a subsequent full recomputation. Count changes from existing allocations, retaining unaffected tasks.
+4. Compare with fresh PDRF at every event on the same demand and session trace. Assess allocation behavior, rolling utilization, recomputation frequency and runtime, and task operations. Keep initialization distinct from subsequent full recomputations.
+
+The intended result is a clear account of when retaining an allocation and using its residual capacity improves dynamic operation, and what utilization or allocation trade-off accompanies that improvement. No cross-round fairness guarantee is assumed.
+
+## Priority 3: Validate the unit and identify useful operating ranges
+
+Use controlled synthetic demand generation with adjustable dominant-share spread, alongside trace-derived demands where suitable. Hold arrival rate and mean session duration fixed when isolating other effects; vary session-duration distributions separately when studying variability.
+
+Check the analytical quantities against event-driven simulations. Report duration-weighted utilization and the mean task operations per subsequent full recomputation, together with computation costs. Determine useful operating ranges rather than assuming that the static allocation discrepancy directly measures unused capacity or dynamic performance.
+
+## Priority 4: Assess the optional partitioned extension
+
+After the unit is understood, return to the preliminary scheme in Section 2.
+
+- Complete the initialization and failure policies, including the stopping rule for refinement. Failure of the current budget allocator does not by itself prove that total capacity is insufficient.
+- Settle the upper-level correction policy, weighted extension ordering, and tie rule. Identify the exact fairness guarantees available at each level and the resulting hierarchical claim.
+- Analyze the cost of allocating all partition budgets from scratch and applying the resulting allocation changes. Use that computational budget to determine how frequent global rebalancing can feasibly be.
+- Evaluate independent local recomputation, retained partition budgets, and the use of residual capacity during arrivals and departures. Boundary and partition-count changes remain explicit reconfiguration operations.
+
+This extension should justify its additional complexity through the service-capacity regime it supports and its measured dynamic behavior.
+
+## Complementary track: Nested versus unpartitioned allocation
+
+Preserve the proven discrete bounds in Section 2 and the exploratory results and limitations in Section 4. Separate effects of nesting, weighting, and discrete PDRF approximation when interpreting discrepancies.
+
+Continue this track when a sharper comparison is useful and the analytical cost is justified. A proof of individual equivalence to unpartitioned DRF is not a project requirement. The simpler compositional task bound recorded in Section 4 is not an established guarantee and must not be used as one.
+
+The partitioned model can instead be assessed through precisely stated fairness at both levels, supplemented by the available discrepancy bounds. This does not change the priority of completing the standalone dynamic analysis.
+
+## Current checkpoint
+
+The allocation rules, stochastic first-event equations, preliminary partition mechanism, and discrete comparison bounds are documented. The immediate next task is to consolidate and analyze the single-partition dynamic model. Finite-expectation results, evaluated temporal performance, the complete hierarchical fairness claim, and the practical rebalance budget remain to be established.
