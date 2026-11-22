@@ -2,7 +2,7 @@
 
 [Experiment overview](../README.md) · [Model and research roadmap](../../DPDRF-model.md)
 
-This is an experimental variant of the arrival-triggered DPDRF mechanism. The original demand set, k_0 = 1.999 capacities, arrival rate 200, per-user departure rate 1, and random streams 20261123/20261124/20261125 are unchanged.
+This pilot records the departure-triggered DPDRF policy added to the original arrival-only mechanism. The original demand set, k_0 = 1.999 capacities, arrival rate 200, per-user departure rate 1, and random streams 20261123/20261124/20261125 are unchanged.
 
 After a departure, recompute when both resources have fallen below 90% of their respective utilization immediately after the last successful full allocation. The check uses the existing allocated totals and is exact: 10 * current allocation < 9 * reference allocation for each demanded resource. Reset the references after every successful full allocation. Skip an empty system, for which there is nothing to allocate. Arrival-triggered recomputation remains in place. A failed k < 1 allocation stops observation without being applied, regardless of its trigger.
 
@@ -65,4 +65,4 @@ python experiments/utilization-trigger-pilot/run_policy.py --output /tmp/dpdrf-u
 
 For the same event prefix independent of machine speed, use `--max-events 46307328` with a sufficiently generous wall budget. This is a reproducibility instruction, not an additional run performed here. The numerical core uses the standard library; plotting uses numpy and matplotlib.
 
-The theoretical equations in DPDRF-model.md currently describe the original arrival-triggered policy. The new variant requires departure-triggered reset transitions and rewards before those equations can be used for its analysis. This experiment does not silently extend the original arrival-only interval identities to the new policy.
+The theoretical equations in [DPDRF-model.md](../../DPDRF-model.md) now include this policy: reference-augmented states, departure reset transitions, and trigger-specific rewards and accounting. The threshold is parameterized, while this recorded experiment uses 10%. Arrival-only identities are recovered by disabling departure triggers.

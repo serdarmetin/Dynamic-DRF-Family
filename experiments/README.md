@@ -19,7 +19,7 @@ There are two resources and 200 initial users, with the static pilot's calibrate
 
 New declared demands follow the same reference-grid law as the initial sample. Reference normal-shaped parameters are center 0.5 and spread 0.15; final dominant-share statistics are recorded after capacity calibration. These are controlled synthetic settings, not calibrated server statistics.
 
-The original policy retains its target after departures. The variant additionally recomputes when a departure leaves a nonempty system with both resource allocations strictly below 90% of their respective post-recomputation references. Every successful full allocation resets the references. Either policy stops before applying a full allocation with k < 1.
+The original arrival-only pilot retains its target after departures. The current policy additionally recomputes when a departure leaves a nonempty system with both resource allocations strictly below 90% of their respective post-recomputation references. Every successful full allocation resets the references. Either policy stops before applying a full allocation with k < 1.
 
 ## Matched policy comparison
 
@@ -45,6 +45,8 @@ Static exact-match percentages against DRF count user allocations; they do not m
 ## Files and reproducibility
 
 Each report links its scripts, source parameters, summaries, and figures. Original baseline and static CSVs are retained directly. The departure-trigger pilot stores attempts, intervals, and the first 10,000 event rows in `results/raw_outputs.zip`; hashes are recorded in its summary. The event-index figure uses every post-event observation, without window averaging; the older baseline figure explicitly uses interval averages and binned replay integrals.
+
+The parameterized analytical model now includes both triggers. The saved historical scripts retain their original policy definitions. Focused equation checks can be run with `python analysis/validate_departure_equations.py`.
 
 The trigger engine depends on the retained engine in `failure-time-extension/run_dynamic.py`. The separate engines preserve the implementations used for the recorded experiments. Retain the sibling directory layout when reproducing.
 

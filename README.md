@@ -1,13 +1,14 @@
 # Dynamic Precomputed Dominant Resource Fairness
 
-DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. Fitting arrivals retain incumbent allocations; departures release capacity. Full PDRF is recomputed when an arrival cannot be served at the current target. The aim is fewer recomputations and task changes at an acceptable allocated-utilization cost.
+DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. Fitting arrivals retain incumbent allocations; departures release capacity. Full PDRF is recomputed when an arrival cannot be served at the current target or a departure causes the configured relative utilization decrease. The aim is fewer recomputations and task changes at an acceptable allocated-utilization cost.
 
 ## Start here
 
-- [Model, analysis, and research roadmap](DPDRF-model.md): the original arrival-triggered mechanism, analysis up to first service-guarantee failure, evaluation design, and remaining work.
+- [Model, analysis, and research roadmap](DPDRF-model.md): the current two-trigger mechanism, analysis up to first service-guarantee failure, evaluation design, and remaining work.
+- [Utilization in the literature and industry](docs/utilization-context.md): definitions, published reference points, and the limits of the current comparison.
 - [Experiment overview](experiments/README.md): the consolidated numerical checkpoint, policy comparisons, retained data, and validation commands.
 
-The original policy has an analytical characterization. A departure-triggered variant has also been tested: it recomputes after a relative utilization drop greater than 10% on both resources. Its analytical extension and broader numerical evaluation remain open. The pilots use declared integer task demands and report allocated capacity, rather than measured hardware consumption.
+The analysis includes arrival-triggered and departure-triggered recomputation, with the departure threshold parameterized and currently set to a relative decrease greater than 10% on both resources. Preliminary simulations are available; broader numerical evaluation remains open. The pilots use declared integer task demands and report allocated capacity, rather than measured hardware consumption.
 
 Hierarchical partitioning is a separate study in [HPDRF](https://github.com/serdarmetin/Hierarchical-Precomputed-Dominant-Resource-Fairness).
 
