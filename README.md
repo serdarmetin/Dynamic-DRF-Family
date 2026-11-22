@@ -10,8 +10,6 @@ DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. Fitting 
 
 The analysis includes arrival-triggered and departure-triggered recomputation, with the departure threshold parameterized and currently set to a relative decrease greater than 10% on both resources. Preliminary simulations are available; broader numerical evaluation remains open. The pilots use declared integer task demands and report allocated capacity, rather than measured hardware consumption.
 
-Hierarchical partitioning is a separate study in [HPDRF](https://github.com/serdarmetin/Hierarchical-Precomputed-Dominant-Resource-Fairness).
-
 ## Reproduction
 
 The numerical core uses Python's standard library; Python 3.12.14 was used for the recorded runs. Optional figure generation uses the versions in [requirements-plots.txt](requirements-plots.txt). Each experiment report specifies its inputs, seeds, commands, and output hashes. Run validation commands from the [experiment overview](experiments/README.md) before launching simulations.

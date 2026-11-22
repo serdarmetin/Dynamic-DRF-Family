@@ -4,13 +4,11 @@
 
 DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. A fitting arrival receives the allocation implied by the current target without changing incumbent allocations; departures replenish the buffer. A full allocation is recomputed when the newcomer cannot be served at that target, or after a departure when allocated utilization falls below the configured fraction of its post-recomputation reference on every referenced resource. The intended benefit is fewer recomputations and fewer task starts and stops at an acceptable utilization cost.
 
-The system operates from valid initialization until the first full PDRF recomputation that cannot guarantee at least one task per active user. This is a stopped transient model; no stationary-distribution assumption or policy after failure is needed.
+The system operates from valid initialization until the first full PDRF recomputation that cannot guarantee at least one task per active user. The analysis follows the transient process up to this stopping event.
 
 Fairness is evaluated within each allocation interval. The model does not provide compensation for past allocations across full recomputations. Dynamic performance is to be compared with fresh static PDRF on the same event trace; that numerical benchmark has not yet been run.
 
 Sections 1–2 define and analyze both the arrival insufficiency trigger and the departure utilization-drop trigger. The latter uses a fixed parameter, currently a 10% relative decrease. No heuristic extension or anticipatory arrival trigger is included.
-
-Hierarchical partitioning and dynamic allocation of pool capacities are developed separately in [HPDRF](https://github.com/serdarmetin/Hierarchical-Precomputed-Dominant-Resource-Fairness/blob/main/HPDRF-model.md). They are not prerequisites for this study.
 
 ## Document structure
 
@@ -23,7 +21,7 @@ Hierarchical partitioning and dynamic allocation of pool capacities are develope
 
 ### 1.1 Resources, users, and sessions
 
-There are $m$ resource types with fixed total capacities $R_r>0$. Write $B_r$ for the fixed pool capacities used in the analysis; this study has $B_r=R_r$.
+There are $m$ resource types with fixed capacities $R_r>0$, also denoted $B_r$ in the derivations.
 
 User $i$ is active from arrival $a_i$ until departure $b_i$. During this session, the user specifies fixed Leontief constraints through a nonzero, nonnegative integer per-task demand vector $d_i$. The user supplies no explicit maximum task count. PDRF allocates as many tasks as the allocation scheme permits under finite resource capacities, with no separate per-user upper bound on the number of tasks they may be allocated.
 
@@ -69,7 +67,7 @@ Initialization must satisfy $k\ge1$. At a later full recomputation, failure of t
 3. **Recomputation.** If the newcomer cannot be served by that rule, calculate full PDRF for the enlarged user set. If $k\ge1$, apply the allocation, replace $h$ and the task counts, and reset $C_r^{\mathrm{ref}}$ to the resulting allocated totals. If $k<1$, record the first service-guarantee failure and stop observation without applying that allocation. No rejection, waiting, or capacity-expansion policy after failure is needed for this stopped model.
 4. **Departure.** Remove the user and release their entire allocation. If users remain, test whether $C_r<(1-\varepsilon)C_r^{\mathrm{ref}}$ for every resource with positive reference, with current $\varepsilon=0.10$. If so, attempt full PDRF on the survivors, applying a successful allocation and resetting the target and references; stop without applying a failed $k<1$ calculation. Otherwise retain the incumbent counts, target, and references. Skip the trigger when the system empties and retain the target and references for later arrivals.
 
-Apply a full recomputation through $\Delta g_i=g_i^{\mathrm{new}}-g_i^{\mathrm{old}}$, with the newcomer's old count equal to zero at an arrival and only surviving users included after a departure. Release decreases before starting increases. Tasks retained by incumbents can continue undisturbed in the pooled-capacity model.
+Apply a full recomputation through $\Delta g_i=g_i^{\mathrm{new}}-g_i^{\mathrm{old}}$, with the newcomer's old count equal to zero at an arrival and only surviving users included after a departure. Release decreases before starting increases. Tasks retained by incumbents can continue undisturbed in the model.
 
 ### 1.4 Fairness within an allocation interval
 
@@ -274,7 +272,7 @@ C_{D,+}(S,i)=\sum_{j\ne i}[g_j'-g_j]_+,\qquad
 C_{D,-}(S,i)=\sum_{j\ne i}[g_j-g_j']_+.
 ```
 
-The departing user's release is an ordinary departure operation and is excluded from recomputation costs. Initial assignments and fitting-arrival starts are also excluded. Release decreases before starting increases; retained tasks can continue undisturbed in the pooled-capacity model.
+The departing user's release is an ordinary departure operation and is excluded from recomputation costs. Initial assignments and fitting-arrival starts are also excluded. Release decreases before starting increases; retained tasks can continue undisturbed in the model.
 
 Define the successful-recomputation operation rates
 
@@ -438,7 +436,7 @@ r_{\mathrm{comp}}(S)=
 
 Then expected total computation cost is $(-G)^{-1}r_{\mathrm{comp}}$. These costs do not advance the stochastic clock without an additional execution-delay model.
 
-### 2.9 Combining intervals without a stationary distribution
+### 2.9 Combining intervals through expected visits
 
 Let $\mathcal E$ be reachable post-initialization and successful post-recomputation states, including their references. For destination $S'\in\mathcal E$, let $J_{S'}(x)$ be the probability that the next full attempt succeeds and produces $S'$, starting from intermediate state $x$. First-event conditioning gives
 
@@ -456,7 +454,7 @@ Define $P(S,S')=J_{S'}(S)$. Its row sum is one minus the probability that the ne
 \omega=\eta+\omega P=\eta(I-P)^{-1}.
 ```
 
-Almost-sure failure with finite expected event count makes the inverse well defined. $\omega$ counts expected visits, not stationary probabilities. The original aggregation identities remain valid with the revised interval quantities:
+Almost-sure failure with finite expected event count makes the inverse well defined. $\omega$ gives the expected number of visits to each post-allocation state before failure. The original aggregation identities remain valid with the revised interval quantities:
 
 ```math
 \mathbb E_\eta[\zeta]=\sum_S\omega(S)T(S),\qquad
@@ -475,7 +473,7 @@ Almost-sure failure with finite expected event count makes the inverse well defi
 =\sum_S\omega(S)-1.
 ```
 
-Both trigger types now end intervals. The last interval ends in failure; no stationary-distribution postulate is needed.
+Both trigger types now end intervals. The last interval ends in failure.
 
 ### 2.10 Rolling utilization on surviving windows
 
