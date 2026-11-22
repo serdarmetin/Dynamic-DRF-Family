@@ -1,0 +1,21 @@
+{
+  "horizon": 100.0,
+  "same_total_events": 40537,
+  "baseline": {
+    "attempts": 1,
+    "utilization": [
+      0.7727467563183451,
+      0.7105557856768047
+    ]
+  },
+  "with_utilization_trigger": {
+    "attempts": 31,
+    "arrival_attempts": 16,
+    "departure_attempts": 15,
+    "utilization": [
+      0.8592522510489744,
+      0.7900963103773941
+    ]
+  },
+  "scope": "Same first 100 time units and identical exogenous events; allocation held constant from last observed event to time 100."
+}

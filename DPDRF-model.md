@@ -599,6 +599,18 @@ Every trajectory ends with an unfinished allocation interval. The 33 completed i
 
 The [low-buffer recomputation pilot report](experiments/low-buffer-recomputation-pilot/README.md) retains code, raw run and interval outcomes, every full attempt, seeds, exact allocation parameters, checksums, and averaging conventions. The pilot demonstrates buffer-served arrivals for these settings while exposing the utilization and censoring trade-off. It does not establish a general worst case or a causal buffer-size effect.
 
+### 3.5 Experimental departure-triggered utilization policy
+
+An additional policy variant recomputes after a departure when both resources have fallen below 90% of their allocated utilization immediately after the last successful full allocation. The references reset after every successful full allocation, and an empty system is skipped. The original arrival trigger remains active. Both trigger types stop at a failed $k<1$ attempt without applying that allocation.
+
+A wall-limited test used the same demand set, capacities, rates, and random streams as the first original trajectory. Across 115,736.425 mean-session durations and 46,307,328 events, there were 20,879 arrival-triggered and 22,589 departure-triggered full recomputations, with no service-guarantee failure observed. Total frequency was 0.375578 per mean-session duration. Duration-weighted allocated utilization was 85.62% and 78.46%. The lifetime and final interval remain censored.
+
+Over a matched first-100-time-unit prefix with identical arrivals and departures, the original policy used one recomputation and averaged 77.27% / 71.06% utilization. The added-trigger variant used 31 recomputations (16 arrival, 15 departure) and averaged 85.93% / 79.01%. This illustrates increased utilization together with additional recomputations of both types; it does not establish an optimal threshold.
+
+The [utilization-trigger pilot report](experiments/utilization-trigger-pilot/README.md) provides an event-indexed graph using individual post-event values, code, raw interval and attempt outputs, a 10,000-event prefix, and reproduction parameters. The full graph includes every event as a rasterized point; no window averaging is used.
+
+This is an experimental extension. Section 2 currently analyzes the original arrival-triggered mechanism. Departure-triggered reset transitions and associated rewards must be incorporated before applying that analysis to this variant; arrival-only interval identities cannot simply be reused.
+
 ## 4. Research status and remaining work
 
 ### 4.1 Analytical model
@@ -616,7 +628,7 @@ The model is specified from valid initialization to first service-guarantee fail
 | Lifetime performance | Expected utilization, buffered arrivals, successful and failed attempts, and applied task operations specified by finite linear systems. |
 | Allocation-interval aggregation | Expected pre-failure visits and interval aggregation formulas derived. |
 | Rolling utilization | Pathwise pre-failure definition and survivor-conditioned expectation derived. |
-| Numerical performance | Static calibration and one low-initial-buffer dynamic scenario piloted; broader dynamic evaluation and complete-lifetime estimates remain open. |
+| Numerical performance | Static and arrival-only pilots, plus a 10% departure-trigger variant, evaluated in preliminary scenarios; broader comparisons and complete-lifetime estimates remain open. |
 
 The analytical specification and finite-system characterization are complete for the stated stochastic model. They do not establish that buffering provides a practically useful advantage; that requires numerical evaluation and validation.
 
@@ -626,5 +638,6 @@ The analytical specification and finite-system characterization are complete for
 2. Evaluate small finite systems and compare their survival, lifetime rewards, interval quantities, and expected recomputation visits. Check event accounting and averaging conventions.
 3. Validate with event-driven simulation on matched traces. Report failure times and censoring, completed rolling windows, recomputation costs, and task-operation totals.
 4. Explore useful dependence on dominant-share spread, capacity, arrival rate, and session duration. Compare with fresh static PDRF both over common observation horizons and through separate lifetime results.
+5. Formalize the departure-triggered policy variant and its reset transitions and rewards if it is retained after evaluation.
 
 The derivations establish analytical targets. Sections 3.3 and 3.4 supply preliminary static and dynamic results; general temporal performance claims require further experiments. Externally observed execution delays are cost measurements; incorporating them into arrival and departure evolution would require an additional timing model.

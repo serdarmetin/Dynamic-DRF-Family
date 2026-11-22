@@ -99,6 +99,9 @@ def trial(run, args, static, ratio, capacities, demands):
         observer = getattr(args, 'observe', None)
         if observer is not None:
             observer(now, t, used)
+        event_observer = getattr(args, 'event_observe', None)
+        if event_observer is not None:
+            event_observer(now, t, used, arrivals, departed)
         for r in range(2):
             reward = dt * used[r] / caps_float[r]
             interval_integral[r] += reward
