@@ -25,6 +25,8 @@ There are $m$ resource types with fixed capacities $R_r>0$, also denoted $B_r$ i
 
 User $i$ is active from arrival $a_i$ until departure $b_i$. During this session, the user specifies fixed Leontief constraints through a nonzero, nonnegative integer per-task demand vector $d_i$. The user supplies no explicit maximum task count. PDRF allocates as many tasks as the allocation scheme permits under finite resource capacities, with no separate per-user upper bound on the number of tasks they may be allocated.
 
+We assume that each allocated task continuously utilizes resources according to its user-declared Leontief demand vector. Reported utilization therefore represents modeled consumption under this assumption; discrepancies between declared demands and actual consumption are outside the model, and hardware consumption is not measured from task execution traces.
+
 Use total system capacity to define dominant share everywhere:
 
 ```math

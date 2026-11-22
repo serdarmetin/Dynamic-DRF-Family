@@ -6,7 +6,9 @@ Checked 22 November 2026. This note interprets the current synthetic pilot; it d
 
 DPDRF reports the time average of allocated declared resources divided by fixed pool capacity. In the current 10% departure-trigger pilot, the two resource values are **85.62% and 78.46%**. It serves **99.9098% of arrivals without full recomputation**, with approximately **1,065 events per full recomputation**. These are observations from one synthetic workload and one censored trajectory, not production measurements. See the [experiment overview](../experiments/README.md) for the matched comparison and data.
 
-Distinguish three quantities:
+We assume that each allocated task continuously utilizes resources according to its user-declared Leontief demand vector. Reported utilization therefore represents modeled consumption under this assumption; discrepancies between declared demands and actual consumption are outside the model, and hardware consumption is not measured from task execution traces.
+
+For industry comparisons, distinguish three quantities:
 
 | Quantity | Numerator and denominator | Relevance |
 |---|---|---|
@@ -33,7 +35,7 @@ The pilot supports a **promising allocation-efficiency result**: it assigns roug
 
 Production allocators also handle machine-level fragmentation, placement constraints, heterogeneous hardware, failure reserves, and service objectives. Our aggregate-capacity model does not measure those costs. Our user fairness rule and unbounded-above task eligibility also differ from fixed-size VM placement. Consequently, neither the industry numbers nor their remaining headroom supply a direct performance gap for DPDRF.
 
-The decisive next allocation comparison is fresh static PDRF on the same declared demands, capacities, events, and common observation horizon, reporting recomputation costs and task changes alongside utilization. Actual hardware consumption remains a separate later evaluation layer; no consumption model is needed to complete that synthetic comparison.
+The decisive next allocation comparison is fresh static PDRF on the same declared demands, capacities, events, and common observation horizon, reporting recomputation costs and task changes alongside utilization. Comparisons with measured hardware consumption must account for the distinction above.
 
 ## Sources
 
