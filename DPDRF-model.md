@@ -478,7 +478,7 @@ T(S)=
 +\delta\sum_{i=1}^{n}T(S^{-i})
 }{\lambda+n\delta}.
 ```
-An arrival triggering recomputation ends this waiting period and has zero continuation time. The full active user state is required because departing users release different resource vectors.
+An arrival triggering recomputation ends this waiting period and has zero continuation time. The state must retain demand composition because departing users release different resource vectors. Users with identical demands can be grouped as described below.
 
 Let $Q_r(S)$ be expected accumulated utilization of resource $r$ until that recomputation. Since instantaneous utilization is $u_r(S)=1-L_r/B_r$,
 ```math
@@ -488,7 +488,7 @@ Q_r(S)=
 +\delta\sum_{i=1}^{n}Q_r(S^{-i})
 }{\lambda+n\delta}.
 ```
-These are first-event equations for nonnegative expected quantities. Existence of finite solutions and their numerical evaluation remain to be established.
+These are first-event equations for nonnegative expected quantities. Under the fixed-target, finite-support, positive-service premises below, their expected values are finite and uniquely determined by a finite linear system. Numerical evaluation remains to be carried out.
 
 For a rolling window of duration $W$, with $s$ a dummy time variable,
 ```math
@@ -498,9 +498,240 @@ and its expectation is obtained by replacing $L_r(s)$ with $\mathbb E[L_r(s)]$. 
 
 Under an appropriate stationary or regenerative description with finite mean intervals, the ratio of expected accumulated utilization to expected interval duration gives time-weighted utilization. Successive recomputations can have different starting states, so their starting-state distribution must be accounted for.
 
+## Explicit meanings of the interval quantities
+
+Let $\theta$ be the random time from the present state $S$ until the arrival triggering the next full PDRF recomputation. Allocation resets are treated as instantaneous in this stochastic model; their runtime is a separate computational cost. Then
+
+```math
+T(S)=\mathbb E[\theta\mid S],
+\qquad
+Q_r(S)=\mathbb E\!\left[
+\int_0^\theta\left(1-\frac{L_r(s)}{B_r}\right)\,ds
+\,\middle|\,S\right].
+```
+
+Here $s$ measures elapsed time from the present. Both quantities have units of time: utilization of one half maintained for two hours contributes one hour to the utilization integral. The interval excludes the allocation after the triggering arrival.
+
+## Finite state description at a fixed target
+
+Fix $h$ until the next recomputation and retain it even if departures temporarily empty the pool. Assume $g(d;h)\ge1$ for every demand type of positive arrival probability. The demand types present initially and possible during this interval form a finite set; initial types outside $\mathcal D$, if any, can be included with zero arrival probability.
+
+Let $n_d$ be the active user count of type $d$. The residual capacity is
+
+```math
+L_r=B_r-\sum_d n_d g(d;h)d_r.
+```
+
+Because session durations are independent exponentials with common departure rate $\delta$, departures of type $d$ have rate $n_d\delta$. Fitting arrivals of type $d$ have rate $\lambda\pi(d)$. Identical users need no individual identities for this analysis. Grouping is an analytical simplification and adds no requirement to the allocation implementation.
+
+Each active user holds a positive integer amount of at least one resource. Consequently
+
+```math
+\sum_d n_d\le N,
+\qquad N=\left\lfloor\sum_r B_r\right\rfloor.
+```
+
+This is a crude bound in the chosen integer resource units. Finite demand support and bounded counts give finitely many feasible states at this fixed $h$. The first-event equations therefore form a finite linear system, even though enumerating it may be expensive.
+
+### Finite expected time to the recomputation trigger
+
+From any feasible state, $N+1$ consecutive arrivals without an intervening departure must trigger recomputation by the last arrival. Before the trigger, the probability that the next event is an arrival is at least
+
+```math
+a=\frac{\lambda}{\lambda+N\delta}>0.
+```
+
+Thus each block of at most $N+1$ events has conditional probability at least $\varepsilon=a^{N+1}$ of reaching the trigger. The number of event blocks needed is bounded in expectation by $1/\varepsilon$. Every event holding time has conditional mean at most $1/\lambda$, so
+
+```math
+\frac1\lambda\le T(S)\le
+\frac{N+1}{\lambda\varepsilon}<\infty,
+\qquad
+0\le Q_r(S)\le T(S).
+```
+
+The upper bound proves finiteness; it is not proposed as a useful performance estimate. Absorption at the trigger occurs almost surely, giving unique finite solutions of the interval equations. This result does not establish feasibility of the allocation performed after the trigger.
+
+### Expected number of arrivals served from the buffer
+
+Let $A_{\mathrm{buf}}(S)$ be the expected number of arrivals served from residual capacity before the next recomputation. The Poisson arrival count up to the stopping time $\theta$, including the triggering arrival, has expectation $\lambda T(S)$. This follows by stopping its compensated counting process, using the finite expectation established above. Exactly one arrival terminates the interval. Therefore
+
+```math
+A_{\mathrm{buf}}(S)=\lambda T(S)-1.
+```
+
+Departures can replenish the buffer during this interval and are already included in the state evolution.
+
+## Task operations at the next full recomputation
+
+For a nonfitting newcomer of type $d$, let $g_i$ and $g_i'$ be incumbent user $i# 4. Checkpoint on bound tightness and the next investigation
+
+## Tightness investigation
+
+The tighter integer discrepancy bounds in Section 2 remain valid. Synthetic exact-rational checks indicate that they can be loose. Empirical ranges are experiment-specific.
+
+A finite exhaustive sweep considered one resource, user counts from two to five, nondecreasing task demands from 1 through 6, and integer capacities from the sum of demands through 40. This produced 11,746 settings. In 8,645 settings the scaled first subcycle fit without partitioning, so ordinary PDRF could operate directly on the full capacity. Of the remaining settings, 2,261 passed the nested initialization and 840 failed the upper-level allocation and service check even after distinct dominant shares were separated. The accepted partitioned settings contained 10,399 user allocations, with discrepancies from minus two through plus two and mean integer-bound width approximately 2.06 tasks. A separate exploratory sample of 1,500 two- or three-resource settings also checked both raw and weight-adjusted sorting conventions. These experiments provide finite evidence.
+
+For all comparisons, greedy DRF selects minimum allocated dominant share, breaks ties by user index, and terminates when its selected user's next task is infeasible.
+
+## Families with growing task discrepancy
+
+For integer $t\ge2$, take one resource with capacity $14t$ and demands $(1,1,2t,4t+1)$. The initial first-subcycle cost is $16t+3>14t$. The first bisection groups the first three users and leaves the fourth alone. Their first-subcycle totals are $6t$ and $4t+1$. Upper-level allocation and the single-pass extension give those same budgets, satisfying the local service checks. Nested allocations are $(2t,2t,1,1)$ and global greedy DRF allocations are $(3t,3t-1,2,1)$. Thus discrepancies are $(-t,1-t,-1,0)$. All final partition factors $\alpha_c$ equal one. Residual capacity is $4t-1$, approaching a fraction $2/7$ of the total. The first user's tighter bound is $[-2t-1,\lfloor3t/2\rfloor]$.
+
+For integer $t\ge1$, take capacity $30t$ and demands $(1,6t+1,12t)$. The initial partition fails. The first bisection fails the subsequent scaled-demand service check, and the next separates all three users. Nested allocations are $(10t+1,1,1)$ and global greedy DRF allocations are $(6t+2,1,1)$. The first user's discrepancy is $4t-1$, enclosed by $[-1,6t+1]$. Again $\alpha_c=1$ in the final partitions. Residual capacity is $2t-2$, approaching a fraction $1/15$.
+
+These families demonstrate growing negative and positive task discrepancies for the current nested scheme. They are compatible with bounds depending on dominant-share ratios. Both families were checked under the two candidate sorting conventions.
+
+## Initialization limitation
+
+With one resource of capacity 4 and demands $(1,3)$, one task per user fits. After splitting into singleton partitions, the weighted upper-level PDRF base allocation gives budgets 2 and 0. The residual of 2 cannot fund another copy of the second partition's demand 3. The single-pass extension therefore cannot supply its service minimum. Further refinement cannot separate singleton partitions. Failure of this procedure consequently does not establish a shortage of total resources.
+
+## Proposed compositional lower bound
+
+The user proposed composing the ordinary PDRF lower bound of minus one task across the two levels. An upper-level task represents a partition subcycle, suggesting a candidate bound
+$ p_i-g_i\ge-\lfloor ds_c^{\ast}/ds_i\rfloor-1 $.
+
+This is a conjecture pending a proof that the upper- and lower-level DRF benchmarks compose appropriately. Converting a subcycle difference into task counts also requires checking the exact rounding convention. No violations were found among 10,399 accepted exhaustive user allocations or 1,272 accepted random user allocations under each of the two sorting conventions. These finite checks do not prove the conjecture.
+
+## DRF nesting investigation checkpoint
+
+This records the investigation opened before the change of priorities in the roadmap below. It is a complementary line of work and no longer the immediate next step.
+
+Temporarily set PDRF aside and analyze DRF at both allocation levels. First establish the continuous effect of aggregation and the correction weights, then study discrete upper-level and local greedy DRF. Compare the resulting nested allocation directly with global greedy DRF. The aim is to identify discrepancies caused by nesting itself before reintroducing the PDRF approximation at each level.
+
+
+# 5. Global roadmap
+
+## Priority 1: Consolidate the standalone dynamic unit
+
+Use Sections 1 and 3 as the starting point. Keep the unit independent of partition design: one pool, fixed resource capacities, fixed per-user Leontief demands during each session, event-driven arrivals and departures, and a common target retained between full allocations.
+
+State the minimum-capacity and positive-service premises precisely, including the states and arriving demands to which the stochastic analysis applies. A fixed finite pool with unrestricted Poisson arrivals and independent session durations does not automatically satisfy these premises for every possible population. Distinguish results conditional on feasible operation from any admission or capacity policy needed outside it; that policy remains to be determined.
+
+Consolidate the allocation, departure, recomputation, and empty-system conventions before extending the analysis. Retain final-task rounding: do not floor the subcycle multiplier before scaling user ratios.
+
+## Priority 2: Analyze dynamic operation against static PDRF
+
+Continue the single-partition arrival-departure analysis before constructing the global structure.
+
+1. Evaluate the fit probability and characterize how demand spread, arrival rate, session duration, and capacity affect use of the residual buffer.
+2. Develop the first-event equations into usable results for the time between recomputations and time-weighted resource utilization. Establish the conditions under which the required expectations are finite.
+3. Derive the expected task starts and stops needed at a subsequent full recomputation. Count changes from existing allocations, retaining unaffected tasks.
+4. Compare with fresh PDRF at every event on the same demand and session trace. Assess allocation behavior, rolling utilization, recomputation frequency and runtime, and task operations. Keep initialization distinct from subsequent full recomputations.
+
+The intended result is a clear account of when retaining an allocation and using its residual capacity improves dynamic operation, and what utilization or allocation trade-off accompanies that improvement. No cross-round fairness guarantee is assumed.
+
+## Priority 3: Validate the unit and identify useful operating ranges
+
+Use controlled synthetic demand generation with adjustable dominant-share spread, alongside trace-derived demands where suitable. Hold arrival rate and mean session duration fixed when isolating other effects; vary session-duration distributions separately when studying variability.
+
+Check the analytical quantities against event-driven simulations. Report duration-weighted utilization and the mean task operations per subsequent full recomputation, together with computation costs. Determine useful operating ranges rather than assuming that the static allocation discrepancy directly measures unused capacity or dynamic performance.
+
+## Priority 4: Assess the optional partitioned extension
+
+After the unit is understood, return to the preliminary scheme in Section 2.
+
+- Complete the initialization and failure policies, including the stopping rule for refinement. Failure of the current budget allocator does not by itself prove that total capacity is insufficient.
+- Settle the upper-level correction policy, weighted extension ordering, and tie rule. Identify the exact fairness guarantees available at each level and the resulting hierarchical claim.
+- Analyze the cost of allocating all partition budgets from scratch and applying the resulting allocation changes. Use that computational budget to determine how frequent global rebalancing can feasibly be.
+- Evaluate independent local recomputation, retained partition budgets, and the use of residual capacity during arrivals and departures. Boundary and partition-count changes remain explicit reconfiguration operations.
+
+This extension should justify its additional complexity through the service-capacity regime it supports and its measured dynamic behavior.
+
+## Complementary track: Nested versus unpartitioned allocation
+
+Preserve the proven discrete bounds in Section 2 and the exploratory results and limitations in Section 4. Separate effects of nesting, weighting, and discrete PDRF approximation when interpreting discrepancies.
+
+Continue this track when a sharper comparison is useful and the analytical cost is justified. A proof of individual equivalence to unpartitioned DRF is not a project requirement. The simpler compositional task bound recorded in Section 4 is not an established guarantee and must not be used as one.
+
+The partitioned model can instead be assessed through precisely stated fairness at both levels, supplemented by the available discrepancy bounds. This does not change the priority of completing the standalone dynamic analysis.
+
+## Current checkpoint
+
+The allocation rules, preliminary partition mechanism, and discrete comparison bounds are documented. The single-partition analysis now includes a finite count-state formulation, finite expected time to the next recomputation trigger under its stated premises, the buffered-arrival identity, terminal task-operation equations, and conditional long-run performance formulas. Numerical temporal performance, sustained feasibility and the recomputation-state distribution, the complete hierarchical fairness claim, and the practical rebalance budget remain open. The immediate focus remains the standalone dynamic unit.
+s allocations before and after PDRF recomputation. Let $g_{\mathrm{new}}'$ be the newcomer's new allocation and write $[x]_+=\max(x,0)$. Provided the recomputation supplies the assumed feasible positive-service allocation, define
+
+```math
+C_+(S,d)=g_{\mathrm{new}}'
++\sum_{i\text{ incumbent}}[g_i'-g_i]_+,
+\qquad
+C_-(S,d)=\sum_{i\text{ incumbent}}[g_i-g_i']_+.
+```
+
+Thus the total number of task operations at that recomputation is
+
+```math
+C_+(S,d)+C_-(S,d)
+=g_{\mathrm{new}}'
++\sum_{i\text{ incumbent}}|g_i'-g_i|.
+```
+
+Retained incumbent tasks contribute zero operations. Release decreases before applying increases, as in Section 1.
+
+Let $V_+(S)$ and $V_-(S)$ be the expected starts and stops at the next full recomputation. Conditioning on the next event gives
+
+```math
+V_\pm(S)=
+\frac{
+\lambda\sum_{d\in A(h,L)}\pi(d)V_\pm(S^{+d})
++\delta\sum_{i=1}^{n}V_\pm(S^{-i})
++\lambda\sum_{d\notin A(h,L)}\pi(d)C_\pm(S,d)
+}{\lambda+n\delta}.
+```
+
+The first two terms continue toward recomputation; the last incurs the terminal cost. Starts for fitting arrivals and stops due directly to departures are excluded from $V_\pm$, as are initialization operations. These events still change the state.
+
+If some terminal recomputation is infeasible, its $C_\pm$ values require a specified failure policy. The unconditional interval operation equations cannot be evaluated by silently discarding such outcomes. The waiting-time and pre-trigger utilization equations do not require that terminal allocation to succeed.
+
+## Connecting successive recomputations: conditional long-run results
+
+Let $S_j$ be the state immediately after full recomputation $j$, including its new target. Assume sustained feasible operation and a stationary, ergodic regime for this sequence, with finite mean interval duration. Let $\nu(S)$ be the distribution of starting states sampled at recomputations, rather than at arbitrary times. Its existence and determination remain open for the current operational specification.
+
+Define
+
+```math
+\overline T=\sum_S\nu(S)T(S).
+```
+
+Then the long-run full-recomputation rate is
+
+```math
+f=\frac1{\overline T}.
+```
+
+The time-averaged utilization of resource $r$ is
+
+```math
+U_r=\frac{\sum_S\nu(S)Q_r(S)}{\overline T}.
+```
+
+This is a ratio of expected accumulated utilization to expected duration. It is not the average of $Q_r(S)/T(S)$ over starting states, nor the expected random interval-average utilization. It also does not by itself specify transient rolling-window behavior.
+
+The mean task operations per subsequent full recomputation and their rate per unit time are
+
+```math
+\overline V=\sum_S\nu(S)[V_+(S)+V_-(S)],
+\qquad
+\text{operation rate at full recomputations}
+=\frac{\overline V}{\overline T}.
+```
+
+These exclude task operations at ordinary fitting arrivals and departures. Initialization is excluded.
+
+When all arrivals are either served from the buffer or trigger a full recomputation, the long-run fraction served from residual capacity is
+
+```math
+1-\frac f\lambda
+=1-\frac1{\lambda\overline T}.
+```
+
+The resulting bound $f\le\lambda$ is consistent with recomputation occurring only at arrivals.
+
+Unrestricted Poisson arrivals and finite capacities do not automatically guarantee sustained positive service. The minimum-capacity premise supports local feasible operation but does not establish an indefinitely feasible stochastic process. A policy or scope resolving eventual infeasible populations is still required before these conditional long-run formulas can be asserted for the complete system.
+
 ## Remaining analysis
 
-Evaluate the fit probabilities and the first-event equations, establish conditions for finite expected recomputation times, and derive expected starts and stops at recomputation. The computational budget of global rebalancing follows after the single-partition behavior is understood.
+Numerically evaluate fit probabilities and the finite interval equations, and identify useful parameter dependence beyond the crude finiteness bound. Determine terminal task-change costs under feasible recomputation and resolve failure handling where needed. Specify sustained feasible operation before establishing the recomputation-state distribution $\nu$ and evaluating long-run quantities. Compare dynamic performance with fresh PDRF on the same event trace. The computational budget of global rebalancing follows after the single-partition behavior is understood.
 
 # 4. Checkpoint on bound tightness and the next investigation
 
