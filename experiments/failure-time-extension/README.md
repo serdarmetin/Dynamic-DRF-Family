@@ -1,5 +1,7 @@
 # Failure-time extension with a wall-clock limit
 
+[Experiment overview](../README.md) · [Model and research roadmap](../../DPDRF-model.md)
+
 The original low-buffer pilot's first trajectory was extended using the same fixed capacities, initial demands, and arrival, demand, and session-duration random streams. Arrival rate remains 200, departure rate per user remains 1, and initial k remains 1.999. No parameters were changed to force failure.
 
 The execution limit was 150 seconds, within the requested three minutes. One trajectory was started. The sample would expand only if the first run failed within 30 seconds; it did not, so no additional trajectories were started.
@@ -25,7 +27,7 @@ The original run 0 was reproduced exactly through its former horizon of time 100
 Files include the extended engine, bounded execution wrapper, every allocation interval and full attempt, run totals, and checksums. Initial demands and capacities remain in the companion static experiment.
 
 ```sh
-python experiments/failure-time-extension/extend_to_failure.py --output experiments/failure-time-extension/results --wall-seconds 150
+python experiments/failure-time-extension/extend_to_failure.py --output /tmp/dpdrf-failure-time-extension-rerun --wall-seconds 150
 ```
 
 The default starts with run 0 and never waits for an expanded sample to finish past the shared wall budget.

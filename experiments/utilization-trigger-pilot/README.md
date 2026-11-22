@@ -1,5 +1,7 @@
 # DPDRF with a 10% utilization-drop trigger
 
+[Experiment overview](../README.md) · [Model and research roadmap](../../DPDRF-model.md)
+
 This is an experimental variant of the arrival-triggered DPDRF mechanism. The original demand set, k_0 = 1.999 capacities, arrival rate 200, per-user departure rate 1, and random streams 20261123/20261124/20261125 are unchanged.
 
 After a departure, recompute when both resources have fallen below 90% of their respective utilization immediately after the last successful full allocation. The check uses the existing allocated totals and is exact: 10 * current allocation < 9 * reference allocation for each demanded resource. Reset the references after every successful full allocation. Skip an empty system, for which there is nothing to allocate. Arrival-triggered recomputation remains in place. A failed k < 1 allocation stops observation without being applied, regardless of its trigger.
@@ -57,7 +59,8 @@ From the repository root:
 
 ```sh
 python experiments/utilization-trigger-pilot/validate.py
-python experiments/utilization-trigger-pilot/run_policy.py --output experiments/utilization-trigger-pilot/results --wall-seconds 140
+python experiments/utilization-trigger-pilot/compare_prefix.py --output /tmp/dpdrf-paired-first-100.json
+python experiments/utilization-trigger-pilot/run_policy.py --output /tmp/dpdrf-utilization-trigger-pilot-rerun --wall-seconds 140
 ```
 
 For the same event prefix independent of machine speed, use `--max-events 46307328` with a sufficiently generous wall budget. This is a reproducibility instruction, not an additional run performed here. The numerical core uses the standard library; plotting uses numpy and matplotlib.

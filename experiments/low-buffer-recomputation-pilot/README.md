@@ -1,5 +1,7 @@
 # Initial low-buffer recomputation pilot
 
+[Experiment overview](../README.md) · [Model and research roadmap](../../DPDRF-model.md)
+
 This pilot tests the previously calibrated k_0 = 1.999 configuration. Its initial residual fractions are 13.93% and 13.47% on the two resources. It is a low-initial-buffer scenario from the first static experiment, not an established worst case over all workloads or capacity settings.
 
 ## Protocol
@@ -86,7 +88,7 @@ From the repository root:
 
 ```sh
 python experiments/low-buffer-recomputation-pilot/validate.py
-python experiments/low-buffer-recomputation-pilot/run_dynamic.py --output experiments/low-buffer-recomputation-pilot/results
+python experiments/low-buffer-recomputation-pilot/run_dynamic.py --output /tmp/dpdrf-low-buffer-recomputation-pilot-rerun
 ```
 
 The simulator uses Python's standard library. The default source-data location is the sibling `capacity-buffer-pilot/results` directory. No further simulations or parameter changes are implied by this report.

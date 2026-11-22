@@ -6,7 +6,9 @@ DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. A fittin
 
 The system operates from valid initialization until the first full PDRF recomputation that cannot guarantee at least one task per active user. This is a stopped transient model; no stationary-distribution assumption or policy after failure is needed.
 
-Fairness is evaluated within each allocation interval. The model does not provide compensation for past allocations across full recomputations. Dynamic performance is compared with fresh static PDRF on the same event trace.
+Fairness is evaluated within each allocation interval. The model does not provide compensation for past allocations across full recomputations. Dynamic performance is to be compared with fresh static PDRF on the same event trace; that numerical benchmark has not yet been run.
+
+Sections 1–2 define and analyze the original arrival-triggered policy. Section 3 also specifies an experimental departure-triggered extension; its numerical results do not extend the analytical claims automatically.
 
 Hierarchical partitioning and dynamic allocation of pool capacities are developed separately in [HPDRF](https://github.com/serdarmetin/Hierarchical-Precomputed-Dominant-Resource-Fairness/blob/main/HPDRF-model.md). They are not prerequisites for this study.
 
@@ -559,7 +561,7 @@ The analytical model uses Poisson arrivals and independent exponential sessions.
 
 Specify the valid initial state or initial-state distribution. Runs with failed initialization have lifetime zero and should be reported separately from runs initialized successfully. An externally imposed experiment end censors a still-operating run; it is not a service-guarantee failure.
 
-Initial static and dynamic pilots are recorded in Sections 3.3 and 3.4. Broader numerical evaluation and comparison with the analytical state equations remain to be carried out. The finite systems in Section 2 specify exact analytical targets for small instances; simulation may be necessary when enumerating states is too expensive.
+Completed pilots and their retained outputs are indexed in the [experiment overview](experiments/README.md). Broader numerical evaluation and comparison with the analytical state equations remain to be carried out. The finite systems in Section 2 specify exact analytical targets for small instances; simulation may be necessary when enumerating states is too expensive.
 
 ### 3.2 Measures and averaging conventions
 
@@ -571,73 +573,56 @@ Initial static and dynamic pilots are recorded in Sections 3.3 and 3.4. Broader 
 
 For aggregation across runs, divide total accumulated utilization by total observed operating duration. Divide total recomputation task operations by the total number of successful subsequent recomputations for the pooled per-success mean. Neither pooled statistic is generally the arithmetic mean of the corresponding per-run ratios.
 
-The identity $\mathcal A_{\mathrm{buf}}+\mathcal N+1=\lambda\mathcal T$ is an analytical check on lifetime arrival accounting. Static task-count agreement with DRF is not itself a measurement of unused resources.
+For the original arrival-triggered policy, the identity $\mathcal A_{\mathrm{buf}}+\mathcal N+1=\lambda\mathcal T$ is an analytical check on lifetime arrival accounting. Static task-count agreement with DRF is not itself a measurement of unused resources.
 
 The intended outcome is to identify operating regimes where buffering reduces computation and task changes at an acceptable utilization cost and to characterize how long the service guarantee lasts. Residual capacity can be useful even when it appears as underallocation in a static snapshot. The formulas in Section 2 use fixed capacities $B_r=R_r$.
 
-### 3.3 Numerical sequence and first static pilot
+### 3.3 Synthetic experiment protocol
 
-The numerical experiments use two resources. Demands are generated first, then the capacity ratio is calibrated by iterative bisection to match the ratio of aggregate normalized demands. A common capacity multiplier controls the initial subcycle count without changing the dominant-share ratios.
+The numerical experiments use two resources. Generate declared integer demands first, then calibrate the capacity ratio by iterative bisection to match the ratio of aggregate normalized demands. A common capacity multiplier controls the initial subcycle count without changing dominant-share ratios. Report actual dominant-share mean, standard deviation, and coefficient of variation after calibration; reference generation parameters alone do not describe the final shares.
 
-The first experiment holds one 200-user demand set fixed and maps capacity to the resulting two-resource residual buffer over $1\le k\le2$. It samples 1,001 settings, compares $k=1.001$ and $k=1.999$, and enumerates exact task-count thresholds. The pivot has one task below $k=2$ and two at the right endpoint. All floors are applied after scaling user ratios.
+First map capacity to the resulting residual vector for a fixed demand set. Compare settings just above and below successive pivot-task boundaries, applying floors only after scaling user ratios. Measure buffers directly: task-count thresholds make residual capacity nonmonotone in capacity.
 
-The code, raw demands, capacities, allocations, threshold events, checksums, and figure are recorded in the [static capacity-to-buffer pilot report](experiments/capacity-buffer-pilot/README.md). Its reference normal-shaped generation parameters are exploratory synthetic settings; actual dominant shares and spread after capacity calibration are recorded separately. The pilot contains no arrival or departure simulation and makes no real-server performance claim.
+Next compare dynamic policies on matched arrival and session traces. Record both interval-level and total observed-time utilization, their variation, task changes, and full-attempt frequency. Over the same complete intervals, attempt frequency is reciprocal to mean interval duration. With unfinished intervals, attempts divided by total observed duration and the completed-only mean are different summaries.
 
-For this demand set, absolute buffers vary nonmonotonically as tasks cross allocation thresholds. Capacity near the upper pivot-task boundary is not necessarily a maximum-buffer configuration. Residual fractions decrease substantially between the paired settings while absolute buffers stay in a similar range. This calibration motivates measuring actual residuals rather than using capacity as a monotone proxy for buffer size.
+Use separate series for dominant-share spread, varying arrival and session parameters within each series, then summarize representative spread regimes. Assess higher initial pivot-task regimes in pilots before choosing their range. Trace-informed evaluation is deferred to a second stage; declared task demands remain the allocation inputs.
 
-Section 3.4 reports the first dynamic test of the upper-boundary capacity configuration. Further experiments will compare selected resulting buffer configurations under matched arrival and session traces. Report both interval-level and lifetime utilization, variation in interval durations and average utilization, and full-attempt frequency. Over the same complete intervals, attempt frequency is the reciprocal of mean interval duration; distinguish it from successful-recomputation frequency, which excludes the final failed attempt.
+The [experiment overview](experiments/README.md) provides the consolidated numerical checkpoint and links to individual protocols, data, figures, and reproduction commands. Historical reports retain their original observation horizons.
 
-Subsequent experiments should use separate series for dominant-share spread, varying arrival and session parameters within each series, and a compact comparison of representative spread regimes at the end. Higher initial pivot-task regimes remain for pilot assessment. A second, trace-informed stage is deferred; declared task demands remain the allocation inputs and utilization means allocated capacity integrated over time.
+### 3.4 Experimental departure-triggered policy
 
-### 3.4 Initial low-buffer recomputation pilot
+After a departure, attempt full PDRF when both resources have fallen below 90% of their respective allocated utilization immediately after the last successful full allocation. At fixed capacity this is checked exactly as $10C_r<9C_r^{\mathrm{ref}}$ for each demanded resource. Reset references after every successful full allocation, including arrival-triggered allocations. Skip an empty system. Retain the original arrival trigger and stop before applying any failed $k<1$ allocation.
 
-The first dynamic pilot uses the static experiment's $k_0=1.999$ capacities and the same 200 initial users, with initial residual fractions approximately 13.93% and 13.47%. This is a low-initial-buffer test, not an established worst case. Arrivals are Poisson at rate 200 per time unit, and independent exponential sessions have mean one time unit. The initial expected departure intensity is therefore also 200. Incoming declared demands follow the same reference-grid generation law; capacities remain fixed.
+The 10% relative-drop threshold is a provisional numerical choice. This extension aims to recover utilization after departures while retaining buffered arrivals; threshold optimality and general performance are open.
 
-Across 32 independent trajectories observed for 100 mean-session durations each, 638,961 arrivals produced 33 successful full recomputations and no observed service-guarantee failures. Approximately 99.9948% of arrivals were served from residual capacity. Attempt frequency was 0.0103125 per observed time unit, or 1.03125 attempts per 100 mean-session time units. Pooled duration-weighted allocated utilization was 75.95% and 69.71% on the two resources.
-
-Every trajectory ends with an unfinished allocation interval. The 33 completed intervals average 6.906 time units, while the 32 unfinished intervals have observed ages averaging 92.879. The completed-only mean is not an estimate of the full interval mean, and it is not reciprocal to attempts divided by total observed time. All lifetimes are right-censored at 100, so the complete mean lifetime remains unestimated.
-
-The [low-buffer recomputation pilot report](experiments/low-buffer-recomputation-pilot/README.md) retains code, raw run and interval outcomes, every full attempt, seeds, exact allocation parameters, checksums, and averaging conventions. The pilot demonstrates buffer-served arrivals for these settings while exposing the utilization and censoring trade-off. It does not establish a general worst case or a causal buffer-size effect.
-
-### 3.5 Experimental departure-triggered utilization policy
-
-An additional policy variant recomputes after a departure when both resources have fallen below 90% of their allocated utilization immediately after the last successful full allocation. The references reset after every successful full allocation, and an empty system is skipped. The original arrival trigger remains active. Both trigger types stop at a failed $k<1$ attempt without applying that allocation.
-
-A wall-limited test used the same demand set, capacities, rates, and random streams as the first original trajectory. Across 115,736.425 mean-session durations and 46,307,328 events, there were 20,879 arrival-triggered and 22,589 departure-triggered full recomputations, with no service-guarantee failure observed. Total frequency was 0.375578 per mean-session duration. Duration-weighted allocated utilization was 85.62% and 78.46%. The lifetime and final interval remain censored.
-
-Over a matched first-100-time-unit prefix with identical arrivals and departures, the original policy used one recomputation and averaged 77.27% / 71.06% utilization. The added-trigger variant used 31 recomputations (16 arrival, 15 departure) and averaged 85.93% / 79.01%. This illustrates increased utilization together with additional recomputations of both types; it does not establish an optimal threshold.
-
-The [utilization-trigger pilot report](experiments/utilization-trigger-pilot/README.md) provides an event-indexed graph using individual post-event values, code, raw interval and attempt outputs, a 10,000-event prefix, and reproduction parameters. The full graph includes every event as a rasterized point; no window averaging is used.
-
-This is an experimental extension. Section 2 currently analyzes the original arrival-triggered mechanism. Departure-triggered reset transitions and associated rewards must be incorporated before applying that analysis to this variant; arrival-only interval identities cannot simply be reused.
+Section 2 analyzes the original arrival-triggered mechanism. Departure-triggered reset transitions and associated rewards must be incorporated before applying that analysis to this variant. Arrival-only interval and lifetime accounting identities cannot simply be reused.
 
 ## 4. Research status and remaining work
 
-### 4.1 Analytical model
+### 4.1 Current scope
 
-The model is specified from valid initialization to first service-guarantee failure. No admission or post-failure recovery policy is required for this scope.
+The original arrival-triggered model is specified from valid initialization to first service-guarantee failure. No admission or post-failure recovery policy is required for this scope.
 
 | Component | Current status |
 |---|---|
-| Event rules | Defined, including zero-task arrival fallback and retention of the target after departures. |
-| Service guarantee | Successful full PDRF requires $k\ge1$; the first attempted recomputation with $k<1$ stops observation. |
+| Event rules and service guarantee | Defined; successful full PDRF requires $k\ge1$, and a failed attempt is not applied. |
 | Fairness within an allocation interval | Derived from the common target and final-task rounding. |
 | State description | Finite demand-count and target state space before failure. |
 | Single-interval quantities | First-event equations for waiting time, accumulated utilization, and terminal task changes. |
 | Time to first failure | Almost-sure finite lifetime, finite mean bound, survival distribution, and first two moment equations derived. |
-| Lifetime performance | Expected utilization, buffered arrivals, successful and failed attempts, and applied task operations specified by finite linear systems. |
-| Allocation-interval aggregation | Expected pre-failure visits and interval aggregation formulas derived. |
-| Rolling utilization | Pathwise pre-failure definition and survivor-conditioned expectation derived. |
-| Numerical performance | Static and arrival-only pilots, plus a 10% departure-trigger variant, evaluated in preliminary scenarios; broader comparisons and complete-lifetime estimates remain open. |
+| Lifetime performance | Expected utilization, buffered arrivals, attempts, and applied task operations specified by finite linear systems. |
+| Interval aggregation and rolling utilization | Pre-failure visits, aggregation formulas, pathwise rolling utilization, and survivor-conditioned expectation derived. |
+| Numerical checkpoint | Static calibration, 32 original-policy trajectories, an extension of original run 0, and one departure-triggered trajectory with a matched prefix. |
+| Departure-triggered extension | Operational rule and preliminary simulation available; analytical reset transitions and rewards remain to be derived. |
 
-The analytical specification and finite-system characterization are complete for the stated stochastic model. They do not establish that buffering provides a practically useful advantage; that requires numerical evaluation and validation.
+The analytical characterization is complete for the original stated stochastic model. The numerical studies demonstrate buffering in one controlled workload; they do not yet establish a general performance advantage or estimate complete mean lifetime. All observed dynamic lifetimes are censored.
 
-### 4.2 Next step: numerical evaluation and validation
+### 4.2 Remaining work
 
-1. Choose valid initial states, capacities, demand parameters, arrival rates, and mean session durations.
-2. Evaluate small finite systems and compare their survival, lifetime rewards, interval quantities, and expected recomputation visits. Check event accounting and averaging conventions.
-3. Validate with event-driven simulation on matched traces. Report failure times and censoring, completed rolling windows, recomputation costs, and task-operation totals.
-4. Explore useful dependence on dominant-share spread, capacity, arrival rate, and session duration. Compare with fresh static PDRF both over common observation horizons and through separate lifetime results.
-5. Formalize the departure-triggered policy variant and its reset transitions and rewards if it is retained after evaluation.
+1. Incorporate the departure trigger into the state transitions, interval equations, and reward accounting before claiming analytical results for that policy.
+2. Implement fresh-PDRF comparison on matched event traces; compare utilization, recomputation frequency, task changes, and measured computation costs over common horizons and separately through failure.
+3. Evaluate small finite systems against simulation to validate survival, lifetime rewards, interval quantities, and expected visits.
+4. Extend synthetic evaluation across independently generated demand sets, dominant-share spreads, arrival/session parameters, and selected capacity regimes. Report censoring and uncertainty at the independent-trajectory level.
+5. Use those results to select representative settings for the later trace-informed stage.
 
-The derivations establish analytical targets. Sections 3.3 and 3.4 supply preliminary static and dynamic results; general temporal performance claims require further experiments. Externally observed execution delays are cost measurements; incorporating them into arrival and departure evolution would require an additional timing model.
+This is the sole research roadmap in this repository. Experiment reports document completed observations and reproduction details. Externally observed execution delays are cost measurements; incorporating them into arrival and departure evolution would require an additional timing model.

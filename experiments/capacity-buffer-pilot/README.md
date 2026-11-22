@@ -1,5 +1,7 @@
 # Static capacity-to-buffer pilot
 
+[Experiment overview](../README.md) · [Model and research roadmap](../../DPDRF-model.md)
+
 This is the first synthetic calibration experiment for DPDRF. It examines the map from capacity to residual buffer with one fixed demand set. It does not simulate arrivals, departures, recomputation frequency, or lifetime, and it makes no empirical server-workload claim.
 
 ## Configuration
@@ -95,7 +97,7 @@ The run checked capacity-ratio balance, nonnegative residuals, positive service,
 
 This deterministic pilot uses one generated demand set. There are no repeated stochastic runs or confidence intervals; the seed is a reproducibility identifier, not evidence of generality. This pilot establishes a calibration map and illustrates why buffer size must be measured directly. It does not establish the effect of buffer size on recomputation intervals or identify a useful dynamic operating regime.
 
-For the next experiment, select configurations using their actual two-resource residual vectors and allocation counts, rather than calling the upper capacity boundary a maximum-buffer setting. Additional demand sets and separate spread series will determine how representative this calibration is before any broad inference.
+For follow-up capacity comparisons, select configurations using their actual two-resource residual vectors and allocation counts, rather than calling the upper capacity boundary a maximum-buffer setting. Additional demand sets and separate spread series will determine how representative this calibration is before any broad inference.
 
 ## Files and reproduction
 
@@ -112,7 +114,7 @@ From the repository root:
 
 ```sh
 python experiments/capacity-buffer-pilot/validate.py
-python experiments/capacity-buffer-pilot/run_pilot.py --output experiments/capacity-buffer-pilot/results
+python experiments/capacity-buffer-pilot/run_pilot.py --output /tmp/dpdrf-capacity-buffer-pilot-rerun
 ```
 
 The numerical core uses Python's standard library (Python 3.12.14 used here). Plotting used matplotlib 3.10.8. Add `--no-plots` to run without matplotlib. The raw inputs and exact capacity ratio are retained to make allocation reconstruction independent of random-number-generation details.
