@@ -559,7 +559,7 @@ The analytical model uses Poisson arrivals and independent exponential sessions.
 
 Specify the valid initial state or initial-state distribution. Runs with failed initialization have lifetime zero and should be reported separately from runs initialized successfully. An externally imposed experiment end censors a still-operating run; it is not a service-guarantee failure.
 
-Numerical evaluation has not yet been carried out for the stopped model. The finite systems in Section 2 specify exact analytical targets for small instances; simulation may be necessary when enumerating states is too expensive.
+Dynamic numerical evaluation has not yet been carried out for the stopped model. A static capacity-to-buffer pilot is recorded in Section 3.3. The finite systems in Section 2 specify exact analytical targets for small instances; simulation may be necessary when enumerating states is too expensive.
 
 ### 3.2 Measures and averaging conventions
 
@@ -574,6 +574,20 @@ For aggregation across runs, divide total accumulated utilization by total obser
 The identity $\mathcal A_{\mathrm{buf}}+\mathcal N+1=\lambda\mathcal T$ is an analytical check on lifetime arrival accounting. Static task-count agreement with DRF is not itself a measurement of unused resources.
 
 The intended outcome is to identify operating regimes where buffering reduces computation and task changes at an acceptable utilization cost and to characterize how long the service guarantee lasts. Residual capacity can be useful even when it appears as underallocation in a static snapshot. The formulas in Section 2 use fixed capacities $B_r=R_r$.
+
+### 3.3 Numerical sequence and first static pilot
+
+The numerical experiments use two resources. Demands are generated first, then the capacity ratio is calibrated by iterative bisection to match the ratio of aggregate normalized demands. A common capacity multiplier controls the initial subcycle count without changing the dominant-share ratios.
+
+The first experiment holds one 200-user demand set fixed and maps capacity to the resulting two-resource residual buffer over $1\le k\le2$. It samples 1,001 settings, compares $k=1.001$ and $k=1.999$, and enumerates exact task-count thresholds. The pivot has one task below $k=2$ and two at the right endpoint. All floors are applied after scaling user ratios.
+
+The code, raw demands, capacities, allocations, threshold events, checksums, and figure are recorded in the [static capacity-to-buffer pilot report](experiments/capacity-buffer-pilot/README.md). Its reference normal-shaped generation parameters are exploratory synthetic settings; actual dominant shares and spread after capacity calibration are recorded separately. The pilot contains no arrival or departure simulation and makes no real-server performance claim.
+
+For this demand set, absolute buffers vary nonmonotonically as tasks cross allocation thresholds. Capacity near the upper pivot-task boundary is not necessarily a maximum-buffer configuration. Residual fractions decrease substantially between the paired settings while absolute buffers stay in a similar range. This calibration motivates measuring actual residuals rather than using capacity as a monotone proxy for buffer size.
+
+The next stage will relate selected resulting buffer configurations to recomputation intervals under matched arrival and session traces. Report both interval-level and lifetime utilization, variation in interval durations and average utilization, and full-attempt frequency. Over the same complete intervals, attempt frequency is the reciprocal of mean interval duration; distinguish it from successful-recomputation frequency, which excludes the final failed attempt.
+
+Subsequent experiments should use separate series for dominant-share spread, varying arrival and session parameters within each series, and a compact comparison of representative spread regimes at the end. Higher initial pivot-task regimes remain for pilot assessment. A second, trace-informed stage is deferred; declared task demands remain the allocation inputs and utilization means allocated capacity integrated over time.
 
 ## 4. Research status and remaining work
 
@@ -592,7 +606,7 @@ The model is specified from valid initialization to first service-guarantee fail
 | Lifetime performance | Expected utilization, buffered arrivals, successful and failed attempts, and applied task operations specified by finite linear systems. |
 | Allocation-interval aggregation | Expected pre-failure visits and interval aggregation formulas derived. |
 | Rolling utilization | Pathwise pre-failure definition and survivor-conditioned expectation derived. |
-| Numerical performance | Not yet evaluated; closed-form state enumeration need not be computationally practical. |
+| Numerical performance | Static capacity-to-buffer calibration piloted; dynamic stopped-process performance remains unevaluated. State enumeration need not be computationally practical. |
 
 The analytical specification and finite-system characterization are complete for the stated stochastic model. They do not establish that buffering provides a practically useful advantage; that requires numerical evaluation and validation.
 
@@ -603,4 +617,4 @@ The analytical specification and finite-system characterization are complete for
 3. Validate with event-driven simulation on matched traces. Report failure times and censoring, completed rolling windows, recomputation costs, and task-operation totals.
 4. Explore useful dependence on dominant-share spread, capacity, arrival rate, and session duration. Compare with fresh static PDRF both over common observation horizons and through separate lifetime results.
 
-No numerical results are claimed by the derivations. Externally observed execution delays are cost measurements; incorporating them into arrival and departure evolution would require an additional timing model.
+The derivations establish analytical targets. The static calibration in Section 3.3 supplies preliminary numerical results; temporal performance claims await dynamic experiments. Externally observed execution delays are cost measurements; incorporating them into arrival and departure evolution would require an additional timing model.
