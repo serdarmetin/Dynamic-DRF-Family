@@ -29,3 +29,13 @@ python experiments/failure-time-extension/extend_to_failure.py --output experime
 ```
 
 The default starts with run 0 and never waits for an expanded sample to finish past the shared wall budget.
+
+## Utilization over time
+
+![Allocated utilization over time](results/utilization_over_time.svg)
+
+The upper panel shows measured averages over each allocation interval, not instantaneous utilization. Its time axis is logarithmic after time 1. Interval averages are 88.01% / 81.81% before the first recomputation at t = 4.64454, 74.74% / 68.55% until the second at t = 11,154.18614, and 60.92% / 56.12% over the final unfinished interval ending at t = 192,088.86883.
+
+The lower panels replay the same trajectory and integrate actual allocation changes into 0.25-time-unit bins: first t = 0 through 100, then a 40-unit window centered on the second recomputation. Both original recomputation times, exact multipliers, task changes, and completed-interval integrals were reproduced. These panels show within-interval fluctuations and the transition to lower utilization levels, not continuous decline throughout the run.
+
+The replay script and raw binned integrals are retained as `plot_utilization.py`, `results/utilization_windows.csv`, and `results/utilization_replay.json`. The engine adds only an optional observation callback; it does not change allocations or random streams.

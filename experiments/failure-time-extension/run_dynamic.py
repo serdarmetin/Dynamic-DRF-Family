@@ -96,6 +96,9 @@ def trial(run, args, static, ratio, capacities, demands):
         nonlocal now
         dt = t - now
         assert dt >= 0
+        observer = getattr(args, 'observe', None)
+        if observer is not None:
+            observer(now, t, used)
         for r in range(2):
             reward = dt * used[r] / caps_float[r]
             interval_integral[r] += reward

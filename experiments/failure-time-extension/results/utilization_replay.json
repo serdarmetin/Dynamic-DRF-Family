@@ -1,0 +1,18 @@
+{
+  "bin_width": 0.25,
+  "windows": [
+    [
+      "first_100",
+      0.0,
+      100.0
+    ],
+    [
+      "second_recomputation",
+      11134.186136046812,
+      11174.186136046812
+    ]
+  ],
+  "replay_horizon": 11174.186136046812,
+  "replay_arrivals": 2236380,
+  "verified": "Both original recomputation times, exact k values, applied changes, and completed-interval integrals reproduced."
+}
