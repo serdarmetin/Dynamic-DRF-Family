@@ -4,7 +4,7 @@
 
 DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. A fitting arrival receives the allocation implied by the current target without changing incumbent allocations; departures replenish the buffer. A full allocation is recomputed when the newcomer cannot be served at that target. The intended benefit is fewer recomputations and fewer task starts and stops at an acceptable utilization cost.
 
-The standalone model operates a single resource pool from a valid initialization until the first full PDRF recomputation that cannot guarantee at least one task per active user. This stopping rule completes its analytical scope without a stationary regime or a policy after failure. The same local operation can be used within logical partitions. Partitioning remains an optional, preliminary extension for addressing the service-capacity requirement.
+The standalone model operates a single resource pool from a valid initialization until the first full PDRF recomputation that cannot guarantee at least one task per active user. This is a stopped transient model; no stationary-distribution assumption or policy after failure is needed. The same local operation can be used within logical partitions. Partitioning remains an optional, preliminary extension for addressing the service-capacity requirement.
 
 Fairness is evaluated within each allocation interval. The model does not provide compensation for past allocations across full recomputations. Dynamic performance is compared with fresh static PDRF on the same event trace. For the partitioned extension, fairness at the two levels and discrepancy from unpartitioned DRF are complementary arguments; individual equivalence to unpartitioned DRF is not required.
 
@@ -378,7 +378,7 @@ The failure-time density is $e_S e^{Gt}b$. Absorption from every reachable live 
 \mathcal T_2=2(-G)^{-2}\mathbf1.
 ```
 
-These are exact finite-system descriptions, not assertions that enumerating or inverting the full state system is computationally practical. No stationary distribution is required.
+These are exact finite-system descriptions; enumerating or inverting the full state system need not be computationally practical.
 
 ### 2.8 Utilization, event counts, and operations before failure
 
@@ -458,13 +458,13 @@ Across independent runs from the same initial state, the pooled mean applied tas
 \quad\text{when }\mathcal N(S)>0.
 ```
 
-The pooled operation rate per observed time is $(\mathcal V_++\mathcal V_-)/\mathcal T$. Successful and attempted full-recomputation rates are respectively $\mathcal N/\mathcal T$ and $(\mathcal N+1)/\mathcal T$. These are finite-lifetime pooled rates, not stationary rates or averages of individual-run ratios. A run with no successful recomputation has no per-success operation mean.
+The pooled operation rate per observed time is $(\mathcal V_++\mathcal V_-)/\mathcal T$. Successful and attempted full-recomputation rates are respectively $\mathcal N/\mathcal T$ and $(\mathcal N+1)/\mathcal T$. These are finite-lifetime pooled rates rather than averages of individual-run ratios. A run with no successful recomputation has no per-success operation mean.
 
 Actual computation can be included as an event cost. If $c_{\mathrm{comp}}(S,d)$ is the cost of a full attempt, use the reward rate $\lambda\sum_{d\notin A(h,L)}\pi(d)c_{\mathrm{comp}}(S,d)$ in the same linear system. This includes the final failed attempt. Such costs do not advance the stochastic clock unless a separate model of execution delays is introduced.
 
-### 2.9 Frequencies of recomputation states without stationarity
+### 2.9 Combining allocation intervals through expected visits
 
-The first-failure scope replaces the previous conditional stationary-regime analysis. Let $\mathcal E$ be the reachable states immediately after initialization or a successful full recomputation. Define $P(S,S')$ as the probability that the next attempt succeeds and produces $S'$, starting from $S\in\mathcal E$. Let $q(S)$ be the probability that this next attempt fails. Then
+Let $\mathcal E$ be the reachable states immediately after initialization or a successful full recomputation. Define $P(S,S')$ as the probability that the next attempt succeeds and produces $S'$, starting from $S\in\mathcal E$. Let $q(S)$ be the probability that this next attempt fails. Then
 
 ```math
 \sum_{S'\in\mathcal E}P(S,S')=1-q(S).
@@ -484,7 +484,7 @@ J_{S'}(x)=
 P(S,S')=J_{S'}(S).
 ```
 
-Failure contributes no successful destination. A stationary live-state equation $\nu=\nu P$ would require $\sum_S\nu(S)q(S)=0$. Since every reachable live state is eventually absorbed, no normalized stationary distribution exists on these states. The stopped model instead uses expected visits before failure.
+Failure ends the sequence of allocation intervals and contributes no successful destination. Expected visits before failure supply the weights for combining intervals.
 
 For an initial row distribution $\eta$ on $\mathcal E$, let $\omega(S)$ be the expected number of intervals starting at $S$, including the initial interval and the last interval ending in failure. Then
 
@@ -517,8 +517,6 @@ The interval quantities from Sections 2.5 and 2.6 combine exactly as
 =\sum_S\omega(S)-1.
 ```
 
-A normalized $\omega/\sum_S\omega(S)$ can describe pooled interval-start frequencies over repeated stopped runs, but is not a stationary distribution of the operating process. No failure outcomes are discarded or renormalized away.
-
 ### 2.10 Rolling utilization on surviving windows
 
 For a window of duration $W$ completed at time $t\ge W$ before failure,
@@ -530,7 +528,7 @@ For a window of duration $W$ completed at time $t\ge W$ before failure,
 \qquad t<\zeta.
 ```
 
-This is defined on each operating trajectory without stationarity. For its expectation among runs surviving to the window endpoint, let $\mathrm{diag}(u_r)$ be the diagonal matrix of live-state utilization values. Then
+For its expectation among runs surviving to the window endpoint, let $\mathrm{diag}(u_r)$ be the diagonal matrix of live-state utilization values. Then
 
 ```math
 \boxed{
@@ -941,7 +939,7 @@ The intended outcome is to identify operating regimes where buffering reduces co
 
 ### 6.1 Standalone analytical model
 
-The standalone model is specified from valid initialization to first service-guarantee failure. No stationary distribution, admission policy, or post-failure recovery policy is required for this scope.
+The standalone model is specified from valid initialization to first service-guarantee failure. No admission or post-failure recovery policy is required for this scope.
 
 | Component | Current status |
 |---|---|
@@ -952,7 +950,7 @@ The standalone model is specified from valid initialization to first service-gua
 | Single-interval quantities | First-event equations for waiting time, accumulated utilization, and terminal task changes. |
 | Time to first failure | Almost-sure finite lifetime, finite mean bound, survival distribution, and first two moment equations derived. |
 | Lifetime performance | Expected utilization, buffered arrivals, successful and failed attempts, and applied task operations specified by finite linear systems. |
-| Recomputation-state frequencies | Expected pre-failure visits replace stationary frequencies; interval aggregation formulas derived. |
+| Allocation-interval aggregation | Expected pre-failure visits and interval aggregation formulas derived. |
 | Rolling utilization | Pathwise pre-failure definition and survivor-conditioned expectation derived. |
 | Numerical performance | Not yet evaluated; closed-form state enumeration need not be computationally practical. |
 
