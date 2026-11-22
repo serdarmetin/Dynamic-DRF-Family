@@ -1,0 +1,109 @@
+{
+  "parameters": {
+    "k": "1.999",
+    "arrival_rate": 200.0,
+    "departure_rate": 1.0,
+    "mean_session_duration": 1.0,
+    "horizon": 100.0,
+    "runs": 32,
+    "seed": 20261123,
+    "initial_users": 200
+  },
+  "source_csv_sha256": {
+    "demands_and_ratios.csv": "ea081d3696111f4db872b5ba64814f06f001e268f2bf36880e57cdf6946588b2",
+    "boundary_comparison.csv": "ccaa4158865d2989fbc444906b5058971d5ffc4374cc4bd73b55ae2d3dcbe8d3"
+  },
+  "observed_duration": 3200.0,
+  "arrivals": 638961,
+  "full_attempts": 33,
+  "successful_recomputations": 33,
+  "service_failures": 0,
+  "censored_runs": 32,
+  "buffered_arrival_fraction": 0.9999483536553874,
+  "attempts_per_time": 0.0103125,
+  "observed_time_per_attempt": 96.96969696969697,
+  "run_cluster_bootstrap_95_attempt_rate": [
+    0.01,
+    0.0109375
+  ],
+  "per_run_attempt_rate": {
+    "n": 32,
+    "mean": 0.0103125,
+    "population_sd": 0.001739926363384382,
+    "q10": 0.01,
+    "median": 0.01,
+    "q90": 0.01,
+    "minimum": 0.01,
+    "maximum": 0.02
+  },
+  "completed_interval_durations": {
+    "n": 33,
+    "mean": 6.905599028108339,
+    "population_sd": 12.645433547892448,
+    "q10": 0.9951905666390412,
+    "median": 3.1640105607760614,
+    "q90": 12.317543331419575,
+    "minimum": 0.47837022455461314,
+    "maximum": 73.51616257901466
+  },
+  "right_censored_interval_durations": {
+    "n": 32,
+    "mean": 92.87860100226328,
+    "population_sd": 13.641707837551165,
+    "q10": 87.57029794289058,
+    "median": 96.87421394283285,
+    "q90": 99.00515175138082,
+    "minimum": 21.537135835794672,
+    "maximum": 99.52162977544539
+  },
+  "completed_interval_utilization": {
+    "resource_1": {
+      "n": 33,
+      "mean": 0.8782439375659684,
+      "population_sd": 0.04045143503407726,
+      "q10": 0.8362893913589915,
+      "median": 0.8850906841233451,
+      "q90": 0.9203986092818695,
+      "minimum": 0.7418548636319262,
+      "maximum": 0.9336379645393773
+    },
+    "resource_2": {
+      "n": 33,
+      "mean": 0.8329002528152977,
+      "population_sd": 0.046998655497936616,
+      "q10": 0.7923576882689405,
+      "median": 0.8257155059026065,
+      "q90": 0.8947562535059393,
+      "minimum": 0.6812902080262143,
+      "maximum": 0.9282645081116078
+    }
+  },
+  "pooled_observed_utilization": {
+    "resource_1": 0.7595108509837988,
+    "resource_2": 0.6970616312932223
+  },
+  "recomputation_applied_operations": {
+    "n": 33,
+    "mean": 135.78787878787878,
+    "population_sd": 6.236537383096662,
+    "q10": 127.4,
+    "median": 136.0,
+    "q90": 144.0,
+    "minimum": 123,
+    "maximum": 147
+  },
+  "zero_task_proposals": 0,
+  "elapsed_wall_seconds": 2.605490955999926,
+  "validation": [
+    "exact Fraction allocation targets and final-task rounding",
+    "integer resource-feasibility checks at every event",
+    "arrival and population accounting per run",
+    "interval durations sum to observed time",
+    "interval utilization integrals sum to run integrals"
+  ],
+  "sha256": {
+    "attempts.csv": "ec0571801898a0451f4ca330adc20adb859132c7808fe8dddbb57ccfbc9d87a7",
+    "intervals.csv": "a8bfdcfe3084e5c2b5c3645a21412a1d6aa1ee1cdd115a438384766d3879ad0e",
+    "runs.csv": "2e42b3e26a155e8bc6e62d4e7472a5c48af9d9c46e92de25ab30cb7eb2bf7eab"
+  }
+}
