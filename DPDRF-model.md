@@ -4,7 +4,7 @@
 
 DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. A fitting arrival receives the allocation implied by the current target without changing incumbent allocations; departures replenish the buffer. A full allocation is recomputed when the newcomer cannot be served at that target. The intended benefit is fewer recomputations and fewer task starts and stops at an acceptable utilization cost.
 
-The model operates a single resource pool from valid initialization until the first full PDRF recomputation that cannot guarantee at least one task per active user. This is a stopped transient model; no stationary-distribution assumption or policy after failure is needed.
+The system operates from valid initialization until the first full PDRF recomputation that cannot guarantee at least one task per active user. This is a stopped transient model; no stationary-distribution assumption or policy after failure is needed.
 
 Fairness is evaluated within each allocation interval. The model does not provide compensation for past allocations across full recomputations. Dynamic performance is compared with fresh static PDRF on the same event trace.
 
@@ -12,16 +12,16 @@ Hierarchical partitioning and dynamic allocation of pool capacities are develope
 
 ## Document structure
 
-1. Single-pool operation and service assumption.
+1. Operation and service guarantee.
 2. Stochastic analysis up to the first service-guarantee failure.
 3. Evaluation design.
 4. Research status and remaining work.
 
-## 1. Single-pool operation
+## 1. Operation and service guarantee
 
 ### 1.1 Resources, users, and sessions
 
-There are $m$ resource types with fixed total capacities $R_r>0$. Write $B_r$ for the fixed pool capacities used in the analysis; this single-pool study has $B_r=R_r$.
+There are $m$ resource types with fixed total capacities $R_r>0$. Write $B_r$ for the fixed pool capacities used in the analysis; this study has $B_r=R_r$.
 
 User $i$ is active from arrival $a_i$ until departure $b_i$. During this session, the user specifies fixed Leontief constraints through a nonzero, nonnegative integer per-task demand vector $d_i$. The user supplies no explicit maximum task count. PDRF allocates as many tasks as the allocation scheme permits under finite resource capacities, with no separate per-user upper bound on the number of tasks they may be allocated.
 
@@ -79,9 +79,9 @@ h-ds_i<q_i\le h.
 
 Each active user is less than one of their own tasks' dominant share behind the largest currently allocated dominant share. The target may change at each full allocation; this statement does not compare cumulative service across intervals.
 
-## 2. Single-pool stochastic analysis
+## 2. Stochastic analysis
 
-This analysis holds $B_r$ fixed and uses the share definition in Section 1. For the standalone system, set $B_r=R_r$. It first describes intervals ending at the next recomputation attempt, then connects successful attempts until the first service-guarantee failure. Time zero is a valid post-initialization state; initialization costs are recorded separately.
+This analysis holds $B_r$ fixed and uses the share definition in Section 1. Here $B_r=R_r$. It first describes intervals ending at the next recomputation attempt, then connects successful attempts until the first service-guarantee failure. Time zero is a valid post-initialization state; initialization costs are recorded separately.
 
 ### 2.1 Arrival and departure model
 
@@ -129,7 +129,7 @@ g(d;h)\ge1,\ g(d;h)d_r\le L_r\ \forall r\},
 p(h,L)=\sum_{d\in A(h,L)}\pi(d).
 ```
 
-If positive service for newcomers at this target is already supplied by placement, the count condition is redundant and the fit set reduces to the capacity-only expression. It introduces no separate probability factor. Including the operational zero-task fallback makes the stopped single-pool analysis valid for the full demand support when $h$ changes.
+If positive service for newcomers at this target is already supplied by placement, the count condition is redundant and the fit set reduces to the capacity-only expression. It introduces no separate probability factor. Including the operational zero-task fallback makes the stopped-process analysis valid for the full demand support when $h$ changes.
 
 Let $S^{+d}$ denote the state after a fitting arrival of type $d$, which subtracts $g(d;h)d_r$ from residual capacity, and let $S^{-i}$ denote the state after user $i$ departs, which adds $g_i d_{ir}$. Both retain $h$. Every arrival outside $A(h,L)$ triggers a full recomputation attempt.
 
@@ -289,7 +289,7 @@ Start at time zero from a valid initialized state $S_0$. Let $X(t)$ be the state
 \text{an arrival at }t\text{ belongs to }\mathcal F(X(t^-))\}.
 ```
 
-The standalone model observes the process on $[0,\zeta)$. Failure is specific to this allocation scheme: the attempted full PDRF allocation has $k<1$, so at least its pivot would receive zero tasks. It need not imply physical infeasibility of one task per user under another allocation.
+The model observes the process on $[0,\zeta)$. Failure is specific to this allocation scheme: the attempted full PDRF allocation has $k<1$, so at least its pivot would receive zero tasks. It need not imply physical infeasibility of one task per user under another allocation.
 
 Failure is checked at full recomputation attempts. A buffer-served arrival is not followed by an additional hypothetical static-PDRF test. It already receives positive feasible service under the retained target. A simple residual-fit miss is therefore not itself failure.
 
@@ -573,17 +573,17 @@ For aggregation across runs, divide total accumulated utilization by total obser
 
 The identity $\mathcal A_{\mathrm{buf}}+\mathcal N+1=\lambda\mathcal T$ is an analytical check on lifetime arrival accounting. Static task-count agreement with DRF is not itself a measurement of unused resources.
 
-The intended outcome is to identify operating regimes where buffering reduces computation and task changes at an acceptable utilization cost and to characterize how long the service guarantee lasts. Residual capacity can be useful even when it appears as underallocation in a static snapshot. The formulas in Section 2 assume a fixed pool budget; use total capacity $R_r$ for system-wide evaluation.
+The intended outcome is to identify operating regimes where buffering reduces computation and task changes at an acceptable utilization cost and to characterize how long the service guarantee lasts. Residual capacity can be useful even when it appears as underallocation in a static snapshot. The formulas in Section 2 use fixed capacities $B_r=R_r$.
 
 ## 4. Research status and remaining work
 
-### 4.1 Standalone analytical model
+### 4.1 Analytical model
 
-The standalone model is specified from valid initialization to first service-guarantee failure. No admission or post-failure recovery policy is required for this scope.
+The model is specified from valid initialization to first service-guarantee failure. No admission or post-failure recovery policy is required for this scope.
 
 | Component | Current status |
 |---|---|
-| Single-pool event rules | Defined, including zero-task arrival fallback and retention of the target after departures. |
+| Event rules | Defined, including zero-task arrival fallback and retention of the target after departures. |
 | Service guarantee | Successful full PDRF requires $k\ge1$; the first attempted recomputation with $k<1$ stops observation. |
 | Fairness within an allocation interval | Derived from the common target and final-task rounding. |
 | State description | Finite demand-count and target state space before failure. |
