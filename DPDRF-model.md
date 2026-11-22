@@ -4,14 +4,14 @@
 
 DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. A fitting arrival receives the allocation implied by the current target without changing incumbent allocations; departures replenish the buffer. A full allocation is recomputed when the newcomer cannot be served at that target. The intended benefit is fewer recomputations and fewer task starts and stops at an acceptable utilization cost.
 
-The primary model is a single resource pool under an explicit minimum-capacity assumption. The same operation can be used within logical partitions. Partitioning is an optional, preliminary extension for addressing the service-capacity requirement; completing the standalone model does not depend on completing that extension.
+The standalone model operates a single resource pool from a valid initialization until the first full PDRF recomputation that cannot guarantee at least one task per active user. This stopping rule completes its analytical scope without a stationary regime or a policy after failure. The same local operation can be used within logical partitions. Partitioning remains an optional, preliminary extension for addressing the service-capacity requirement.
 
 Fairness is evaluated within each allocation interval. The model does not provide compensation for past allocations across full recomputations. Dynamic performance is compared with fresh static PDRF on the same event trace. For the partitioned extension, fairness at the two levels and discrepancy from unpartitioned DRF are complementary arguments; individual equivalence to unpartitioned DRF is not required.
 
 ## Document structure
 
 1. Single-pool operation and service assumption.
-2. Stochastic analysis of the single pool.
+2. Stochastic analysis up to the first service-guarantee failure.
 3. Optional partitioning and global capacity allocation.
 4. Fairness analysis of the partitioned allocation.
 5. Evaluation design.
@@ -58,13 +58,13 @@ Keep $k$ unrounded and floor only the final task count. Feasibility follows from
 
 The operating premise is capacity for at least one full round of subcycle iteration: $k\ge1$, equivalently $B_r\ge S_r$ for every resource. It guarantees at least one task per active user. A zero-task proposal does not satisfy positive service. The integer cost $\sum_i\lfloor ds^{\ast}/ds_i\rfloor d_{ir}$ can be smaller than $S_r$; covering that cost alone does not establish $k\ge1$ for this calculation.
 
-For the standalone model, minimum service is an assumption. How to handle a population violating it is unresolved; the optional partition scheme attempts to enlarge the supported operating regime.
+Initialization must satisfy $k\ge1$. At a later full recomputation, failure of this condition is the stopping event defined in Section 2.7. Since the pivot's allocation is $\lfloor k\rfloor$, $k\ge1$ is equivalent to every user receiving at least one task from this full PDRF allocation. A failed check does not imply that one task per user is physically infeasible under a different allocation rule.
 
 ### 1.3 Event rules
 
 1. **Initialization.** Run a full PDRF allocation for the initial nonempty set. Store $h$, the current task counts, and the residual vector. If the system begins empty with no target, initialize at its first arrival.
 2. **Arrival.** For newcomer $i$, calculate $\lfloor h/ds_i\rfloor$. If this count is positive and its resource demand fits $L_r$ for every $r$, assign it and keep the incumbent counts and $h$.
-3. **Recomputation.** If the newcomer cannot be served by that rule, try a full PDRF allocation for the enlarged user set. A successful recomputation replaces $h$ and the task counts. The service premise must hold for that set; no rejection, waiting, or capacity-expansion policy is specified here.
+3. **Recomputation.** If the newcomer cannot be served by that rule, calculate full PDRF for the enlarged user set. If $k\ge1$, apply the allocation and replace $h$ and the task counts. If $k<1$, record the first service-guarantee failure and stop observation without applying that allocation. No rejection, waiting, or capacity-expansion policy after failure is needed for this stopped model.
 4. **Departure.** Remove the user and return all their allocated resources to the pool. Keep the incumbent counts and $h$, retaining the target even if the pool temporarily empties.
 
 Apply a full recomputation through $\Delta g_i=g_i^{\mathrm{new}}-g_i^{\mathrm{old}}$, with the newcomer's old count equal to zero. Release decreases before starting increases. Tasks retained by incumbents can continue undisturbed in the pooled-capacity model.
@@ -81,7 +81,7 @@ Each active user is less than one of their own tasks' dominant share behind the 
 
 ## 2. Single-pool stochastic analysis
 
-This analysis holds $B_r$ fixed and uses the share definition in Section 1. For the standalone system, set $B_r=R_r$. It describes operation up to a recomputation trigger separately from the feasibility of its resulting allocation.
+This analysis holds $B_r$ fixed and uses the share definition in Section 1. For the standalone system, set $B_r=R_r$. It first describes intervals ending at the next recomputation attempt, then connects successful attempts until the first service-guarantee failure. Time zero is a valid post-initialization state; initialization costs are recorded separately.
 
 ### 2.1 Arrival and departure model
 
@@ -120,39 +120,39 @@ The state $S$ consists of the active demand composition, task counts, target $h$
 g(d;h)=\left\lfloor\frac h{ds(d)}\right\rfloor.
 ```
 
-For this fixed-target analysis, positive service is a premise: $g(d;h)\ge1$ for each arriving demand type of positive probability. It is not an additional event whose probability is multiplied into the fit calculation. The general operational rule in Section 1 also handles zero-task proposals by triggering recomputation; the formulas here apply to the stated positive-service regime.
-
-Define the fit set and probability
+A newcomer is served without recomputation only when the proposed count is positive and fits every residual resource. Define the deterministic fit set and its probability by
 
 ```math
-A(h,L)=\{d\in\mathcal D:g(d;h)d_r\le L_r\ \forall r\},
+A(h,L)=\{d\in\mathcal D:
+g(d;h)\ge1,\ g(d;h)d_r\le L_r\ \forall r\},
 \qquad
 p(h,L)=\sum_{d\in A(h,L)}\pi(d).
 ```
 
-Let $S^{+d}$ denote the state after a fitting arrival of type $d$, which subtracts $g(d;h)d_r$ from residual capacity, and let $S^{-i}$ denote the state after user $i$ departs, which adds $g_i d_{ir}$. Both transitions retain $h$. A nonfitting arrival triggers recomputation.
+If positive service for newcomers at this target is already supplied by placement, the count condition is redundant and the fit set reduces to the capacity-only expression. It introduces no separate probability factor. Including the operational zero-task fallback makes the stopped single-pool analysis valid for the full demand support when $h$ changes.
+
+Let $S^{+d}$ denote the state after a fitting arrival of type $d$, which subtracts $g(d;h)d_r$ from residual capacity, and let $S^{-i}$ denote the state after user $i$ departs, which adds $g_i d_{ir}$. Both retain $h$. Every arrival outside $A(h,L)$ triggers a full recomputation attempt.
 
 #### Finite state representation
 
-Under the fixed-target and positive-service premises above, the demand types present initially and possible during the interval form a finite set. Initial types outside $\mathcal D$, if any, can be included with zero arrival probability.
+The demand types present initially and possible during operation form a finite set. Initial types outside $\mathcal D$, if any, can be included with zero arrival probability. All active users have positive task counts before stopping.
 
-Let $n_d$ be the active user count of type $d$. The residual capacity is
+Let $n_d$ be the active user count of type $d$. At a fixed target,
 
 ```math
 L_r=B_r-\sum_d n_d g(d;h)d_r.
 ```
 
-Because session durations are independent exponentials with common departure rate $\delta$, departures of type $d$ have rate $n_d\delta$. Fitting arrivals of type $d$ have rate $\lambda\pi(d)$. Identical users need no individual identities for this analysis. Grouping is an analytical simplification and adds no requirement to the allocation implementation.
+Independent exponential sessions give type $d$ departures rate $n_d\delta$. Fitting type $d$ arrivals have rate $\lambda\pi(d)$. Identical users need no individual identities for this analysis. Grouping is an analytical simplification and adds no requirement to the implementation.
 
-Each active user holds a positive integer amount of at least one resource. Consequently
+Every active user holds a positive integer amount of at least one resource, so
 
 ```math
 \sum_d n_d\le N,
 \qquad N=\left\lfloor\sum_r B_r\right\rfloor.
 ```
 
-This is a crude bound in the chosen integer resource units. Finite demand support and bounded counts give finitely many feasible states at this fixed $h$. The first-event equations below therefore form a finite linear system, even though enumerating it may be expensive.
-
+This crude bound uses the chosen integer resource units. Finite demand support and bounded counts give finitely many feasible states at fixed $h$. Successful recomputations also draw $h$ from a finite set: each target is a deterministic function of one of finitely many bounded demand compositions. Retaining these targets between attempts, including when the pool empties, gives a finite state space for the entire stopped process. Its size may nevertheless make exhaustive numerical solution expensive.
 
 ### 2.4 Event probabilities and resource changes
 
@@ -173,9 +173,9 @@ The current expected residual change per unit time contributed by departures and
 ```
 Recomputation contributes an additional change to residual capacity. This expression accounts for ordinary events only.
 
-### 2.5 Time and accumulated utilization until recomputation
+### 2.5 Time and accumulated utilization until the next attempt
 
-Let $\theta$ be the random time from the current state $S$ until the arrival triggering the next full recomputation. Define
+Let $\theta$ be the random time from the current state $S$ until the arrival triggering the next full recomputation attempt, whether that attempt succeeds or fails. Define
 
 ```math
 T(S)=\mathbb E[\theta\mid S],
@@ -205,7 +205,7 @@ Q_r(S)=
 }{\lambda+n\delta}.
 ```
 
-An arrival triggering recomputation ends the interval and has zero continuation time. These equations retain demand composition because different departing users release different resource vectors; grouping identical types is sufficient under the exponential-session model.
+An arrival triggering a recomputation attempt ends the interval and has zero continuation time. These equations retain demand composition because different departing users release different resource vectors; grouping identical types is sufficient under the exponential-session model.
 
 #### Finite expected time to the recomputation trigger
 
@@ -236,9 +236,19 @@ A_{\mathrm{buf}}(S)=\lambda T(S)-1.
 
 Departures can replenish the buffer during this interval and are already included in the state evolution.
 
-### 2.6 Task operations at the next full recomputation
+### 2.6 Successful attempts, failed attempts, and task changes
 
-For a nonfitting newcomer of type $d$, let $g_i$ and $g_i'$ be incumbent user $i$'s allocations before and after PDRF recomputation. Let $g_{\mathrm{new}}'$ be the newcomer's new allocation and write $[x]_+=\max(x,0)$. Provided the recomputation supplies the assumed feasible positive-service allocation, define
+For each arrival outside $A(h,L)$, calculate the full PDRF multiplier for the enlarged active set. Split these demand types into
+
+```math
+\mathcal C(S)=\{d\notin A(h,L):k(S,d)\ge1\},
+\qquad
+\mathcal F(S)=\{d\notin A(h,L):k(S,d)<1\}.
+```
+
+Here $k(S,d)$ uses the Section 1.2 formula on current users plus newcomer $d$. These three sets partition the arrival support. For $d\in\mathcal C(S)$, let $\Phi(S,d)$ be the state after applying that successful full allocation. For $d\in\mathcal F(S)$, the process stops without applying it.
+
+For a successful attempt, let $g_i$ and $g_i'$ be incumbent task counts before and after recomputation, and let $g_{\mathrm{new}}'$ be the newcomer's new count. With $[x]_+=\max(x,0)$, define
 
 ```math
 C_+(S,d)=g_{\mathrm{new}}'
@@ -247,7 +257,7 @@ C_+(S,d)=g_{\mathrm{new}}'
 C_-(S,d)=\sum_{i\text{ incumbent}}[g_i-g_i']_+.
 ```
 
-Thus the total number of task operations at that recomputation is
+The total applied task operations are
 
 ```math
 C_+(S,d)+C_-(S,d)
@@ -255,72 +265,295 @@ C_+(S,d)+C_-(S,d)
 +\sum_{i\text{ incumbent}}|g_i'-g_i|.
 ```
 
-Retained incumbent tasks contribute zero operations. Release decreases before applying increases, as in Section 1.
+Retained tasks contribute zero operations. Release decreases before applying increases. The failing attempt incurs no applied task changes in this stopped model; the computation used to detect failure is still counted as an attempt. No shutdown operations after the stopping event are included.
 
-Let $V_+(S)$ and $V_-(S)$ be the expected starts and stops at the next full recomputation. Conditioning on the next event gives
+Let $V_\pm(S)$ be the expected applied starts or stops at the next attempt, counting zero if that attempt fails. Then
 
 ```math
 V_\pm(S)=
 \frac{
 \lambda\sum_{d\in A(h,L)}\pi(d)V_\pm(S^{+d})
 +\delta\sum_{i=1}^{n}V_\pm(S^{-i})
-+\lambda\sum_{d\notin A(h,L)}\pi(d)C_\pm(S,d)
++\lambda\sum_{d\in\mathcal C(S)}\pi(d)C_\pm(S,d)
 }{\lambda+n\delta}.
 ```
 
-The first two terms continue toward recomputation; the last incurs the terminal cost. Starts for fitting arrivals and stops due directly to departures are excluded from $V_\pm$, as are initialization operations. These events still change the state.
+These are unconditional expectations with a zero terminal cost at failure, not expectations conditioned on successful recomputation. Operations at fitting arrivals, ordinary departures, and initialization are excluded. Section 2.8 accumulates the costs across all successful recomputations before failure.
 
-If some terminal recomputation is infeasible, its $C_\pm$ values require a specified failure policy. The unconditional interval operation equations cannot be evaluated by silently discarding such outcomes. The waiting-time and pre-trigger utilization equations do not require that terminal allocation to succeed.
+### 2.7 First service-guarantee failure and finite lifetime
 
-### 2.7 Conditional long-run performance
-
-Let $S_j$ be the state immediately after full recomputation $j$, including its new target. Assume sustained feasible operation and a stationary, ergodic regime for this sequence, with finite mean interval duration. Let $\nu(S)$ be the distribution of starting states sampled at recomputations, rather than at arbitrary times. This stationary regime has not been established for the current operational specification.
-
-Define
+Start at time zero from a valid initialized state $S_0$. Let $X(t)$ be the state while the system operates, and let $\dagger$ denote an absorbing failure state. Define
 
 ```math
-\overline T=\sum_S\nu(S)T(S).
+\zeta=\inf\{t>0:
+\text{an arrival at }t\text{ belongs to }\mathcal F(X(t^-))\}.
 ```
 
-Then the long-run full-recomputation rate is
+The standalone model observes the process on $[0,\zeta)$. Failure is specific to this allocation scheme: the attempted full PDRF allocation has $k<1$, so at least its pivot would receive zero tasks. It need not imply physical infeasibility of one task per user under another allocation.
+
+Failure is checked at full recomputation attempts. A buffer-served arrival is not followed by an additional hypothetical static-PDRF test. It already receives positive feasible service under the retained target. A simple residual-fit miss is therefore not itself failure.
+
+If initialization fails, the run has lifetime zero and no valid initial state for the recurrences below. Otherwise its allocation is the starting state, and initialization costs are excluded from lifetime recomputation statistics. No resource expansion, rejection, waiting, or restart after failure is part of this model.
+
+#### Absorption occurs almost surely with finite mean
+
+The population before failure is bounded by $N$ from Section 2.3. Whatever allocations are recomputed along the way, $N+1$ consecutive arrivals with no departures must force failure: that many additional positive-service users cannot fit in finite capacity. A fitting arrival or a successful full allocation cannot admit more than $N$ users.
+
+At each live state the next event is an arrival with probability at least $a=\lambda/(\lambda+N\delta)$. Hence the same event-block argument as in Section 2.5 applies across successful recomputations. With $\varepsilon=a^{N+1}$,
 
 ```math
-f=\frac1{\overline T}.
-```
-
-The time-averaged utilization of resource $r$ is
-
-```math
-U_r=\frac{\sum_S\nu(S)Q_r(S)}{\overline T}.
-```
-
-This is a ratio of expected accumulated utilization to expected duration. It is not the average of $Q_r(S)/T(S)$ over starting states, nor the expected random interval-average utilization. It also does not by itself specify transient rolling-window behavior.
-
-The mean task operations per subsequent full recomputation and their rate per unit time are
-
-```math
-\overline V=\sum_S\nu(S)[V_+(S)+V_-(S)],
+\Pr_S(\zeta<\infty)=1,
 \qquad
-\text{operation rate at full recomputations}
-=\frac{\overline V}{\overline T}.
+\frac1\lambda\le
+\mathcal T(S):=\mathbb E_S[\zeta]
+\le\frac{N+1}{\lambda\varepsilon}<\infty.
 ```
 
-These exclude task operations at ordinary fitting arrivals and departures. Initialization is excluded.
+Here the clock starts from state $S$. The bound is conservative and proves finiteness rather than estimating useful reliability. The argument does not require independence between successive blocks; the uniform conditional probability is sufficient.
 
-When all arrivals are either served from the buffer or trigger a full recomputation, the long-run fraction served from residual capacity is
+#### Failure-time equations
+
+Define the successful arrival transition by
 
 ```math
-1-\frac f\lambda
-=1-\frac1{\lambda\overline T}.
+\Psi(S,d)=
+\begin{cases}
+S^{+d},&d\in A(h,L),\\
+\Phi(S,d),&d\in\mathcal C(S).
+\end{cases}
 ```
 
-The resulting bound $f\le\lambda$ is consistent with recomputation occurring only at arrivals.
+The remaining expected lifetime satisfies
 
-Unrestricted Poisson arrivals and finite capacities do not automatically guarantee sustained positive service. The minimum-capacity premise supports local feasible operation but does not establish an indefinitely feasible stochastic process. A policy or scope resolving eventual infeasible populations is still required before these conditional long-run formulas can be asserted for the complete system.
+```math
+\boxed{
+\mathcal T(S)=
+\frac{
+1+\lambda\sum_{d\notin\mathcal F(S)}
+\pi(d)\mathcal T(\Psi(S,d))
++\delta\sum_{i=1}^{n}\mathcal T(S^{-i})
+}{\lambda+n\delta},
+\qquad \mathcal T(\dagger)=0.
+}
+```
+
+The failed arrival ends the run with no continuation. A successful recomputation changes the target through $\Phi$ and continues the run. This distinguishes $\mathcal T$ from the single-interval quantity $T$.
+
+For the second moment $\mathcal T_2(S)=\mathbb E_S[\zeta^2]$,
+
+```math
+(\lambda+n\delta)\mathcal T_2(S)
+=
+2\mathcal T(S)
++\lambda\sum_{d\notin\mathcal F(S)}
+\pi(d)\mathcal T_2(\Psi(S,d))
++\delta\sum_{i=1}^{n}\mathcal T_2(S^{-i}),
+```
+
+with $\mathcal T_2(\dagger)=0$ and variance $\mathcal T_2(S)-\mathcal T(S)^2$.
+
+#### Survival distribution and generator
+
+Enumerate the finitely many reachable live states. Let $G$ be their transient continuous-time generator. Its diagonal is $G_{SS}=-(\lambda+n(S)\delta)$; each fitting or successfully recomputed arrival adds rate $\lambda\pi(d)$ to its destination, and each departure adds rate $\delta$ to its destination. Rates sharing a destination are summed. Transitions to failure are omitted from this live-state matrix, giving
+
+```math
+\sum_{S'}G_{SS'}=-b(S),
+\qquad
+b(S)=\lambda\sum_{d\in\mathcal F(S)}\pi(d).
+```
+
+Let $\mathbf1$ be the column vector of ones and $e_S$ the row vector selecting initial state $S$. Then
+
+```math
+s_S(t):=\Pr_S(\zeta>t)=e_S e^{Gt}\mathbf1,
+\qquad
+\Pr_S(\zeta\le t)=1-s_S(t).
+```
+
+The failure-time density is $e_S e^{Gt}b$. Absorption from every reachable live state makes $-G$ invertible, so the unique finite moment solutions are
+
+```math
+\mathcal T=(-G)^{-1}\mathbf1,
+\qquad
+\mathcal T_2=2(-G)^{-2}\mathbf1.
+```
+
+These are exact finite-system descriptions, not assertions that enumerating or inverting the full state system is computationally practical. No stationary distribution is required.
+
+### 2.8 Utilization, event counts, and operations before failure
+
+The accumulated utilization over the whole operating lifetime is
+
+```math
+\mathcal Q_r(S)=
+\mathbb E_S\!\left[\int_0^\zeta
+u_r(X(s))\,ds\right],
+\qquad
+u_r(S)=1-\frac{L_r(S)}{B_r}.
+```
+
+Its first-event equation replaces the numerator's constant $1$ in the lifetime equation by $u_r(S)$. In vector form,
+
+```math
+(-G)\mathcal Q_r=u_r,
+\qquad
+0\le\mathcal Q_r(S)\le\mathcal T(S).
+```
+
+For a finite observation horizon $t$, expected observed duration and accumulated utilization are
+
+```math
+D_S(t)=\mathbb E_S[\min(\zeta,t)]
+=\int_0^t e_S e^{Gs}\mathbf1\,ds,
+\qquad
+Y_{r,S}(t)=
+\mathbb E_S\!\left[\int_0^{\min(\zeta,t)}
+u_r(X(s))\,ds\right]
+=\int_0^t e_S e^{Gs}u_r\,ds.
+```
+
+The ratio $Y_{r,S}(t)/D_S(t)$ describes utilization pooled by observed duration across independent runs from $S$. For whole lifetimes the corresponding ratio is $\mathcal Q_r(S)/\mathcal T(S)$. Neither ratio is the expected per-run random utilization average. Runs ending early contribute only their actual pre-failure duration; no post-failure idle capacity is added.
+
+#### Counts and task operations
+
+Let $\mathcal N(S)$ be the expected number of successful full recomputations before failure, excluding initialization. Let $\mathcal A_{\mathrm{buf}}(S)$ be the expected number of arrivals served without recomputation. Let $\mathcal V_\pm(S)$ be expected task starts or stops applied at successful full recomputations over the entire lifetime. Then
+
+```math
+(-G)\mathcal N=r_{\mathrm{succ}},
+\qquad
+r_{\mathrm{succ}}(S)=
+\lambda\sum_{d\in\mathcal C(S)}\pi(d),
+```
+
+```math
+(-G)\mathcal A_{\mathrm{buf}}=r_{\mathrm{buf}},
+\qquad
+r_{\mathrm{buf}}(S)=\lambda p(h,L),
+```
+
+```math
+(-G)\mathcal V_\pm=r_\pm,
+\qquad
+r_\pm(S)=
+\lambda\sum_{d\in\mathcal C(S)}
+\pi(d)C_\pm(S,d).
+```
+
+Every run has exactly one final failed attempt. The expected number of full attempts is therefore $\mathcal N(S)+1$. The Poisson stopping identity also gives
+
+```math
+\boxed{
+\mathcal A_{\mathrm{buf}}(S)+\mathcal N(S)+1
+=\lambda\mathcal T(S).
+}
+```
+
+Thus expected buffer-served arrivals, successful recomputations, and the single failed arrival account for all arrivals over the lifetime. The final failing newcomer is observed but receives no allocation.
+
+Across independent runs from the same initial state, the pooled mean applied task operations per successful recomputation is
+
+```math
+\frac{\mathcal V_+(S)+\mathcal V_-(S)}
+{\mathcal N(S)}
+\quad\text{when }\mathcal N(S)>0.
+```
+
+The pooled operation rate per observed time is $(\mathcal V_++\mathcal V_-)/\mathcal T$. Successful and attempted full-recomputation rates are respectively $\mathcal N/\mathcal T$ and $(\mathcal N+1)/\mathcal T$. These are finite-lifetime pooled rates, not stationary rates or averages of individual-run ratios. A run with no successful recomputation has no per-success operation mean.
+
+Actual computation can be included as an event cost. If $c_{\mathrm{comp}}(S,d)$ is the cost of a full attempt, use the reward rate $\lambda\sum_{d\notin A(h,L)}\pi(d)c_{\mathrm{comp}}(S,d)$ in the same linear system. This includes the final failed attempt. Such costs do not advance the stochastic clock unless a separate model of execution delays is introduced.
+
+### 2.9 Frequencies of recomputation states without stationarity
+
+The first-failure scope replaces the previous conditional stationary-regime analysis. Let $\mathcal E$ be the reachable states immediately after initialization or a successful full recomputation. Define $P(S,S')$ as the probability that the next attempt succeeds and produces $S'$, starting from $S\in\mathcal E$. Let $q(S)$ be the probability that this next attempt fails. Then
+
+```math
+\sum_{S'\in\mathcal E}P(S,S')=1-q(S).
+```
+
+For a fixed destination $S'$, its probability $J_{S'}(x)$ from an intermediate state $x$ solves
+
+```math
+J_{S'}(x)=
+\frac{
+\lambda\sum_{d\in A(h,L)}\pi(d)J_{S'}(x^{+d})
++\delta\sum_{i=1}^{n(x)}J_{S'}(x^{-i})
++\lambda\sum_{d\in\mathcal C(x)}
+\pi(d)\mathbf1_{\{\Phi(x,d)=S'\}}
+}{\lambda+n(x)\delta},
+\qquad
+P(S,S')=J_{S'}(S).
+```
+
+Failure contributes no successful destination. A stationary live-state equation $\nu=\nu P$ would require $\sum_S\nu(S)q(S)=0$. Since every reachable live state is eventually absorbed, no normalized stationary distribution exists on these states. The stopped model instead uses expected visits before failure.
+
+For an initial row distribution $\eta$ on $\mathcal E$, let $\omega(S)$ be the expected number of intervals starting at $S$, including the initial interval and the last interval ending in failure. Then
+
+```math
+\omega=\eta+\omega P,
+\qquad
+\omega=\eta(I-P)^{-1}.
+```
+
+Absorption with finite mean lifetime makes the expected number of attempts finite, so this inverse is well defined on the reachable post-allocation states. The weights $\omega$ are expected visit counts, not probabilities, and need not sum to one.
+
+The interval quantities from Sections 2.5 and 2.6 combine exactly as
+
+```math
+\mathbb E_\eta[\zeta]=\sum_S\omega(S)T(S),
+\qquad
+\mathbb E_\eta\!\left[\int_0^\zeta u_r(X(s))\,ds\right]
+=\sum_S\omega(S)Q_r(S),
+```
+
+```math
+\mathbb E_\eta[\text{task operations at successful full recomputations}]
+=\sum_S\omega(S)[V_+(S)+V_-(S)],
+```
+
+```math
+\mathbb E_\eta[\text{full attempts}]=\sum_S\omega(S),
+\qquad
+\mathbb E_\eta[\text{successful full recomputations}]
+=\sum_S\omega(S)-1.
+```
+
+A normalized $\omega/\sum_S\omega(S)$ can describe pooled interval-start frequencies over repeated stopped runs, but is not a stationary distribution of the operating process. No failure outcomes are discarded or renormalized away.
+
+### 2.10 Rolling utilization on surviving windows
+
+For a window of duration $W$ completed at time $t\ge W$ before failure,
+
+```math
+\bar u_r(t;W)=
+\frac1W\int_{t-W}^t u_r(X(s))\,ds
+=1-\frac1{WB_r}\int_{t-W}^t L_r(s)\,ds,
+\qquad t<\zeta.
+```
+
+This is defined on each operating trajectory without stationarity. For its expectation among runs surviving to the window endpoint, let $\mathrm{diag}(u_r)$ be the diagonal matrix of live-state utilization values. Then
+
+```math
+\boxed{
+\mathbb E_S[\bar u_r(t;W)\mid\zeta>t]
+=
+\frac{
+\displaystyle\int_{t-W}^t
+e_S e^{Gs}\mathrm{diag}(u_r)
+e^{G(t-s)}\mathbf1\,ds
+}{
+W\,s_S(t)
+}.
+}
+```
+
+The integrand first reaches the state at time $s$, weights its utilization, and then requires survival from $s$ to $t$. This is explicit conditioning of a measurement on a completed pre-failure window; it does not alter the arrival process or restart failed runs. Report survival probability $s_S(t)$ alongside this conditional utilization, since the surviving runs can be a selected subset.
+
+For unconditional stopped-horizon utilization, use $Y_{r,S}(t)$ and $D_S(t)$ from Section 2.8. Replacing a conditional residual expectation by an unconditional one would mix different observation conventions.
+
 
 ## 3. Optional partitioning and global capacity allocation
 
-This is a preliminary extension. It seeks budgets that support at least one full local subcycle in each nonempty partition. The number and boundaries of partitions are system parameters chosen at initialization and revisited only through explicit reconfiguration.
+This is a preliminary extension. It seeks budgets that support at least one full local subcycle in each nonempty partition. A local service-guarantee failure that ends the fixed-pool standalone model can instead trigger global rebalancing here. That response is outside the stopped standalone analysis. The number and boundaries of partitions are system parameters chosen at initialization and revisited only through explicit reconfiguration.
 
 ### 3.1 Membership and subcycle requirements
 
@@ -680,64 +913,70 @@ The ordinary minus-one-task PDRF bound cannot be assumed to compose into an indi
 
 ## 5. Evaluation design
 
-### 5.1 Workloads and comparison
+### 5.1 Workloads and observation scope
 
-Use the same demand and session trace for DPDRF and a baseline that recomputes fresh static PDRF at every event. Compare allocation behavior, resource utilization, recomputation costs, and task changes.
+Use the same demand and session trace for DPDRF and a baseline that recomputes fresh static PDRF at every event. Each algorithm is observed from valid initialization until its own first service-guarantee failure. Compare lifetimes separately. For utilization, computation, and allocation comparisons on a common trace, also use a common observation horizon ending at the earliest of the two failure times and any prescribed experiment end. Buffering and fresh recomputation need not fail at the same arrival.
 
-The analytical baseline is Poisson arrivals with independent exponential sessions. Use controlled synthetic integer demands with adjustable dominant-share spread, and trace-derived demands where suitable. Hold arrival rate and mean session duration fixed when isolating demand effects. To study session-duration variability, vary its distribution separately while holding its mean fixed; the exponential-session state equations do not automatically apply to these alternatives.
+The analytical model uses Poisson arrivals and independent exponential sessions. Use controlled synthetic integer demands with adjustable dominant-share spread, and trace-derived demands where suitable. Hold arrival rate and mean session duration fixed when isolating demand effects. To study session-duration variability, vary its distribution separately while holding the mean fixed; the exponential-session state equations do not automatically apply to those alternatives.
 
-Minimum service and feasibility must be checked in each scenario. Report failures explicitly rather than interpreting failure of the proposed allocator as proof of total resource insufficiency.
+Specify the valid initial state or initial-state distribution. Runs with failed initialization have lifetime zero and should be reported separately from runs initialized successfully. An externally imposed experiment end censors a still-operating run; it is not a service-guarantee failure.
 
-### 5.2 Measures
+Numerical evaluation has not yet been carried out for the stopped model. The finite systems in Section 2 specify exact analytical targets for small instances; simulation may be necessary when enumerating states is too expensive.
 
-- **Residual-buffer use.** Record the fraction of arrivals served at the current target without recomputation. A zero-task proposal is not successful service. In the optional partitioned model, distinguish local residual capacity from any shared subsidy.
-- **Utilization.** For each resource, weight allocated capacity by its duration. The rolling-window measure is defined below. Static task-count agreement with DRF is not itself a measurement of unused resources.
-- **Computation.** Record the frequency and runtime of full allocations. In the extension, distinguish local recomputations, global budget rebalances, and explicit boundary reconfiguration.
-- **Task operations.** Count starts and stops separately. Initialization starts equal its full assignment. At each subsequent full recomputation, count $\sum_i|\Delta g_i|$, including the newcomer with old count zero. Report the mean per subsequent full recomputation, excluding initialization and operations caused directly by fitting arrivals or departures. If no subsequent full recomputation occurs, that mean is unavailable. Rates per unit time answer a separate question.
+### 5.2 Measures and averaging conventions
 
-For a window of duration $W$ and observation time $t\ge W$,
+- **Lifetime and survival.** Estimate first service-guarantee failure time, its mean and variance, and survival probability at observation horizons. A failed PDRF guarantee does not necessarily imply physical infeasibility of positive service under another rule.
+- **Residual-buffer use.** Record arrivals served at the current target without recomputation. A zero-task proposal is not successful service. In the partitioned extension, distinguish local residual capacity from any shared subsidy.
+- **Utilization.** Weight allocated capacity by duration. Record rolling windows completed before failure; if averaging only over surviving runs, also report survival probability. Pooled stopped-duration utilization and mean per-run utilization are distinct statistics.
+- **Computation.** Count successful full recomputations and total full attempts separately. The latter includes the final failed attempt. Record their computation times. Initialization is separate. In the extension, distinguish local recomputations, global budget rebalances, and explicit boundary reconfiguration.
+- **Task operations.** Count starts and stops separately. Initialization starts equal its full assignment. At each successful subsequent full recomputation, count $\sum_i|\Delta g_i|$, including the newcomer with old count zero. Exclude operations caused directly by fitting arrivals or departures from this per-recomputation measure. The failed allocation is not applied, and post-failure shutdown operations are outside scope. A run with no successful subsequent recomputation has no per-success mean.
 
-```math
-\bar u_r(t;W)
-=1-\frac1{WB_r}\int_{t-W}^{t}L_r(s)\,ds.
-```
+For aggregation across runs, divide total accumulated utilization by total observed operating duration. Divide total recomputation task operations by the total number of successful subsequent recomputations for the pooled per-success mean. Neither pooled statistic is generally the arithmetic mean of the corresponding per-run ratios.
 
-Its expectation replaces $L_r(s)$ by $\mathbb E[L_r(s)]$. This requires state evolution including allocation resets. The formula assumes the pool budget is fixed throughout the window; use total capacity $R_r$ for system-wide evaluation. Long-run utilization in Section 2.7 is a separate stationary quantity.
+The identity $\mathcal A_{\mathrm{buf}}+\mathcal N+1=\lambda\mathcal T$ is an analytical check on lifetime arrival accounting. Static task-count agreement with DRF is not itself a measurement of unused resources.
 
-The intended outcome is to identify regimes where buffering reduces computation and task changes at an acceptable utilization cost. Residual capacity may be useful even when it appears as underallocation in a static snapshot.
+The intended outcome is to identify operating regimes where buffering reduces computation and task changes at an acceptable utilization cost and to characterize how long the service guarantee lasts. Residual capacity can be useful even when it appears as underallocation in a static snapshot. The formulas in Section 2 assume a fixed pool budget; use total capacity $R_r$ for system-wide evaluation.
 
 ## 6. Research status and remaining work
 
-### 6.1 Established specification and results
+### 6.1 Standalone analytical model
+
+The standalone model is specified from valid initialization to first service-guarantee failure. No stationary distribution, admission policy, or post-failure recovery policy is required for this scope.
 
 | Component | Current status |
 |---|---|
-| Single-pool event rules and minimum capacity | Specified; minimum service is an operating premise. |
+| Single-pool event rules | Defined, including zero-task arrival fallback and retention of the target after departures. |
+| Service guarantee | Successful full PDRF requires $k\ge1$; the first attempted recomputation with $k<1$ stops observation. |
 | Fairness within an allocation interval | Derived from the common target and final-task rounding. |
-| Time and utilization before a recomputation trigger | Finite first-event system and finite-expectation argument under the stated premises. |
-| Buffered-arrival count | $A_{\mathrm{buf}}(S)=\lambda T(S)-1$. |
-| Task operations at recomputation | Terminal costs and expectation equations specified, conditional on feasible terminal allocations or a defined failure policy. |
-| Long-run measures | Formulas derived conditionally on sustained feasible operation and a stationary, ergodic recomputation sequence. |
-| Partition extension | Preliminary initialization, budget, membership, and rebalance rules specified; limitations remain. |
-| Nested allocation versus global DRF | Discrete discrepancy bounds derived and finite checks recorded; useful ranges and tightness remain open. |
-| Complete hierarchical fairness | Not yet established for the exact weighted and extended scheme. |
-| Temporal performance and rebalance budget | Not yet evaluated. |
+| State description | Finite demand-count and target state space before failure. |
+| Single-interval quantities | First-event equations for waiting time, accumulated utilization, and terminal task changes. |
+| Time to first failure | Almost-sure finite lifetime, finite mean bound, survival distribution, and first two moment equations derived. |
+| Lifetime performance | Expected utilization, buffered arrivals, successful and failed attempts, and applied task operations specified by finite linear systems. |
+| Recomputation-state frequencies | Expected pre-failure visits replace stationary frequencies; interval aggregation formulas derived. |
+| Rolling utilization | Pathwise pre-failure definition and survivor-conditioned expectation derived. |
+| Numerical performance | Not yet evaluated; closed-form state enumeration need not be computationally practical. |
 
-### 6.2 Priority: complete the standalone dynamic model
+The analytical specification and finite-system characterization are complete for the stated stochastic model. They do not establish that buffering provides a practically useful advantage; that requires numerical evaluation and validation.
 
-1. **Resolve the operating scope.** State how the positive-service premise applies to arrivals and successive full allocations. Unrestricted Poisson populations in finite capacity do not automatically remain feasible indefinitely. Admission, waiting, capacity changes, or a finite-horizon scope are possible subjects for a decision, not adopted policies. Keep pre-trigger results separate from assertions requiring a feasible terminal allocation.
-2. **Evaluate the interval equations.** Calculate fit probabilities, waiting times, accumulated utilization, and expected task changes. Establish useful dependence on demand spread, capacity, arrival rate, and session duration beyond the crude finiteness bound.
-3. **Connect intervals where justified.** Determine the recomputation-state distribution $\nu$ after the sustained-operation specification is resolved, then evaluate the conditional long-run expressions. Do not substitute an average of interval utilization ratios for duration-weighted utilization.
-4. **Validate dynamic benefits.** Compare the analytical quantities with event-driven simulations and fresh static PDRF on matched traces. Identify useful operating ranges and quantify computation and task-operation savings alongside utilization.
+### 6.2 Next step: numerical evaluation and validation
 
-### 6.3 Deferred extension and complementary fairness work
+1. Choose valid initial states, capacities, demand parameters, arrival rates, and mean session durations.
+2. Evaluate small finite systems and compare their survival, lifetime rewards, interval quantities, and expected recomputation visits. Check event accounting and averaging conventions.
+3. Validate with event-driven simulation on matched traces. Report failure times and censoring, completed rolling windows, recomputation costs, and task-operation totals.
+4. Explore useful dependence on dominant-share spread, capacity, arrival rate, and session duration. Compare with fresh static PDRF both over common observation horizons and through separate lifetime results.
 
-Once the single-pool model is understood, assess whether partitioning justifies its additional complexity.
+No numerical results are claimed by the derivations. Externally observed execution delays are cost measurements; incorporating them into arrival and departure evolution would require an additional timing model.
+
+### 6.3 Deferred partition extension and fairness work
+
+The partitioned scheme remains preliminary, with discrete nested-versus-global DRF bounds and finite checks recorded in Section 4. Its complete hierarchical fairness guarantee and practical rebalance budget remain open.
+
+After the standalone evaluation, assess whether this extension justifies its additional complexity:
 
 - Complete the refinement stopping rule and initialization failure handling. A successful one-task allocation need not be found by the current upper-level heuristic.
 - Settle the weighted extension sorting key and tie rule. State the precise applicable guarantees at both levels before asserting hierarchical fairness.
-- Evaluate local residual buffering and independent local recomputation under retained budgets. Assess any shared-pool subsidy and the proposed direct-rebalance shortcut.
-- Include aggregation, sorting, budget allocation, and task changes in the cost of a complete global rebalance. Use that budget to assess a computationally feasible rebalance frequency. Boundary and partition-count changes remain explicit reconfiguration operations.
+- Evaluate local residual buffering and independent recomputation under retained budgets, any shared-pool subsidy, and the proposed direct-rebalance shortcut.
+- Include aggregation, sorting, budget allocation, and applied task changes in the cost of a complete global rebalance. Use that budget to assess feasible frequency. Boundary and partition-count changes remain explicit reconfiguration operations.
 - Sharpen the nested-versus-global DRF comparison only where its benefit warrants the analytical cost. Separate nesting effects from correction weights and discrete PDRF approximation. Exact individual equivalence to unpartitioned DRF is not required.
 
-The standalone model remains the primary deliverable under its explicit capacity assumption, even if the optional partition extension is later set aside.
+The stopped single-pool model remains the primary deliverable even if the optional partition extension is later set aside.
