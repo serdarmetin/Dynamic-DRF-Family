@@ -1,0 +1,53 @@
+{
+  "parameters": {
+    "initial_k": "1.999",
+    "arrival_rate": 200.0,
+    "departure_rate": 1.0,
+    "initial_users": 200,
+    "initial_run": 0,
+    "master_seed": 20261123,
+    "wall_limit_seconds": 150.0,
+    "simulated_horizon": null,
+    "expand_only_if_first_failure_within_seconds": 30,
+    "maximum_expanded_runs": 4
+  },
+  "elapsed_wall_seconds": 150.00280299099995,
+  "runs_started": 1,
+  "failures": 0,
+  "runs": [
+    {
+      "run": 0,
+      "arrival_seed": 20261123,
+      "demand_seed": 20261124,
+      "duration_seed": 20261125,
+      "observed_duration": 192088.86883499805,
+      "failed": 0,
+      "wall_censored": 1,
+      "stop_reason": "wall_limit",
+      "arrivals": 38427129,
+      "departures": 38427143,
+      "buffered_arrivals": 38427127,
+      "full_attempts": 2,
+      "successful_recomputations": 2,
+      "zero_task_proposals": 0,
+      "users_at_end": 186,
+      "minimum_users": 130,
+      "maximum_users": 272,
+      "applied_recomputation_starts": 4,
+      "applied_recomputation_stops": 258,
+      "integrated_utilization_1": 118554.52176728974,
+      "integrated_utilization_2": 109191.6404908651,
+      "average_utilization_1": 0.6171857978357226,
+      "average_utilization_2": 0.5684433520437843,
+      "attempts_per_time": 1.0411847454409111e-05
+    }
+  ],
+  "intervals_saved": 3,
+  "attempts_saved": 2,
+  "prefix_validation": "Run 0 reproduced the original pilot exactly through simulated time 100.",
+  "sha256": {
+    "attempts.csv": "ff9cdbc37217268152f4c610e24774d7f49d943f570c5d33a9c526a1f652b766",
+    "intervals.csv": "aed84e885e31eec2939e0961a9640dbd9c6bbeffc4bde11d22945ac422548adc",
+    "runs.csv": "54efbf82277ff5ae79d18fe100404c6b74da46e05f5775991ba52f60092b22c1"
+  }
+}
