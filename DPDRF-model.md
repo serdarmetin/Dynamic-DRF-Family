@@ -559,7 +559,7 @@ The analytical model uses Poisson arrivals and independent exponential sessions.
 
 Specify the valid initial state or initial-state distribution. Runs with failed initialization have lifetime zero and should be reported separately from runs initialized successfully. An externally imposed experiment end censors a still-operating run; it is not a service-guarantee failure.
 
-Dynamic numerical evaluation has not yet been carried out for the stopped model. A static capacity-to-buffer pilot is recorded in Section 3.3. The finite systems in Section 2 specify exact analytical targets for small instances; simulation may be necessary when enumerating states is too expensive.
+Initial static and dynamic pilots are recorded in Sections 3.3 and 3.4. Broader numerical evaluation and comparison with the analytical state equations remain to be carried out. The finite systems in Section 2 specify exact analytical targets for small instances; simulation may be necessary when enumerating states is too expensive.
 
 ### 3.2 Measures and averaging conventions
 
@@ -585,9 +585,19 @@ The code, raw demands, capacities, allocations, threshold events, checksums, and
 
 For this demand set, absolute buffers vary nonmonotonically as tasks cross allocation thresholds. Capacity near the upper pivot-task boundary is not necessarily a maximum-buffer configuration. Residual fractions decrease substantially between the paired settings while absolute buffers stay in a similar range. This calibration motivates measuring actual residuals rather than using capacity as a monotone proxy for buffer size.
 
-The next stage will relate selected resulting buffer configurations to recomputation intervals under matched arrival and session traces. Report both interval-level and lifetime utilization, variation in interval durations and average utilization, and full-attempt frequency. Over the same complete intervals, attempt frequency is the reciprocal of mean interval duration; distinguish it from successful-recomputation frequency, which excludes the final failed attempt.
+Section 3.4 reports the first dynamic test of the upper-boundary capacity configuration. Further experiments will compare selected resulting buffer configurations under matched arrival and session traces. Report both interval-level and lifetime utilization, variation in interval durations and average utilization, and full-attempt frequency. Over the same complete intervals, attempt frequency is the reciprocal of mean interval duration; distinguish it from successful-recomputation frequency, which excludes the final failed attempt.
 
 Subsequent experiments should use separate series for dominant-share spread, varying arrival and session parameters within each series, and a compact comparison of representative spread regimes at the end. Higher initial pivot-task regimes remain for pilot assessment. A second, trace-informed stage is deferred; declared task demands remain the allocation inputs and utilization means allocated capacity integrated over time.
+
+### 3.4 Initial low-buffer recomputation pilot
+
+The first dynamic pilot uses the static experiment's $k_0=1.999$ capacities and the same 200 initial users, with initial residual fractions approximately 13.93% and 13.47%. This is a low-initial-buffer test, not an established worst case. Arrivals are Poisson at rate 200 per time unit, and independent exponential sessions have mean one time unit. The initial expected departure intensity is therefore also 200. Incoming declared demands follow the same reference-grid generation law; capacities remain fixed.
+
+Across 32 independent trajectories observed for 100 mean-session durations each, 638,961 arrivals produced 33 successful full recomputations and no observed service-guarantee failures. Approximately 99.9948% of arrivals were served from residual capacity. Attempt frequency was 0.0103125 per observed time unit, or 1.03125 attempts per 100 mean-session time units. Pooled duration-weighted allocated utilization was 75.95% and 69.71% on the two resources.
+
+Every trajectory ends with an unfinished allocation interval. The 33 completed intervals average 6.906 time units, while the 32 unfinished intervals have observed ages averaging 92.879. The completed-only mean is not an estimate of the full interval mean, and it is not reciprocal to attempts divided by total observed time. All lifetimes are right-censored at 100, so the complete mean lifetime remains unestimated.
+
+The [low-buffer recomputation pilot report](experiments/low-buffer-recomputation-pilot/README.md) retains code, raw run and interval outcomes, every full attempt, seeds, exact allocation parameters, checksums, and averaging conventions. The pilot demonstrates buffer-served arrivals for these settings while exposing the utilization and censoring trade-off. It does not establish a general worst case or a causal buffer-size effect.
 
 ## 4. Research status and remaining work
 
@@ -606,7 +616,7 @@ The model is specified from valid initialization to first service-guarantee fail
 | Lifetime performance | Expected utilization, buffered arrivals, successful and failed attempts, and applied task operations specified by finite linear systems. |
 | Allocation-interval aggregation | Expected pre-failure visits and interval aggregation formulas derived. |
 | Rolling utilization | Pathwise pre-failure definition and survivor-conditioned expectation derived. |
-| Numerical performance | Static capacity-to-buffer calibration piloted; dynamic stopped-process performance remains unevaluated. State enumeration need not be computationally practical. |
+| Numerical performance | Static calibration and one low-initial-buffer dynamic scenario piloted; broader dynamic evaluation and complete-lifetime estimates remain open. |
 
 The analytical specification and finite-system characterization are complete for the stated stochastic model. They do not establish that buffering provides a practically useful advantage; that requires numerical evaluation and validation.
 
@@ -617,4 +627,4 @@ The analytical specification and finite-system characterization are complete for
 3. Validate with event-driven simulation on matched traces. Report failure times and censoring, completed rolling windows, recomputation costs, and task-operation totals.
 4. Explore useful dependence on dominant-share spread, capacity, arrival rate, and session duration. Compare with fresh static PDRF both over common observation horizons and through separate lifetime results.
 
-The derivations establish analytical targets. The static calibration in Section 3.3 supplies preliminary numerical results; temporal performance claims await dynamic experiments. Externally observed execution delays are cost measurements; incorporating them into arrival and departure evolution would require an additional timing model.
+The derivations establish analytical targets. Sections 3.3 and 3.4 supply preliminary static and dynamic results; general temporal performance claims require further experiments. Externally observed execution delays are cost measurements; incorporating them into arrival and departure evolution would require an additional timing model.
