@@ -4,24 +4,24 @@
 
 DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. A fitting arrival receives the allocation implied by the current target without changing incumbent allocations; departures replenish the buffer. A full allocation is recomputed when the newcomer cannot be served at that target. The intended benefit is fewer recomputations and fewer task starts and stops at an acceptable utilization cost.
 
-The standalone model operates a single resource pool from a valid initialization until the first full PDRF recomputation that cannot guarantee at least one task per active user. This is a stopped transient model; no stationary-distribution assumption or policy after failure is needed. The same local operation can be used within logical partitions. Partitioning remains an optional, preliminary extension for addressing the service-capacity requirement.
+The model operates a single resource pool from valid initialization until the first full PDRF recomputation that cannot guarantee at least one task per active user. This is a stopped transient model; no stationary-distribution assumption or policy after failure is needed.
 
-Fairness is evaluated within each allocation interval. The model does not provide compensation for past allocations across full recomputations. Dynamic performance is compared with fresh static PDRF on the same event trace. For the partitioned extension, fairness at the two levels and discrepancy from unpartitioned DRF are complementary arguments; individual equivalence to unpartitioned DRF is not required.
+Fairness is evaluated within each allocation interval. The model does not provide compensation for past allocations across full recomputations. Dynamic performance is compared with fresh static PDRF on the same event trace.
+
+Hierarchical partitioning and dynamic allocation of pool capacities are developed separately in [HPDRF](https://github.com/serdarmetin/Hierarchical-Precomputed-Dominant-Resource-Fairness/blob/main/HPDRF-model.md). They are not prerequisites for this study.
 
 ## Document structure
 
 1. Single-pool operation and service assumption.
 2. Stochastic analysis up to the first service-guarantee failure.
-3. Optional partitioning and global capacity allocation.
-4. Fairness analysis of the partitioned allocation.
-5. Evaluation design.
-6. Research status and remaining work.
+3. Evaluation design.
+4. Research status and remaining work.
 
 ## 1. Single-pool operation
 
 ### 1.1 Resources, users, and sessions
 
-There are $m$ resource types with fixed total capacities $R_r>0$. The pool being operated has capacities $B_r>0$; for the standalone system, $B_r=R_r$. In the partitioned extension, $B_r$ is the partition's assigned budget between global rebalances.
+There are $m$ resource types with fixed total capacities $R_r>0$. Write $B_r$ for the fixed pool capacities used in the analysis; this single-pool study has $B_r=R_r$.
 
 User $i$ is active from arrival $a_i$ until departure $b_i$. During this session, the user specifies fixed Leontief constraints through a nonzero, nonnegative integer per-task demand vector $d_i$. The user supplies no explicit maximum task count. PDRF allocates as many tasks as the allocation scheme permits under finite resource capacities, with no separate per-user upper bound on the number of tasks they may be allocated.
 
@@ -549,369 +549,9 @@ The integrand first reaches the state at time $s$, weights its utilization, and 
 For unconditional stopped-horizon utilization, use $Y_{r,S}(t)$ and $D_S(t)$ from Section 2.8. Replacing a conditional residual expectation by an unconditional one would mix different observation conventions.
 
 
-## 3. Optional partitioning and global capacity allocation
+## 3. Evaluation design
 
-This is a preliminary extension. It seeks budgets that support at least one full local subcycle in each nonempty partition. A local service-guarantee failure that ends the fixed-pool standalone model can instead trigger global rebalancing here. That response is outside the stopped standalone analysis. The number and boundaries of partitions are system parameters chosen at initialization and revisited only through explicit reconfiguration.
-
-### 3.1 Membership and subcycle requirements
-
-Group users into logical partitions using intervals of cluster-wide dominant share $ds_i=\max_r d_{ir}/R_r$. Membership is determined by these intervals; users do not move to a different interval merely because another partition has room. Logical partitions need not correspond to physical clusters. The highest interval accommodates newcomers above the current global maximum.
-
-For partition $c$, define
-
-```math
-ds_c^{\ast}=\max_{i\in c}ds_i,
-\qquad
-S_{cr}=\sum_{i\in c}\frac{ds_c^{\ast}}{ds_i}d_{ir},
-\qquad
-F_{cr}(k)=\sum_{i\in c}
-\left\lfloor k\frac{ds_c^{\ast}}{ds_i}\right\rfloor d_{ir}.
-```
-
-Use $F_c(1)$ for the integer first-subcycle demand vector throughout. Each user receives at least one task in this vector. If the largest share in a partition is less than twice its smallest, this vector assigns exactly one task per user. Task counts increase at integer thresholds of $ds_c^{\ast}/ds_i$.
-
-The preliminary capacity check is $\sum_cF_{cr}(1)\le R_r$ for every resource. Actual acceptance must also check the budgets produced by the upper-level allocator.
-
-### 3.2 Iterative initialization
-
-First test the full user set with the single-pool calculation of Section 1. If it supports $k\ge1$ on the full capacity, run unpartitioned. Otherwise, let $D=ds^{\ast}$ for initialization and repeatedly bisect the dominant-share intervals over $[0,D]$, giving candidate counts $C=2,4,8,\ldots$. Use a consistent convention assigning every boundary user to exactly one interval, with $D$ included in the highest interval. Empty partitions take no part in budget allocation.
-
-For each candidate:
-
-1. Calculate $F_c(1)$ for each nonempty partition.
-2. Check $\sum_cF_{cr}(1)\le R_r$ for every resource.
-3. If that check passes, assign budgets using Section 3.3.
-4. Accept only if every resulting local multiplier in Section 3.4 satisfies $k_c\ge1$. Failure of either check requires another refinement.
-
-Bisection preserves existing boundaries. A child partition's maximum share cannot exceed its parent's, so each user's first-subcycle task count can only stay the same or decrease. Total integer first-subcycle requirements are therefore componentwise nonincreasing under refinement. This does not make success of the upper-level budget allocator monotone.
-
-Once accepted, keep the boundaries fixed during ordinary operation and global budget rebalancing; the highest interval extends upward for larger arrivals. Reconfiguration may change the boundaries or count. A stopping rule and failure policy for refinements that no longer separate distinct shares remain open. Section 4.4 gives a case where one task per user fits but this allocator fails.
-
-### 3.3 Upper-level budget allocation
-
-Treat the integer vectors $F_c(1)$ as upper-level demands. Weighted Extended PDRF uses the correction policy
-
-```math
-D_c=\max_r\frac{F_{cr}(1)}{R_r},
-\qquad D^{\ast}=\max_cD_c,
-\qquad w_c=\frac{D_c}{ds_c^{\ast}}.
-```
-
-Scale the vectors and compute the multiplier without flooring:
-
-```math
-\widehat F_{cr}=w_c\frac{D^{\ast}}{D_c}F_{cr}(1)
-=\frac{D^{\ast}}{ds_c^{\ast}}F_{cr}(1),
-\qquad
-K=\min_{r:\,\sum_c\widehat F_{cr}>0}
-\frac{R_r}{\sum_c\widehat F_{cr}}.
-```
-
-Set $H=KD^{\ast}$ and assign the base copy counts
-
-```math
-y_c=\left\lfloor Kw_c\frac{D^{\ast}}{D_c}\right\rfloor
-=\left\lfloor\frac H{ds_c^{\ast}}\right\rfloor.
-```
-
-The extension makes one pass through the partitions, sorted in ascending order of allocated dominant share, granting at most one additional copy of $F_c(1)$ to each when it fits in every residual resource. Write $z_c\in\{0,1\}$ for the decision. The resulting budget is
-
-```math
-B_{cr}=(y_c+z_c)F_{cr}(1).
-```
-
-The weighted sorting key and tie rule remain to be settled. The bounds in Section 4 hold for any ordering of this single feasible additive pass. Its motivation is ordinary PDRF's minus-one-task discrepancy bound relative to DRF; an upper-level task is a whole partition vector, so this motivation does not itself prove an individual-user bound for the nested scheme.
-
-### 3.4 Local allocation and acceptance check
-
-For each assigned budget, use the same full PDRF calculation as in Section 1:
-
-```math
-k_c=\min_{r:S_{cr}>0}\frac{B_{cr}}{S_{cr}},
-\qquad
-h_c=k_cds_c^{\ast},
-\qquad
-p_i=\left\lfloor k_c\frac{ds_c^{\ast}}{ds_i}\right\rfloor.
-```
-
-Keep $k_c$ unrounded. Then $\sum_{i\in c}p_i d_{ir}\le k_cS_{cr}\le B_{cr}$. The service criterion is $k_c\ge1$, equivalently $B_{cr}\ge S_{cr}$ for every resource. Covering $F_c(1)$ alone need not satisfy it. An upper-level copy count cannot be used directly as the local multiplier.
-
-After allocation, $p_i$ becomes the operational task count $g_i$ of Section 1. Local residual capacity $L_{cr}=B_{cr}-\sum_{i\in c}p_i d_{ir}$ serves as the arrival buffer.
-
-### 3.5 Local events and global rebalancing
-
-Each partition handles arrivals and departures by Section 1 and recomputes independently. Departures leave released resources within the partition. Its baseline budget persists until global rebalancing.
-
-A newcomer remains in the designated interval. Routing the user to a higher interval can change future subcycle costs and give users with identical dominant shares different allocations.
-
-Any capacity still in a shared residual pool may subsidize an arrival and remain with the receiving partition at its next local recomputation; that pool may shrink to zero. Ordinary departures do not reduce the partition's baseline. This auxiliary pool is not required for single-pool operation.
-
-A global rebalance is triggered when the designated partition cannot serve a newcomer with at least one full subcycle after local recomputation, including any available subsidy. It redistributes the entire system capacity from scratch among the configured partitions using current demands, including the newcomer; it is not a sequence of transfers between donor and recipient partitions.
-
-A newcomer above the global maximum raises the highest partition's pivot and can increase first-subcycle counts of incumbents. If that partition has more than one subcycle, try local recomputation. Direct global rebalance in the one-subcycle regime is a proposed shortcut, not a proof that local allocation must fail.
-
-If configured partitions cannot obtain their minima, consider explicit reconfiguration. If $\sum_i d_{ir}>R_r$ for any resource, even one task per user is infeasible. Conversely, failure of the proposed partition allocator alone does not establish such a shortage.
-
-For fixed memberships, first-subcycle aggregation and the PDRF arithmetic across partitions can take $O(nm)$ for $n$ users and $m$ resources. Sorting and the complete budget heuristic must be included when assessing the full rebalance cost. The computationally feasible frequency of rebalancing remains to be evaluated.
-
-## 4. Fairness of the partitioned allocation
-
-### 4.1 Scope and correction policy
-
-Two claims must be distinguished. A hierarchical fairness argument specifies the guarantees among partitions under the chosen weights and within partitions among users. Those guarantees must be matched to the actual weighted and extended mechanisms before asserting a complete composite claim. They do not by themselves imply individual equivalence to unpartitioned DRF.
-
-The complementary quantitative comparison uses discrepancy $p_i-g_i$, where $p_i$ is the nested allocation and $g_i$ is global greedy DRF on the same users and total capacities. Positive discrepancy is overallocation relative to DRF. This section uses $g_i$ only for that benchmark; elsewhere it denotes the operational allocation. The goal is a bounded discrepancy of useful magnitude, assessed alongside residual capacity's dynamic buffering role.
-
-#### Why a correction policy is needed
-
-Take one resource with capacity $100$, twenty users demanding $1$ unit per task, and one demanding $10$. The single partition's integer first subcycle costs $210$, so it fails. Bisection at dominant share $0.05$ separates the groups, with first-subcycle totals $F_a(1)=20$ and $F_b(1)=10$.
-
-For illustration, unweighted upper-level PDRF scales these totals to $20$ and $20$, giving $K=2.5$. Flooring only the final upper-level task counts gives $y_a=2$ and $y_b=5$, hence budgets $40$ and $50$. Of the remaining $10$, an extra copy of $F_a(1)$ cannot fit, while one of $F_b(1)$ can. The one-pass extension gives final budgets $40$ and $60$.
-
-Local PDRF gives two tasks per small-demand user and six to the large-demand user, with individual dominant shares $0.02$ and $0.60$. Both partitions pass the scaled-demand one-subcycle service check. This motivates the correction policy.
-
-#### Continuous motivation
-
-In a wholly continuous comparison, the subcycle vector is
-
-```math
-\widetilde F_{cr}=S_{cr}
-=ds_c^{\ast}\sum_{i\in c}\frac{d_{ir}}{ds_i},
-\qquad
-\widetilde D_c=\max_r\frac{\widetilde F_{cr}}{R_r}.
-```
-
-Using $w_c=\widetilde D_c/ds_c^{\ast}$ makes the individual dominant-share targets agree across partitions, and resource saturation reproduces global continuous DRF. User count weights arise for a single resource, or when all users in a partition share some dominant resource. With complementary multi-resource demands, the correction also depends on demand composition.
-
-The implemented discrete upper-level vector is $F_c(1)$, not $S_c$. The continuous identity therefore motivates the policy but does not establish equality for the discrete nested allocation.
-
-### 4.2 Discrete discrepancy bounds
-
-Fix a nonempty finite user set, a fixed partitioning, and finite positive resource capacities $R_r$. User $i$ has a nonzero, nonnegative integer demand vector $d_i$ and dominant share $ds_i=\max_r d_{ir}/R_r>0$. All shares are normalized by total system capacity. For partition $c$, write $ds_c^{\ast}=\max_{i\in c}ds_i$.
-
-The benchmark $g_i$ is the task count produced by global greedy DRF starting from zero, selecting a user of minimum current allocated dominant share, and terminating immediately when that selected user's next task is infeasible. The nested task count is $p_i$. Ties may use any fixed rule. The discrepancy is $p_i-g_i$.
-
-**Scaled demands and integer upper-level demands.** Define
-
-```math
-S_{cr}=\sum_{i\in c}\frac{ds_c^{\ast}}{ds_i}d_{ir},
-\qquad
-F_{cr}(1)=\sum_{i\in c}
-\left\lfloor\frac{ds_c^{\ast}}{ds_i}\right\rfloor d_{ir}.
-```
-
-The upper-level demand is $F_c(1)$. Define its dominant share, the largest such share, and the correction policy by
-
-```math
-D_c=\max_r\frac{F_{cr}(1)}{R_r},
-\qquad
-D^{\ast}=\max_cD_c,
-\qquad
-w_c=\frac{D_c}{ds_c^{\ast}}.
-```
-
-The corrected scaled vector is
-
-```math
-\widehat F_{cr}=w_c\frac{D^{\ast}}{D_c}F_{cr}(1)
-=\frac{D^{\ast}}{ds_c^{\ast}}F_{cr}(1).
-```
-
-Calculate $K=\min_{r:\,\sum_c\widehat F_{cr}>0}R_r/\sum_c\widehat F_{cr}$, without flooring $K$, and set $H=KD^{\ast}$. Upper-level final-task rounding gives
-
-```math
-y_c=\left\lfloor\frac{H}{ds_c^{\ast}}\right\rfloor.
-```
-
-A single additive heuristic pass grants at most one further copy of each partition's demand vector when it fits. Write $z_c\in\{0,1\}$ for its decision. The resulting budget is
-
-```math
-B_{cr}=(y_c+z_c)F_{cr}(1).
-```
-
-The bounds hold for any ordering of this feasible single pass. Sorting and tie choices affect the realized $z_c$.
-
-**Exact local target and its interval.** Local PDRF computes
-
-```math
-k_c=\min_{r:S_{cr}>0}\frac{B_{cr}}{S_{cr}},
-\qquad
-h_c=k_cds_c^{\ast},
-\qquad
-p_i=\left\lfloor\frac{h_c}{ds_i}\right\rfloor.
-```
-
-Keep $k_c$ unrounded. The resulting integer allocations satisfy $\sum_{i\in c}p_i d_{ir}\le k_cS_{cr}\le B_{cr}$.
-
-Define
-
-```math
-\alpha_c=\min_{r:S_{cr}>0}\frac{F_{cr}(1)}{S_{cr}}.
-```
-
-For $x\ge1$, put $n=\lfloor x\rfloor\ge1$. Since $x<n+1\le2n$, $x/2<\lfloor x\rfloor\le x$. Apply this with $x=ds_c^{\ast}/ds_i$, multiply by $d_{ir}$, and sum. For each demanded resource,
-
-```math
-\frac12 S_{cr}<F_{cr}(1)\le S_{cr}.
-```
-
-At least one positive demand makes the lower inequality strict. Thus $1/2<\alpha_c\le1$. This is a universal bound; the actual $\alpha_c$ is directly computable.
-
-Substitution of $B_c$ gives exactly
-
-```math
-k_c=(y_c+z_c)\alpha_c,
-\qquad
-h_c=\alpha_cds_c^{\ast}(y_c+z_c).
-```
-
-From $H/ds_c^{\ast}-1<y_c\le H/ds_c^{\ast}$, define the endpoints
-
-```math
-a_c=\alpha_c[H+(z_c-1)ds_c^{\ast}],
-\qquad
-b_c=\alpha_c[H+z_cds_c^{\ast}].
-```
-
-Then
-
-```math
-a_c<h_c\le b_c.
-```
-
-These endpoints retain the realized heuristic decision and have width $\alpha_cds_c^{\ast}$.
-
-Since $p_i=\lfloor h_c/ds_i\rfloor$ is nonnegative,
-
-```math
-\max\left(0,\left\lfloor\frac{a_c}{ds_i}\right\rfloor\right)
-\le p_i
-\le
-\left\lfloor\frac{b_c}{ds_i}\right\rfloor.
-```
-
-The strict lower target inequality does not generally increase its floored endpoint by one. Two distinct real values can have the same floor.
-
-**Bounding the actual discrete DRF allocation.** For this proof define the aggregate coefficients and two reference quantities
-
-```math
-T_r=\sum_c\frac{S_{cr}}{ds_c^{\ast}}
-=\sum_i\frac{d_{ir}}{ds_i},
-\qquad
-h_0=\min_{r:T_r>0}\frac{R_r}{T_r},
-\qquad
-h_-=\min_{r:T_r>0}
-\frac{R_r-\sum_i d_{ir}}{T_r}.
-```
-
-These are auxiliary arithmetic quantities. The comparison remains between integer allocations $p_i$ and $g_i$. Resources with $T_r=0$ have no demand and are omitted from these minima. The value $h_-$ may be negative.
-
-At greedy DRF termination, write $\ell=\min_i g_i ds_i$. Then
-
-```math
-\ell\le g_i ds_i\le\ell+ds_i.
-```
-
-For a user receiving a task, its share immediately before its last assignment was a minimum and cannot exceed the final minimum $\ell$. Its last task raises the share by $ds_i$. Users receiving zero tasks also satisfy the inequality.
-
-Feasibility implies, for each resource,
-
-```math
-\ell T_r
-\le\sum_i(g_i ds_i)\frac{d_{ir}}{ds_i}
-=\sum_i g_i d_{ir}
-\le R_r.
-```
-
-Hence $\ell\le h_0$.
-
-Let $j$ be the user selected when DRF terminates, and let $r$ be a blocking resource. Its current share is exactly $g_jds_j=\ell$. Splitting out that user's term gives
-
-```math
-\begin{aligned}
-R_r
-&<\sum_i g_i d_{ir}+d_{jr}\\
-&=\ell\frac{d_{jr}}{ds_j}+d_{jr}
-+\sum_{i\ne j}(g_i ds_i)\frac{d_{ir}}{ds_i}\\
-&\le\ell T_r+\sum_i d_{ir}.
-\end{aligned}
-```
-
-Therefore
-
-```math
-\ell>
-\frac{R_r-\sum_i d_{ir}}{T_r}
-\ge h_-.
-```
-
-Combining the estimates gives $h_-<g_i ds_i\le h_0+ds_i$. Since $g_i$ is a nonnegative integer,
-
-```math
-\max\left(0,\left\lfloor\frac{h_-}{ds_i}\right\rfloor+1\right)
-\le g_i
-\le
-\left\lfloor\frac{h_0}{ds_i}\right\rfloor+1.
-```
-
-The strict inequality $g_i>h_-/ds_i$ justifies the added one in the lower endpoint.
-
-For comparison with the global maximum share, $\sum_i d_{ir}\le ds^{\ast}T_r$ implies
-
-```math
-h_-\ge h_0-ds^{\ast}.
-```
-
-**Subtracting the integer bounds.** To bound $p_i-g_i$ from below, subtract the upper DRF endpoint from the lower nested endpoint. For the upper bound, subtract the lower DRF endpoint from the upper nested endpoint. This gives
-
-```math
-\boxed{
-\begin{aligned}
-p_i-g_i
-&\ge
-\max\left(0,\left\lfloor\frac{a_c}{ds_i}\right\rfloor\right)
--\left\lfloor\frac{h_0}{ds_i}\right\rfloor-1,\\[2mm]
-p_i-g_i
-&\le
-\left\lfloor\frac{b_c}{ds_i}\right\rfloor
--\max\left(0,\left\lfloor\frac{h_-}{ds_i}\right\rfloor+1\right).
-\end{aligned}
-}
-```
-
-Both bounds are inclusive integers. They account for upper-level task rounding, the original correction policy, scaled-demand local PDRF with unrounded $k_c$, final user-task rounding, and the realized single-pass extension decision.
-
-These bounds compare actual integer allocations. The auxiliary $h_0$ and $h_-$ are arithmetic reference quantities, not a replacement continuous benchmark. The bounds need not be tight or small in task units; the following examples show why useful parameter ranges still matter.
-
-### 4.3 Verification and discrepancy examples
-
-Exact-rational checks on 500 generated multi-resource cases verified the target interval and inclusive discrepancy endpoints against direct global greedy DRF, totaling 3,504 user-level comparisons. These checks cover algebraic states independently of the global service guarantee; the derivation supplies the general result.
-
-#### Finite checks
-
-Synthetic exact-rational checks indicate that the bounds can be loose. Empirical ranges are experiment-specific.
-
-A finite exhaustive sweep considered one resource, user counts from two to five, nondecreasing task demands from 1 through 6, and integer capacities from the sum of demands through 40. This produced 11,746 settings. In 8,645 settings the scaled first subcycle fit without partitioning, so ordinary PDRF could operate directly on the full capacity. Of the remaining settings, 2,261 passed the nested initialization and 840 failed the upper-level allocation and service check even after distinct dominant shares were separated. The accepted partitioned settings contained 10,399 user allocations, with discrepancies from minus two through plus two and mean integer-bound width approximately 2.06 tasks. A separate exploratory sample of 1,500 two- or three-resource settings also checked both raw and weight-adjusted sorting conventions. These experiments provide finite evidence.
-
-For all comparisons, greedy DRF selects minimum allocated dominant share, breaks ties by user index, and terminates when its selected user's next task is infeasible.
-
-#### Families with growing task discrepancy
-
-For integer $t\ge2$, take one resource with capacity $14t$ and demands $(1,1,2t,4t+1)$. The initial first-subcycle cost is $16t+3>14t$. The first bisection groups the first three users and leaves the fourth alone. Their first-subcycle totals are $6t$ and $4t+1$. Upper-level allocation and the single-pass extension give those same budgets, satisfying the local service checks. Nested allocations are $(2t,2t,1,1)$ and global greedy DRF allocations are $(3t,3t-1,2,1)$. Thus discrepancies are $(-t,1-t,-1,0)$. All final partition factors $\alpha_c$ equal one. Residual capacity is $4t-1$, approaching a fraction $2/7$ of the total. The first user's integer bound is $[-2t-1,\lfloor3t/2\rfloor]$.
-
-For integer $t\ge1$, take capacity $30t$ and demands $(1,6t+1,12t)$. The initial partition fails. The first bisection fails the subsequent scaled-demand service check, and the next separates all three users. Nested allocations are $(10t+1,1,1)$ and global greedy DRF allocations are $(6t+2,1,1)$. The first user's discrepancy is $4t-1$, enclosed by $[-1,6t+1]$. Again $\alpha_c=1$ in the final partitions. Residual capacity is $2t-2$, approaching a fraction $1/15$.
-
-These families demonstrate growing negative and positive task discrepancies for the current nested scheme. They are compatible with bounds depending on dominant-share ratios. Both families were checked under the two candidate sorting conventions.
-
-### 4.4 Initialization limitation
-
-With one resource of capacity 4 and demands $(1,3)$, one task per user fits. After splitting into singleton partitions, the weighted upper-level PDRF base allocation gives budgets 2 and 0. The residual of 2 cannot fund another copy of the second partition's demand 3. The single-pass extension therefore cannot supply its service minimum. Further refinement cannot separate singleton partitions. Failure of this procedure consequently does not establish a shortage of total resources.
-
-The ordinary minus-one-task PDRF bound cannot be assumed to compose into an individual nested bound merely by treating an upper-level task as a subcycle. The intermediate DRF allocations need not reproduce global DRF. The discrete bounds above provide the established comparison; separate analysis of DRF at both levels can isolate nesting effects if a sharper comparison is needed.
-
-## 5. Evaluation design
-
-### 5.1 Workloads and observation scope
+### 3.1 Workloads and observation scope
 
 Use the same demand and session trace for DPDRF and a baseline that recomputes fresh static PDRF at every event. Each algorithm is observed from valid initialization until its own first service-guarantee failure. Compare lifetimes separately. For utilization, computation, and allocation comparisons on a common trace, also use a common observation horizon ending at the earliest of the two failure times and any prescribed experiment end. Buffering and fresh recomputation need not fail at the same arrival.
 
@@ -921,12 +561,12 @@ Specify the valid initial state or initial-state distribution. Runs with failed 
 
 Numerical evaluation has not yet been carried out for the stopped model. The finite systems in Section 2 specify exact analytical targets for small instances; simulation may be necessary when enumerating states is too expensive.
 
-### 5.2 Measures and averaging conventions
+### 3.2 Measures and averaging conventions
 
 - **Lifetime and survival.** Estimate first service-guarantee failure time, its mean and variance, and survival probability at observation horizons. A failed PDRF guarantee does not necessarily imply physical infeasibility of positive service under another rule.
-- **Residual-buffer use.** Record arrivals served at the current target without recomputation. A zero-task proposal is not successful service. In the partitioned extension, distinguish local residual capacity from any shared subsidy.
+- **Residual-buffer use.** Record arrivals served at the current target without recomputation. A zero-task proposal is not successful service.
 - **Utilization.** Weight allocated capacity by duration. Record rolling windows completed before failure; if averaging only over surviving runs, also report survival probability. Pooled stopped-duration utilization and mean per-run utilization are distinct statistics.
-- **Computation.** Count successful full recomputations and total full attempts separately. The latter includes the final failed attempt. Record their computation times. Initialization is separate. In the extension, distinguish local recomputations, global budget rebalances, and explicit boundary reconfiguration.
+- **Computation.** Count successful full recomputations and total full attempts separately. The latter includes the final failed attempt. Record their computation times. Initialization is separate.
 - **Task operations.** Count starts and stops separately. Initialization starts equal its full assignment. At each successful subsequent full recomputation, count $\sum_i|\Delta g_i|$, including the newcomer with old count zero. Exclude operations caused directly by fitting arrivals or departures from this per-recomputation measure. The failed allocation is not applied, and post-failure shutdown operations are outside scope. A run with no successful subsequent recomputation has no per-success mean.
 
 For aggregation across runs, divide total accumulated utilization by total observed operating duration. Divide total recomputation task operations by the total number of successful subsequent recomputations for the pooled per-success mean. Neither pooled statistic is generally the arithmetic mean of the corresponding per-run ratios.
@@ -935,9 +575,9 @@ The identity $\mathcal A_{\mathrm{buf}}+\mathcal N+1=\lambda\mathcal T$ is an an
 
 The intended outcome is to identify operating regimes where buffering reduces computation and task changes at an acceptable utilization cost and to characterize how long the service guarantee lasts. Residual capacity can be useful even when it appears as underallocation in a static snapshot. The formulas in Section 2 assume a fixed pool budget; use total capacity $R_r$ for system-wide evaluation.
 
-## 6. Research status and remaining work
+## 4. Research status and remaining work
 
-### 6.1 Standalone analytical model
+### 4.1 Standalone analytical model
 
 The standalone model is specified from valid initialization to first service-guarantee failure. No admission or post-failure recovery policy is required for this scope.
 
@@ -956,7 +596,7 @@ The standalone model is specified from valid initialization to first service-gua
 
 The analytical specification and finite-system characterization are complete for the stated stochastic model. They do not establish that buffering provides a practically useful advantage; that requires numerical evaluation and validation.
 
-### 6.2 Next step: numerical evaluation and validation
+### 4.2 Next step: numerical evaluation and validation
 
 1. Choose valid initial states, capacities, demand parameters, arrival rates, and mean session durations.
 2. Evaluate small finite systems and compare their survival, lifetime rewards, interval quantities, and expected recomputation visits. Check event accounting and averaging conventions.
@@ -964,17 +604,3 @@ The analytical specification and finite-system characterization are complete for
 4. Explore useful dependence on dominant-share spread, capacity, arrival rate, and session duration. Compare with fresh static PDRF both over common observation horizons and through separate lifetime results.
 
 No numerical results are claimed by the derivations. Externally observed execution delays are cost measurements; incorporating them into arrival and departure evolution would require an additional timing model.
-
-### 6.3 Deferred partition extension and fairness work
-
-The partitioned scheme remains preliminary, with discrete nested-versus-global DRF bounds and finite checks recorded in Section 4. Its complete hierarchical fairness guarantee and practical rebalance budget remain open.
-
-After the standalone evaluation, assess whether this extension justifies its additional complexity:
-
-- Complete the refinement stopping rule and initialization failure handling. A successful one-task allocation need not be found by the current upper-level heuristic.
-- Settle the weighted extension sorting key and tie rule. State the precise applicable guarantees at both levels before asserting hierarchical fairness.
-- Evaluate local residual buffering and independent recomputation under retained budgets, any shared-pool subsidy, and the proposed direct-rebalance shortcut.
-- Include aggregation, sorting, budget allocation, and applied task changes in the cost of a complete global rebalance. Use that budget to assess feasible frequency. Boundary and partition-count changes remain explicit reconfiguration operations.
-- Sharpen the nested-versus-global DRF comparison only where its benefit warrants the analytical cost. Separate nesting effects from correction weights and discrete PDRF approximation. Exact individual equivalence to unpartitioned DRF is not required.
-
-The stopped single-pool model remains the primary deliverable even if the optional partition extension is later set aside.
