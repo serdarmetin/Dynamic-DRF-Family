@@ -1,0 +1,31 @@
+# Failure-time extension with a wall-clock limit
+
+The original low-buffer pilot's first trajectory was extended using the same fixed capacities, initial demands, and arrival, demand, and session-duration random streams. Arrival rate remains 200, departure rate per user remains 1, and initial k remains 1.999. No parameters were changed to force failure.
+
+The execution limit was 150 seconds, within the requested three minutes. One trajectory was started. The sample would expand only if the first run failed within 30 seconds; it did not, so no additional trajectories were started.
+
+| Measure | Result |
+|---|---:|
+| Wall-clock execution | 150.003 seconds |
+| Simulated operating time | 192,088.869 mean-session durations |
+| Arrivals | 38,427,129 |
+| Departures | 38,427,143 |
+| Successful full recomputations | 2 |
+| Service-guarantee failures | 0 |
+| Active users, observed minimum / maximum | 130 / 272 |
+| Time-weighted allocated utilization, resource 1 | 61.72% |
+| Time-weighted allocated utilization, resource 2 | 56.84% |
+
+The trajectory was right-censored by the wall-clock limit. Its failure time is greater than the simulated duration observed here, but neither the actual failure time nor its expectation was measured. This is one trajectory, not a population lifetime estimate.
+
+The two full recomputations applied four task starts and 258 task stops in total. Ordinary arrival starts and departure stops are excluded from these counts. The increasingly long allocation interval and lower allocated utilization are consistent with retaining the target after departures and lowering it at positive-allocation fit failures. The initial 13–14% residual fraction is not held constant over time.
+
+The original run 0 was reproduced exactly through its former horizon of time 100 before this extension was saved. Allocation arithmetic remains exact; only event times and utilization integration are floating point. The engine's added wall-clock guard stops between completed events and records the unfinished interval as censored. A wall-limited rerun can stop at a slightly different simulated time depending on machine speed.
+
+Files include the extended engine, bounded execution wrapper, every allocation interval and full attempt, run totals, and checksums. Initial demands and capacities remain in the companion static experiment.
+
+```sh
+python experiments/failure-time-extension/extend_to_failure.py --output experiments/failure-time-extension/results --wall-seconds 150
+```
+
+The default starts with run 0 and never waits for an expanded sample to finish past the shared wall budget.
