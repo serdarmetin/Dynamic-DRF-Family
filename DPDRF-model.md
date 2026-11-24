@@ -537,7 +537,7 @@ The intended outcome is to identify operating regimes where buffering reduces co
 
 ### 3.3 Synthetic experiment protocol
 
-The numerical experiments use two resources. Generate declared integer demands first, then calibrate the capacity ratio by iterative bisection to match the ratio of aggregate normalized demands. A common capacity multiplier controls the initial subcycle count without changing dominant-share ratios. Report actual dominant-share mean, standard deviation, and coefficient of variation after calibration; reference generation parameters alone do not describe the final shares.
+The main numerical series uses two resources. A separate one-resource screening experiment respects the published continuous competitor's arrival–departure setting. Generate declared integer demands first, then calibrate the capacity ratio by iterative bisection to match the ratio of aggregate normalized demands. A common capacity multiplier controls the initial subcycle count without changing dominant-share ratios. Report actual dominant-share mean, standard deviation, and coefficient of variation after calibration; reference generation parameters alone do not describe the final shares.
 
 First map capacity to the resulting residual vector for a fixed demand set. Compare settings just above and below successive pivot-task boundaries, applying floors only after scaling user ratios. Measure buffers directly: task-count thresholds make residual capacity nonmonotone in capacity.
 
@@ -572,7 +572,7 @@ The model with both triggers is specified from valid initialization to first ser
 | Time to first failure | Almost-sure finite lifetime, finite mean bound, survival distribution, and first two moment equations derived. |
 | Lifetime performance | Expected utilization, buffered arrivals, attempts, and applied task operations specified by finite linear systems. |
 | Interval aggregation and rolling utilization | Pre-failure visits, aggregation formulas, pathwise rolling utilization, and survivor-conditioned expectation derived. |
-| Numerical checkpoint | Static calibration and earlier dynamic pilots, followed by a four-trajectory matched comparison of current DPDRF, arrival-only operation, and fresh PDRF. |
+| Numerical checkpoint | Static calibration and earlier dynamic pilots; matched fresh-PDRF comparison; and a one-resource screen against the published continuous weighted-fairness arrival–departure procedure. |
 | Departure trigger | Parameterized event rule, reference resets, interval equations, lifetime rewards, and corrected event accounting derived; current numerical threshold is 10%. |
 
 The analytical characterization now includes both triggers under the stated stochastic assumptions. [Focused exact finite-state checks](analysis/validate_departure_equations.py) validate the interval and lifetime reward identities on one- and two-resource toy instances at 10%, 25%, and disabled departure thresholds. They test accounting and renewal consistency; broader numerical validation remains open. The numerical studies demonstrate buffering in one controlled workload; they do not yet establish a general performance advantage or estimate complete mean lifetime. All observed dynamic lifetimes are censored.
@@ -581,7 +581,7 @@ The scientific publication track evaluates mechanisms under matched assumptions.
 
 ### 4.2 Remaining work
 
-1. Extend the [initial matched fresh-PDRF comparison](experiments/matched-pdrf-pilot/README.md) beyond its fixed initial demand set and capacity setting. Compare utilization, recomputation frequency, task changes, and computation costs over common horizons; retain separate lifetime/failure results.
+1. Extend the [initial matched fresh-PDRF comparison](experiments/matched-pdrf-pilot/README.md) beyond its fixed initial demand set and capacity setting. The [continuous weighted-fairness screen](experiments/continuous-weighted-pilot/README.md) retains the competitor's divisible-resource assumption and is restricted to one resource for both methods. Compare utilization, recomputation frequency, task changes, and computation costs over common horizons; retain separate lifetime/failure results.
 2. Extend finite-state checks to larger small instances and evaluate small finite systems against simulation to validate survival, lifetime rewards, interval quantities, and expected visits.
 3. Extend synthetic evaluation across independently generated demand sets, dominant-share spreads, arrival/session parameters, and selected capacity regimes. Report censoring and uncertainty at the independent-trajectory level.
 4. Use those results to select representative settings for the later trace-informed stage.

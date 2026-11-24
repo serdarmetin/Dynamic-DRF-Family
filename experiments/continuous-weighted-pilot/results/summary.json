@@ -1,0 +1,1263 @@
+{
+  "parameters": {
+    "event_streams": 4,
+    "phases_per_stream": 8,
+    "horizon": 100.0,
+    "arrival_rate": 200.0,
+    "departure_rate_per_user": 1.0,
+    "initial_users": 200,
+    "initial_k": "1.999",
+    "capacity_exact": "19004493/5",
+    "demand_projection": "maximum of original two reference demands, both initially and at arrivals",
+    "all_published_weights": 1,
+    "phase_seed_base": 2026112400,
+    "allocation_precision": "integer tasks and exact rational target for DPDRF; unrounded double resource quantities for published continuous allocations",
+    "published_initialization": "sequential insertion of initial users by Algorithm A at time zero; no extra reset"
+  },
+  "common_horizon": {
+    "dpdrf_integer": {
+      "executions": 4,
+      "total_duration": 400.0,
+      "mean_utilization": 0.8805472249459918,
+      "mean_full_attempts_per_trajectory": 52.75,
+      "full_attempts_per_time": 0.5275,
+      "full_attempts_per_1000_events": 1.3157976789578383,
+      "mean_incumbent_changes_per_trajectory": 5217,
+      "incumbent_changes_per_event": 0.13013301404972594,
+      "mean_cpu_microseconds_per_event": 0.7444808959896233,
+      "total_cpu_seconds": 0.119384212,
+      "failures": 0,
+      "per_execution_utilization_min": 0.8766820378912977,
+      "per_execution_utilization_max": 0.8855208772327665
+    },
+    "published_continuous": {
+      "executions": 32,
+      "total_duration": 3200.0,
+      "mean_utilization": 0.5018934532247041,
+      "mean_full_attempts_per_trajectory": 304.5,
+      "full_attempts_per_time": 3.045,
+      "full_attempts_per_1000_events": 7.595457691804015,
+      "mean_incumbent_changes_per_trajectory": 60720.53125,
+      "incumbent_changes_per_event": 1.5146148641485666,
+      "mean_cpu_microseconds_per_event": 0.7532370828890177,
+      "total_cpu_seconds": 0.966306763,
+      "failures": 0,
+      "per_execution_utilization_min": 0.49381316349577814,
+      "per_execution_utilization_max": 0.509385239543452
+    }
+  },
+  "own_horizon": {
+    "dpdrf_integer": {
+      "executions": 4,
+      "total_duration": 400.0,
+      "mean_utilization": 0.8805472249459918,
+      "mean_full_attempts_per_trajectory": 52.75,
+      "full_attempts_per_time": 0.5275,
+      "full_attempts_per_1000_events": 1.3157976789578383,
+      "mean_incumbent_changes_per_trajectory": 5217,
+      "incumbent_changes_per_event": 0.13013301404972594,
+      "mean_cpu_microseconds_per_event": 0.7444808959896233,
+      "total_cpu_seconds": 0.119384212,
+      "failures": 0,
+      "per_execution_utilization_min": 0.8766820378912977,
+      "per_execution_utilization_max": 0.8855208772327665
+    },
+    "published_continuous": {
+      "executions": 32,
+      "total_duration": 3200.0,
+      "mean_utilization": 0.5018934532247041,
+      "mean_full_attempts_per_trajectory": 304.5,
+      "full_attempts_per_time": 3.045,
+      "full_attempts_per_1000_events": 7.595457691804015,
+      "mean_incumbent_changes_per_trajectory": 60720.53125,
+      "incumbent_changes_per_event": 1.5146148641485666,
+      "mean_cpu_microseconds_per_event": 0.7532370828890177,
+      "total_cpu_seconds": 0.966306763,
+      "failures": 0,
+      "per_execution_utilization_min": 0.49381316349577814,
+      "per_execution_utilization_max": 0.509385239543452
+    }
+  },
+  "per_execution_details": [
+    {
+      "run": 0,
+      "policy": "dpdrf_integer",
+      "phase": -1,
+      "event_cpu_nanoseconds": {
+        "n": 40537,
+        "mean": 751.3051779855442,
+        "population_sd": 2961.2083500424455
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 55,
+        "mean": 64303.18181818181,
+        "population_sd": 15573.765159384851
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 40482,
+        "mean": 664.9617854849082,
+        "population_sd": 1719.4196298437337
+      },
+      "completed_interval_duration": {
+        "n": 55,
+        "mean": 1.7959015936566973,
+        "population_sd": 1.5371962095223628
+      },
+      "completed_interval_utilization": {
+        "n": 55,
+        "mean": 0.8775423489640188,
+        "population_sd": 0.03731361086411659
+      },
+      "censored_interval_age": 1.2254123488816475
+    },
+    {
+      "run": 0,
+      "policy": "published_continuous",
+      "phase": 0,
+      "event_cpu_nanoseconds": {
+        "n": 40537,
+        "mean": 647.900362631669,
+        "population_sd": 2245.712531848257
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 22,
+        "mean": 14705.590909090908,
+        "population_sd": 4397.540807181492
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 40515,
+        "mean": 640.2669134888341,
+        "population_sd": 2219.931407458792
+      },
+      "completed_interval_duration": {
+        "n": 22,
+        "mean": 0.7197853928843629,
+        "population_sd": 3.1959659687419775
+      },
+      "completed_interval_utilization": {
+        "n": 22,
+        "mean": 0.5007124068537223,
+        "population_sd": 0.0046242534392699
+      },
+      "censored_interval_age": 84.16472135654402
+    },
+    {
+      "run": 0,
+      "policy": "published_continuous",
+      "phase": 1,
+      "event_cpu_nanoseconds": {
+        "n": 40537,
+        "mean": 767.0612773515552,
+        "population_sd": 3075.374953419799
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 294,
+        "mean": 18538.58843537415,
+        "population_sd": 8621.629139814126
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 40243,
+        "mean": 637.2292821111766,
+        "population_sd": 2580.6613814589105
+      },
+      "completed_interval_duration": {
+        "n": 294,
+        "mean": 0.3067761690231699,
+        "population_sd": 2.2608195723630224
+      },
+      "completed_interval_utilization": {
+        "n": 294,
+        "mean": 0.500905673574428,
+        "population_sd": 0.005839118980873834
+      },
+      "censored_interval_age": 9.807806307188073
+    },
+    {
+      "run": 0,
+      "policy": "published_continuous",
+      "phase": 2,
+      "event_cpu_nanoseconds": {
+        "n": 40537,
+        "mean": 858.1577571107829,
+        "population_sd": 3304.874365908888
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 558,
+        "mean": 18377.752688172037,
+        "population_sd": 13966.662759249011
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39979,
+        "mean": 613.6310312914353,
+        "population_sd": 2002.052287459912
+      },
+      "completed_interval_duration": {
+        "n": 558,
+        "mean": 0.17583358172614882,
+        "population_sd": 0.8892750000980165
+      },
+      "completed_interval_utilization": {
+        "n": 558,
+        "mean": 0.5004666607920034,
+        "population_sd": 0.005129804172486641
+      },
+      "censored_interval_age": 1.8848613968089296
+    },
+    {
+      "run": 0,
+      "policy": "published_continuous",
+      "phase": 3,
+      "event_cpu_nanoseconds": {
+        "n": 40537,
+        "mean": 629.2118311665934,
+        "population_sd": 1617.618060911215
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 52,
+        "mean": 14703.192307692303,
+        "population_sd": 2788.895818436872
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 40485,
+        "mean": 611.1348400642131,
+        "population_sd": 1534.7041884197213
+      },
+      "completed_interval_duration": {
+        "n": 52,
+        "mean": 0.31037639662852534,
+        "population_sd": 1.9982560799381195
+      },
+      "completed_interval_utilization": {
+        "n": 52,
+        "mean": 0.49993269025520093,
+        "population_sd": 0.005503830358980147
+      },
+      "censored_interval_age": 83.86042737531668
+    },
+    {
+      "run": 0,
+      "policy": "published_continuous",
+      "phase": 4,
+      "event_cpu_nanoseconds": {
+        "n": 40537,
+        "mean": 1035.6869773293447,
+        "population_sd": 10041.595647872206
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 848,
+        "mean": 19682.920990566043,
+        "population_sd": 21913.36937752999
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39689,
+        "mean": 637.2679079845849,
+        "population_sd": 9227.133613201557
+      },
+      "completed_interval_duration": {
+        "n": 848,
+        "mean": 0.11577271874677544,
+        "population_sd": 0.5809232265126576
+      },
+      "completed_interval_utilization": {
+        "n": 848,
+        "mean": 0.5003992538695833,
+        "population_sd": 0.00504697298588571
+      },
+      "censored_interval_age": 1.8247345027344437
+    },
+    {
+      "run": 0,
+      "policy": "published_continuous",
+      "phase": 5,
+      "event_cpu_nanoseconds": {
+        "n": 40537,
+        "mean": 688.9336408713044,
+        "population_sd": 2176.980963170507
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 192,
+        "mean": 20483.916666666646,
+        "population_sd": 4276.211292007081
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 40345,
+        "mean": 594.7302267939003,
+        "population_sd": 1673.6632128657552
+      },
+      "completed_interval_duration": {
+        "n": 192,
+        "mean": 0.4460639695956756,
+        "population_sd": 2.5669303997018784
+      },
+      "completed_interval_utilization": {
+        "n": 192,
+        "mean": 0.49964545827580087,
+        "population_sd": 0.0038817526245390668
+      },
+      "censored_interval_age": 14.355717837630252
+    },
+    {
+      "run": 0,
+      "policy": "published_continuous",
+      "phase": 6,
+      "event_cpu_nanoseconds": {
+        "n": 40537,
+        "mean": 1099.9642055406293,
+        "population_sd": 8841.78496988927
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 960,
+        "mean": 20304.891666666674,
+        "population_sd": 25822.191046428743
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39577,
+        "mean": 634.1196401950632,
+        "population_sd": 7398.381741493718
+      },
+      "completed_interval_duration": {
+        "n": 960,
+        "mean": 0.10228155452050425,
+        "population_sd": 0.4413291799759301
+      },
+      "completed_interval_utilization": {
+        "n": 960,
+        "mean": 0.5001952603411686,
+        "population_sd": 0.005218579494034551
+      },
+      "censored_interval_age": 1.8097076603159508
+    },
+    {
+      "run": 0,
+      "policy": "published_continuous",
+      "phase": 7,
+      "event_cpu_nanoseconds": {
+        "n": 40537,
+        "mean": 740.9155586254543,
+        "population_sd": 2531.095769534808
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 270,
+        "mean": 22443.20370370368,
+        "population_sd": 10031.27504280641
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 40267,
+        "mean": 595.3964536717382,
+        "population_sd": 1611.0258430094004
+      },
+      "completed_interval_duration": {
+        "n": 270,
+        "mean": 0.3172621404381859,
+        "population_sd": 2.0864079787225758
+      },
+      "completed_interval_utilization": {
+        "n": 270,
+        "mean": 0.4996689748106431,
+        "population_sd": 0.003981502013461874
+      },
+      "censored_interval_age": 14.339222081689755
+    },
+    {
+      "run": 1,
+      "policy": "dpdrf_integer",
+      "phase": -1,
+      "event_cpu_nanoseconds": {
+        "n": 40265,
+        "mean": 728.3859431267845,
+        "population_sd": 2728.9178621724145
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 47,
+        "mean": 65327.531914893596,
+        "population_sd": 15146.989510384718
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 40218,
+        "mean": 652.8933810731531,
+        "population_sd": 1518.2624316954475
+      },
+      "completed_interval_duration": {
+        "n": 47,
+        "mean": 1.8609209231772716,
+        "population_sd": 1.3565763504145258
+      },
+      "completed_interval_utilization": {
+        "n": 47,
+        "mean": 0.8787400312985035,
+        "population_sd": 0.03887265275103379
+      },
+      "censored_interval_age": 12.536716610668222
+    },
+    {
+      "run": 1,
+      "policy": "published_continuous",
+      "phase": 0,
+      "event_cpu_nanoseconds": {
+        "n": 40265,
+        "mean": 718.7623494349914,
+        "population_sd": 2299.926664210325
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 192,
+        "mean": 18397.666666666657,
+        "population_sd": 17901.58612570328
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 40073,
+        "mean": 634.0581937963217,
+        "population_sd": 1508.2827768197815
+      },
+      "completed_interval_duration": {
+        "n": 192,
+        "mean": 0.4494605124495276,
+        "population_sd": 2.8487201000280025
+      },
+      "completed_interval_utilization": {
+        "n": 192,
+        "mean": 0.5002689754443832,
+        "population_sd": 0.005039804896693324
+      },
+      "censored_interval_age": 13.70358160969073
+    },
+    {
+      "run": 1,
+      "policy": "published_continuous",
+      "phase": 1,
+      "event_cpu_nanoseconds": {
+        "n": 40265,
+        "mean": 1110.959493356519,
+        "population_sd": 3594.595077970096
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 1068,
+        "mean": 19596.081460674155,
+        "population_sd": 9057.874302923341
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39197,
+        "mean": 607.2956858943259,
+        "population_sd": 1213.9727751870478
+      },
+      "completed_interval_duration": {
+        "n": 1068,
+        "mean": 0.09360721196250528,
+        "population_sd": 0.3788579930573696
+      },
+      "completed_interval_utilization": {
+        "n": 1068,
+        "mean": 0.5002157979044348,
+        "population_sd": 0.005107012307058521
+      },
+      "censored_interval_age": 0.027497624044315216
+    },
+    {
+      "run": 1,
+      "policy": "published_continuous",
+      "phase": 2,
+      "event_cpu_nanoseconds": {
+        "n": 40265,
+        "mean": 609.4781323730303,
+        "population_sd": 1812.7974600718346
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 6,
+        "mean": 21874.833333333336,
+        "population_sd": 4110.19952543534
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 40259,
+        "mean": 606.3088501949894,
+        "population_sd": 1793.5441675866084
+      },
+      "completed_interval_duration": {
+        "n": 6,
+        "mean": 0.9066221319589041,
+        "population_sd": 1.9923604920368707
+      },
+      "completed_interval_utilization": {
+        "n": 6,
+        "mean": 0.5094980997399952,
+        "population_sd": 0.019277605488464446
+      },
+      "censored_interval_age": 94.56026720824657
+    },
+    {
+      "run": 1,
+      "policy": "published_continuous",
+      "phase": 3,
+      "event_cpu_nanoseconds": {
+        "n": 40265,
+        "mean": 653.6912703340431,
+        "population_sd": 2082.510278618903
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 134,
+        "mean": 16739.15671641791,
+        "population_sd": 5059.341544460076
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 40131,
+        "mean": 599.9808626747382,
+        "population_sd": 1843.6427366393102
+      },
+      "completed_interval_duration": {
+        "n": 134,
+        "mean": 0.6438401890814159,
+        "population_sd": 3.4835256723167447
+      },
+      "completed_interval_utilization": {
+        "n": 134,
+        "mean": 0.4999755054691424,
+        "population_sd": 0.005299027766167284
+      },
+      "censored_interval_age": 13.725414663090262
+    },
+    {
+      "run": 1,
+      "policy": "published_continuous",
+      "phase": 4,
+      "event_cpu_nanoseconds": {
+        "n": 40265,
+        "mean": 806.222277412144,
+        "population_sd": 11644.39645508492
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 308,
+        "mean": 20132.45454545454,
+        "population_sd": 6448.209938445829
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39957,
+        "mean": 657.2501439046914,
+        "population_sd": 11550.557638976772
+      },
+      "completed_interval_duration": {
+        "n": 308,
+        "mean": 0.30865900916885025,
+        "population_sd": 2.2223411737009076
+      },
+      "completed_interval_utilization": {
+        "n": 308,
+        "mean": 0.4997513941165355,
+        "population_sd": 0.004702423267779245
+      },
+      "censored_interval_age": 4.933025175994075
+    },
+    {
+      "run": 1,
+      "policy": "published_continuous",
+      "phase": 5,
+      "event_cpu_nanoseconds": {
+        "n": 40265,
+        "mean": 650.6098845150914,
+        "population_sd": 1742.305259772491
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 102,
+        "mean": 20472.50980392157,
+        "population_sd": 7210.808083057556
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 40163,
+        "mean": 600.2691780992453,
+        "population_sd": 1382.3542812662827
+      },
+      "completed_interval_duration": {
+        "n": 102,
+        "mean": 0.6880796237885476,
+        "population_sd": 4.001540231190756
+      },
+      "completed_interval_utilization": {
+        "n": 102,
+        "mean": 0.5002307615701157,
+        "population_sd": 0.00597399337746742
+      },
+      "censored_interval_age": 29.815878373568154
+    },
+    {
+      "run": 1,
+      "policy": "published_continuous",
+      "phase": 6,
+      "event_cpu_nanoseconds": {
+        "n": 40265,
+        "mean": 596.4547870358929,
+        "population_sd": 1515.1801883120208
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 4,
+        "mean": 15991.25,
+        "population_sd": 2394.4035139257544
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 40261,
+        "mean": 594.9252874990692,
+        "population_sd": 1507.2759601944015
+      },
+      "completed_interval_duration": {
+        "n": 4,
+        "mean": 15.389642841839763,
+        "population_sd": 26.63784819263935
+      },
+      "completed_interval_utilization": {
+        "n": 4,
+        "mean": 0.4984974495762493,
+        "population_sd": 0.0037231227979118986
+      },
+      "censored_interval_age": 38.44142863264094
+    },
+    {
+      "run": 1,
+      "policy": "published_continuous",
+      "phase": 7,
+      "event_cpu_nanoseconds": {
+        "n": 40265,
+        "mean": 887.7018502421521,
+        "population_sd": 3077.8191001914497
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 542,
+        "mean": 21363.690036900363,
+        "population_sd": 8788.426588220596
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39723,
+        "mean": 608.3174735040092,
+        "population_sd": 1658.2055683794342
+      },
+      "completed_interval_duration": {
+        "n": 542,
+        "mean": 0.18165129589653595,
+        "population_sd": 0.9240670676885936
+      },
+      "completed_interval_utilization": {
+        "n": 542,
+        "mean": 0.4996198258996041,
+        "population_sd": 0.011680177345230762
+      },
+      "censored_interval_age": 1.5449976240773822
+    },
+    {
+      "run": 2,
+      "policy": "dpdrf_integer",
+      "phase": -1,
+      "event_cpu_nanoseconds": {
+        "n": 39704,
+        "mean": 733.9727483376982,
+        "population_sd": 2723.7937069244354
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 59,
+        "mean": 63829.983050847455,
+        "population_sd": 20496.950719468565
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39645,
+        "mean": 640.072770841212,
+        "population_sd": 933.4499408949594
+      },
+      "completed_interval_duration": {
+        "n": 59,
+        "mean": 1.641589694127197,
+        "population_sd": 1.657442973673943
+      },
+      "completed_interval_utilization": {
+        "n": 59,
+        "mean": 0.8848138654999098,
+        "population_sd": 0.04158086106696116
+      },
+      "censored_interval_age": 3.1462080464953743
+    },
+    {
+      "run": 2,
+      "policy": "published_continuous",
+      "phase": 0,
+      "event_cpu_nanoseconds": {
+        "n": 39704,
+        "mean": 619.6103415273028,
+        "population_sd": 1199.6171998258944
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 6,
+        "mean": 16172.833333333334,
+        "population_sd": 2881.584831110979
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39698,
+        "mean": 617.2596100559232,
+        "population_sd": 1183.8399168912576
+      },
+      "completed_interval_duration": {
+        "n": 6,
+        "mean": 0.9025376918547962,
+        "population_sd": 1.99695887569132
+      },
+      "completed_interval_utilization": {
+        "n": 6,
+        "mean": 0.5035712407883036,
+        "population_sd": 0.005966688049484472
+      },
+      "censored_interval_age": 94.58477384887122
+    },
+    {
+      "run": 2,
+      "policy": "published_continuous",
+      "phase": 1,
+      "event_cpu_nanoseconds": {
+        "n": 39704,
+        "mean": 597.0840469474069,
+        "population_sd": 1174.2781054218162
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 0,
+        "mean": null,
+        "population_sd": null
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39704,
+        "mean": 597.0840469474069,
+        "population_sd": 1174.2781054218162
+      },
+      "completed_interval_duration": {
+        "n": 0,
+        "mean": null,
+        "population_sd": null
+      },
+      "completed_interval_utilization": {
+        "n": 0,
+        "mean": null,
+        "population_sd": null
+      },
+      "censored_interval_age": 100.0
+    },
+    {
+      "run": 2,
+      "policy": "published_continuous",
+      "phase": 2,
+      "event_cpu_nanoseconds": {
+        "n": 39704,
+        "mean": 967.4709097320235,
+        "population_sd": 3273.027860273815
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 764,
+        "mean": 19900.171465968604,
+        "population_sd": 8033.69505301842
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 38940,
+        "mean": 596.0126861838687,
+        "population_sd": 1576.6833187470147
+      },
+      "completed_interval_duration": {
+        "n": 764,
+        "mean": 0.1280636372943835,
+        "population_sd": 0.6013708477171011
+      },
+      "completed_interval_utilization": {
+        "n": 764,
+        "mean": 0.49994688852240626,
+        "population_sd": 0.012067205076578966
+      },
+      "censored_interval_age": 2.1593811070911215
+    },
+    {
+      "run": 2,
+      "policy": "published_continuous",
+      "phase": 3,
+      "event_cpu_nanoseconds": {
+        "n": 39704,
+        "mean": 615.0478793068673,
+        "population_sd": 1413.9994319880932
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 58,
+        "mean": 20986.568965517235,
+        "population_sd": 12321.334519795004
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39646,
+        "mean": 585.2454219845631,
+        "population_sd": 1082.6874435588497
+      },
+      "completed_interval_duration": {
+        "n": 58,
+        "mean": 0.9268666786944321,
+        "population_sd": 6.485278651658658
+      },
+      "completed_interval_utilization": {
+        "n": 58,
+        "mean": 0.4992060007288476,
+        "population_sd": 0.003642459330478775
+      },
+      "censored_interval_age": 46.24173263572294
+    },
+    {
+      "run": 2,
+      "policy": "published_continuous",
+      "phase": 4,
+      "event_cpu_nanoseconds": {
+        "n": 39704,
+        "mean": 776.5498690308292,
+        "population_sd": 2650.9489115609254
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 392,
+        "mean": 19440.086734693872,
+        "population_sd": 13802.25696449337
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39312,
+        "mean": 590.4462250712226,
+        "population_sd": 1300.0087980698524
+      },
+      "completed_interval_duration": {
+        "n": 392,
+        "mean": 0.23313365193761207,
+        "population_sd": 1.5110264500464174
+      },
+      "completed_interval_utilization": {
+        "n": 392,
+        "mean": 0.5006611841417604,
+        "population_sd": 0.005822455203734391
+      },
+      "censored_interval_age": 8.61160844045611
+    },
+    {
+      "run": 2,
+      "policy": "published_continuous",
+      "phase": 5,
+      "event_cpu_nanoseconds": {
+        "n": 39704,
+        "mean": 615.9944086238247,
+        "population_sd": 3077.020625057455
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 0,
+        "mean": null,
+        "population_sd": null
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39704,
+        "mean": 615.9944086238247,
+        "population_sd": 3077.020625057455
+      },
+      "completed_interval_duration": {
+        "n": 0,
+        "mean": null,
+        "population_sd": null
+      },
+      "completed_interval_utilization": {
+        "n": 0,
+        "mean": null,
+        "population_sd": null
+      },
+      "censored_interval_age": 100.0
+    },
+    {
+      "run": 2,
+      "policy": "published_continuous",
+      "phase": 6,
+      "event_cpu_nanoseconds": {
+        "n": 39704,
+        "mean": 627.1238917993129,
+        "population_sd": 8181.102059928118
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 18,
+        "mean": 15943.27777777778,
+        "population_sd": 3188.3889489060416
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39686,
+        "mean": 620.1770901577418,
+        "population_sd": 8176.168451942412
+      },
+      "completed_interval_duration": {
+        "n": 18,
+        "mean": 0.7558854161382172,
+        "population_sd": 2.088595407995502
+      },
+      "completed_interval_utilization": {
+        "n": 18,
+        "mean": 0.49954744892275443,
+        "population_sd": 0.0058926466995991465
+      },
+      "censored_interval_age": 86.39406250951208
+    },
+    {
+      "run": 2,
+      "policy": "published_continuous",
+      "phase": 7,
+      "event_cpu_nanoseconds": {
+        "n": 39704,
+        "mean": 615.7597975015128,
+        "population_sd": 1372.0904756530185
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 66,
+        "mean": 20511.560606060608,
+        "population_sd": 4203.269337684034
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39638,
+        "mean": 582.6319188657384,
+        "population_sd": 1093.6847330538194
+      },
+      "completed_interval_duration": {
+        "n": 66,
+        "mean": 0.8146204093864117,
+        "population_sd": 4.846067458010216
+      },
+      "completed_interval_utilization": {
+        "n": 66,
+        "mean": 0.5000352910318815,
+        "population_sd": 0.004738624752975285
+      },
+      "censored_interval_age": 46.235052980496825
+    },
+    {
+      "run": 3,
+      "policy": "dpdrf_integer",
+      "phase": -1,
+      "event_cpu_nanoseconds": {
+        "n": 39853,
+        "mean": 764.2696911148475,
+        "population_sd": 7808.016641559752
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 50,
+        "mean": 62880.14000000001,
+        "population_sd": 15412.724123930853
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39803,
+        "mean": 686.2405597568045,
+        "population_sd": 7475.985671173222
+      },
+      "completed_interval_duration": {
+        "n": 50,
+        "mean": 1.9981583339024718,
+        "population_sd": 1.9608141553137866
+      },
+      "completed_interval_utilization": {
+        "n": 50,
+        "mean": 0.8728416043306729,
+        "population_sd": 0.04076700722035501
+      },
+      "censored_interval_age": 0.09208330487641092
+    },
+    {
+      "run": 3,
+      "policy": "published_continuous",
+      "phase": 0,
+      "event_cpu_nanoseconds": {
+        "n": 39853,
+        "mean": 896.3580909843724,
+        "population_sd": 3292.93547689127
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 587,
+        "mean": 18093.25042589438,
+        "population_sd": 7685.400752246825
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39266,
+        "mean": 639.2762440788472,
+        "population_sd": 2373.9078782331894
+      },
+      "completed_interval_duration": {
+        "n": 587,
+        "mean": 0.17007935268640864,
+        "population_sd": 0.9246765514635384
+      },
+      "completed_interval_utilization": {
+        "n": 587,
+        "mean": 0.5009022419636124,
+        "population_sd": 0.005042311234199431
+      },
+      "censored_interval_age": 0.16341997307802103
+    },
+    {
+      "run": 3,
+      "policy": "published_continuous",
+      "phase": 1,
+      "event_cpu_nanoseconds": {
+        "n": 39853,
+        "mean": 617.6619576945318,
+        "population_sd": 2042.3353424855104
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 10,
+        "mean": 34776.299999999996,
+        "population_sd": 45485.621679933094
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39843,
+        "mean": 609.0886479431791,
+        "population_sd": 1833.025058097146
+      },
+      "completed_interval_duration": {
+        "n": 10,
+        "mean": 8.39084869514916,
+        "population_sd": 25.157214867041002
+      },
+      "completed_interval_utilization": {
+        "n": 10,
+        "mean": 0.5001415607152652,
+        "population_sd": 0.0011249213141395547
+      },
+      "censored_interval_age": 16.091513048508403
+    },
+    {
+      "run": 3,
+      "policy": "published_continuous",
+      "phase": 2,
+      "event_cpu_nanoseconds": {
+        "n": 39853,
+        "mean": 603.4963741750959,
+        "population_sd": 2104.747345316672
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 0,
+        "mean": null,
+        "population_sd": null
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39853,
+        "mean": 603.4963741750959,
+        "population_sd": 2104.747345316672
+      },
+      "completed_interval_duration": {
+        "n": 0,
+        "mean": null,
+        "population_sd": null
+      },
+      "completed_interval_utilization": {
+        "n": 0,
+        "mean": null,
+        "population_sd": null
+      },
+      "censored_interval_age": 100.0
+    },
+    {
+      "run": 3,
+      "policy": "published_continuous",
+      "phase": 3,
+      "event_cpu_nanoseconds": {
+        "n": 39853,
+        "mean": 638.0044162296427,
+        "population_sd": 1602.143393072715
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 106,
+        "mean": 20110.047169811314,
+        "population_sd": 3403.9422605075642
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39747,
+        "mean": 586.0750496892817,
+        "population_sd": 1236.5035004855972
+      },
+      "completed_interval_duration": {
+        "n": 106,
+        "mean": 0.8689720298696033,
+        "population_sd": 4.649981943705397
+      },
+      "completed_interval_utilization": {
+        "n": 106,
+        "mean": 0.49969517769175636,
+        "population_sd": 0.005215845015436106
+      },
+      "censored_interval_age": 7.888964833822001
+    },
+    {
+      "run": 3,
+      "policy": "published_continuous",
+      "phase": 4,
+      "event_cpu_nanoseconds": {
+        "n": 39853,
+        "mean": 725.160339246728,
+        "population_sd": 2072.171244155529
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 292,
+        "mean": 20295.284246575346,
+        "population_sd": 6948.856747747124
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39561,
+        "mean": 580.7131265640489,
+        "population_sd": 1058.9939988308538
+      },
+      "completed_interval_duration": {
+        "n": 292,
+        "mean": 0.31561114101528037,
+        "population_sd": 1.718358502451677
+      },
+      "completed_interval_utilization": {
+        "n": 292,
+        "mean": 0.499471200745736,
+        "population_sd": 0.005675627419428399
+      },
+      "censored_interval_age": 7.841546823538096
+    },
+    {
+      "run": 3,
+      "policy": "published_continuous",
+      "phase": 5,
+      "event_cpu_nanoseconds": {
+        "n": 39853,
+        "mean": 1090.8529847188481,
+        "population_sd": 3763.2338944225467
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 1020,
+        "mean": 20240.472549019592,
+        "population_sd": 11482.554832638101
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 38833,
+        "mean": 587.8629516133173,
+        "population_sd": 1088.8776920266364
+      },
+      "completed_interval_duration": {
+        "n": 1020,
+        "mean": 0.09671418803848367,
+        "population_sd": 0.3600179998699035
+      },
+      "completed_interval_utilization": {
+        "n": 1020,
+        "mean": 0.4998810426426391,
+        "population_sd": 0.01025066868145838
+      },
+      "censored_interval_age": 1.3515282007466851
+    },
+    {
+      "run": 3,
+      "policy": "published_continuous",
+      "phase": 6,
+      "event_cpu_nanoseconds": {
+        "n": 39853,
+        "mean": 973.5511253857904,
+        "population_sd": 3184.414455218582
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 855,
+        "mean": 18608.474853801166,
+        "population_sd": 10588.253480729229
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 38998,
+        "mean": 586.919508692751,
+        "population_sd": 968.0743931521483
+      },
+      "completed_interval_duration": {
+        "n": 855,
+        "mean": 0.11620882469616979,
+        "population_sd": 0.4998490217829822
+      },
+      "completed_interval_utilization": {
+        "n": 855,
+        "mean": 0.5005025264865812,
+        "population_sd": 0.004965514101146073
+      },
+      "censored_interval_age": 0.6414548847747596
+    },
+    {
+      "run": 3,
+      "policy": "published_continuous",
+      "phase": 7,
+      "event_cpu_nanoseconds": {
+        "n": 39853,
+        "mean": 612.2705191579022,
+        "population_sd": 2060.6906921068144
+      },
+      "reset_event_cpu_nanoseconds": {
+        "n": 18,
+        "mean": 15491.611111111111,
+        "population_sd": 2163.963009000151
+      },
+      "ordinary_event_cpu_nanoseconds": {
+        "n": 39835,
+        "mean": 605.5470817120563,
+        "population_sd": 2036.2130204383436
+      },
+      "completed_interval_duration": {
+        "n": 18,
+        "mean": 3.3654575168635787,
+        "population_sd": 13.798226967934792
+      },
+      "completed_interval_utilization": {
+        "n": 18,
+        "mean": 0.49917710164771384,
+        "population_sd": 0.0029373455999831184
+      },
+      "censored_interval_age": 39.42176469645558
+    }
+  ],
+  "traces": [
+    {
+      "run": 0,
+      "events": 40537,
+      "scalar_trace_sha256": "366d7a25058db5e40d92747ca37d7637de0a33ca44cd139c337f8a93c484137b"
+    },
+    {
+      "run": 1,
+      "events": 40265,
+      "scalar_trace_sha256": "bd7cf47017987a04f61b6e1d6c00b336e8c03b58cd634852870bf2d4e298f08c"
+    },
+    {
+      "run": 2,
+      "events": 39704,
+      "scalar_trace_sha256": "9069e750d83fe0ab317d9551b70f52c31fb2abd0ec6f3d54adc4da1ba7dc879d"
+    },
+    {
+      "run": 3,
+      "events": 39853,
+      "scalar_trace_sha256": "2f160198455e40c24da6a08a44e9c164f0b38627323fd2b1e9444fd35a749e99"
+    }
+  ],
+  "initial_scalar_demands": {
+    "mean": 5086.19,
+    "population_sd": 1633.393435122108,
+    "cv": 0.32114282697306,
+    "maximum": 9507
+  },
+  "source_sha256": {
+    "matched-pdrf-pilot/run_matched.py": "a21d1a917c112aa2ddaac97529428d3173648e1c3c6430b980eb53e21ab75575",
+    "failure-time-extension/run_dynamic.py": "61a3258c40d911639b63f8c56e55828192aa357014082bc1c373dbd89faa3f0d",
+    "capacity-buffer-pilot/results/demands_and_ratios.csv": "ea081d3696111f4db872b5ba64814f06f001e268f2bf36880e57cdf6946588b2",
+    "capacity-buffer-pilot/results/summary.json": "ace93d6720ab6cc9d7d4435bafbcf7c2a8c80ca1c64cb3b6e25167210f71a9a5",
+    "continuous-weighted-pilot/run_comparison.py": "a3693aec4dddd49de5421e5b10a784e52b8cfcc42e1c20149f5e6d1357fb0f00"
+  },
+  "implementation": {
+    "python": "3.12.14",
+    "system": "Linux x86_64",
+    "timing": "Single execution; process CPU per event; initialization, integration, periodic audits, CSV output and driver aggregation excluded; rotating execution order. Policies use their natural numerical representations."
+  },
+  "elapsed_wall_seconds": 5.970632259000013,
+  "sha256": {
+    "events.csv": "cc240be2f64443e19156de869974c9c6209b28902e716af0dfd7e29365cc81a7",
+    "event_detail.csv": "54d81d47cb86815f7a80b8b82d8f32c72bad4fd94711a3aff7163c12fff3402a",
+    "resets.csv": "e87c07edcce01bb14ef111bd0b8f26fd3fbbcc3aede22c5ab3e77e14fe0b67d0",
+    "intervals.csv": "ded7964d644633f3102c8a8ad72ccdaae9c25e82b2d4a2157ba330b9ef0c0794",
+    "raw_outputs.zip": "4144e3863ee17b79b2b36fbddc586be2fcdbbcfa1fb36fe37459187ee7eb8a6b",
+    "initial_demands.csv": "92896933882edd1352ca6456c41796a5431adc20c7361af7a1a41cd037687840",
+    "runs.csv": "53dc18e4dab2675361d346a03127b74d3e5edea58583ffc89ebbceaa17a6e024",
+    "common_horizon_runs.csv": "53dc18e4dab2675361d346a03127b74d3e5edea58583ffc89ebbceaa17a6e024",
+    "phases.csv": "df1a7d2c4f91b8f91ff065f41324da87d0e83899709f01b1e29f3f9a8f974f43",
+    "validation.json": "33ceed0f18bb34b6d39dd04098f0f25447c3fbe0df2d6a538892f3ca55cc489c",
+    "timing_repetitions.csv": "43f36ed5981dc2f06ee497555551cc15cbbe05a2683e30baeab8ec449ffa7d18",
+    "timing_summary.json": "79cf83963ec81fdd682967f4496a71d61a4b8be5ef033a0b4ae10cb36dcf29c6",
+    "utilization_events.png": "dcc5bc0c2a8d6a4adde98abb90b2dca295967ea48610c8531330ef209a7040e0",
+    "utilization_events.svg": "749ec18e6ecf6fede13c6780352a9dd991112758918394145a8d57b1b995dc99",
+    "raw_archive_manifest.json": "5ea72a40ff8238284c1e8f9712706da5251403598f28c439d6ef4800f51a5546"
+  },
+  "postprocessing": {
+    "validation_file": "validation.json",
+    "timing_repeats": "timing_summary.json",
+    "raw_archive_manifest": "raw_archive_manifest.json",
+    "literature_source": "https://arxiv.org/pdf/2001.06841#page=16"
+  }
+}

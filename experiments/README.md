@@ -1,6 +1,6 @@
 # Numerical checkpoint
 
-The pilots use plain PDRF, without the one-pass heuristic extension. All allocations use declared integer demands. Utilization is allocated capacity divided by total capacity, integrated over time. The [model document](../DPDRF-model.md) holds the research roadmap; this index records completed experiments.
+DPDRF uses plain PDRF, without the one-pass heuristic extension. The separate one-resource literature comparison retains its published competitor's continuous allocation rule. All allocations use declared integer demands. Utilization is allocated capacity divided by total capacity, integrated over time. The [model document](../DPDRF-model.md) holds the research roadmap; this index records completed experiments.
 
 ## Experiments
 
@@ -11,6 +11,7 @@ The pilots use plain PDRF, without the one-pass heuristic extension. All allocat
 | [Original run 0 extended](failure-time-extension/README.md) | Same trajectory and streams, extended under a 150-second execution limit | 192,088.869 simulated time units; 2 recomputations; utilization 61.72% / 56.84%; no observed failure. |
 | [10% departure-trigger pilot](utilization-trigger-pilot/README.md) | Same initial state and streams as run 0, with an additional trigger; 140-second simulation budget | 46,307,328 events; 43,468 recomputations; utilization 85.62% / 78.46%; no observed failure. |
 | [Matched fresh-PDRF pilot](matched-pdrf-pilot/README.md) | Four shared 100-time-unit trajectories; three policies, same workload and capacities | Current DPDRF 85.92% / 79.31% versus fresh PDRF 85.70% / 79.20%; 142 versus 160,359 full recomputations; no observed failures. |
+| [Continuous weighted-fairness screen](continuous-weighted-pilot/README.md) | One resource; four event streams and eight independent algorithm phases per stream; continuous competitor left unrounded | Integer DPDRF 88.05% versus continuous method 50.19% utilization; 52.75 versus 304.50 full updates per 100-time-unit trajectory; similar repeated mean CPU cost per event. |
 
 The extension is not an additional independent baseline replicate. The departure-trigger pilot is one policy trajectory sharing exogenous streams with baseline run 0. Counts of events and simulated duration do not replace independent workload replication.
 
@@ -44,6 +45,8 @@ Task-operation counts include only changes applied at successful full recomputat
 Static exact-match percentages against DRF count user allocations; they do not measure unused resources. The earlier approximately 60% task-count agreement cannot be interpreted as 40% unused capacity.
 
 The matched pilot observes similar pooled utilization to fresh PDRF, with 99.911% fewer full recomputations and 51.423% fewer total post-initialization task operations. Paired utilization differences change sign across trajectories; this is preliminary evidence under one demand/capacity regime, not a general superiority claim. Historical long-run averages above use different horizons and remain separate observations.
+
+The one-resource [continuous weighted-fairness screen](continuous-weighted-pilot/README.md) implements Section 4 Algorithm A with equal weights and no integer rounding for the competitor. Its four exogenous streams are each reused across eight random threshold choices. Results are a separate one-resource comparison and should not be merged with the two-resource averages above. It supports leaving a discrete adaptation aside at this screening stage.
 
 ## Files and reproducibility
 
