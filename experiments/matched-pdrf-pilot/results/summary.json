@@ -1,0 +1,457 @@
+{
+  "parameters": {
+    "runs": 4,
+    "horizon": 100.0,
+    "arrival_rate": 200.0,
+    "departure_rate_per_user": 1.0,
+    "initial_k": "1.999",
+    "initial_users": 200,
+    "master_seed": 20261123,
+    "departure_relative_drop": 0.1,
+    "policies": [
+      "arrival_only",
+      "dpdrf_10pct",
+      "fresh_pdrf"
+    ]
+  },
+  "source_sha256": {
+    "failure-time-extension/run_dynamic.py": "61a3258c40d911639b63f8c56e55828192aa357014082bc1c373dbd89faa3f0d",
+    "capacity-buffer-pilot/results/summary.json": "ace93d6720ab6cc9d7d4435bafbcf7c2a8c80ca1c64cb3b6e25167210f71a9a5",
+    "capacity-buffer-pilot/results/demands_and_ratios.csv": "ea081d3696111f4db872b5ba64814f06f001e268f2bf36880e57cdf6946588b2"
+  },
+  "capacity_exact": [
+    "28501403532897468158824848370907797020057643169128999340874021235862822186108712774061998198202505177023302299196275483397086515575831127654016047803325487266602278520777494404740669089402986173636091885573028950135718308511/10769789578788277426795047962760377005188179045655652283033336342451169509966118436328137692730016985784115546674839694743002957905425065909020538045073220552680637610068035909389026982666645922454308357344792012525000",
+    "4011215947821661744770385757641371354154724014366616747188534550988073324760273612480633875257448389692154642594844189858105837685335303824762474606574161358137629713557834791688082590929516159975659669218496792510271484609271675494596608/1314743495125119314620808811640573737200558643624680141374947064096633865394617113069696784944876771077007696310625365640401588753297149348017884433782538594051772802053897221599174704555132155413472414094017923181298680339632784375"
+  ],
+  "common_horizon": {
+    "arrival_only": {
+      "runs": 4,
+      "observed_duration": 400.0,
+      "failures": 0,
+      "full_attempts": 4,
+      "successful_recomputations": 4,
+      "attempts_per_time": 0.01,
+      "events_per_attempt": 40089.75,
+      "pooled_utilization": [
+        0.7576160131760252,
+        0.6990355367439992
+      ],
+      "recomputation_operations": 528,
+      "mean_operations_per_success": 132.0,
+      "incumbent_recomputation_operations": 519,
+      "all_postinitialization_operations": 540732,
+      "full_kernel_cpu_seconds": 0.003069915,
+      "policy_event_cpu_seconds": 0.363201858
+    },
+    "dpdrf_10pct": {
+      "runs": 4,
+      "observed_duration": 400.0,
+      "failures": 0,
+      "full_attempts": 142,
+      "successful_recomputations": 142,
+      "attempts_per_time": 0.355,
+      "events_per_attempt": 1129.2887323943662,
+      "pooled_utilization": [
+        0.8592380582881387,
+        0.7931466559967659
+      ],
+      "recomputation_operations": 16406,
+      "mean_operations_per_success": 115.53521126760563,
+      "incumbent_recomputation_operations": 16155,
+      "all_postinitialization_operations": 628842,
+      "full_kernel_cpu_seconds": 0.095809613,
+      "policy_event_cpu_seconds": 0.488745764
+    },
+    "fresh_pdrf": {
+      "runs": 4,
+      "observed_duration": 400.0,
+      "failures": 0,
+      "full_attempts": 160359,
+      "successful_recomputations": 160359,
+      "attempts_per_time": 400.8975,
+      "events_per_attempt": 1.0,
+      "pooled_utilization": [
+        0.8570315883716045,
+        0.7919907017910177
+      ],
+      "recomputation_operations": 989526,
+      "mean_operations_per_success": 6.1706920098030045,
+      "incumbent_recomputation_operations": 684309,
+      "all_postinitialization_operations": 1294538,
+      "full_kernel_cpu_seconds": 115.08962572499999,
+      "policy_event_cpu_seconds": 127.238102052
+    }
+  },
+  "own_horizon": {
+    "arrival_only": {
+      "runs": 4,
+      "observed_duration": 400.0,
+      "failures": 0,
+      "full_attempts": 4,
+      "successful_recomputations": 4,
+      "attempts_per_time": 0.01,
+      "events_per_attempt": 40089.75,
+      "pooled_utilization": [
+        0.7576160131760252,
+        0.6990355367439992
+      ],
+      "recomputation_operations": 528,
+      "mean_operations_per_success": 132.0,
+      "incumbent_recomputation_operations": 519,
+      "all_postinitialization_operations": 540732,
+      "full_kernel_cpu_seconds": 0.003069915,
+      "policy_event_cpu_seconds": 0.363201858
+    },
+    "dpdrf_10pct": {
+      "runs": 4,
+      "observed_duration": 400.0,
+      "failures": 0,
+      "full_attempts": 142,
+      "successful_recomputations": 142,
+      "attempts_per_time": 0.355,
+      "events_per_attempt": 1129.2887323943662,
+      "pooled_utilization": [
+        0.8592380582881387,
+        0.7931466559967659
+      ],
+      "recomputation_operations": 16406,
+      "mean_operations_per_success": 115.53521126760563,
+      "incumbent_recomputation_operations": 16155,
+      "all_postinitialization_operations": 628842,
+      "full_kernel_cpu_seconds": 0.095809613,
+      "policy_event_cpu_seconds": 0.488745764
+    },
+    "fresh_pdrf": {
+      "runs": 4,
+      "observed_duration": 400.0,
+      "failures": 0,
+      "full_attempts": 160359,
+      "successful_recomputations": 160359,
+      "attempts_per_time": 400.8975,
+      "events_per_attempt": 1.0,
+      "pooled_utilization": [
+        0.8570315883716045,
+        0.7919907017910177
+      ],
+      "recomputation_operations": 989526,
+      "mean_operations_per_success": 6.1706920098030045,
+      "incumbent_recomputation_operations": 684309,
+      "all_postinitialization_operations": 1294538,
+      "full_kernel_cpu_seconds": 115.08962572499999,
+      "policy_event_cpu_seconds": 127.238102052
+    }
+  },
+  "interval_statistics": [
+    {
+      "run": 0,
+      "policy": "arrival_only",
+      "completed_interval_duration": {
+        "n": 1,
+        "mean": 4.644542507996527,
+        "population_sd": 0.0
+      },
+      "completed_interval_utilization": [
+        {
+          "n": 1,
+          "mean": 0.8801488059858665,
+          "population_sd": 0.0
+        },
+        {
+          "n": 1,
+          "mean": 0.8181239868046215,
+          "population_sd": 0.0
+        }
+      ],
+      "censored_final_interval_age": 95.35545749200347
+    },
+    {
+      "run": 0,
+      "policy": "dpdrf_10pct",
+      "completed_interval_duration": {
+        "n": 31,
+        "mean": 3.1804386104259526,
+        "population_sd": 3.3419275854859647
+      },
+      "completed_interval_utilization": [
+        {
+          "n": 31,
+          "mean": 0.8711886724188821,
+          "population_sd": 0.04305352299663156
+        },
+        {
+          "n": 31,
+          "mean": 0.8038725602585258,
+          "population_sd": 0.05495223267628933
+        }
+      ],
+      "censored_final_interval_age": 1.4064030767954847
+    },
+    {
+      "run": 0,
+      "policy": "fresh_pdrf",
+      "completed_interval_duration": {
+        "n": 40537,
+        "mean": 0.002466839278786963,
+        "population_sd": 0.0024893722021167002
+      },
+      "completed_interval_utilization": [
+        {
+          "n": 40537,
+          "mean": 0.8530180511839255,
+          "population_sd": 0.0143285911019866
+        },
+        {
+          "n": 40537,
+          "mean": 0.7846116508050129,
+          "population_sd": 0.047310386229671694
+        }
+      ],
+      "censored_final_interval_age": 0.001736155812707807
+    },
+    {
+      "run": 1,
+      "policy": "arrival_only",
+      "completed_interval_duration": {
+        "n": 1,
+        "mean": 4.620136350165427,
+        "population_sd": 0.0
+      },
+      "completed_interval_utilization": [
+        {
+          "n": 1,
+          "mean": 0.8571485704255988,
+          "population_sd": 0.0
+        },
+        {
+          "n": 1,
+          "mean": 0.8167175467755854,
+          "population_sd": 0.0
+        }
+      ],
+      "censored_final_interval_age": 95.37986364983458
+    },
+    {
+      "run": 1,
+      "policy": "dpdrf_10pct",
+      "completed_interval_duration": {
+        "n": 30,
+        "mean": 3.0142574140764538,
+        "population_sd": 4.722161896377106
+      },
+      "completed_interval_utilization": [
+        {
+          "n": 30,
+          "mean": 0.8640332367966723,
+          "population_sd": 0.04550224076243988
+        },
+        {
+          "n": 30,
+          "mean": 0.7919691863459447,
+          "population_sd": 0.06001551740571769
+        }
+      ],
+      "censored_final_interval_age": 9.572277577706387
+    },
+    {
+      "run": 1,
+      "policy": "fresh_pdrf",
+      "completed_interval_duration": {
+        "n": 40265,
+        "mean": 0.002483479457823803,
+        "population_sd": 0.002478523333198374
+      },
+      "completed_interval_utilization": [
+        {
+          "n": 40265,
+          "mean": 0.8579805668801318,
+          "population_sd": 0.014400592943173847
+        },
+        {
+          "n": 40265,
+          "mean": 0.7912137720152789,
+          "population_sd": 0.05415659319837242
+        }
+      ],
+      "censored_final_interval_age": 0.0026996307246207607
+    },
+    {
+      "run": 2,
+      "policy": "arrival_only",
+      "completed_interval_duration": {
+        "n": 1,
+        "mean": 11.42027352590068,
+        "population_sd": 0.0
+      },
+      "completed_interval_utilization": [
+        {
+          "n": 1,
+          "mean": 0.8555594439590376,
+          "population_sd": 0.0
+        },
+        {
+          "n": 1,
+          "mean": 0.8032470797212674,
+          "population_sd": 0.0
+        }
+      ],
+      "censored_final_interval_age": 88.57972647409932
+    },
+    {
+      "run": 2,
+      "policy": "dpdrf_10pct",
+      "completed_interval_duration": {
+        "n": 49,
+        "mean": 2.0235467441203467,
+        "population_sd": 2.184366348483233
+      },
+      "completed_interval_utilization": [
+        {
+          "n": 49,
+          "mean": 0.8746956205426798,
+          "population_sd": 0.047196183403276235
+        },
+        {
+          "n": 49,
+          "mean": 0.8044160799045025,
+          "population_sd": 0.06557087291879905
+        }
+      ],
+      "censored_final_interval_age": 0.846209538103011
+    },
+    {
+      "run": 2,
+      "policy": "fresh_pdrf",
+      "completed_interval_duration": {
+        "n": 39704,
+        "mean": 0.002518605061704333,
+        "population_sd": 0.0025263832116027216
+      },
+      "completed_interval_utilization": [
+        {
+          "n": 39704,
+          "mean": 0.8585833334279243,
+          "population_sd": 0.016084288930006158
+        },
+        {
+          "n": 39704,
+          "mean": 0.791743204135224,
+          "population_sd": 0.04922174712552244
+        }
+      ],
+      "censored_final_interval_age": 0.0013046300916386144
+    },
+    {
+      "run": 3,
+      "policy": "arrival_only",
+      "completed_interval_duration": {
+        "n": 1,
+        "mean": 5.638863715513503,
+        "population_sd": 0.0
+      },
+      "completed_interval_utilization": [
+        {
+          "n": 1,
+          "mean": 0.8850906841233451,
+          "population_sd": 0.0
+        },
+        {
+          "n": 1,
+          "mean": 0.8257155059026065,
+          "population_sd": 0.0
+        }
+      ],
+      "censored_final_interval_age": 94.36113628448649
+    },
+    {
+      "run": 3,
+      "policy": "dpdrf_10pct",
+      "completed_interval_duration": {
+        "n": 32,
+        "mean": 3.1234529909460376,
+        "population_sd": 4.885824729479599
+      },
+      "completed_interval_utilization": [
+        {
+          "n": 32,
+          "mean": 0.8592235575984413,
+          "population_sd": 0.05224826256235246
+        },
+        {
+          "n": 32,
+          "mean": 0.7995113737053222,
+          "population_sd": 0.05884209338662248
+        }
+      ],
+      "censored_final_interval_age": 0.04950428972678367
+    },
+    {
+      "run": 3,
+      "policy": "fresh_pdrf",
+      "completed_interval_duration": {
+        "n": 39853,
+        "mean": 0.0025092033540777626,
+        "population_sd": 0.002506153973904565
+      },
+      "completed_interval_utilization": [
+        {
+          "n": 39853,
+          "mean": 0.8573338479769391,
+          "population_sd": 0.012006341571119482
+        },
+        {
+          "n": 39853,
+          "mean": 0.7980644037238765,
+          "population_sd": 0.04135574989416145
+        }
+      ],
+      "censored_final_interval_age": 0.0007187299395923219
+    }
+  ],
+  "exogenous_trace_sha256": [
+    {
+      "run": 0,
+      "events": 40537,
+      "sha256": "9a6a03cdafae2673e311ce89729503f24678baa80360a97969ceb1cc72a11a33"
+    },
+    {
+      "run": 1,
+      "events": 40265,
+      "sha256": "c93b2a36203e0c2ffb6ea381030131b68cbab0176e3b1848860f496b833683e3"
+    },
+    {
+      "run": 2,
+      "events": 39704,
+      "sha256": "2a6a1a008f49edc0b802b671e6764578142c154e84174057ef8f4a32370541d0"
+    },
+    {
+      "run": 3,
+      "events": 39853,
+      "sha256": "edb14e971cc4285278cd4a0888592b1108460e770711371c7a07f570fac10f49"
+    }
+  ],
+  "elapsed_wall_seconds": 136.472951417,
+  "timing_scope": "Single execution; process CPU time, initialization and CSV I/O excluded. Kernel CPU is contained within policy-event CPU, not additional to it. No hardware speedup claim.",
+  "sha256": {
+    "events.csv": "22df3c71a69a0f159eeb682ae8046b122395266a30bd8778db1fea36df1e247d",
+    "attempts.csv": "8592a790e128f3c77e5158c41cc95f146addfd8f90d3fe9cff5db5f6f119ad10",
+    "intervals.csv": "f20724be777bfe0af6321959bef4f3a39e2f146a6b31ff6f651816bd7709e999",
+    "runs.csv": "cbbbed3784cf04ac6064baf58ded0f0a8a0fb15a38c0f1a6bc4b82ce96ed6481",
+    "common_horizon_runs.csv": "cbbbed3784cf04ac6064baf58ded0f0a8a0fb15a38c0f1a6bc4b82ce96ed6481",
+    "raw_outputs.zip": "986bd961f0df9c5b50eed241ba6faca2f89ecbcadd85f1eef9347abac4722886",
+    "paired_differences.json": "696cae06f965148a916ee0806923e95f4dcd4702c35fa18c7dc6e1ea25931654",
+    "raw_archive_manifest.json": "7da00507c3569f899ba032206097131dbebaa069346faa21c381e88f69eda001",
+    "utilization_events.png": "dc51be3526130fa889776e8f1a2aa8641c68c9d7bb1a14b060f77218fe7422f1",
+    "utilization_events.svg": "d1ed26200a549d6e5102275a8d8adeed1861eaf67048c8adbbd9bc6c3095380e"
+  },
+  "postprocessing": {
+    "python_version": "3.12.14",
+    "system": "Linux x86_64",
+    "paired_differences_file": "paired_differences.json",
+    "raw_archive_manifest": "raw_archive_manifest.json",
+    "validation": [
+      "four original arrival-only trajectories reproduced against prior results",
+      "DPDRF run 0 reproduced against saved matched prefix",
+      "archive CRC and CSV SHA-256 checks passed"
+    ]
+  }
+}

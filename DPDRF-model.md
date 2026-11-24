@@ -6,7 +6,7 @@ DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. A fittin
 
 The system operates from valid initialization until the first full PDRF recomputation that cannot guarantee at least one task per active user. The analysis follows the transient process up to this stopping event.
 
-Fairness is evaluated within each allocation interval. The model does not provide compensation for past allocations across full recomputations. Dynamic performance is to be compared with fresh static PDRF on the same event trace; that numerical benchmark has not yet been run.
+Fairness is evaluated within each allocation interval. The model does not provide compensation for past allocations across full recomputations. Dynamic performance is compared with fresh static PDRF on the same event trace. An initial matched pilot is available; broader numerical evaluation remains open.
 
 Sections 1–2 define and analyze both the arrival insufficiency trigger and the departure utilization-drop trigger. The latter uses a fixed parameter, currently a 10% relative decrease. No heuristic extension or anticipatory arrival trigger is included.
 
@@ -572,16 +572,21 @@ The model with both triggers is specified from valid initialization to first ser
 | Time to first failure | Almost-sure finite lifetime, finite mean bound, survival distribution, and first two moment equations derived. |
 | Lifetime performance | Expected utilization, buffered arrivals, attempts, and applied task operations specified by finite linear systems. |
 | Interval aggregation and rolling utilization | Pre-failure visits, aggregation formulas, pathwise rolling utilization, and survivor-conditioned expectation derived. |
-| Numerical checkpoint | Static calibration, 32 original-policy trajectories, an extension of original run 0, and one departure-triggered trajectory with a matched prefix. |
+| Numerical checkpoint | Static calibration and earlier dynamic pilots, followed by a four-trajectory matched comparison of current DPDRF, arrival-only operation, and fresh PDRF. |
 | Departure trigger | Parameterized event rule, reference resets, interval equations, lifetime rewards, and corrected event accounting derived; current numerical threshold is 10%. |
 
 The analytical characterization now includes both triggers under the stated stochastic assumptions. [Focused exact finite-state checks](analysis/validate_departure_equations.py) validate the interval and lifetime reward identities on one- and two-resource toy instances at 10%, 25%, and disabled departure thresholds. They test accounting and renewal consistency; broader numerical validation remains open. The numerical studies demonstrate buffering in one controlled workload; they do not yet establish a general performance advantage or estimate complete mean lifetime. All observed dynamic lifetimes are censored.
 
+The scientific publication track evaluates mechanisms under matched assumptions. Industry utilization observations are commercial context, rather than scientific baseline results for this model.
+
 ### 4.2 Remaining work
 
-1. Implement fresh-PDRF comparison on matched event traces; compare utilization, recomputation frequency, task changes, and measured computation costs over common horizons and separately through failure.
+1. Extend the [initial matched fresh-PDRF comparison](experiments/matched-pdrf-pilot/README.md) beyond its fixed initial demand set and capacity setting. Compare utilization, recomputation frequency, task changes, and computation costs over common horizons; retain separate lifetime/failure results.
 2. Extend finite-state checks to larger small instances and evaluate small finite systems against simulation to validate survival, lifetime rewards, interval quantities, and expected visits.
 3. Extend synthetic evaluation across independently generated demand sets, dominant-share spreads, arrival/session parameters, and selected capacity regimes. Report censoring and uncertainty at the independent-trajectory level.
 4. Use those results to select representative settings for the later trace-informed stage.
 
+Target schedule set on 24 November 2026: complete the initial matched pilot on 24 November; broaden the synthetic experiments on 25 November; develop the paper draft on 26–27 November. The first-draft target is 27 November, with verification and revision time before the 10 December access deadline. Experimental findings may require adjustment; a draft is not a submission-ready manuscript.
+
 This is the sole research roadmap in this repository. Experiment reports document completed observations and reproduction details. Externally observed execution delays are cost measurements; incorporating them into arrival and departure evolution would require an additional timing model.
+

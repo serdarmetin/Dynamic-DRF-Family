@@ -10,6 +10,7 @@ The pilots use plain PDRF, without the one-pass heuristic extension. All allocat
 | [Original-policy dynamic pilot](low-buffer-recomputation-pilot/README.md) | 32 independent trajectories, each observed to time 100 | 33 recomputations; pooled utilization 75.95% / 69.71%; all lifetimes censored. |
 | [Original run 0 extended](failure-time-extension/README.md) | Same trajectory and streams, extended under a 150-second execution limit | 192,088.869 simulated time units; 2 recomputations; utilization 61.72% / 56.84%; no observed failure. |
 | [10% departure-trigger pilot](utilization-trigger-pilot/README.md) | Same initial state and streams as run 0, with an additional trigger; 140-second simulation budget | 46,307,328 events; 43,468 recomputations; utilization 85.62% / 78.46%; no observed failure. |
+| [Matched fresh-PDRF pilot](matched-pdrf-pilot/README.md) | Four shared 100-time-unit trajectories; three policies, same workload and capacities | Current DPDRF 85.92% / 79.31% versus fresh PDRF 85.70% / 79.20%; 142 versus 160,359 full recomputations; no observed failures. |
 
 The extension is not an additional independent baseline replicate. The departure-trigger pilot is one policy trajectory sharing exogenous streams with baseline run 0. Counts of events and simulated duration do not replace independent workload replication.
 
@@ -23,14 +24,14 @@ The original arrival-only pilot retains its target after departures. The current
 
 ## Matched policy comparison
 
-Only the following comparison uses exactly the same observation horizon: the first 100 time units and 40,537 arrival/departure events of run 0.
+The earlier two-policy comparison below uses exactly the first 100 time units and 40,537 arrival/departure events of run 0. The new matched pilot extends that comparison to fresh PDRF and four trajectories.
 
 | Policy | Arrival-triggered recomputations | Departure-triggered recomputations | Resource 1 utilization | Resource 2 utilization |
 |---|---:|---:|---:|---:|
 | Original | 1 | 0 | 77.27% | 71.06% |
 | With 10% departure trigger | 16 | 15 | 85.93% | 79.01% |
 
-The variant raises allocated utilization by approximately 8.65 and 7.95 percentage points in this prefix, with more recomputations of both types. In its longer censored observation, it averages one full recomputation per 1,065.32 events. Unequal-horizon averages in the experiment table are descriptive, not a matched estimate of policy effect. A fresh-PDRF-at-every-event benchmark has not yet been run.
+The variant raises allocated utilization by approximately 8.65 and 7.95 percentage points in this prefix, with more recomputations of both types. In its longer censored observation, it averages one full recomputation per 1,065.32 events. Unequal-horizon averages in the experiment table are descriptive, not a matched estimate of policy effect. The subsequent [matched fresh-PDRF pilot](matched-pdrf-pilot/README.md) compares four trajectories over common horizons; it should be used for the initial fresh-PDRF comparison.
 
 ## Interpretation and averaging
 
@@ -41,6 +42,8 @@ No observed trajectory reaches first service-guarantee failure. Reported operati
 Task-operation counts include only changes applied at successful full recomputations, excluding initialization and ordinary arrival/departure operations. Count starts and stops separately. The variant's long observation averages 115.80 such operations per recomputation.
 
 Static exact-match percentages against DRF count user allocations; they do not measure unused resources. The earlier approximately 60% task-count agreement cannot be interpreted as 40% unused capacity.
+
+The matched pilot observes similar pooled utilization to fresh PDRF, with 99.911% fewer full recomputations and 51.423% fewer total post-initialization task operations. Paired utilization differences change sign across trajectories; this is preliminary evidence under one demand/capacity regime, not a general superiority claim. Historical long-run averages above use different horizons and remain separate observations.
 
 ## Files and reproducibility
 
@@ -60,3 +63,4 @@ python experiments/utilization-trigger-pilot/compare_prefix.py --output /tmp/dpd
 ```
 
 Compare that final JSON numerically with [the recorded matched prefix](utilization-trigger-pilot/results/paired_first_100.json). Python 3.12.14 was used; plotting dependencies are in [requirements-plots.txt](../requirements-plots.txt). Individual reports give simulation commands. Select a separate output directory for reruns, rather than overwriting the recorded results. Wall limits control execution time, not a reproducible simulated horizon; the trigger report also gives its exact event-count stopping option.
+
