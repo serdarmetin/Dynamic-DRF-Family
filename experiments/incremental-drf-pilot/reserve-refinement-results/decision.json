@@ -1,19 +1,27 @@
 {
-  "working_reserve_pct": 4,
-  "reason": "Working compromise: 4% retains 93.45% / 85.51% utilization while avoiding the large extra CPU and recomputation increase at 2.5%. Not a universal optimum or a hardware-calibrated cost minimum.",
-  "versus_2p5": {
-    "cpu_saving_pct": 31.579687371917476,
-    "recomputation_saving_pct": 38.107928047968024,
-    "utilization_loss_pp": [
-      1.0369227431301624,
-      0.9555944338125499
-    ]
-  },
+  "selection_status": "deployment-dependent; no universal reserve selected",
+  "illustrative_previously_proposed_reserve_pct": 4,
+  "cost_components": [
+    "controller process CPU seconds",
+    "incumbent task starts",
+    "incumbent task stops"
+  ],
+  "method": "Fixed trace intercept OLS; utilization linear, each cost response log-linear. Six configured reserves, four independent traces; 24 observations are not 24 independent workloads.",
+  "reference_method": "Hold actual post-full utilization through its subsequent interval, including the final censored interval, then duration-weight over operating time. Rolling minus reference is net event-driven change, not gross buffer usage or a causal counterfactual.",
+  "scope": "Descriptive fits over 2.5%-10% at one demand/capacity law; no extrapolation or production cost inference. The ordinary control and historical nearest-arrival variants are excluded from reserve regression.",
+  "source_summary_sha256": "1c75594ada677cfe891b187bb5e14702fbba83dedc5a0b9bcab3679a96968b5d",
   "fits": {
     "utilization_1_pct": {
-      "model": "linear",
+      "label": "Resource 1 rolling utilization (%)",
+      "response": "linear",
       "slope_per_reserve_point": -0.5190941558688764,
-      "within_trace_r_squared": 0.9651233385771529,
+      "run_intercepts_at_mean_reserve": [
+        92.72958362260745,
+        92.4524312428364,
+        92.75513780478015,
+        92.44768440609079
+      ],
+      "within_trace_r_squared": 0.9651233385771527,
       "per_trace_slopes": [
         -0.4652245651171567,
         -0.5317015738925042,
@@ -22,9 +30,16 @@
       ]
     },
     "utilization_2_pct": {
-      "model": "linear",
+      "label": "Resource 2 rolling utilization (%)",
+      "response": "linear",
       "slope_per_reserve_point": -0.4489996333078513,
-      "within_trace_r_squared": 0.953376150479712,
+      "run_intercepts_at_mean_reserve": [
+        84.5430677410522,
+        84.62098285591497,
+        84.76346014236863,
+        85.22142591604837
+      ],
+      "within_trace_r_squared": 0.9533761504797121,
       "per_trace_slopes": [
         -0.3980426777950416,
         -0.46068667371337363,
@@ -32,38 +47,117 @@
         -0.4708054453202296
       ]
     },
+    "reference_1_pct": {
+      "label": "Resource 1 post-recomputation reference (%)",
+      "response": "linear",
+      "slope_per_reserve_point": -0.9900244522393358,
+      "run_intercepts_at_mean_reserve": [
+        94.10128974016033,
+        93.98326098130134,
+        93.95034926773955,
+        94.11001206483041
+      ],
+      "within_trace_r_squared": 0.9994879805248466,
+      "per_trace_slopes": [
+        -1.0013120948097223,
+        -0.9732206190588477,
+        -0.9991748527222604,
+        -0.9863902423665127
+      ]
+    },
+    "reference_2_pct": {
+      "label": "Resource 2 post-recomputation reference (%)",
+      "response": "linear",
+      "slope_per_reserve_point": -0.8385108299574537,
+      "run_intercepts_at_mean_reserve": [
+        84.00575061670902,
+        84.57765962574308,
+        84.44674396879587,
+        85.1511357045147
+      ],
+      "within_trace_r_squared": 0.96762908018239,
+      "per_trace_slopes": [
+        -0.7914679030295632,
+        -0.8215510116531116,
+        -0.8874548384336887,
+        -0.8535695667134515
+      ]
+    },
     "full_recomputations": {
-      "model": "log-linear",
+      "label": "Full recomputations",
+      "response": "log",
       "slope_per_reserve_point": -0.17933912395617002,
+      "run_intercepts_at_mean_reserve": [
+        5.201896478736965,
+        5.14231841824314,
+        5.220518819972107,
+        5.141655574875478
+      ],
       "within_trace_r_squared": 0.9361690643930448,
       "per_trace_slopes": [
         -0.16270913120806157,
         -0.18765505539195618,
         -0.18855294035637535,
         -0.17843936886828698
-      ]
+      ],
+      "relative_response_change_pct_per_reserve_point": -16.41775960705759
     },
     "controller_cpu_seconds": {
-      "model": "log-linear",
+      "label": "Controller CPU seconds",
+      "response": "log",
       "slope_per_reserve_point": -0.11971377201200432,
+      "run_intercepts_at_mean_reserve": [
+        -0.8279911095244022,
+        -0.9562298424846674,
+        -0.883293669129175,
+        -0.9116580257654546
+      ],
       "within_trace_r_squared": 0.8832032239419961,
       "per_trace_slopes": [
         -0.0995616302727239,
         -0.1262046490951118,
         -0.13235863005517792,
         -0.12073017862500363
-      ]
+      ],
+      "relative_response_change_pct_per_reserve_point": -11.282566549613577
     },
-    "incumbent_operations": {
-      "model": "log-linear",
-      "slope_per_reserve_point": -0.061384746461898246,
-      "within_trace_r_squared": 0.8359065374177047,
+    "incumbent_starts": {
+      "label": "Incumbent task starts",
+      "response": "log",
+      "slope_per_reserve_point": -0.1283208547924525,
+      "run_intercepts_at_mean_reserve": [
+        7.804856539320691,
+        7.789928077701373,
+        7.797015201457188,
+        7.7353508357901495
+      ],
+      "within_trace_r_squared": 0.9268824662474685,
       "per_trace_slopes": [
-        -0.04622773892196443,
-        -0.06784242772323924,
-        -0.07281217099299866,
-        -0.058656648209390656
-      ]
+        -0.11722005500404035,
+        -0.1274433249547509,
+        -0.14759077542695684,
+        -0.12102926378406201
+      ],
+      "relative_response_change_pct_per_reserve_point": -12.042888074406974
+    },
+    "incumbent_stops": {
+      "label": "Incumbent task stops",
+      "response": "log",
+      "slope_per_reserve_point": -0.039312141539148526,
+      "run_intercepts_at_mean_reserve": [
+        8.91683687261235,
+        8.811907171757595,
+        8.922746151754634,
+        8.82197865205658
+      ],
+      "within_trace_r_squared": 0.7061565740113079,
+      "per_trace_slopes": [
+        -0.0230052761014264,
+        -0.04671641050059718,
+        -0.04921222885827394,
+        -0.03831465069629658
+      ],
+      "relative_response_change_pct_per_reserve_point": -3.854944635232667
     }
   }
 }

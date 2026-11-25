@@ -1,8 +1,7 @@
-"""Postprocess the authorized reserve refinement; no allocation experiments."""
+"""Regress and plot recorded reserve results; no new workload or archive writes."""
 import csv
 import hashlib
 import json
-import zipfile
 from pathlib import Path
 import numpy as np
 import matplotlib
@@ -12,94 +11,152 @@ import matplotlib.pyplot as plt
 p=Path(__file__).resolve().parent
 out=p/'reserve-refinement-results'
 s=json.loads((out/'summary.json').read_text())
-x=np.array([100*float(b) for b in s['parameters']['reserves']]);names=['cutoff_reserve_'+format(v,'g').replace('.','p') for v in x]
+x=np.array([100*float(b) for b in s['parameters']['reserves']])
+names=['cutoff_reserve_'+format(b,'g').replace('.','p') for b in x]
+full={}
+with (out/'full_allocations.csv').open() as f:
+ for row in csv.DictReader(f):
+  assert int(row['success'])==1
+  full.setdefault((int(row['run']),row['policy']),[]).append(row)
+refs={}
+for run in s['runs']:
+ for name in names:
+  logs=sorted(full[(run['run'],name)],key=lambda z:float(z['time']))
+  assert float(logs[0]['time'])==0
+  area=np.zeros(2);duration=0.
+  for j,row in enumerate(logs):
+   dt=(float(logs[j+1]['time']) if j+1<len(logs) else run['horizon'])-float(row['time'])
+   assert dt>=0
+   area+=dt*np.array([1-float(row['residual_1']),1-float(row['residual_2'])]);duration+=dt
+  assert abs(duration-run['horizon'])<1e-9
+  refs[(run['run'],name)]=100*area/duration
+
+metrics={
+ 'utilization_1_pct':('Resource 1 rolling utilization (%)',False,False,lambda v,ref:100*v['utilization'][0]),
+ 'utilization_2_pct':('Resource 2 rolling utilization (%)',False,False,lambda v,ref:100*v['utilization'][1]),
+ 'reference_1_pct':('Resource 1 post-recomputation reference (%)',False,False,lambda v,ref:ref[0]),
+ 'reference_2_pct':('Resource 2 post-recomputation reference (%)',False,False,lambda v,ref:ref[1]),
+ 'full_recomputations':('Full recomputations',True,True,lambda v,ref:v['full_recomputations']),
+ 'controller_cpu_seconds':('Controller CPU seconds',True,True,lambda v,ref:v['policy_cpu_seconds']),
+ 'incumbent_starts':('Incumbent task starts',True,True,lambda v,ref:v['incumbent_starts']),
+ 'incumbent_stops':('Incumbent task stops',True,True,lambda v,ref:v['incumbent_stops'])}
+fits={};arrays={};xx=np.linspace(x.min(),x.max(),250);xc=x-x.mean()
+for key,(label,log,total,fn) in metrics.items():
+ y=np.array([[fn(run['policies'][name],refs[(run['run'],name)]) for name in names] for run in s['runs']])
+ arrays[key]=y;z=np.log(y) if log else y;intercepts=z.mean(axis=1);slopes=z@xc/(xc@xc);slope=float(slopes.mean());fitted=intercepts[:,None]+slope*xc
+ design=np.column_stack((np.repeat(np.eye(len(s['runs'])),len(x),axis=0),np.tile(xc,len(s['runs']))))
+ assert abs(np.linalg.lstsq(design,z.ravel(),rcond=None)[0][-1]-slope)<1e-11
+ fit=dict(label=label,response='log' if log else 'linear',slope_per_reserve_point=slope,run_intercepts_at_mean_reserve=intercepts.tolist(),within_trace_r_squared=float(1-((z-fitted)**2).sum()/((z-z.mean(axis=1)[:,None])**2).sum()),per_trace_slopes=slopes.tolist())
+ if log:fit['relative_response_change_pct_per_reserve_point']=float(100*np.expm1(slope))
+ fits[key]=fit
+
 rows=[]
-for b,n in zip(x,names):
- v=s['pooled'][n]
- rows.append(dict(reserve_pct=float(b),policy=n,utilization_1_pct=100*v['utilization'][0],utilization_2_pct=100*v['utilization'][1],full_recomputations=v['full_recomputations'],controller_cpu_seconds=v['policy_cpu_seconds'],incumbent_starts=v['incumbent_starts'],incumbent_stops=v['incumbent_stops'],incumbent_operations=v['incumbent_starts']+v['incumbent_stops'],below_reserve_exceptions=v['base_distributions_below_reserve']))
+for j,(b,name) in enumerate(zip(x,names)):
+ v=s['pooled'][name];ref=np.mean([refs[(run['run'],name)] for run in s['runs']],axis=0)
+ rows.append(dict(reserve_pct=float(b),policy=name,reference_1_pct=float(ref[0]),reference_2_pct=float(ref[1]),utilization_1_pct=100*v['utilization'][0],utilization_2_pct=100*v['utilization'][1],net_dynamic_1_pp=100*v['utilization'][0]-ref[0],net_dynamic_2_pp=100*v['utilization'][1]-ref[1],full_recomputations=v['full_recomputations'],controller_cpu_seconds=v['policy_cpu_seconds'],incumbent_starts=v['incumbent_starts'],incumbent_stops=v['incumbent_stops'],incumbent_operations=v['incumbent_starts']+v['incumbent_stops'],below_reserve_exceptions=v['base_distributions_below_reserve']))
 with (out/'tradeoff.csv').open('w',newline='') as f:
  w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
-fits={}
-for key,log in [('utilization_1_pct',False),('utilization_2_pct',False),('full_recomputations',True),('controller_cpu_seconds',True),('incumbent_operations',True)]:
- y=[]
- for run in s['runs']:
-  v=[]
-  for n in names:
-   z=run['policies'][n]
-   v.append(100*z['utilization'][int(key[12])-1] if key.startswith('utilization_') else z['incumbent_starts']+z['incumbent_stops'] if key=='incumbent_operations' else z['policy_cpu_seconds'] if key=='controller_cpu_seconds' else z[key])
-  y.append(v)
- y=np.array(y);z=np.log(y) if log else y;xc=x-x.mean();slopes=z@xc/(xc@xc);slope=slopes.mean();res=z-z.mean(axis=1)[:,None]-slope*xc
- fits[key]=dict(model='log-linear' if log else 'linear',slope_per_reserve_point=float(slope),within_trace_r_squared=float(1-(res**2).sum()/((z-z.mean(axis=1)[:,None])**2).sum()),per_trace_slopes=slopes.tolist())
-selected=next(r for r in rows if r['reserve_pct']==4);low=rows[0]
-choice=dict(working_reserve_pct=4,reason='Working compromise: 4% retains 93.45% / 85.51% utilization while avoiding the large extra CPU and recomputation increase at 2.5%. Not a universal optimum or a hardware-calibrated cost minimum.',versus_2p5=dict(cpu_saving_pct=100*(1-selected['controller_cpu_seconds']/low['controller_cpu_seconds']),recomputation_saving_pct=100*(1-selected['full_recomputations']/low['full_recomputations']),utilization_loss_pp=[low['utilization_1_pct']-selected['utilization_1_pct'],low['utilization_2_pct']-selected['utilization_2_pct']]),fits=fits)
-(out/'decision.json').write_text(json.dumps(choice,indent=2)+'\n')
-fig,axes=plt.subplots(2,2,figsize=(11,7.5),layout='constrained')
-for ax,key,label,color in zip(axes.flat,['utilization_1_pct','utilization_2_pct','full_recomputations','controller_cpu_seconds'],['Resource 1 utilization (%)','Resource 2 utilization (%)','Full recomputations over four traces','Controller CPU seconds over four traces'],['#2166ac','#b14c42','#7757a5','#22836b']):
- y=np.array([r[key] for r in rows]);ax.plot(x,y,'o-',color=color,lw=1.6)
- j=names.index('cutoff_reserve_4');ax.scatter([x[j]],[y[j]],marker='*',s=230,color='#d39c15',edgecolor='#333333',zorder=5,label='Selected working reserve: 4%')
- ax.axvline(4,ls=':',color='#777777',alpha=.6);ax.set_xticks(x);ax.set_xlabel('Configured reserve (%)');ax.set_ylabel(label);ax.grid(alpha=.2)
+report=dict(selection_status='deployment-dependent; no universal reserve selected',illustrative_previously_proposed_reserve_pct=4,cost_components=['controller process CPU seconds','incumbent task starts','incumbent task stops'],method='Fixed trace intercept OLS; utilization linear, each cost response log-linear. Six configured reserves, four independent traces; 24 observations are not 24 independent workloads.',reference_method='Hold actual post-full utilization through its subsequent interval, including the final censored interval, then duration-weight over operating time. Rolling minus reference is net event-driven change, not gross buffer usage or a causal counterfactual.',scope='Descriptive fits over 2.5%-10% at one demand/capacity law; no extrapolation or production cost inference. The ordinary control and historical nearest-arrival variants are excluded from reserve regression.',source_summary_sha256=hashlib.sha256((out/'summary.json').read_bytes()).hexdigest(),fits=fits)
+(out/'decision.json').write_text(json.dumps(report,indent=2)+'\n')
+
+def prediction(key):
+ fit=fits[key];v=np.array(fit['run_intercepts_at_mean_reserve'])[:,None]+fit['slope_per_reserve_point']*(xx-x.mean())
+ if fit['response']=='log':v=np.exp(v)
+ return v.sum(axis=0) if metrics[key][2] else v.mean(axis=0)
+
+fig,axes=plt.subplots(1,2,figsize=(11,4.5),layout='constrained')
+for r,ax in enumerate(axes,1):
+ for key,label,color,marker,style in [(f'reference_{r}_pct','Post-full reference','#3a79a5','o','--'),(f'utilization_{r}_pct','Rolling utilization','#a64779','s','-')]:
+  ax.scatter(x,arrays[key].mean(axis=0),color=color,marker=marker,s=34,zorder=4,label=label+' (observed)')
+  ax.plot(xx,prediction(key),color=color,ls=style,lw=1.6,label=label+' (linear fit)')
+ ax.set_title(f'Resource {r}');ax.set_ylabel('Utilization (%)');ax.set_xlabel('Configured reserve (%)');ax.set_xticks(x);ax.grid(alpha=.2)
+axes[0].legend(fontsize=8)
+fig.suptitle('Reserve versus utilization: allocation level and subsequent dynamics\nFour matched traces; post-full references weighted by following interval duration',fontsize=12)
+fig.savefig(out/'reserve_refinement.png',dpi=170)
+
+fig,axes=plt.subplots(2,2,figsize=(10.5,7.2),layout='constrained')
+for ax,key,color in zip(axes.flat,['full_recomputations','controller_cpu_seconds','incumbent_starts','incumbent_stops'],['#735da7','#25846f','#3876ab','#b26443']):
+ y=arrays[key].sum(axis=0);ax.scatter(x,y,color=color,s=38,label='Observed total',zorder=4)
+ ax.plot(xx,prediction(key),color=color,lw=1.6,label='Log-linear regression')
+ ax.set_ylabel(metrics[key][0]);ax.set_xlabel('Configured reserve (%)');ax.set_xticks(x);ax.grid(alpha=.2)
+ f=fits[key];ax.set_title(f'Per +1 reserve point: {f["relative_response_change_pct_per_reserve_point"]:+.1f}% relative',fontsize=10)
+ if key=='incumbent_starts' or key=='incumbent_stops':ax.ticklabel_format(axis='y',style='plain')
 axes[0,0].legend(fontsize=8)
-fig.suptitle('Reserve refinement: select a practical point and close the search\nSame four 100-unit traces; current pre-extra-cutoff arrival rule',fontsize=13)
-fig.savefig(out/'reserve_refinement.png',dpi=180)
+fig.suptitle('Separate cost components: no assumed exchange rate\nTotals over four 100-unit traces; CPU is Python process-time diagnostics',fontsize=12)
+fig.savefig(out/'reserve_cost_components.png',dpi=170)
 
-text='''# Reserve refinement and working selection
+text='''# Reserve tradeoff: regressions and deployment-dependent choice
 
-25 November 2026. Completed the user-authorized refinement of the reserve/utilization/computation tradeoff. **Select a 4% reserve as the working configuration and close buffer-size exploration for now.** This is a practical choice within the tested workload, not a universal optimum. The next priority is identifying contexts where the observed improvement in lower-end service warrants the utilization tradeoff; heterogeneous durations and reallocating DRF remain subsequent investigations requiring their own agreed designs.
+25 November 2026. The authorized six-level reserve study is complete. **Present reserve as a parameter to choose according to the use case; no universal value is selected.** The previously suggested 4% is an illustrative compromise, not an agreed deployment default. Further buffer optimization is paused. The immediate priority is identifying contexts where stronger lower-end service warrants the utilization and allocation-change tradeoffs.
 
-## Fixed setting and policies
+## Fixed setting
 
-Four previously used independent 100-time-unit traces, 200 initial users, Poisson arrival rate 200, exponential departure hazard 1, initial k = 1.999, the same two-resource demand law and exact capacities. The same 160,359 exogenous events are supplied to all seven policies. The six reserve values are 2.5%, 4%, 5%, 6%, 7.5%, and 10%; ordinary DPDRF is an execution control, not a zero-reserve extension. Including 5% bridges the earlier search. Initial users are pre-existing; this is not an empty-start simulation.
+Four previously used independent 100-time-unit traces, 200 initial users, Poisson arrival rate 200, exponential departure hazard 1, initial k = 1.999, unchanged two-resource demand law and exact capacities. The same 160,359 external events feed all seven policies. Six reserves: 2.5%, 4%, 5%, 6%, 7.5%, 10%; ordinary DPDRF is an execution control, not a zero-reserve extension. Newcomers are not restricted below the current maximum dominant share.
 
-The algorithm is unchanged: compute plain PDRF without flooring k before scaling, make one ascending base-total-dominant-share pass with at most one extra task per user while protecting the chosen reserve, retain h and the pre-extra share of the last successful extension recipient, and use that cutoff to decide newcomer extras. A zero/non-fitting base arrival triggers recomputation; failure of only an extra task keeps the fitting base allocation. Arrivals consume the reserve. Departures release resources and trigger recomputation after a strictly greater than 10% usage drop on every referenced resource. Base PDRF is not reduced to enforce a reserve; exceptions are counted.
+The algorithm retains base PDRF without flooring k first, one ascending base allocated-dominant-share extension pass, and the pre-extra share of the last successful extra-task recipient as the arrival cutoff. Base-zero/non-fitting arrivals trigger recomputation; a non-fitting extra alone keeps the feasible base allocation. Arrivals can consume the reserve. The 10% departure trigger is unchanged. Reserve restrictions apply to extension extras; base allocations are not reduced to enforce them.
 
-No service-guarantee failure occurred; all seven policies serve every observed user positively. Full lifetimes remain censored at the observation horizon. The only reserve exceptions are two occurrences at 10%, reproducing the previous pilot. Simulation computation and binding remain instantaneous. CPU is measured process time in Python, excluding external service observers and output writing, not simulated latency or production performance. Policy measurement order rotates by event.
+All policies complete the common observation horizon and serve every observed user positively. Lifetimes remain censored. Only the 10% reserve has base-allocation reserve exceptions (two). Controller and binding delays remain instantaneous in simulated time. CPU measurements exclude external service observers and file output; policy measurement order rotates by event. No computational-speed advantage over incremental DRF is established.
 
-## Observed tradeoff
+## Utilization regression and dynamic decomposition
 
-Utilization is integrated consumption divided by capacity and common operating time; the table reports percentages. CPU and counts below are totals over all four trajectories (400 time units). Starts/stops exclude initialization, fitting newcomer assignments, and external departures; they count changes to surviving incumbents at full redistributions.
+For each matched trace, fit a separate intercept and a common reserve slope. Utilization uses a linear response; each cost component below uses a log response. There are six reserve levels and four independent traces, not 24 independent workloads. The fits are descriptive within the tested 2.5%-10% range, rather than established functional laws or predictions for other demand/capacity regimes.
 
-| Reserve | Resource 1 | Resource 2 | Full recomputations | CPU seconds | Incumbent starts + stops |
-|---|---:|---:|---:|---:|---:|
+![Observed utilization and linear regressions](reserve_refinement.png)
+
+The post-full reference is actual utilization immediately after each successful full distribution, weighted by the duration of its subsequent interval, including the final censored interval. Rolling utilization is duration-weighted over the same operating horizon. Their difference separates the retained allocation reference from net subsequent arrival/departure dynamics. It is not a count of gross buffer usage or a causal comparison under fixed intervals.
+
+Each paired entry is resource 1 / resource 2. Utilization entries are percentages; changes are percentage points.
+
+| Reserve | Post-full reference | Rolling utilization | Net dynamic change |
+|---|---:|---:|---:|
 '''
-for r in rows:text+=f"| {r['reserve_pct']:g}% | {r['utilization_1_pct']:.2f}% | {r['utilization_2_pct']:.2f}% | {r['full_recomputations']:,} | {r['controller_cpu_seconds']:.3f} | {r['incumbent_operations']:,} |\n"
+for r in rows:text+=f"| {r['reserve_pct']:g}% | {r['reference_1_pct']:.2f} / {r['reference_2_pct']:.2f} | {r['utilization_1_pct']:.2f} / {r['utilization_2_pct']:.2f} | {r['net_dynamic_1_pp']:+.2f} / {r['net_dynamic_2_pp']:+.2f} |\n"
 text+='''
-![Reserve refinement](reserve_refinement.png)
+Smaller reserves allow higher immediate allocation but show larger net losses on resource 1 before the next distribution. The 10% configuration has positive net change on both resources. Negative net change does not mean the buffer is unused; arrivals and departures can both be substantial while net usage falls. Resource-mix slack makes realized residuals differ from configured reserves.
 
-## Structure and selection
+## Computation and allocation changes
 
-Utilization increases approximately linearly as reserve decreases, with task-rounding and event-trigger irregularities. Recomputation and controller costs rise more steeply toward small reserves; a log-linear fit is a descriptive summary, not a proved functional law. Task-change totals also rise toward smaller reserves and are retained separately because their execution costs depend on runtime, workload, and hardware. These costs cannot be converted into one objective without specifying their weights. Actual residual capacity is distinct from the configured reserve.
+![Observed cost components and log-linear regressions](reserve_cost_components.png)
 
+The panels and table deliberately keep controller CPU, task starts, and task stops separate. CPU/process overhead and memory/runtime operations have different bottlenecks and scaling, and cannot be added without a deployment-specific conversion. The coefficient for starting a task may also differ from stopping one and may depend on its memory footprint, lost progress, runtime, and hardware.
+
+CPU and counts are totals over all four traces. Incumbent starts/stops exclude initialization, fitting newcomers, and external departures; they count task-unit changes during full redistributions.
+
+| Reserve | Full recomputations | Controller CPU seconds | Incumbent starts | Incumbent stops |
+|---|---:|---:|---:|---:|
 '''
-text+=f"Reducing reserve from 4% to 2.5% gains {low['utilization_1_pct']-selected['utilization_1_pct']:.2f} / {low['utilization_2_pct']-selected['utilization_2_pct']:.2f} utilization percentage points, but requires {100*(low['controller_cpu_seconds']/selected['controller_cpu_seconds']-1):.1f}% more controller CPU and {100*(low['full_recomputations']/selected['full_recomputations']-1):.1f}% more recomputations. Moving from 5% to 4% gains {selected['utilization_1_pct']-rows[2]['utilization_1_pct']:.2f} / {selected['utilization_2_pct']-rows[2]['utilization_2_pct']:.2f} points for {100*(selected['controller_cpu_seconds']/rows[2]['controller_cpu_seconds']-1):.1f}% more CPU and {100*(selected['incumbent_operations']/rows[2]['incumbent_operations']-1):.1f}% more incumbent task changes. Thus 4% is a reasonable working compromise; no exact knee or optimality theorem is claimed.\n\n"
-text+='''Keep switching costs parameterized as C_controller + c_start N_start + c_stop N_stop until a concrete runtime is selected. No additional reserve runs are planned for this study checkpoint. A different deployment may legitimately choose another point. No computational-speed advantage over incremental DRF is established by these measurements.
+for r in rows:text+=f"| {r['reserve_pct']:g}% | {r['full_recomputations']:,} | {r['controller_cpu_seconds']:.3f} | {r['incumbent_starts']:,} | {r['incumbent_stops']:,} |\n"
+text+='''
+Use the measured cost vector C(b) = (T_CPU(b), N_start(b), N_stop(b)), alongside utilization, rather than asserting that one cost dominates another. A use case may introduce coefficients to express components in a common unit (for example monetary cost); only then is a weighted sum interpretable. Process CPU time must not be silently added to wall-clock switching latency. Per-task costs can be replaced by heterogeneous costs when a concrete workload is selected. Contention and overlap may require a richer implementation model.
 
-## Validation and evidence
+## Regression summary
 
-The independent Fraction-based reference passes 10,500 transitions across ordinary DPDRF and all six reserves, exercising 126 exact cutoff ties, 183 non-fitting extras with feasible base service, and 187 arrivals with no saved cutoff. All four historical trace hashes and plain-DPDRF results match. The twelve repeated 5%/7.5%/10% policy trajectories reproduce historical utilization and all discrete counters exactly; CPU is measured again. Raw per-user observation windows agree for 80,971 users across seven policies, and 56 independent resource-integral checks reconstruct utilization from task-service integrals.
+Slopes use reserve in percentage points (for example 4% to 5% is +1). Relative cost changes refer to the fitted log response. R-squared removes trace-specific intercepts and is calculated in the response space used for fitting. CPU is a single execution per workload, not a replicated production benchmark.
 
-`summary.json` retains per-run and pooled results and parameters; `validation.json` records checks; `tradeoff.csv` holds the table; `decision.json` holds the selection and descriptive regressions. Raw `users.csv`, `events.csv.gz`, and `full_allocations.csv` are preserved in verified split ZIP parts. Follow [archive assembly instructions](../README.md#raw-archives), substituting `reserve-refinement-results`. No additional simulated workload is needed for validation or plotting.
+| Response | Change per +1 reserve point | Within-trace R-squared |
+|---|---:|---:|
+'''
+for key in ('utilization_1_pct','utilization_2_pct','full_recomputations','controller_cpu_seconds','incumbent_starts','incumbent_stops'):
+ f=fits[key];effect=f['relative_response_change_pct_per_reserve_point'] if f['response']=='log' else f['slope_per_reserve_point'];unit='% relative' if f['response']=='log' else 'pp'
+ text+=f"| {f['label']} | {effect:+.2f} {unit} | {f['within_trace_r_squared']:.3f} |\n"
+text+='''
+## Validation and retained evidence
 
-Reproduction commands (run simulations only after user confirmation):
+The independent Fraction reference passes 10,500 transitions, including 126 exact cutoff ties, 183 infeasible extras with fitting base service, and 187 arrivals without a cutoff. All four trace hashes and plain-DPDRF results match the historical control. Twelve repeated 5%/7.5%/10% trajectories reproduce utilization and discrete counters; CPU is measured again. Observation windows match for 80,971 users across seven policies. Fifty-six independent resource-integral checks reconstruct utilization from task-service integrals.
+
+`summary.json` contains original per-run/pooled measurements; `validation.json` contains the checks. `tradeoff.csv` adds the dynamic decomposition; `decision.json` records the deployment-dependent interpretation and regression coefficients. The postprocessing script verifies its regression slope against an explicit trace-intercept least-squares design. No new workload was generated to create the plots or decomposition.
+
+Raw users, events, and full-allocation logs are retained in verified split ZIP archives. Follow [assembly instructions](../README.md#raw-archives), substituting `reserve-refinement-results`. Postprocessing does not rewrite raw archives. Reproduction commands:
 
 ```bash
+# Starting another workload simulation requires user confirmation.
 python experiments/incremental-drf-pilot/run_reserve_search.py --output /tmp/dpdrf-reserve-rerun --reserves 0.025 0.04 0.05 0.06 0.075 0.10
+# Existing-data checks and plots:
 python experiments/incremental-drf-pilot/validate_reserve_refinement.py
 python experiments/incremental-drf-pilot/analyse_reserve_refinement.py
 ```
 
-The analysis and validation read the recorded `reserve-refinement-results` directory; the first command intentionally writes a separate directory. Core scripts use the standard library; postprocessing uses NumPy and Matplotlib. The complete run, including final CSV writing, took approximately 46 seconds in this execution.
+Analysis and validation read the retained `reserve-refinement-results` directory. Core scripts use the standard library; plotting uses NumPy and Matplotlib. The recorded workload run, including final CSV writing, took approximately 46 seconds. The next stage is use-case selection, rather than continued reserve optimization.
 '''
 (out/'README.md').write_text(text)
-# Preserve all raw records without duplicating the unpacked large files in Git.
-archive=out/'raw_outputs.zip'
-with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
- for name in ('users.csv','events.csv.gz','full_allocations.csv'):z.write(out/name,arcname=name)
-with zipfile.ZipFile(archive) as z:assert z.testzip() is None
-parts=[];digest=hashlib.sha256()
-with archive.open('rb') as f:
- i=0
- while chunk:=f.read(4*1024*1024):
-  i+=1;name=f'raw_outputs.zip.part{i:02d}';(out/name).write_bytes(chunk);digest.update(chunk)
-  parts.append(dict(file=name,bytes=len(chunk),sha256=hashlib.sha256(chunk).hexdigest()))
-(out/'raw_archive_manifest.json').write_text(json.dumps(dict(archive=archive.name,bytes=archive.stat().st_size,sha256=digest.hexdigest(),parts=parts),indent=2)+'\n')
-print(json.dumps(dict(choice=choice,rows=rows,raw_archive_bytes=archive.stat().st_size,parts=len(parts)),indent=2))
+print(json.dumps(dict(status='postprocessing complete',selection=report['selection_status'],regressions=fits),indent=2))
