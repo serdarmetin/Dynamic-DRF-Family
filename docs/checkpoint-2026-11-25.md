@@ -1,5 +1,9 @@
 # DPDRF checkpoint — 25 November 2026
 
+**Later update:** the [six-level reserve refinement](../experiments/incremental-drf-pilot/reserve-refinement-results/README.md) is complete. Select **4% as the working reserve**, retain the cutoff arrival rule and 10% departure trigger, and close buffer-size exploration for now. Its utilization is 93.45% / 85.51%; reducing reserve to 2.5% adds about one point per resource but increases measured CPU by 46% and full recomputations by 62%. Execution costs of task starts/stops remain parameters. The priority now is positioning the fairness/utilization tradeoff in suitable use cases.
+
+The subsequent fairness discussion also distinguishes equally weighted user distributions of accumulated dominant-share service from the historical duration-weighted session-average plots. A roughly 70% accumulated-service crossover was found for the historical nearest-arrival 7.5% variant; it must not be transferred to the current cutoff variant without postprocessing its own data.
+
 This checkpoint saves completed numerical work and the agreed policy decisions. The [model document](../DPDRF-model.md#4-research-status-and-remaining-work) holds the research roadmap. No new workload experiment is started by this update.
 
 ## Setting and comparison
@@ -24,7 +28,7 @@ The selected family is **extended DPDRF with a reserve and cutoff-based arrivals
 4. Arrivals may consume the reserved capacity. The reserve restricts full-allocation extension extras; it does not reduce the base PDRF allocation. A base allocation leaving less than the requested reserve is retained and recorded as an exception, rather than silently modified.
 5. Keep the existing 10% departure trigger. Reset its usage references to the actual post-extension usage after every successful full allocation.
 
-The earlier nearest-integer newcomer rule is superseded. The unreserved extended variant is dropped as a future candidate because of its observed recomputation cost; its results are retained as historical evidence. No final reserve size is selected. The original plain-PDRF analytical identities and bounds do not automatically become theorems about these extra-task rules.
+The earlier nearest-integer newcomer rule is superseded. The unreserved extended variant is dropped as a future candidate because of its observed recomputation cost; its results are retained as historical evidence. At the initial three-level checkpoint no final reserve was selected; the later six-level refinement now sets 4% as the working value. The original plain-PDRF analytical identities and bounds do not automatically become theorems about these extra-task rules.
 
 ## Completed pilots
 

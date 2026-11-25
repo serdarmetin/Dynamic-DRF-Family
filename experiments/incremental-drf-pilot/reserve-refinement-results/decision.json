@@ -1,0 +1,69 @@
+{
+  "working_reserve_pct": 4,
+  "reason": "Working compromise: 4% retains 93.45% / 85.51% utilization while avoiding the large extra CPU and recomputation increase at 2.5%. Not a universal optimum or a hardware-calibrated cost minimum.",
+  "versus_2p5": {
+    "cpu_saving_pct": 31.579687371917476,
+    "recomputation_saving_pct": 38.107928047968024,
+    "utilization_loss_pp": [
+      1.0369227431301624,
+      0.9555944338125499
+    ]
+  },
+  "fits": {
+    "utilization_1_pct": {
+      "model": "linear",
+      "slope_per_reserve_point": -0.5190941558688764,
+      "within_trace_r_squared": 0.9651233385771529,
+      "per_trace_slopes": [
+        -0.4652245651171567,
+        -0.5317015738925042,
+        -0.5350058557472882,
+        -0.5444446287185569
+      ]
+    },
+    "utilization_2_pct": {
+      "model": "linear",
+      "slope_per_reserve_point": -0.4489996333078513,
+      "within_trace_r_squared": 0.953376150479712,
+      "per_trace_slopes": [
+        -0.3980426777950416,
+        -0.46068667371337363,
+        -0.46646373640276023,
+        -0.4708054453202296
+      ]
+    },
+    "full_recomputations": {
+      "model": "log-linear",
+      "slope_per_reserve_point": -0.17933912395617002,
+      "within_trace_r_squared": 0.9361690643930448,
+      "per_trace_slopes": [
+        -0.16270913120806157,
+        -0.18765505539195618,
+        -0.18855294035637535,
+        -0.17843936886828698
+      ]
+    },
+    "controller_cpu_seconds": {
+      "model": "log-linear",
+      "slope_per_reserve_point": -0.11971377201200432,
+      "within_trace_r_squared": 0.8832032239419961,
+      "per_trace_slopes": [
+        -0.0995616302727239,
+        -0.1262046490951118,
+        -0.13235863005517792,
+        -0.12073017862500363
+      ]
+    },
+    "incumbent_operations": {
+      "model": "log-linear",
+      "slope_per_reserve_point": -0.061384746461898246,
+      "within_trace_r_squared": 0.8359065374177047,
+      "per_trace_slopes": [
+        -0.04622773892196443,
+        -0.06784242772323924,
+        -0.07281217099299866,
+        -0.058656648209390656
+      ]
+    }
+  }
+}

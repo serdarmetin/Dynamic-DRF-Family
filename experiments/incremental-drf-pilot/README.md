@@ -127,3 +127,8 @@ python -m zipfile -e experiments/incremental-drf-pilot/results/raw_outputs.zip e
 ```
 
 Repeat with `extended-results` and `reserve-search-results` in place of `results`. Each directory's `raw_archive_manifest.json` records archive and part sizes and SHA-256 hashes. The helper verifies all parts and the joined archive. Existing `raw_manifest.json` files retain the original output hashes. The full simulation scripts regenerate the raw outputs, but should only be run after explicit confirmation. The assembly, extraction, and validation steps do not launch the recorded workload experiments.
+
+
+## Closed reserve refinement
+
+The [subsequent six-level refinement](reserve-refinement-results/README.md) selects **4% as the working reserve**. Keep the cutoff arrival rule and 10% departure trigger. The current buffer-size search is closed; switching costs remain parameters until a runtime/hardware context is chosen. Historical nearest-arrival and three-level results above retain their original definitions. The later fairness discussion uses equally weighted user distributions of accumulated service; this is distinct from the duration-weighted session-average distributions in the original plots.

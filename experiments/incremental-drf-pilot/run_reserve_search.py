@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Authorized 5/7.5/10 percent reserve pilot with pre-extra cutoff arrivals."""
+"""Matched reserve pilot with configurable reserves and pre-extra cutoff arrivals."""
 import csv
+import argparse
 import gzip
 import hashlib
 import json
@@ -12,7 +13,19 @@ from run_extended import Policy
 
 
 def main():
-    p=Path(__file__).resolve().parent;out=p/'reserve-search-results';out.mkdir(parents=True,exist_ok=True)
+    p=Path(__file__).resolve().parent
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,default=p/'reserve-search-results')
+    parser.add_argument('--reserves',nargs='+',default=['0.05','0.075','0.10'])
+    args=parser.parse_args()
+    reserves=[F(value) for value in args.reserves]
+    if not reserves or len(set(reserves))!=len(reserves) or any(not 0<b<1 for b in reserves):
+        parser.error('Supply distinct reserve fractions strictly between zero and one.')
+    settings=[('cutoff_reserve_'+format(float(b*100),'g').replace('.','p'),b) for b in reserves]
+    out=args.output
+    if (out/'summary.json').exists():
+        parser.error('Choose a fresh output directory to preserve recorded results.')
+    out.mkdir(parents=True,exist_ok=True)
     root=p.parent
     engine=module(root/'failure-time-extension/run_dynamic.py','reserve_engine')
     matched=module(root/'matched-pdrf-pilot/run_matched.py','reserve_matched')
@@ -23,7 +36,7 @@ def main():
         for run in range(4):
             policies=[Policy('dpdrf',engine,ratio,caps,demands)]+[
                 Policy(name,engine,ratio,caps,demands,b,arrival_rule='cutoff') for name,b in
-                [('cutoff_reserve_5',F(1,20)),('cutoff_reserve_7p5',F(3,40)),('cutoff_reserve_10',F(1,10))]]
+                settings]
             observers={}
             for policy in policies:
                 observer=Service(caps)
@@ -94,14 +107,14 @@ def main():
     summary=dict(runs=results,pooled=pooled,observed_time=total,
         capacity_exact=list(map(str,caps)),wall_seconds=time.perf_counter()-started,
         parameters=dict(arrival_rate=200,departure_hazard=1,seed=20261123,initial_k='1.999',
-            initial_users=200,runs=4,horizon=100,reserves=['0.05','0.075','0.10'],
+            initial_users=200,runs=4,horizon=100,reserves=args.reserves,
             arrival_rule='floor h/ds; recompute if base zero or infeasible; if base share <= saved pre-extra cutoff, add one if it fits, otherwise retain feasible base',
             cutoff='pre-extra dominant share of last user granted an extension task; disabled if no extras granted',
             reserve='minimum residual protected from full-allocation extension extras, consumable by subsequent arrivals; base PDRF not reduced if residual below reserve',
             extension='one ascending base-total-dominant-share pass; at most one extra task each; ID ties',
             departure_trigger='all positive-reference resources fall below 90% of actual post-extension usage',
             clocks='all policy computation and binding instantaneous in simulated clock'),
-        timing_scope='Same event-transition CPU boundary and exact base kernel across four policies, observers and file writes excluded. Single Python executions, not production performance estimates.')
+        timing_scope='Same event-transition CPU boundary and exact base kernel across all compared policies, observers and file writes excluded. Single Python executions, not production performance estimates.')
     (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
 
 

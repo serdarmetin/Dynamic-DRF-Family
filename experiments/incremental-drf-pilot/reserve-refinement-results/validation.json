@@ -1,0 +1,12 @@
+{
+  "repeated_reserve_policy_runs_matched": 12,
+  "independent_user_resource_integral_checks": 56,
+  "status": "passed",
+  "independent_dynamic_events": 10500,
+  "exact_cutoff_ties_exercised": 126,
+  "eligible_extra_denials_exercised": 183,
+  "no_cutoff_arrivals_exercised": 187,
+  "historical_traces_and_control_runs_matched": 4,
+  "matched_users": 80971,
+  "service_conservation": "asserted by tracker in each run/policy"
+}
