@@ -1,6 +1,5 @@
 {
-  "selection_status": "deployment-dependent; no universal reserve selected",
-  "illustrative_previously_proposed_reserve_pct": 4,
+  "selection_status": "7.5% fixed for remaining experiments; deployment reserve remains use-case dependent",
   "cost_components": [
     "controller process CPU seconds",
     "incumbent task starts",
@@ -159,5 +158,7 @@
       ],
       "relative_response_change_pct_per_reserve_point": -3.854944635232667
     }
-  }
+  },
+  "experimental_reserve_pct": 7.5,
+  "experimental_reserve_agreed_date": "2026-11-25"
 }
