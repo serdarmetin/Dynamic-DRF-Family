@@ -1,0 +1,503 @@
+{
+  "parameters": {
+    "output": "experiments/incremental-drf-pilot/results",
+    "runs": 4,
+    "horizon": 100.0,
+    "seed": 20261123,
+    "k": "1.999",
+    "arrival_rate": 200.0,
+    "departure_rate": 1.0
+  },
+  "capacity_exact": [
+    "28501403532897468158824848370907797020057643169128999340874021235862822186108712774061998198202505177023302299196275483397086515575831127654016047803325487266602278520777494404740669089402986173636091885573028950135718308511/10769789578788277426795047962760377005188179045655652283033336342451169509966118436328137692730016985784115546674839694743002957905425065909020538045073220552680637610068035909389026982666645922454308357344792012525000",
+    "4011215947821661744770385757641371354154724014366616747188534550988073324760273612480633875257448389692154642594844189858105837685335303824762474606574161358137629713557834791688082590929516159975659669218496792510271484609271675494596608/1314743495125119314620808811640573737200558643624680141374947064096633865394617113069696784944876771077007696310625365640401588753297149348017884433782538594051772802053897221599174704555132155413472414094017923181298680339632784375"
+  ],
+  "ratio_exact": "976615920306991/1125899906842624",
+  "initial_users": 200,
+  "runs": [
+    {
+      "run": 0,
+      "horizon": 100.0,
+      "events": 40537,
+      "trace_sha256": "9a6a03cdafae2673e311ce89729503f24678baa80360a97969ceb1cc72a11a33",
+      "dpdrf_failure": 0,
+      "dpdrf": {
+        "utilization": [
+          0.8592522510489744,
+          0.7900963103773941
+        ],
+        "full_recomputations": 31,
+        "buffered_arrivals": 20261,
+        "incumbent_starts": 1724,
+        "incumbent_stops": 1994,
+        "policy_cpu_seconds": 0.115450771,
+        "all_observed": {
+          "users": 20477,
+          "residence_time": 20609.296747127813,
+          "integrated_share": 110.44534741643785,
+          "duration_weighted_average_share": 0.0053590061209550935,
+          "minimum_average_share": 0.002792450024272694,
+          "duration_weighted_quantiles": {
+            "0.01": 0.003703109531161049,
+            "0.05": 0.004237606932788726,
+            "0.1": 0.004449442977155115,
+            "0.5": 0.0053725378139525245,
+            "0.9": 0.0062356734947435375,
+            "0.99": 0.007210582487363578
+          },
+          "never_served": 0,
+          "zero_service_time_fraction": 0.0,
+          "duration_weighted_wait_to_first_among_served": 0.0
+        },
+        "completed_sessions": {
+          "users": 20260,
+          "residence_time": 20409.299619988946,
+          "integrated_share": 109.4530262545121,
+          "duration_weighted_average_share": 0.005362899672819414,
+          "minimum_average_share": 0.002792450024272694,
+          "duration_weighted_quantiles": {
+            "0.01": 0.003703109531161049,
+            "0.05": 0.004243628400929801,
+            "0.1": 0.00445172894779867,
+            "0.5": 0.005376686913539198,
+            "0.9": 0.006239746088796,
+            "0.99": 0.007218499140487288
+          },
+          "never_served": 0,
+          "zero_service_time_fraction": 0.0,
+          "duration_weighted_wait_to_first_among_served": 0.0
+        }
+      },
+      "incremental_drf": {
+        "utilization": [
+          0.9956432710158971,
+          0.9852050872003495
+        ],
+        "scheduling_passes": 40537,
+        "fit_checks": 8485717,
+        "task_assignments": 109206,
+        "incumbent_stops": 0,
+        "policy_cpu_seconds": 5.843322813,
+        "all_observed": {
+          "users": 20477,
+          "residence_time": 20609.296747127813,
+          "integrated_share": 144.07476792407186,
+          "duration_weighted_average_share": 0.0069907658515398225,
+          "minimum_average_share": 0.0,
+          "duration_weighted_quantiles": {
+            "0.01": 0.0028338576611787653,
+            "0.05": 0.0037248829917078796,
+            "0.1": 0.004100623621853592,
+            "0.5": 0.0054521437005139615,
+            "0.9": 0.009175704978019306,
+            "0.99": 0.042832916607547025
+          },
+          "never_served": 158,
+          "zero_service_time_fraction": 0.008040408504195476,
+          "duration_weighted_wait_to_first_among_served": 0.008221573011447374
+        },
+        "completed_sessions": {
+          "users": 20260,
+          "residence_time": 20409.299619988946,
+          "integrated_share": 142.69302790654137,
+          "duration_weighted_average_share": 0.006991569067210286,
+          "minimum_average_share": 0.0,
+          "duration_weighted_quantiles": {
+            "0.01": 0.0028295395966818375,
+            "0.05": 0.003725394358833908,
+            "0.1": 0.004100836171458373,
+            "0.5": 0.005450579240156555,
+            "0.9": 0.009175704978019306,
+            "0.99": 0.04280314225604506
+          },
+          "never_served": 156,
+          "zero_service_time_fraction": 0.008042865481950698,
+          "duration_weighted_wait_to_first_among_served": 0.00823039715653781
+        }
+      }
+    },
+    {
+      "run": 1,
+      "horizon": 100.0,
+      "events": 40265,
+      "trace_sha256": "c93b2a36203e0c2ffb6ea381030131b68cbab0176e3b1848860f496b833683e3",
+      "dpdrf_failure": 0,
+      "dpdrf": {
+        "utilization": [
+          0.8527737451027526,
+          0.7850114498256044
+        ],
+        "full_recomputations": 30,
+        "buffered_arrivals": 20116,
+        "incumbent_starts": 1558,
+        "incumbent_stops": 1857,
+        "policy_cpu_seconds": 0.117677623,
+        "all_observed": {
+          "users": 20331,
+          "residence_time": 19964.757606308744,
+          "integrated_share": 109.4985473166592,
+          "duration_weighted_average_share": 0.005484591873134403,
+          "minimum_average_share": 0.002740682006231373,
+          "duration_weighted_quantiles": {
+            "0.01": 0.004043195569650585,
+            "0.05": 0.004353047940408854,
+            "0.1": 0.004591105249649963,
+            "0.5": 0.005510837774559264,
+            "0.9": 0.006275644114089431,
+            "0.99": 0.006953540642309351
+          },
+          "never_served": 0,
+          "zero_service_time_fraction": 0.0,
+          "duration_weighted_wait_to_first_among_served": 0.0
+        },
+        "completed_sessions": {
+          "users": 20134,
+          "residence_time": 19798.98970204767,
+          "integrated_share": 108.64566174629707,
+          "duration_weighted_average_share": 0.005487434630821623,
+          "minimum_average_share": 0.002740682006231373,
+          "duration_weighted_quantiles": {
+            "0.01": 0.004044707044629893,
+            "0.05": 0.004356070890367471,
+            "0.1": 0.004594361986818434,
+            "0.5": 0.005514348977894627,
+            "0.9": 0.006277390134607578,
+            "0.99": 0.006954607936134944
+          },
+          "never_served": 0,
+          "zero_service_time_fraction": 0.0,
+          "duration_weighted_wait_to_first_among_served": 0.0
+        }
+      },
+      "incremental_drf": {
+        "utilization": [
+          0.9944140252064437,
+          0.9852233949718716
+        ],
+        "scheduling_passes": 40265,
+        "fit_checks": 8161344,
+        "task_assignments": 104553,
+        "incumbent_stops": 0,
+        "policy_cpu_seconds": 5.73487674,
+        "all_observed": {
+          "users": 20331,
+          "residence_time": 19964.757606308744,
+          "integrated_share": 143.6321350128021,
+          "duration_weighted_average_share": 0.007194283939987091,
+          "minimum_average_share": 0.0,
+          "duration_weighted_quantiles": {
+            "0.01": 0.002880952394520378,
+            "0.05": 0.003887135943830316,
+            "0.1": 0.004311617984662799,
+            "0.5": 0.005642584528235937,
+            "0.9": 0.009635643498953602,
+            "0.99": 0.039629981953575664
+          },
+          "never_served": 160,
+          "zero_service_time_fraction": 0.008266583733667777,
+          "duration_weighted_wait_to_first_among_served": 0.008183968698377599
+        },
+        "completed_sessions": {
+          "users": 20134,
+          "residence_time": 19798.98970204767,
+          "integrated_share": 142.24276577789553,
+          "duration_weighted_average_share": 0.007184344651847784,
+          "minimum_average_share": 0.0,
+          "duration_weighted_quantiles": {
+            "0.01": 0.0028907532829700535,
+            "0.05": 0.003891564210180141,
+            "0.1": 0.004311342937124372,
+            "0.5": 0.005645142344940005,
+            "0.9": 0.00960893336596968,
+            "0.99": 0.03924993503183435
+          },
+          "never_served": 158,
+          "zero_service_time_fraction": 0.008252412348664669,
+          "duration_weighted_wait_to_first_among_served": 0.008196802980557479
+        }
+      }
+    },
+    {
+      "run": 2,
+      "horizon": 100.0,
+      "events": 39704,
+      "trace_sha256": "2a6a1a008f49edc0b802b671e6764578142c154e84174057ef8f4a32370541d0",
+      "dpdrf_failure": 0,
+      "dpdrf": {
+        "utilization": [
+          0.8649855119445453,
+          0.7968897656228667
+        ],
+        "full_recomputations": 49,
+        "buffered_arrivals": 19826,
+        "incumbent_starts": 2521,
+        "incumbent_stops": 2884,
+        "policy_cpu_seconds": 0.132301732,
+        "all_observed": {
+          "users": 20050,
+          "residence_time": 19646.460831679866,
+          "integrated_share": 111.48820936212688,
+          "duration_weighted_average_share": 0.005674722298193904,
+          "minimum_average_share": 0.002929994247389779,
+          "duration_weighted_quantiles": {
+            "0.01": 0.003989538207885128,
+            "0.05": 0.004482866795688588,
+            "0.1": 0.004736962585153246,
+            "0.5": 0.005721310665427992,
+            "0.9": 0.006531601280178611,
+            "0.99": 0.007123581577481573
+          },
+          "never_served": 0,
+          "zero_service_time_fraction": 0.0,
+          "duration_weighted_wait_to_first_among_served": 0.0
+        },
+        "completed_sessions": {
+          "users": 19854,
+          "residence_time": 19471.882354254576,
+          "integrated_share": 110.49360246289666,
+          "duration_weighted_average_share": 0.005674520852821093,
+          "minimum_average_share": 0.002929994247389779,
+          "duration_weighted_quantiles": {
+            "0.01": 0.003989538207885128,
+            "0.05": 0.004482635783936829,
+            "0.1": 0.004735575013826769,
+            "0.5": 0.005721742557705099,
+            "0.9": 0.006531792268951712,
+            "0.99": 0.007124715183716053
+          },
+          "never_served": 0,
+          "zero_service_time_fraction": 0.0,
+          "duration_weighted_wait_to_first_among_served": 0.0
+        }
+      },
+      "incremental_drf": {
+        "utilization": [
+          0.995587273494191,
+          0.9809134770126522
+        ],
+        "scheduling_passes": 39704,
+        "fit_checks": 8018804,
+        "task_assignments": 198430,
+        "incumbent_stops": 0,
+        "policy_cpu_seconds": 5.571466326,
+        "all_observed": {
+          "users": 20050,
+          "residence_time": 19646.460831679866,
+          "integrated_share": 144.33382867073595,
+          "duration_weighted_average_share": 0.007346556202020775,
+          "minimum_average_share": 0.0,
+          "duration_weighted_quantiles": {
+            "0.01": 0.002729178807750025,
+            "0.05": 0.003669239534781563,
+            "0.1": 0.004143055763759749,
+            "0.5": 0.0057515594216005755,
+            "0.9": 0.009540385547417719,
+            "0.99": 0.043242941025900664
+          },
+          "never_served": 180,
+          "zero_service_time_fraction": 0.008523675196080344,
+          "duration_weighted_wait_to_first_among_served": 0.008450995857816616
+        },
+        "completed_sessions": {
+          "users": 19854,
+          "residence_time": 19471.882354254576,
+          "integrated_share": 143.00724264194238,
+          "duration_weighted_average_share": 0.007344294713792553,
+          "minimum_average_share": 0.0,
+          "duration_weighted_quantiles": {
+            "0.01": 0.002729178807750025,
+            "0.05": 0.0036657968691169163,
+            "0.1": 0.0041406697795519365,
+            "0.5": 0.005754566555932755,
+            "0.9": 0.009514455221455942,
+            "0.99": 0.04360550079483979
+          },
+          "never_served": 178,
+          "zero_service_time_fraction": 0.008530091530290617,
+          "duration_weighted_wait_to_first_among_served": 0.008459169526063721
+        }
+      }
+    },
+    {
+      "run": 3,
+      "horizon": 100.0,
+      "events": 39853,
+      "trace_sha256": "edb14e971cc4285278cd4a0888592b1108460e770711371c7a07f570fac10f49",
+      "dpdrf_failure": 0,
+      "dpdrf": {
+        "utilization": [
+          0.8599407250562825,
+          0.8005890981611984
+        ],
+        "full_recomputations": 32,
+        "buffered_arrivals": 19898,
+        "incumbent_starts": 1774,
+        "incumbent_stops": 1843,
+        "policy_cpu_seconds": 0.12193328,
+        "all_observed": {
+          "users": 20113,
+          "residence_time": 20040.23536268482,
+          "integrated_share": 110.72966283112365,
+          "duration_weighted_average_share": 0.005525367383524034,
+          "minimum_average_share": 0.0027833811743968417,
+          "duration_weighted_quantiles": {
+            "0.01": 0.004032615244795424,
+            "0.05": 0.00445619222337626,
+            "0.1": 0.004673299318046932,
+            "0.5": 0.005583010704821251,
+            "0.9": 0.006257173482082814,
+            "0.99": 0.006682509923996412
+          },
+          "never_served": 0,
+          "zero_service_time_fraction": 0.0,
+          "duration_weighted_wait_to_first_among_served": 0.0
+        },
+        "completed_sessions": {
+          "users": 19940,
+          "residence_time": 19873.160817947202,
+          "integrated_share": 109.75608657356251,
+          "duration_weighted_average_share": 0.00552282988997116,
+          "minimum_average_share": 0.0027833811743968417,
+          "duration_weighted_quantiles": {
+            "0.01": 0.004014477545043721,
+            "0.05": 0.004454316764022532,
+            "0.1": 0.004668190473594703,
+            "0.5": 0.005578591274593828,
+            "0.9": 0.006256740824954264,
+            "0.99": 0.006682509923996412
+          },
+          "never_served": 0,
+          "zero_service_time_fraction": 0.0,
+          "duration_weighted_wait_to_first_among_served": 0.0
+        }
+      },
+      "incremental_drf": {
+        "utilization": [
+          0.9945121467846105,
+          0.9836034952430474
+        ],
+        "scheduling_passes": 39853,
+        "fit_checks": 8100474,
+        "task_assignments": 101463,
+        "incumbent_stops": 0,
+        "policy_cpu_seconds": 5.79767414,
+        "all_observed": {
+          "users": 20113,
+          "residence_time": 20040.23536268482,
+          "integrated_share": 143.888576090955,
+          "duration_weighted_average_share": 0.007179984340846486,
+          "minimum_average_share": 0.0,
+          "duration_weighted_quantiles": {
+            "0.01": 0.002885852431195593,
+            "0.05": 0.00377437348087844,
+            "0.1": 0.004186414670107265,
+            "0.5": 0.005547381106055423,
+            "0.9": 0.009253632770114564,
+            "0.99": 0.04137202400741361
+          },
+          "never_served": 166,
+          "zero_service_time_fraction": 0.008324258539775614,
+          "duration_weighted_wait_to_first_among_served": 0.008331697045731397
+        },
+        "completed_sessions": {
+          "users": 19940,
+          "residence_time": 19873.160817947202,
+          "integrated_share": 142.62754484903562,
+          "duration_weighted_average_share": 0.007176892803093028,
+          "minimum_average_share": 0.0,
+          "duration_weighted_quantiles": {
+            "0.01": 0.0028826675232285085,
+            "0.05": 0.0037702732396579504,
+            "0.1": 0.004182162102939434,
+            "0.5": 0.005545443103175575,
+            "0.9": 0.009253632770114564,
+            "0.99": 0.04137202400741361
+          },
+          "never_served": 166,
+          "zero_service_time_fraction": 0.00833014193558709,
+          "duration_weighted_wait_to_first_among_served": 0.008349598349282256
+        }
+      }
+    }
+  ],
+  "pooled": {
+    "dpdrf": {
+      "all_observed": {
+        "users": 80971,
+        "residence_time": 80260.75054780125,
+        "integrated_share": 442.1617669263476,
+        "duration_weighted_average_share": 0.005509065937067301,
+        "minimum_average_share": 0.002740682006231373,
+        "duration_weighted_quantiles": {
+          "0.01": 0.003899605446616265,
+          "0.05": 0.004365895477732977,
+          "0.1": 0.004598662624546506,
+          "0.5": 0.005543847991685076,
+          "0.9": 0.006336388162188476,
+          "0.99": 0.00697887806661473
+        },
+        "never_served": 0,
+        "zero_service_time_fraction": 0.0,
+        "duration_weighted_wait_to_first_among_served": 0.0
+      },
+      "completed_sessions": {
+        "users": 80188,
+        "residence_time": 79553.33249423839,
+        "integrated_share": 438.34837703726834,
+        "duration_weighted_average_share": 0.005510119605222264,
+        "minimum_average_share": 0.002740682006231373,
+        "duration_weighted_quantiles": {
+          "0.01": 0.003900425156737165,
+          "0.05": 0.004367406952712286,
+          "0.1": 0.004599418362036161,
+          "0.5": 0.005544334650765372,
+          "0.9": 0.006337622595078113,
+          "0.99": 0.006982625187151951
+        },
+        "never_served": 0,
+        "zero_service_time_fraction": 0.0,
+        "duration_weighted_wait_to_first_among_served": 0.0
+      }
+    },
+    "incremental_drf": {
+      "all_observed": {
+        "users": 80971,
+        "residence_time": 80260.75054780125,
+        "integrated_share": 575.9293076985649,
+        "duration_weighted_average_share": 0.0071757279089429415,
+        "minimum_average_share": 0.0,
+        "duration_weighted_quantiles": {
+          "0.01": 0.0028316863863160065,
+          "0.05": 0.0037588304109652487,
+          "0.1": 0.004177145672847445,
+          "0.5": 0.005594028533919714,
+          "0.9": 0.009387110580044057,
+          "0.99": 0.04186478282597331
+        },
+        "never_served": 664,
+        "zero_service_time_fraction": 0.008285838993601849,
+        "duration_weighted_wait_to_first_among_served": 0.008295874326117107
+      },
+      "completed_sessions": {
+        "users": 80188,
+        "residence_time": 79553.33249423839,
+        "integrated_share": 570.5705811754149,
+        "duration_weighted_average_share": 0.007172176994807077,
+        "minimum_average_share": 0.0,
+        "duration_weighted_quantiles": {
+          "0.01": 0.002830151745263808,
+          "0.05": 0.003758241548015755,
+          "0.1": 0.00417563603676959,
+          "0.5": 0.00559442800355873,
+          "0.9": 0.0093787669637682,
+          "0.99": 0.041687994433521405
+        },
+        "never_served": 658,
+        "zero_service_time_fraction": 0.008286037139317737,
+        "duration_weighted_wait_to_first_among_served": 0.00830780913485748
+      }
+    }
+  },
+  "wall_seconds": 32.77146316900007,
+  "validation": "capacity assertions, exact-integer share ordering, paired residence windows, and service-integral conservation passed"
+}

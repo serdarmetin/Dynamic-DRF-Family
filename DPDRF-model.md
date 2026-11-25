@@ -6,9 +6,9 @@ DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. A fittin
 
 The system operates from valid initialization until the first full PDRF recomputation that cannot guarantee at least one task per active user. The analysis follows the transient process up to this stopping event.
 
-Fairness is evaluated within each allocation interval. The model does not provide compensation for past allocations across full recomputations. Dynamic performance is compared with fresh static PDRF on the same event trace. An initial matched pilot is available; broader numerical evaluation remains open.
+Fairness is evaluated within each allocation interval. The model does not provide compensation for past allocations across full recomputations. Matched fresh-PDRF pilots assess the original buffering mechanism. The current direct comparator is non-preemptive incremental DRF with skipping, evaluated on identical arrival/departure traces. The experimental reserve extension is distinguished from the analytical core below.
 
-Sections 1–2 define and analyze both the arrival insufficiency trigger and the departure utilization-drop trigger. The latter uses a fixed parameter, currently a 10% relative decrease. No heuristic extension or anticipatory arrival trigger is included.
+Sections 1–2 define and analyze both the arrival insufficiency trigger and the departure utilization-drop trigger. The latter uses a fixed parameter, currently a 10% relative decrease. These analytical sections concern plain PDRF with floor-rounded arrivals. The later one-pass extension, reserved buffer, and pre-extra-share cutoff arrival rule are experimental variants; their identities and bounds are not silently substituted into the analytical derivations. No anticipatory trigger is used.
 
 ## Document structure
 
@@ -513,7 +513,7 @@ For unconditional stopped-horizon utilization, use $Y_{r,S}(t)$ and $D_S(t)$ fro
 
 ### 3.1 Workloads and observation scope
 
-Use the same demand and session trace for DPDRF and a baseline that recomputes fresh static PDRF at every event. Each algorithm is observed from valid initialization until its own first service-guarantee failure. Compare lifetimes separately. For utilization, computation, and allocation comparisons on a common trace, also use a common observation horizon ending at the earliest of the two failure times and any prescribed experiment end. Buffering and fresh recomputation need not fail at the same event.
+Use the same demand and session trace for all compared policies. Fresh static PDRF at every event is an earlier diagnostic baseline. The current comparator continually assigns feasible tasks in ascending current allocated dominant share, skips non-fitting users, retains incumbent allocations, and resumes after arrivals or resource releases; it performs no preemption or full redistribution. Each algorithm is observed from valid initialization until its own first service-guarantee failure. Compare lifetimes separately. For utilization, computation, and allocation comparisons on a common trace, also use a common observation horizon ending at the earliest applicable service-guarantee failure time and any prescribed experiment end. DPDRF variants need not fail at the same event. Incremental DRF instead permits waiting, which must be measured explicitly; it has no equivalent full-subcycle failure test. All existing direct-comparison pilots start with 200 users, rather than an empty system.
 
 The analytical model uses Poisson arrivals and independent exponential sessions. Use controlled synthetic integer demands with adjustable dominant-share spread, and trace-derived demands where suitable. Hold arrival rate and mean session duration fixed when isolating demand effects. To study session-duration variability, vary its distribution separately while holding the mean fixed; the exponential-session state equations do not automatically apply to those alternatives.
 
@@ -526,6 +526,8 @@ Completed pilots and their retained outputs are indexed in the [experiment overv
 - **Lifetime and survival.** Estimate first service-guarantee failure time, its mean and variance, and survival probability at observation horizons. A failed PDRF guarantee does not necessarily imply physical infeasibility of positive service under another rule.
 - **Residual-buffer use.** Record arrivals served at the current target without recomputation. A zero-task proposal is not successful service.
 - **Utilization.** Weight allocated capacity by duration. Record rolling windows completed before failure; if averaging only over surviving runs, also report survival probability. Pooled stopped-duration utilization and mean per-run utilization are distinct statistics.
+- **Per-user service.** Record $J_i=\int_{a_i}^{b_i}g_i(t)ds_i\,dt$ and the session-average share $\bar q_i=J_i/(b_i-a_i)$, counting waiting as zero service. Report the actual minimum among completed users; use residence-duration weights for means and distribution quantiles. Separate incomplete sessions and identify simultaneous initial users. This is an empirical temporal-service comparison, not a temporal max-min theorem.
+- **Waiting.** Report the ordinary absolute mean time to first service among served users, including zero waits, and separately the conditional positive-wait distribution and count of users departing unserved. Do not duration-weight the waiting-time mean.
 - **Computation.** Count successful full recomputations and total full attempts separately. The latter includes the final failed attempt. Separate arrival and departure triggers, and record which type caused failure. Record their computation times. Initialization is separate.
 - **Task operations.** Count starts and stops separately. Initialization starts equal its full assignment. At each successful subsequent full recomputation, count $\sum_i|\Delta g_i|$, including the newcomer with old count zero at an arrival and only survivors at a departure. Exclude operations caused directly by fitting arrivals or departures from this per-recomputation measure. The failed allocation is not applied, and post-failure shutdown operations are outside scope. A run with no successful subsequent recomputation has no per-success mean.
 
@@ -559,34 +561,23 @@ A [literature comparison of utilization metrics](docs/utilization-context.md) di
 
 ## 4. Research status and remaining work
 
-### 4.1 Current scope
+### 4.1 Current checkpoint
 
-The model with both triggers is specified from valid initialization to first service-guarantee failure. No admission or post-failure recovery policy is required for this scope.
+The analytical core specifies both triggers and transient performance up to first service-guarantee failure, without a stationary-distribution assumption. Interval rewards, survival and lifetime moments, expected visits, and stopped-time utilization are derived in Section 2. [Focused finite-state checks](analysis/validate_departure_equations.py) validate accounting and renewal identities on one- and two-resource toy instances. Broader validation remains open.
 
-| Component | Current status |
-|---|---|
-| Event rules and service guarantee | Defined; successful full PDRF requires $k\ge1$, and a failed attempt is not applied. |
-| Fairness within an allocation interval | Derived from the common target and final-task rounding. |
-| State description | Finite demand-count, target, and reference-allocation state space before failure. |
-| Single-interval quantities | First-event equations for waiting time, accumulated utilization, and terminal task changes. |
-| Time to first failure | Almost-sure finite lifetime, finite mean bound, survival distribution, and first two moment equations derived. |
-| Lifetime performance | Expected utilization, buffered arrivals, attempts, and applied task operations specified by finite linear systems. |
-| Interval aggregation and rolling utilization | Pre-failure visits, aggregation formulas, pathwise rolling utilization, and survivor-conditioned expectation derived. |
-| Numerical checkpoint | Static calibration and earlier dynamic pilots; matched fresh-PDRF comparison; and a one-resource screen against the published continuous weighted-fairness arrival–departure procedure. |
-| Departure trigger | Parameterized event rule, reference resets, interval equations, lifetime rewards, and corrected event accounting derived; current numerical threshold is 10%. |
+The [25 November checkpoint](docs/checkpoint-2026-11-25.md) consolidates the incremental-DRF comparison, buffer audit, empirical sizing, extended-PDRF pilots, and the current cutoff-arrival reserve search. Four matched trajectories at one demand/capacity regime show stronger lower-end session-average service under DPDRF, alongside lower total utilization than non-preemptive incremental DRF. Extended DPDRF with a 5% reserve attained 92.99% / 85.13% utilization, against 85.92% / 79.31% for ordinary DPDRF and 99.50% / 98.37% for incremental DRF. These observations establish a tradeoff, not general superiority. All observed DPDRF lifetimes remain censored.
 
-The analytical characterization now includes both triggers under the stated stochastic assumptions. [Focused exact finite-state checks](analysis/validate_departure_equations.py) validate the interval and lifetime reward identities on one- and two-resource toy instances at 10%, 25%, and disabled departure thresholds. They test accounting and renewal consistency; broader numerical validation remains open. The numerical studies demonstrate buffering in one controlled workload; they do not yet establish a general performance advantage or estimate complete mean lifetime. All observed dynamic lifetimes are censored.
+The selected experimental family uses one full-allocation extension pass with a configurable reserve, and the last successful extra task's **pre-extra** dominant share as the newcomer cutoff. Nearest-integer arrivals are superseded. The unreserved extension is retained as a historical result and is not a current candidate. No final reserve is selected: 5%, 7.5%, and 10% are tested points, not an established optimum. Sections 1–2 still analyze the original plain-PDRF rule; extending those results requires explicit additional work.
 
-The scientific publication track evaluates mechanisms under matched assumptions. Industry utilization observations are commercial context, rather than scientific baseline results for this model.
+The scientific publication track evaluates mechanisms under matched assumptions. Industry utilization observations remain commercial context, rather than scientific baseline results for this model. No computational advantage over incremental DRF has been demonstrated. Heap selection can be logarithmic; full event cost also depends on allocations and feasibility checks, and the current Python timing instrumentation does not permit a fair DRF-versus-DPDRF speed claim.
 
-### 4.2 Remaining work
+### 4.2 Research roadmap
 
-1. Extend the [initial matched fresh-PDRF comparison](experiments/matched-pdrf-pilot/README.md) beyond its fixed initial demand set and capacity setting. The [continuous weighted-fairness screen](experiments/continuous-weighted-pilot/README.md) retains the competitor's divisible-resource assumption and is restricted to one resource for both methods. Compare utilization, recomputation frequency, task changes, and computation costs over common horizons; retain separate lifetime/failure results.
-2. Extend finite-state checks to larger small instances and evaluate small finite systems against simulation to validate survival, lifetime rewards, interval quantities, and expected visits.
-3. Extend synthetic evaluation across independently generated demand sets, dominant-share spreads, arrival/session parameters, and selected capacity regimes. Report censoring and uncertainty at the independent-trajectory level.
-4. Use those results to select representative settings for the later trace-informed stage.
+1. Investigate **heterogeneous session durations**, initially against the existing non-preemptive incremental-DRF policy. Hold arrival rate and mean duration fixed while introducing short/long residence populations. Examine persistent incumbent allocations, lower-end session-average service, waiting, and resource utilization. The existing exponential law already varies individual durations; it does not constitute this explicit heterogeneity experiment. Section 2's exponential-session equations do not automatically apply to other session laws.
+2. Define an **interruptive/reallocating DRF** comparator that can reduce incumbent allocations. Agree on its recomputation trigger and whether it uses historical service before running it. Compare fairness and utilization together with equally instrumented controller costs and net task starts/stops. Treat this separately from non-preemptive DRF; neither a computational advantage nor better lower-end service is presumed.
+3. Continue reserve selection only after agreeing on a cost/utilization preference. Preserve the current 10% departure trigger; no predictive upper trigger or additional mechanism is selected. Extend independent workloads, demand spreads, and capacity regimes after the next experiment is specified.
+4. Reconcile the selected experimental extension with the analytical model and bounds. Validate tractable finite-state cases against simulation, then consolidate the manuscript around supported properties and comparisons. Trace-informed workloads remain a later stage.
 
-Target schedule set on 24 November 2026: complete the initial matched pilot on 24 November; broaden the synthetic experiments on 25 November; develop the paper draft on 26–27 November. The first-draft target is 27 November, with verification and revision time before the 10 December access deadline. Experimental findings may require adjustment; a draft is not a submission-ready manuscript.
+The objective is comparable utilization with useful fairness and computation/disruption properties; closing the entire utilization gap is not a requirement. The earlier fresh-PDRF comparison remains diagnostic, rather than the main publication benchmark. No new numerical experiment starts before the user confirms its design and start. This checkpoint saves the completed work; neither of the two new directions has been run.
 
-This is the sole research roadmap in this repository. Experiment reports document completed observations and reproduction details. Externally observed execution delays are cost measurements; incorporating them into arrival and departure evolution would require an additional timing model.
-
+This is the repository's sole research roadmap. Experiment reports retain their historical methods, observations, and reproduction instructions. Computation and binding remain instantaneous in simulated time; measured CPU costs do not represent startup or scheduler-queueing latency. A manuscript draft remains the near-term deliverable, with scope determined by verified findings rather than the superseded daily schedule.

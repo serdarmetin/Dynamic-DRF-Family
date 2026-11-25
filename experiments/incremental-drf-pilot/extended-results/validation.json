@@ -1,0 +1,9 @@
+{
+  "independent_full_oracle_cases": 400,
+  "rounding_boundary_cases": 6,
+  "independent_dynamic_event_checks": 3000,
+  "status": "passed",
+  "historical_control_runs_matched": 4,
+  "matched_users": 80971,
+  "service_integral_conservation": "checked during execution for every policy and run"
+}

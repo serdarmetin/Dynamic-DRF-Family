@@ -1,17 +1,20 @@
 # Dynamic Precomputed Dominant Resource Fairness
 
-DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. Fitting arrivals retain incumbent allocations; departures release capacity. Full PDRF is recomputed when an arrival cannot be served at the current target or a departure causes the configured relative utilization decrease. The aim is fewer recomputations and task changes at an acceptable allocated-utilization cost.
+DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. Fitting arrivals retain incumbent allocations; departures release capacity. Full allocations occur when a newcomer cannot be served at the retained target or a departure causes the configured utilization drop. The project studies utilization, per-user temporal service, computation, and task changes.
 
 ## Start here
 
-- [Model, analysis, and research roadmap](DPDRF-model.md): the current two-trigger mechanism, analysis up to first service-guarantee failure, evaluation design, and remaining work.
-- [Utilization in the literature and industry](docs/utilization-context.md): definitions, published reference points, and the limits of the current comparison.
-- [Experiment overview](experiments/README.md): the consolidated numerical checkpoint, policy comparisons, retained data, and validation commands.
+- [Model, analysis, and research roadmap](DPDRF-model.md): plain-PDRF analytical core with both triggers, transient analysis up to first service-guarantee failure, and current objectives.
+- [25 November 2026 checkpoint](docs/checkpoint-2026-11-25.md): completed incremental-DRF comparisons, reserve experiments, current policy decisions, and next investigations.
+- [Experiment overview](experiments/README.md): retained protocols, raw data, figures, and validation instructions.
+- [Utilization in the literature and industry](docs/utilization-context.md): commercial context with different measurement assumptions, not a matched scientific benchmark.
 
-The analysis includes arrival-triggered and departure-triggered recomputation, with the departure threshold parameterized and currently set to a relative decrease greater than 10% on both resources. Preliminary simulations are available; broader numerical evaluation remains open. The pilots use declared integer task demands and report allocated capacity, rather than measured hardware consumption.
+The current experimental variant adds one extension pass with a configurable reserve and a pre-extra-share arrival cutoff. It improves utilization over ordinary DPDRF in the pilots; non-preemptive incremental DRF still has higher utilization, while DPDRF improves the observed lower end of session-average dominant-share service. These are preliminary four-trace results at one workload/capacity setting. A computational advantage over incremental DRF is not established. The plain-PDRF analysis and experimental extensions are explicitly distinguished.
+
+Tasks are assumed to consume their declared integer Leontief demands continuously. Utilization represents modeled consumption, not measurement of physical hardware traces. The departure trigger remains a relative decrease greater than 10% on every referenced resource. No observed DPDRF lifetime reaches service-guarantee failure.
 
 ## Reproduction
 
-The numerical core uses Python's standard library; Python 3.12.14 was used for the recorded runs. Optional figure generation uses the versions in [requirements-plots.txt](requirements-plots.txt). Each experiment report specifies its inputs, seeds, commands, and output hashes. Run validation commands from the [experiment overview](experiments/README.md) before launching simulations.
+The numerical core uses Python's standard library; recorded runs used Python 3.12.14. Figure dependencies are in [requirements-plots.txt](requirements-plots.txt). Reports specify parameters, seeds, validation, and commands. Raw archives are stored in verified parts; follow the [incremental pilot instructions](experiments/incremental-drf-pilot/README.md#raw-archives) before using raw-data postprocessing.
 
-Use a separate output directory for reruns to preserve the recorded checkpoint. Wall-clock-limited runs may end at different event counts on different machines; event-count reproduction is documented where supported.
+Use separate output directories to preserve this checkpoint. Simulation commands document reproduction, not authorization to start another experiment: new runs require the user's explicit confirmation. Checks and postprocessing of retained results can be performed independently.

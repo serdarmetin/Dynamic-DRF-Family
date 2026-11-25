@@ -1,0 +1,91 @@
+{
+  "dpdrf": {
+    "completed": 80188,
+    "served": 80188,
+    "served_after_waiting": 0,
+    "immediate": 80188,
+    "never": 0,
+    "duration_weighted_wait_served": 0.0,
+    "ordinary_mean_wait_served": 0.0,
+    "ordinary_mean_wait_if_positive": 0,
+    "censored_wait_lower_bound_all_completed": 0.0,
+    "duration_weighted_observed_wait_all_completed": 0.0,
+    "cpu_seconds": 0.713586382,
+    "incumbent_starts": 7577,
+    "incumbent_stops": 8578,
+    "full": 142,
+    "run_cpu_seconds": [
+      0.176808295,
+      0.178467902,
+      0.185749218,
+      0.172560967
+    ]
+  },
+  "extended_nearest": {
+    "completed": 80188,
+    "served": 80188,
+    "served_after_waiting": 0,
+    "immediate": 80188,
+    "never": 0,
+    "duration_weighted_wait_served": 0.0,
+    "ordinary_mean_wait_served": 0.0,
+    "ordinary_mean_wait_if_positive": 0,
+    "censored_wait_lower_bound_all_completed": 0.0,
+    "duration_weighted_observed_wait_all_completed": 0.0,
+    "cpu_seconds": 11.906074994,
+    "incumbent_starts": 34557,
+    "incumbent_stops": 38476,
+    "full": 8151,
+    "run_cpu_seconds": [
+      3.004998078,
+      3.034679085,
+      2.962477185,
+      2.903920646
+    ]
+  },
+  "extended_nearest_reserve_7p5": {
+    "completed": 80188,
+    "served": 80188,
+    "served_after_waiting": 0,
+    "immediate": 80188,
+    "never": 0,
+    "duration_weighted_wait_served": 0.0,
+    "ordinary_mean_wait_served": 0.0,
+    "ordinary_mean_wait_if_positive": 0,
+    "censored_wait_lower_bound_all_completed": 0.0,
+    "duration_weighted_observed_wait_all_completed": 0.0,
+    "cpu_seconds": 1.087927742,
+    "incumbent_starts": 7803,
+    "incumbent_stops": 21253,
+    "full": 411,
+    "run_cpu_seconds": [
+      0.274850931,
+      0.272864032,
+      0.276508299,
+      0.26370448
+    ]
+  },
+  "incremental_drf": {
+    "completed": 80188,
+    "served": 79530,
+    "served_after_waiting": 78548,
+    "immediate": 982,
+    "never": 658,
+    "duration_weighted_wait_served": 0.00830780913485748,
+    "ordinary_mean_wait_served": 0.008221547030703947,
+    "ordinary_mean_wait_if_positive": 0.008324332068950004,
+    "censored_wait_lower_bound_all_completed": 0.008220455275150296,
+    "duration_weighted_observed_wait_all_completed": 0.00830828607428449,
+    "cpu_seconds": 0,
+    "incumbent_starts": 0,
+    "incumbent_stops": 0,
+    "full": 0,
+    "run_cpu_seconds": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "positive_wait_p95": 0.02504583071309696
+  }
+}

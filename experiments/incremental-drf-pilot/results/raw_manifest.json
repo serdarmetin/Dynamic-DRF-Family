@@ -1,0 +1,18 @@
+{
+  "users.csv": {
+    "bytes": 41948140,
+    "sha256": "e9e6def6b3ecc94bbf4101040a95b365003e26f9d6064fce3a27a29631c0bf07"
+  },
+  "paired_users.csv": {
+    "bytes": 7747344,
+    "sha256": "7c82499360e590da8445ae7ee77f9b15e27caacc858b19eff8c304923ffd9e16"
+  },
+  "events.csv.gz": {
+    "bytes": 7383376,
+    "sha256": "f0e49ba2515f2a0787b8b1a670fac787f6f3f1c9138cc03edc934a71600c06f2"
+  },
+  "raw_outputs.zip": {
+    "bytes": 26108539,
+    "sha256": "9954423d9a6f26853dd6db3307d9999c3de25a4e2c4b35df745eeee468484937"
+  }
+}

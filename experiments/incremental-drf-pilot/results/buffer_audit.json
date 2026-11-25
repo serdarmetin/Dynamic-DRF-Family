@@ -1,0 +1,40 @@
+{
+  "scope": "Saved four-run 10% DPDRF traces only; no new simulation or trigger counterfactual.",
+  "observed_time": 400.0000000000022,
+  "events": 160359,
+  "snapshots": 146,
+  "time_weighted_fractions": {
+    "actual": [
+      0.1407619417118598,
+      0.20685334400323122
+    ],
+    "snapshot": [
+      0.14178018058916375,
+      0.2292661359395051
+    ],
+    "structural": [
+      0.00029602419861891606,
+      0.10866767083512638
+    ],
+    "rounding": [
+      0.14148415639054446,
+      0.12059846510438174
+    ],
+    "above_snapshot": [
+      0.021781155890245738,
+      0.012681337166251498
+    ],
+    "below_snapshot": [
+      0.022799394767550104,
+      0.03509412910252639
+    ]
+  },
+  "signed_net_buffer_accumulation": [
+    -0.0010182388773039485,
+    -0.0224127919362739
+  ],
+  "definition": "actual residual = last-full-allocation residual + positive net accumulation - net depletion; accumulation/depletion are departures minus buffered arrivals, not departures alone",
+  "structural_definition": "unused capacity at the unrounded PDRF target, due to the current resource-demand mix",
+  "rounding_definition": "unrounded aggregate allocation minus measured integer allocation at a saved full distribution",
+  "warning": "Last-full-allocation residual is held only as an accounting reference over its observed interval. This decomposition does not predict utilisation under a different trigger."
+}

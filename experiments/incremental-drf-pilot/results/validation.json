@@ -1,0 +1,67 @@
+{
+  "independent_oracle_events": 2000,
+  "independent_integrals": 1002,
+  "oracle_status": "passed",
+  "historical_dpdrf_runs_matched": 4,
+  "historical_event_hashes_matched": 4,
+  "integral_conservation": "asserted in pilot for both policies in every run",
+  "duration_sensitivity": [
+    {
+      "minimum_duration": 0.0,
+      "policy": "dpdrf",
+      "users": 79388,
+      "minimum_average_share": 0.002740682006231373,
+      "never_served": 0
+    },
+    {
+      "minimum_duration": 0.0,
+      "policy": "incremental_drf",
+      "users": 79388,
+      "minimum_average_share": 0.0,
+      "never_served": 658
+    },
+    {
+      "minimum_duration": 0.1,
+      "policy": "dpdrf",
+      "users": 71734,
+      "minimum_average_share": 0.002740682006231373,
+      "never_served": 0
+    },
+    {
+      "minimum_duration": 0.1,
+      "policy": "incremental_drf",
+      "users": 71734,
+      "minimum_average_share": 0.00042787797161469805,
+      "never_served": 0
+    },
+    {
+      "minimum_duration": 0.5,
+      "policy": "dpdrf",
+      "users": 47906,
+      "minimum_average_share": 0.0028385500111416067,
+      "never_served": 0
+    },
+    {
+      "minimum_duration": 0.5,
+      "policy": "incremental_drf",
+      "users": 47906,
+      "minimum_average_share": 0.0016725652745526968,
+      "never_served": 0
+    },
+    {
+      "minimum_duration": 1.0,
+      "policy": "dpdrf",
+      "users": 29043,
+      "minimum_average_share": 0.002853664760934693,
+      "never_served": 0
+    },
+    {
+      "minimum_duration": 1.0,
+      "policy": "incremental_drf",
+      "users": 29043,
+      "minimum_average_share": 0.0021996558802502893,
+      "never_served": 0
+    }
+  ],
+  "timing_scope": "Diagnostic only: incremental timing includes service tracking; DPDRF timing excludes external service tracking. Do not compare these CPU values."
+}

@@ -1,0 +1,2338 @@
+[
+  {
+    "run": 0,
+    "start": 0.0,
+    "end": 1.920343423489213,
+    "duration": 1.920343423489213,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13123986097849516,
+      0.07500025926150478
+    ],
+    "initial_residual": [
+      0.139349520557,
+      0.13471362265499998
+    ]
+  },
+  {
+    "run": 0,
+    "start": 1.920343423489213,
+    "end": 2.8301560799140772,
+    "duration": 0.9098126564248643,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.12467212432454816,
+      0.009259412662002031
+    ],
+    "initial_residual": [
+      0.12246899011923018,
+      0.15233141699136843
+    ]
+  },
+  {
+    "run": 0,
+    "start": 2.8301560799140772,
+    "end": 14.511468076581485,
+    "duration": 11.681311996667407,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.12402067860846622,
+      0.19419725205164495
+    ],
+    "initial_residual": [
+      0.14530322050039057,
+      0.2826600265184921
+    ]
+  },
+  {
+    "run": 0,
+    "start": 14.511468076581485,
+    "end": 16.666080112496648,
+    "duration": 2.1546120359151626,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.10624346563932771,
+      0.11153904880988719
+    ],
+    "initial_residual": [
+      0.10413177567025789,
+      0.11536784164465608
+    ]
+  },
+  {
+    "run": 0,
+    "start": 16.666080112496648,
+    "end": 17.196970189506384,
+    "duration": 0.5308900770097367,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.12119837695335207,
+      0.11478787352867525
+    ],
+    "initial_residual": [
+      0.11843032897451755,
+      0.14358266503476103
+    ]
+  },
+  {
+    "run": 0,
+    "start": 17.196970189506384,
+    "end": 26.267494001269764,
+    "duration": 9.07052381176338,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.11952479628251267,
+      0.09241156050134003
+    ],
+    "initial_residual": [
+      0.1330863461113837,
+      0.1674041019710084
+    ]
+  },
+  {
+    "run": 0,
+    "start": 26.267494001269764,
+    "end": 26.535215635951893,
+    "duration": 0.26772163468212895,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.1308669045272446,
+      0.10109344802668907
+    ],
+    "initial_residual": [
+      0.12979133065649084,
+      0.11607811234336607
+    ]
+  },
+  {
+    "run": 0,
+    "start": 26.535215635951893,
+    "end": 27.965181226594535,
+    "duration": 1.4299655906426416,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13863701952712543,
+      0.01901670312342294
+    ],
+    "initial_residual": [
+      0.13663604510029004,
+      0.16266590482262244
+    ]
+  },
+  {
+    "run": 0,
+    "start": 27.965181226594535,
+    "end": 35.94768635609278,
+    "duration": 7.9825051294982465,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.09946563396336305,
+      0.12557828500640167
+    ],
+    "initial_residual": [
+      0.16131805364365515,
+      0.27826762336509425
+    ]
+  },
+  {
+    "run": 0,
+    "start": 35.94768635609278,
+    "end": 37.79645677502903,
+    "duration": 1.8487704189362475,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13711685356668588,
+      0.12333767102560715
+    ],
+    "initial_residual": [
+      0.13703129580737927,
+      0.25147596350696855
+    ]
+  },
+  {
+    "run": 0,
+    "start": 37.79645677502903,
+    "end": 38.91113735750471,
+    "duration": 1.1146805824756782,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.017061151697691068,
+      0.04237336670906089
+    ],
+    "initial_residual": [
+      0.15883016582771314,
+      0.271813239147744
+    ]
+  },
+  {
+    "run": 0,
+    "start": 38.91113735750471,
+    "end": 49.24800765260975,
+    "duration": 10.336870295105044,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.1505523546577602,
+      0.12703389745355043
+    ],
+    "initial_residual": [
+      0.1481640647674769,
+      0.23270606879892564
+    ]
+  },
+  {
+    "run": 0,
+    "start": 49.24800765260975,
+    "end": 52.19416093200409,
+    "duration": 2.9461532793943377,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.09298027269589448,
+      0.14901262932835446
+    ],
+    "initial_residual": [
+      0.17859685773836653,
+      0.31891726436833323
+    ]
+  },
+  {
+    "run": 0,
+    "start": 52.19416093200409,
+    "end": 54.56248635819948,
+    "duration": 2.3683254261953905,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.1338959003857791,
+      0.11899279406109387
+    ],
+    "initial_residual": [
+      0.13110215733229624,
+      0.25297615224162284
+    ]
+  },
+  {
+    "run": 0,
+    "start": 54.56248635819948,
+    "end": 61.14127261695286,
+    "duration": 6.578786258753382,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.10063853854730653,
+      0.12399746563405356
+    ],
+    "initial_residual": [
+      0.1606344890842628,
+      0.27199056099730656
+    ]
+  },
+  {
+    "run": 0,
+    "start": 61.14127261695286,
+    "end": 63.91366088812762,
+    "duration": 2.772388271174762,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.1275526177663656,
+      0.13357153444315373
+    ],
+    "initial_residual": [
+      0.12642338653384644,
+      0.20137057751661114
+    ]
+  },
+  {
+    "run": 0,
+    "start": 63.91366088812762,
+    "end": 72.81399122715298,
+    "duration": 8.90033033902536,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13527625491063267,
+      0.1328753577176991
+    ],
+    "initial_residual": [
+      0.16305284905115658,
+      0.23872976741493535
+    ]
+  },
+  {
+    "run": 0,
+    "start": 72.81399122715298,
+    "end": 73.25501152871504,
+    "duration": 0.4410203015620624,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.012107670321751862,
+      0.015913079105847938
+    ],
+    "initial_residual": [
+      0.12836260893229945,
+      0.1897518992850129
+    ]
+  },
+  {
+    "run": 0,
+    "start": 73.25501152871504,
+    "end": 74.11926167011947,
+    "duration": 0.8642501414044261,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.0920344672275922,
+      0.1962739826224926
+    ],
+    "initial_residual": [
+      0.1338953630940587,
+      0.1915647775658459
+    ]
+  },
+  {
+    "run": 0,
+    "start": 74.11926167011947,
+    "end": 75.05110625401606,
+    "duration": 0.9318445838965914,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.15674600125422208,
+      0.029716978725678612
+    ],
+    "initial_residual": [
+      0.1545700735985317,
+      0.12068815266517352
+    ]
+  },
+  {
+    "run": 0,
+    "start": 75.05110625401606,
+    "end": 75.44063314403661,
+    "duration": 0.38952689002054797,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.02820563458887837,
+      0.037981619089302754
+    ],
+    "initial_residual": [
+      0.16369220296740417,
+      0.2349889646994865
+    ]
+  },
+  {
+    "run": 0,
+    "start": 75.44063314403661,
+    "end": 75.70285962895477,
+    "duration": 0.26222648491815903,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.0054927000748075105,
+      0.016462088529170082
+    ],
+    "initial_residual": [
+      0.1271024166683008,
+      0.20067538409161623
+    ]
+  },
+  {
+    "run": 0,
+    "start": 75.70285962895477,
+    "end": 76.19906516156678,
+    "duration": 0.4962055326120094,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13039343498997616,
+      0.08974911062334201
+    ],
+    "initial_residual": [
+      0.12788649431381716,
+      0.18068324691218896
+    ]
+  },
+  {
+    "run": 0,
+    "start": 76.19906516156678,
+    "end": 80.67773858436749,
+    "duration": 4.478673422800711,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.14351001486041645,
+      0.12765632664452886
+    ],
+    "initial_residual": [
+      0.1427382474605038,
+      0.21384800481633126
+    ]
+  },
+  {
+    "run": 0,
+    "start": 80.67773858436749,
+    "end": 86.35868792486744,
+    "duration": 5.68094934049995,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.10900719763899358,
+      0.0951084258954269
+    ],
+    "initial_residual": [
+      0.1498761880502888,
+      0.2245443472167482
+    ]
+  },
+  {
+    "run": 0,
+    "start": 86.35868792486744,
+    "end": 86.8146568640324,
+    "duration": 0.4559689391649613,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.14245500532485905,
+      0.11444011293276779
+    ],
+    "initial_residual": [
+      0.13847739949383275,
+      0.2067875797489972
+    ]
+  },
+  {
+    "run": 0,
+    "start": 86.8146568640324,
+    "end": 88.08504686097865,
+    "duration": 1.2703899969462498,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.03542368335256674,
+      0.02012389944102444
+    ],
+    "initial_residual": [
+      0.1659080252870706,
+      0.2508679560560654
+    ]
+  },
+  {
+    "run": 0,
+    "start": 88.08504686097865,
+    "end": 89.26926578371126,
+    "duration": 1.1842189227326116,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.07891221932597947,
+      0.07285797532693095
+    ],
+    "initial_residual": [
+      0.13864366174155673,
+      0.25520922758555986
+    ]
+  },
+  {
+    "run": 0,
+    "start": 89.26926578371126,
+    "end": 91.13684542097629,
+    "duration": 1.867579637265024,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.12661701475417353,
+      0.12215771047398927
+    ],
+    "initial_residual": [
+      0.12157192971901054,
+      0.20433621170301097
+    ]
+  },
+  {
+    "run": 0,
+    "start": 91.13684542097629,
+    "end": 98.08122903296004,
+    "duration": 6.944383611983753,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.08286434852812663,
+      0.13230045471560525
+    ],
+    "initial_residual": [
+      0.15249973074562373,
+      0.26156495399012203
+    ]
+  },
+  {
+    "run": 0,
+    "start": 98.08122903296004,
+    "end": 98.59359692320452,
+    "duration": 0.5123678902444766,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.14653183121279917,
+      0.120867292504067
+    ],
+    "initial_residual": [
+      0.14564103515826599,
+      0.2749129299634804
+    ]
+  },
+  {
+    "run": 0,
+    "start": 98.59359692320452,
+    "end": 100.0,
+    "duration": 1.4064030767954847,
+    "ending": "right_censored",
+    "completed": false,
+    "maximum_net_requirement": [
+      0.05465153443309656,
+      0.03555253918706924
+    ],
+    "initial_residual": [
+      0.16005219334848408,
+      0.29355335677766525
+    ]
+  },
+  {
+    "run": 1,
+    "start": 0.0,
+    "end": 1.3584243040859902,
+    "duration": 1.3584243040859902,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.08796482084590984,
+      0.07352071983650377
+    ],
+    "initial_residual": [
+      0.139349520557,
+      0.13471362265499998
+    ]
+  },
+  {
+    "run": 1,
+    "start": 1.3584243040859902,
+    "end": 1.7225378406156344,
+    "duration": 0.3641135365296442,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.11717180760847389,
+      0.14403286803370668
+    ],
+    "initial_residual": [
+      0.12450494691635894,
+      0.1422181717635428
+    ]
+  },
+  {
+    "run": 1,
+    "start": 1.7225378406156344,
+    "end": 1.9057936126412192,
+    "duration": 0.18325577202558474,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.0,
+      0.0
+    ],
+    "initial_residual": [
+      0.14307492851214476,
+      0.13871172232431805
+    ]
+  },
+  {
+    "run": 1,
+    "start": 1.9057936126412192,
+    "end": 2.854439070376335,
+    "duration": 0.948645457735116,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.12496686194551336,
+      0.08075551685227389
+    ],
+    "initial_residual": [
+      0.12232010983376829,
+      0.11755076866514935
+    ]
+  },
+  {
+    "run": 1,
+    "start": 2.854439070376335,
+    "end": 4.706154636938772,
+    "duration": 1.8517155665624365,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.1480149660362458,
+      0.10172374362134505
+    ],
+    "initial_residual": [
+      0.14737054040333986,
+      0.22497142738306986
+    ]
+  },
+  {
+    "run": 1,
+    "start": 4.706154636938772,
+    "end": 6.203022930491043,
+    "duration": 1.4968682935522715,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.08659202369584662,
+      0.07051116489649067
+    ],
+    "initial_residual": [
+      0.1573829285350251,
+      0.26147514588147114
+    ]
+  },
+  {
+    "run": 1,
+    "start": 6.203022930491043,
+    "end": 30.373850767672096,
+    "duration": 24.17082783718105,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.11963702329972625,
+      0.19503535181011378
+    ],
+    "initial_residual": [
+      0.13607453214547682,
+      0.2584973843227353
+    ]
+  },
+  {
+    "run": 1,
+    "start": 30.373850767672096,
+    "end": 31.904315175530947,
+    "duration": 1.530464407858851,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.12806122909690298,
+      0.15946183554657128
+    ],
+    "initial_residual": [
+      0.12389128807475969,
+      0.17221342451931132
+    ]
+  },
+  {
+    "run": 1,
+    "start": 31.904315175530947,
+    "end": 33.91750954306306,
+    "duration": 2.0131943675321153,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.14968930244457496,
+      0.15480230243495985
+    ],
+    "initial_residual": [
+      0.14948471603064784,
+      0.16898197144197746
+    ]
+  },
+  {
+    "run": 1,
+    "start": 33.91750954306306,
+    "end": 35.85697804742036,
+    "duration": 1.9394685043573006,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.09084795936883483,
+      0.037606653847344185
+    ],
+    "initial_residual": [
+      0.15473066781508327,
+      0.1763213260730413
+    ]
+  },
+  {
+    "run": 1,
+    "start": 35.85697804742036,
+    "end": 48.08253336570975,
+    "duration": 12.225555318289388,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.14442521296038782,
+      0.12896116635452648
+    ],
+    "initial_residual": [
+      0.14441182813134323,
+      0.2100908137598878
+    ]
+  },
+  {
+    "run": 1,
+    "start": 48.08253336570975,
+    "end": 48.45222237107164,
+    "duration": 0.36968900536189153,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.0,
+      0.004272768264136695
+    ],
+    "initial_residual": [
+      0.16478159855874086,
+      0.2895624679786374
+    ]
+  },
+  {
+    "run": 1,
+    "start": 48.45222237107164,
+    "end": 53.6894351671192,
+    "duration": 5.237212796047558,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13463576738815075,
+      0.14256643928150137
+    ],
+    "initial_residual": [
+      0.14146294044671215,
+      0.2563370732128146
+    ]
+  },
+  {
+    "run": 1,
+    "start": 53.6894351671192,
+    "end": 54.15763877985659,
+    "duration": 0.46820361273739053,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.11510033114933142,
+      0.055840649804860476
+    ],
+    "initial_residual": [
+      0.11250307984315877,
+      0.1592551632948067
+    ]
+  },
+  {
+    "run": 1,
+    "start": 54.15763877985659,
+    "end": 61.395794169918084,
+    "duration": 7.238155390061493,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.10715904160804401,
+      0.20321116736554656
+    ],
+    "initial_residual": [
+      0.12407568802223534,
+      0.26218017231106283
+    ]
+  },
+  {
+    "run": 1,
+    "start": 61.395794169918084,
+    "end": 61.89030492343794,
+    "duration": 0.4945107535198545,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.11589650059468233,
+      0.08130321520831663
+    ],
+    "initial_residual": [
+      0.11204359144944898,
+      0.17591620628365245
+    ]
+  },
+  {
+    "run": 1,
+    "start": 61.89030492343794,
+    "end": 64.09521402007196,
+    "duration": 2.204909096634026,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.1343296937048407,
+      0.12705749666458277
+    ],
+    "initial_residual": [
+      0.13094534180319306,
+      0.21938464193797869
+    ]
+  },
+  {
+    "run": 1,
+    "start": 64.09521402007196,
+    "end": 70.70123894734748,
+    "duration": 6.606024927275513,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.14373333528860932,
+      0.14271426211727367
+    ],
+    "initial_residual": [
+      0.14347358003793742,
+      0.21666909383515798
+    ]
+  },
+  {
+    "run": 1,
+    "start": 70.70123894734748,
+    "end": 71.96608198769553,
+    "duration": 1.2648430403480546,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.009747880010306131,
+      0.019490981711809408
+    ],
+    "initial_residual": [
+      0.16343789730213543,
+      0.27024094171271307
+    ]
+  },
+  {
+    "run": 1,
+    "start": 71.96608198769553,
+    "end": 77.80718585359145,
+    "duration": 5.841103865895917,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.10446634893240558,
+      0.13323131248410391
+    ],
+    "initial_residual": [
+      0.13035095426757992,
+      0.22500879280053776
+    ]
+  },
+  {
+    "run": 1,
+    "start": 77.80718585359145,
+    "end": 77.94684308135758,
+    "duration": 0.13965722776613632,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.0,
+      0.0
+    ],
+    "initial_residual": [
+      0.13245454957003266,
+      0.21449403321834215
+    ]
+  },
+  {
+    "run": 1,
+    "start": 77.94684308135758,
+    "end": 79.42501289265105,
+    "duration": 1.4781698112934691,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.12660190000438046,
+      0.11839855281662626
+    ],
+    "initial_residual": [
+      0.12646986438946017,
+      0.21188533709880675
+    ]
+  },
+  {
+    "run": 1,
+    "start": 79.42501289265105,
+    "end": 79.9069039593356,
+    "duration": 0.48189106668453974,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13864533263951154,
+      0.10970257131802175
+    ],
+    "initial_residual": [
+      0.13850271669973613,
+      0.23962489860006553
+    ]
+  },
+  {
+    "run": 1,
+    "start": 79.9069039593356,
+    "end": 82.68341181807561,
+    "duration": 2.7765078587400183,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.059041235641753675,
+      0.02780544263205753
+    ],
+    "initial_residual": [
+      0.15744527687792154,
+      0.27603585908843686
+    ]
+  },
+  {
+    "run": 1,
+    "start": 82.68341181807561,
+    "end": 83.81289188932476,
+    "duration": 1.129480071249148,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.15154577158791072,
+      0.17030993398459907
+    ],
+    "initial_residual": [
+      0.1480446582441115,
+      0.3104156485939258
+    ]
+  },
+  {
+    "run": 1,
+    "start": 83.81289188932476,
+    "end": 84.58373614287028,
+    "duration": 0.7708442535455191,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.018191734982213825,
+      0.009873647682483222
+    ],
+    "initial_residual": [
+      0.15478848173304183,
+      0.28083862630034184
+    ]
+  },
+  {
+    "run": 1,
+    "start": 84.58373614287028,
+    "end": 85.4435122911167,
+    "duration": 0.859776148246425,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.023690858825683447,
+      0.04748128483028702
+    ],
+    "initial_residual": [
+      0.1456259204084729,
+      0.2602597865133046
+    ]
+  },
+  {
+    "run": 1,
+    "start": 85.4435122911167,
+    "end": 87.49520208482059,
+    "duration": 2.0516897937038863,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.12392658929100422,
+      0.13116670928559238
+    ],
+    "initial_residual": [
+      0.12163994609307949,
+      0.1786966522168122
+    ]
+  },
+  {
+    "run": 1,
+    "start": 87.49520208482059,
+    "end": 87.6960225928248,
+    "duration": 0.20082050800421314,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.009371522740458271,
+      0.018527347261321436
+    ],
+    "initial_residual": [
+      0.15600559696013006,
+      0.20619497733862913
+    ]
+  },
+  {
+    "run": 1,
+    "start": 87.6960225928248,
+    "end": 90.42772242229361,
+    "duration": 2.731699829468809,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.14603153299464816,
+      0.1417627550391216
+    ],
+    "initial_residual": [
+      0.1401071473902723,
+      0.20712911277532664
+    ]
+  },
+  {
+    "run": 1,
+    "start": 90.42772242229361,
+    "end": 100.0,
+    "duration": 9.572277577706387,
+    "ending": "right_censored",
+    "completed": false,
+    "maximum_net_requirement": [
+      0.06761621106811644,
+      0.1332778553725288
+    ],
+    "initial_residual": [
+      0.1486250646361661,
+      0.3197422534540061
+    ]
+  },
+  {
+    "run": 2,
+    "start": 0.0,
+    "end": 3.4793518326651167,
+    "duration": 3.4793518326651167,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.10331725007949244,
+      0.05543061351292078
+    ],
+    "initial_residual": [
+      0.139349520557,
+      0.13471362265499998
+    ]
+  },
+  {
+    "run": 2,
+    "start": 3.4793518326651167,
+    "end": 5.32132242447243,
+    "duration": 1.8419705918073133,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.10125748755133346,
+      0.14733839641233648
+    ],
+    "initial_residual": [
+      0.1258520489916678,
+      0.19337700031303917
+    ]
+  },
+  {
+    "run": 2,
+    "start": 5.32132242447243,
+    "end": 6.040064509372426,
+    "duration": 0.7187420848999961,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.1115759493663285,
+      0.14378081534920828
+    ],
+    "initial_residual": [
+      0.10949713397805871,
+      0.18649553592936718
+    ]
+  },
+  {
+    "run": 2,
+    "start": 6.040064509372426,
+    "end": 6.471415030331401,
+    "duration": 0.43135052095897475,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.12064555497966996,
+      0.13972699532076086
+    ],
+    "initial_residual": [
+      0.11658670736850585,
+      0.15504729286100916
+    ]
+  },
+  {
+    "run": 2,
+    "start": 6.471415030331401,
+    "end": 9.423727130514033,
+    "duration": 2.952312100182632,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.1139720150772775,
+      0.09990267117001461
+    ],
+    "initial_residual": [
+      0.14732821910391924,
+      0.1557336365818669
+    ]
+  },
+  {
+    "run": 2,
+    "start": 9.423727130514033,
+    "end": 10.521986982838186,
+    "duration": 1.0982598523241531,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.12552686342534725,
+      0.2073108747487793
+    ],
+    "initial_residual": [
+      0.12185155259018265,
+      0.21552813753510736
+    ]
+  },
+  {
+    "run": 2,
+    "start": 10.521986982838186,
+    "end": 11.509348056979338,
+    "duration": 0.9873610741411518,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.1444629998348706,
+      0.059394625432969805
+    ],
+    "initial_residual": [
+      0.1421075845253873,
+      0.173724429559022
+    ]
+  },
+  {
+    "run": 2,
+    "start": 11.509348056979338,
+    "end": 11.758091848761655,
+    "duration": 0.2487437917823172,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.027866686324768408,
+      0.014019570187320918
+    ],
+    "initial_residual": [
+      0.16209608538925424,
+      0.26365020649828697
+    ]
+  },
+  {
+    "run": 2,
+    "start": 11.758091848761655,
+    "end": 12.336910379821862,
+    "duration": 0.5788185310602074,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.008196728812790766,
+      0.005587113211911077
+    ],
+    "initial_residual": [
+      0.14825097457878722,
+      0.25152938949861126
+    ]
+  },
+  {
+    "run": 2,
+    "start": 12.336910379821862,
+    "end": 13.21768257060285,
+    "duration": 0.8807721907809878,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.009990093875740458,
+      0.03160917657692597
+    ],
+    "initial_residual": [
+      0.1350127209725126,
+      0.24218836289845558
+    ]
+  },
+  {
+    "run": 2,
+    "start": 13.21768257060285,
+    "end": 13.545426605639026,
+    "duration": 0.3277440350361758,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.00696260949218519,
+      0.005228208544127311
+    ],
+    "initial_residual": [
+      0.12523952375630298,
+      0.22259905114067802
+    ]
+  },
+  {
+    "run": 2,
+    "start": 13.545426605639026,
+    "end": 13.75222789819837,
+    "duration": 0.20680129255934432,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.10556254616114907,
+      0.1069217976180421
+    ],
+    "initial_residual": [
+      0.1043365805299542,
+      0.16020240940430008
+    ]
+  },
+  {
+    "run": 2,
+    "start": 13.75222789819837,
+    "end": 14.120616607293892,
+    "duration": 0.36838870909552135,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.12783375211251696,
+      0.1752605240322762
+    ],
+    "initial_residual": [
+      0.12772967878471386,
+      0.17310560580306245
+    ]
+  },
+  {
+    "run": 2,
+    "start": 14.120616607293892,
+    "end": 15.521376063848253,
+    "duration": 1.4007594565543613,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13218642218418106,
+      0.10763829588633012
+    ],
+    "initial_residual": [
+      0.13114183355050313,
+      0.14407562633188142
+    ]
+  },
+  {
+    "run": 2,
+    "start": 15.521376063848253,
+    "end": 18.325559171390196,
+    "duration": 2.8041831075419434,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.06529118468119488,
+      0.05749783884624393
+    ],
+    "initial_residual": [
+      0.13878611825835652,
+      0.17492340058619382
+    ]
+  },
+  {
+    "run": 2,
+    "start": 18.325559171390196,
+    "end": 19.08255650333462,
+    "duration": 0.7569973319444223,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.1364744767004796,
+      0.02110031679748836
+    ],
+    "initial_residual": [
+      0.13145319739624073,
+      0.1191446987102932
+    ]
+  },
+  {
+    "run": 2,
+    "start": 19.08255650333462,
+    "end": 20.045578670980976,
+    "duration": 0.9630221676463577,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.023019008197380786,
+      0.013532508692958523
+    ],
+    "initial_residual": [
+      0.15266561512460286,
+      0.2490134513891058
+    ]
+  },
+  {
+    "run": 2,
+    "start": 20.045578670980976,
+    "end": 21.164307138843157,
+    "duration": 1.11872846786218,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13880290390610456,
+      0.051144406809421006
+    ],
+    "initial_residual": [
+      0.13518616272638817,
+      0.2402273340150305
+    ]
+  },
+  {
+    "run": 2,
+    "start": 21.164307138843157,
+    "end": 30.158742126248697,
+    "duration": 8.99443498740554,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.06154310460125434,
+      0.18345371122916343
+    ],
+    "initial_residual": [
+      0.15860646753077545,
+      0.3486398151299499
+    ]
+  },
+  {
+    "run": 2,
+    "start": 30.158742126248697,
+    "end": 30.649999231520642,
+    "duration": 0.491257105271945,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13389930120448254,
+      0.12097512778781201
+    ],
+    "initial_residual": [
+      0.12984649949323568,
+      0.2704022029881008
+    ]
+  },
+  {
+    "run": 2,
+    "start": 30.649999231520642,
+    "end": 36.09836451984883,
+    "duration": 5.448365288328187,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13772030995217477,
+      0.1407853543821982
+    ],
+    "initial_residual": [
+      0.1586563462050926,
+      0.282845870305372
+    ]
+  },
+  {
+    "run": 2,
+    "start": 36.09836451984883,
+    "end": 37.8053977113314,
+    "duration": 1.707033191482573,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13889926043603548,
+      0.15701866167108225
+    ],
+    "initial_residual": [
+      0.1370547236695585,
+      0.2004416863490318
+    ]
+  },
+  {
+    "run": 2,
+    "start": 37.8053977113314,
+    "end": 46.03021008308518,
+    "duration": 8.224812371753778,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.11836322776091401,
+      0.09082090812439503
+    ],
+    "initial_residual": [
+      0.13280558963397715,
+      0.17949541995689355
+    ]
+  },
+  {
+    "run": 2,
+    "start": 46.03021008308518,
+    "end": 47.77568167992191,
+    "duration": 1.7454715968367296,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13582567606561147,
+      0.21029191397571412
+    ],
+    "initial_residual": [
+      0.12944066846129132,
+      0.22712354432249315
+    ]
+  },
+  {
+    "run": 2,
+    "start": 47.77568167992191,
+    "end": 49.84585051604224,
+    "duration": 2.070168836120331,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.1425902823355071,
+      0.08821319530531935
+    ],
+    "initial_residual": [
+      0.1399590228423,
+      0.16755520247497946
+    ]
+  },
+  {
+    "run": 2,
+    "start": 49.84585051604224,
+    "end": 50.6461211390935,
+    "duration": 0.8002706230512615,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.022787752525546656,
+      0.014946166987160892
+    ],
+    "initial_residual": [
+      0.16772066165600652,
+      0.24587344525452248
+    ]
+  },
+  {
+    "run": 2,
+    "start": 50.6461211390935,
+    "end": 57.4322341481188,
+    "duration": 6.7861130090253,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.14206731199266642,
+      0.12951050354466853
+    ],
+    "initial_residual": [
+      0.15385212298336015,
+      0.2391089936255526
+    ]
+  },
+  {
+    "run": 2,
+    "start": 57.4322341481188,
+    "end": 59.292570515003575,
+    "duration": 1.8603363668847734,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.12375201393089397,
+      0.06506564695077377
+    ],
+    "initial_residual": [
+      0.1233777644505395,
+      0.18664729196697805
+    ]
+  },
+  {
+    "run": 2,
+    "start": 59.292570515003575,
+    "end": 60.13345060750514,
+    "duration": 0.840880092501564,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.0012741734075571998,
+      0.026525840967191794
+    ],
+    "initial_residual": [
+      0.14666354798176828,
+      0.25764224068963215
+    ]
+  },
+  {
+    "run": 2,
+    "start": 60.13345060750514,
+    "end": 60.96615697717655,
+    "duration": 0.8327063696714134,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.11200483039170732,
+      0.059804006191017334
+    ],
+    "initial_residual": [
+      0.11125838019769807,
+      0.12408643905383332
+    ]
+  },
+  {
+    "run": 2,
+    "start": 60.96615697717655,
+    "end": 66.84289747944378,
+    "duration": 5.876740502267225,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13559215318130824,
+      0.14359202166094942
+    ],
+    "initial_residual": [
+      0.13150723262675101,
+      0.22060885101028238
+    ]
+  },
+  {
+    "run": 2,
+    "start": 66.84289747944378,
+    "end": 67.4602672336366,
+    "duration": 0.617369754192822,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.0,
+      0.0
+    ],
+    "initial_residual": [
+      0.14870101625387633,
+      0.23846919279311973
+    ]
+  },
+  {
+    "run": 2,
+    "start": 67.4602672336366,
+    "end": 67.95769698523651,
+    "duration": 0.49742975159990976,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.005338529626918165,
+      0.0032816014007774896
+    ],
+    "initial_residual": [
+      0.1403236661810583,
+      0.24515694698623447
+    ]
+  },
+  {
+    "run": 2,
+    "start": 67.95769698523651,
+    "end": 69.5651156668681,
+    "duration": 1.6074186816315859,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13124212819085798,
+      0.15925468691639832
+    ],
+    "initial_residual": [
+      0.12940892748672583,
+      0.2439392932503287
+    ]
+  },
+  {
+    "run": 2,
+    "start": 69.5651156668681,
+    "end": 71.23894089484438,
+    "duration": 1.6738252279762804,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.06515968635799496,
+      0.06041463577647965
+    ],
+    "initial_residual": [
+      0.14187330590359437,
+      0.2368982064253684
+    ]
+  },
+  {
+    "run": 2,
+    "start": 71.23894089484438,
+    "end": 71.58465457572647,
+    "duration": 0.3457136808820991,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.11695717816141203,
+      0.04652813891803561
+    ],
+    "initial_residual": [
+      0.11577428956712743,
+      0.14126928681995
+    ]
+  },
+  {
+    "run": 2,
+    "start": 71.58465457572647,
+    "end": 79.67351253093628,
+    "duration": 8.088857955209804,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13695928230009294,
+      0.14718237940606693
+    ],
+    "initial_residual": [
+      0.1326196782115222,
+      0.22001854296765344
+    ]
+  },
+  {
+    "run": 2,
+    "start": 79.67351253093628,
+    "end": 81.11620999843844,
+    "duration": 1.4426974675021569,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.002202219044852627,
+      0.005662499580486702
+    ],
+    "initial_residual": [
+      0.15968188197855349,
+      0.2699030141214025
+    ]
+  },
+  {
+    "run": 2,
+    "start": 81.11620999843844,
+    "end": 82.16017471846567,
+    "duration": 1.0439647200272333,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.01438130655937686,
+      0.04883102859461008
+    ],
+    "initial_residual": [
+      0.13402572781102406,
+      0.27445536748290855
+    ]
+  },
+  {
+    "run": 2,
+    "start": 82.16017471846567,
+    "end": 83.18684196040667,
+    "duration": 1.0266672419409986,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.1224071790680542,
+      0.17665943281958318
+    ],
+    "initial_residual": [
+      0.12016285716955011,
+      0.2349951922690645
+    ]
+  },
+  {
+    "run": 2,
+    "start": 83.18684196040667,
+    "end": 87.83902502229319,
+    "duration": 4.652183061886518,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.07383517487048175,
+      0.09351089041526417
+    ],
+    "initial_residual": [
+      0.14030023831887894,
+      0.19902376708617098
+    ]
+  },
+  {
+    "run": 2,
+    "start": 87.83902502229319,
+    "end": 88.66637217413702,
+    "duration": 0.8273471518438384,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.11130690682001161,
+      0.1371330487081207
+    ],
+    "initial_residual": [
+      0.1078023926575089,
+      0.18803603998286844
+    ]
+  },
+  {
+    "run": 2,
+    "start": 88.66637217413702,
+    "end": 89.01886720423994,
+    "duration": 0.35249503010291505,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.008414759078555933,
+      0.0035883911441981775
+    ],
+    "initial_residual": [
+      0.11362043772161268,
+      0.18533327478602346
+    ]
+  },
+  {
+    "run": 2,
+    "start": 89.01886720423994,
+    "end": 90.28548549686859,
+    "duration": 1.2666182926286496,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.10485290865836384,
+      0.21566761758879358
+    ],
+    "initial_residual": [
+      0.11969732287592305,
+      0.21071455401814576
+    ]
+  },
+  {
+    "run": 2,
+    "start": 90.28548549686859,
+    "end": 91.11833054303882,
+    "duration": 0.8328450461702346,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.05916253150884321,
+      0.013043480597676904
+    ],
+    "initial_residual": [
+      0.14117953888809176,
+      0.11837641328446202
+    ]
+  },
+  {
+    "run": 2,
+    "start": 91.11833054303882,
+    "end": 92.47938006893649,
+    "duration": 1.3610495258976698,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.1295383180204323,
+      0.11378654589389958
+    ],
+    "initial_residual": [
+      0.12299800636198821,
+      0.14930350710918883
+    ]
+  },
+  {
+    "run": 2,
+    "start": 92.47938006893649,
+    "end": 93.93713248781104,
+    "duration": 1.4577524188745485,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.07435625586959849,
+      0.029133226019447567
+    ],
+    "initial_residual": [
+      0.1346718833646785,
+      0.21573430286482054
+    ]
+  },
+  {
+    "run": 2,
+    "start": 93.93713248781104,
+    "end": 96.11079875946038,
+    "duration": 2.1736662716493385,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.132840135112732,
+      0.1703335331956313
+    ],
+    "initial_residual": [
+      0.13149816377687518,
+      0.2629897563562007
+    ]
+  },
+  {
+    "run": 2,
+    "start": 96.11079875946038,
+    "end": 99.15379046189699,
+    "duration": 3.042991702436609,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.07600565294076889,
+      0.0524433467166604
+    ],
+    "initial_residual": [
+      0.15441439167566295,
+      0.23004656882230667
+    ]
+  },
+  {
+    "run": 2,
+    "start": 99.15379046189699,
+    "end": 100.0,
+    "duration": 0.846209538103011,
+    "ending": "right_censored",
+    "completed": false,
+    "maximum_net_requirement": [
+      0.09444867063829276,
+      0.14738395600030174
+    ],
+    "initial_residual": [
+      0.1343518285378098,
+      0.23031500984779985
+    ]
+  },
+  {
+    "run": 3,
+    "start": 0.0,
+    "end": 5.638863715513503,
+    "duration": 5.638863715513503,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.14245311598124108,
+      0.08194858807643512
+    ],
+    "initial_residual": [
+      0.139349520557,
+      0.13471362265499998
+    ]
+  },
+  {
+    "run": 3,
+    "start": 5.638863715513503,
+    "end": 5.8349375209597145,
+    "duration": 0.19607380544621122,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.0,
+      0.0
+    ],
+    "initial_residual": [
+      0.1719977579787051,
+      0.2319676101537047
+    ]
+  },
+  {
+    "run": 3,
+    "start": 5.8349375209597145,
+    "end": 29.27366578198254,
+    "duration": 23.438728261022824,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.12616243865414656,
+      0.14422035065468597
+    ],
+    "initial_residual": [
+      0.1380700569869091,
+      0.21562286214605664
+    ]
+  },
+  {
+    "run": 3,
+    "start": 29.27366578198254,
+    "end": 31.181525293867868,
+    "duration": 1.9078595118853272,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13242372375593248,
+      0.16662616269581165
+    ],
+    "initial_residual": [
+      0.13212844884324682,
+      0.2182076312877398
+    ]
+  },
+  {
+    "run": 3,
+    "start": 31.181525293867868,
+    "end": 33.23597488624655,
+    "duration": 2.0544495923786847,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.062066452812839845,
+      0.09045577588703335
+    ],
+    "initial_residual": [
+      0.16220528945650925,
+      0.21693261835835265
+    ]
+  },
+  {
+    "run": 3,
+    "start": 33.23597488624655,
+    "end": 40.38877088176765,
+    "duration": 7.152795995521096,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.14171060389754958,
+      0.1351126940302948
+    ],
+    "initial_residual": [
+      0.13641952630950405,
+      0.18674660531340592
+    ]
+  },
+  {
+    "run": 3,
+    "start": 40.38877088176765,
+    "end": 44.6179134093945,
+    "duration": 4.229142527626848,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13419517243168222,
+      0.12810471165414372
+    ],
+    "initial_residual": [
+      0.15315760023036784,
+      0.29104528507183725
+    ]
+  },
+  {
+    "run": 3,
+    "start": 44.6179134093945,
+    "end": 46.75614655615764,
+    "duration": 2.1382331467631417,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13711571996045127,
+      0.19128340502278837
+    ],
+    "initial_residual": [
+      0.13431101871336848,
+      0.2287489399823468
+    ]
+  },
+  {
+    "run": 3,
+    "start": 46.75614655615764,
+    "end": 47.82005796259988,
+    "duration": 1.0639114064422444,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.06450257261074066,
+      0.017387702028550334
+    ],
+    "initial_residual": [
+      0.15201983743969327,
+      0.1761839917755057
+    ]
+  },
+  {
+    "run": 3,
+    "start": 47.82005796259988,
+    "end": 48.81378203328293,
+    "duration": 0.9937240706830508,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.03572333326721466,
+      0.017027486293486938
+    ],
+    "initial_residual": [
+      0.13515593322680208,
+      0.20955852044438006
+    ]
+  },
+  {
+    "run": 3,
+    "start": 48.81378203328293,
+    "end": 49.15577751976167,
+    "duration": 0.3419954864787371,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13030841452239003,
+      0.15226538724898123
+    ],
+    "initial_residual": [
+      0.12809205491100317,
+      0.21433899951253232
+    ]
+  },
+  {
+    "run": 3,
+    "start": 49.15577751976167,
+    "end": 51.983904107402786,
+    "duration": 2.8281265876411155,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.0472112988474499,
+      0.10881858420476798
+    ],
+    "initial_residual": [
+      0.14103557089631258,
+      0.19712599719898538
+    ]
+  },
+  {
+    "run": 3,
+    "start": 51.983904107402786,
+    "end": 52.269139909806746,
+    "duration": 0.2852358024039603,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.12130002364571058,
+      0.0834763092242129
+    ],
+    "initial_residual": [
+      0.11912447385876501,
+      0.1789834481842193
+    ]
+  },
+  {
+    "run": 3,
+    "start": 52.269139909806746,
+    "end": 54.07532623374705,
+    "duration": 1.8061863239403024,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.013733639530743025,
+      0.05932350003305298
+    ],
+    "initial_residual": [
+      0.1513494982863699,
+      0.23943938258000563
+    ]
+  },
+  {
+    "run": 3,
+    "start": 54.07532623374705,
+    "end": 54.64798809399848,
+    "duration": 0.5726618602514293,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.12321619605072913,
+      0.13149840930732504
+    ],
+    "initial_residual": [
+      0.12188896159592055,
+      0.17329243289040197
+    ]
+  },
+  {
+    "run": 3,
+    "start": 54.64798809399848,
+    "end": 55.84428457787314,
+    "duration": 1.1962964838746615,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13561142448729444,
+      0.06284568227963255
+    ],
+    "initial_residual": [
+      0.13307576578652858,
+      0.1885165461408328
+    ]
+  },
+  {
+    "run": 3,
+    "start": 55.84428457787314,
+    "end": 56.21775775261932,
+    "duration": 0.3734731747461808,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.0072259840073297665,
+      0.006333110493989547
+    ],
+    "initial_residual": [
+      0.1506001845653776,
+      0.2586475015262466
+    ]
+  },
+  {
+    "run": 3,
+    "start": 56.21775775261932,
+    "end": 73.82013025289231,
+    "duration": 17.602372500272992,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13370658814462064,
+      0.23306974135741942
+    ],
+    "initial_residual": [
+      0.12915084313400882,
+      0.2794410285803144
+    ]
+  },
+  {
+    "run": 3,
+    "start": 73.82013025289231,
+    "end": 78.04138393916831,
+    "duration": 4.221253686276,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.017135213971677055,
+      0.07463578255803527
+    ],
+    "initial_residual": [
+      0.16723736753137253,
+      0.3206708168547654
+    ]
+  },
+  {
+    "run": 3,
+    "start": 78.04138393916831,
+    "end": 78.62040366975991,
+    "duration": 0.5790197305915967,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.12122256055302105,
+      0.10547339604093105
+    ],
+    "initial_residual": [
+      0.12602851369550205,
+      0.10368066014770005
+    ]
+  },
+  {
+    "run": 3,
+    "start": 78.62040366975991,
+    "end": 81.41269709109392,
+    "duration": 2.7922934213340085,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.1331817284580558,
+      0.035130375523045806
+    ],
+    "initial_residual": [
+      0.13162701701886126,
+      0.12930612566064326
+    ]
+  },
+  {
+    "run": 3,
+    "start": 81.41269709109392,
+    "end": 82.18418161556122,
+    "duration": 0.7714845244672972,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.011892285137200309,
+      0.021487737178602972
+    ],
+    "initial_residual": [
+      0.16370467263598343,
+      0.22985253086492952
+    ]
+  },
+  {
+    "run": 3,
+    "start": 82.18418161556122,
+    "end": 83.6220992098535,
+    "duration": 1.437917594292287,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.14391773523608498,
+      0.20646949732211173
+    ],
+    "initial_residual": [
+      0.14259541307495915,
+      0.22320410869020213
+    ]
+  },
+  {
+    "run": 3,
+    "start": 83.6220992098535,
+    "end": 84.90690071719644,
+    "duration": 1.2848015073429337,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.0565575043820048,
+      0.05482817809820828
+    ],
+    "initial_residual": [
+      0.15902552396878877,
+      0.18301465230209413
+    ]
+  },
+  {
+    "run": 3,
+    "start": 84.90690071719644,
+    "end": 91.7094574587433,
+    "duration": 6.802556741546866,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.1560261612953264,
+      0.05717236639408929
+    ],
+    "initial_residual": [
+      0.15596516500443358,
+      0.13591062708150492
+    ]
+  },
+  {
+    "run": 3,
+    "start": 91.7094574587433,
+    "end": 92.7032952403151,
+    "duration": 0.9938377815717985,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.05906617497891231,
+      0.00999295480492457
+    ],
+    "initial_residual": [
+      0.16344432107079754,
+      0.2528404567781868
+    ]
+  },
+  {
+    "run": 3,
+    "start": 92.7032952403151,
+    "end": 94.95505673273628,
+    "duration": 2.2517614924211813,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.03756468766075738,
+      0.0778983734832589
+    ],
+    "initial_residual": [
+      0.1332733911400732,
+      0.2361345097350156
+    ]
+  },
+  {
+    "run": 3,
+    "start": 94.95505673273628,
+    "end": 96.46406855281971,
+    "duration": 1.5090118200834297,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.12715812279676608,
+      0.07590719005240368
+    ],
+    "initial_residual": [
+      0.12643132177748784,
+      0.20920092684387592
+    ]
+  },
+  {
+    "run": 3,
+    "start": 96.46406855281971,
+    "end": 97.4893382733695,
+    "duration": 1.0252697205497867,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.03882941434969378,
+      0.08631903085315262
+    ],
+    "initial_residual": [
+      0.1538007328340636,
+      0.25832170130727217
+    ]
+  },
+  {
+    "run": 3,
+    "start": 97.4893382733695,
+    "end": 98.33180434000643,
+    "duration": 0.8424660666369306,
+    "ending": "arrival_fit",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.13062166771185185,
+      0.14703521210393458
+    ],
+    "initial_residual": [
+      0.12952606679762224,
+      0.19464676897330802
+    ]
+  },
+  {
+    "run": 3,
+    "start": 98.33180434000643,
+    "end": 98.90077251429791,
+    "duration": 0.5689681742914843,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.06761054303694403,
+      0.02783461387902797
+    ],
+    "initial_residual": [
+      0.14279984006591062,
+      0.18748571949226656
+    ]
+  },
+  {
+    "run": 3,
+    "start": 98.90077251429791,
+    "end": 99.95049571027322,
+    "duration": 1.0497231959753037,
+    "ending": "utilization_drop",
+    "completed": true,
+    "maximum_net_requirement": [
+      0.01912771586315065,
+      0.015039580530830654
+    ],
+    "initial_residual": [
+      0.13943567463071438,
+      0.18271343459461165
+    ]
+  },
+  {
+    "run": 3,
+    "start": 99.95049571027322,
+    "end": 100.0,
+    "duration": 0.04950428972678367,
+    "ending": "right_censored",
+    "completed": false,
+    "maximum_net_requirement": [
+      0.03034815037204841,
+      0.016190697602297965
+    ],
+    "initial_residual": [
+      0.11965878026395071,
+      0.13972058859595138
+    ]
+  }
+]
