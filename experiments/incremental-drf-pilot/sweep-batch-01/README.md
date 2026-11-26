@@ -80,6 +80,16 @@ Startup and newcomer response are reported separately, without discarding either
 
 Thus response-time claims must name the cohort and statistic. Mean response and newcomer admission tails can improve even when the all-user p95 is worse because of startup. No universal one-full-calculation worst-case bound is inferred from these observations.
 
+## Per-user service scatterplots
+
+The [scatterplot gallery](service-scatterplots/README.md) compares all three policies across the three demand spreads, three capacity multipliers and both physical session timescales. Each dot is one completed user; zero-service users are included. Separate figures show session-average dominant share and accumulated dominant-share service. Identical axes allow comparisons between policies and capacities; both workload repetitions are pooled without duration weighting.
+
+![Session-average service: one-second sessions, capacity ×4](service-scatterplots/average-one_second-capacity-4.png)
+
+![Accumulated service: one-second sessions, capacity ×4](service-scatterplots/accumulated-one_second-capacity-4.png)
+
+These figures describe the service distributions empirically. Accumulated service also depends on residence duration; the session-average view removes that direct duration factor. The gallery documents cohort selection, units and reproduction from saved records.
+
 ## Validation and retained data
 
 36 independent zero-time oracle checks passed: plain existing cutoff DPDRF and original incremental DRF were compared in allocations, occupancy and integrated utilization for every case. Integer feasibility, terminal occupancy reconstruction and per-user service-integral identities passed. No service-guarantee failure occurred in this batch; all operating lifetimes are censored at the prescribed horizon. The runner stops on a failure rather than silently aggregate unequal observation windows. The focused timing validator also passes.

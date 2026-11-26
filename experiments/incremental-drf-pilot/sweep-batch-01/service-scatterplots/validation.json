@@ -1,0 +1,442 @@
+{
+  "source": "Existing sweep-batch-01 users.csv.gz; no simulations executed",
+  "paired_completed_cohorts": true,
+  "service_integral_identity": true,
+  "zero_service_included": true,
+  "right_censored_sessions_excluded": true,
+  "integrated_service_units": "Saved normalized-time integrals multiplied by seconds per normalized unit",
+  "counts": [
+    {
+      "spread": "0.05",
+      "capacity": 1,
+      "timing": "one_second",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 1
+    },
+    {
+      "spread": "0.05",
+      "capacity": 1,
+      "timing": "one_second",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 1
+    },
+    {
+      "spread": "0.05",
+      "capacity": 1,
+      "timing": "one_second",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 94
+    },
+    {
+      "spread": "0.05",
+      "capacity": 1,
+      "timing": "one_minute",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.05",
+      "capacity": 1,
+      "timing": "one_minute",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.05",
+      "capacity": 1,
+      "timing": "one_minute",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 89
+    },
+    {
+      "spread": "0.05",
+      "capacity": 2,
+      "timing": "one_second",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 1
+    },
+    {
+      "spread": "0.05",
+      "capacity": 2,
+      "timing": "one_second",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 1
+    },
+    {
+      "spread": "0.05",
+      "capacity": 2,
+      "timing": "one_second",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 32
+    },
+    {
+      "spread": "0.05",
+      "capacity": 2,
+      "timing": "one_minute",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.05",
+      "capacity": 2,
+      "timing": "one_minute",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.05",
+      "capacity": 2,
+      "timing": "one_minute",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 32
+    },
+    {
+      "spread": "0.05",
+      "capacity": 4,
+      "timing": "one_second",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 1
+    },
+    {
+      "spread": "0.05",
+      "capacity": 4,
+      "timing": "one_second",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 2
+    },
+    {
+      "spread": "0.05",
+      "capacity": 4,
+      "timing": "one_second",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 24
+    },
+    {
+      "spread": "0.05",
+      "capacity": 4,
+      "timing": "one_minute",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.05",
+      "capacity": 4,
+      "timing": "one_minute",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.05",
+      "capacity": 4,
+      "timing": "one_minute",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 23
+    },
+    {
+      "spread": "0.15",
+      "capacity": 1,
+      "timing": "one_second",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 1
+    },
+    {
+      "spread": "0.15",
+      "capacity": 1,
+      "timing": "one_second",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 1
+    },
+    {
+      "spread": "0.15",
+      "capacity": 1,
+      "timing": "one_second",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 44
+    },
+    {
+      "spread": "0.15",
+      "capacity": 1,
+      "timing": "one_minute",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.15",
+      "capacity": 1,
+      "timing": "one_minute",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.15",
+      "capacity": 1,
+      "timing": "one_minute",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 45
+    },
+    {
+      "spread": "0.15",
+      "capacity": 2,
+      "timing": "one_second",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 1
+    },
+    {
+      "spread": "0.15",
+      "capacity": 2,
+      "timing": "one_second",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 2
+    },
+    {
+      "spread": "0.15",
+      "capacity": 2,
+      "timing": "one_second",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 26
+    },
+    {
+      "spread": "0.15",
+      "capacity": 2,
+      "timing": "one_minute",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.15",
+      "capacity": 2,
+      "timing": "one_minute",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.15",
+      "capacity": 2,
+      "timing": "one_minute",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 27
+    },
+    {
+      "spread": "0.15",
+      "capacity": 4,
+      "timing": "one_second",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 1
+    },
+    {
+      "spread": "0.15",
+      "capacity": 4,
+      "timing": "one_second",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 1
+    },
+    {
+      "spread": "0.15",
+      "capacity": 4,
+      "timing": "one_second",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 24
+    },
+    {
+      "spread": "0.15",
+      "capacity": 4,
+      "timing": "one_minute",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.15",
+      "capacity": 4,
+      "timing": "one_minute",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.15",
+      "capacity": 4,
+      "timing": "one_minute",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 24
+    },
+    {
+      "spread": "0.25",
+      "capacity": 1,
+      "timing": "one_second",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 1
+    },
+    {
+      "spread": "0.25",
+      "capacity": 1,
+      "timing": "one_second",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 3
+    },
+    {
+      "spread": "0.25",
+      "capacity": 1,
+      "timing": "one_second",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 32
+    },
+    {
+      "spread": "0.25",
+      "capacity": 1,
+      "timing": "one_minute",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.25",
+      "capacity": 1,
+      "timing": "one_minute",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.25",
+      "capacity": 1,
+      "timing": "one_minute",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 29
+    },
+    {
+      "spread": "0.25",
+      "capacity": 2,
+      "timing": "one_second",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 1
+    },
+    {
+      "spread": "0.25",
+      "capacity": 2,
+      "timing": "one_second",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 1
+    },
+    {
+      "spread": "0.25",
+      "capacity": 2,
+      "timing": "one_second",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 25
+    },
+    {
+      "spread": "0.25",
+      "capacity": 2,
+      "timing": "one_minute",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.25",
+      "capacity": 2,
+      "timing": "one_minute",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.25",
+      "capacity": 2,
+      "timing": "one_minute",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 24
+    },
+    {
+      "spread": "0.25",
+      "capacity": 4,
+      "timing": "one_second",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 1
+    },
+    {
+      "spread": "0.25",
+      "capacity": 4,
+      "timing": "one_second",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 1
+    },
+    {
+      "spread": "0.25",
+      "capacity": 4,
+      "timing": "one_second",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 23
+    },
+    {
+      "spread": "0.25",
+      "capacity": 4,
+      "timing": "one_minute",
+      "policy": "dpdrf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.25",
+      "capacity": 4,
+      "timing": "one_minute",
+      "policy": "reset_drf",
+      "completed_users": 4003,
+      "zero_service": 0
+    },
+    {
+      "spread": "0.25",
+      "capacity": 4,
+      "timing": "one_minute",
+      "policy": "nonreset_drf",
+      "completed_users": 4003,
+      "zero_service": 23
+    }
+  ]
+}
