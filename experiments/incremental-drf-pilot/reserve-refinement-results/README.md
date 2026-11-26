@@ -1,6 +1,6 @@
 # Reserve tradeoff: regressions and deployment-dependent choice
 
-25 November 2026. The authorized six-level reserve study is complete. **Present reserve as a parameter to choose according to the use case; no universal value is selected.** The previously suggested 4% is an illustrative compromise, not an agreed deployment default. Further buffer optimization is paused. **The user selected 7.5% reserve for all remaining experiments on 25 November 2026.** This fixes the experimental configuration while retaining use-case-dependent deployment choice. The immediate priority is identifying contexts where stronger lower-end service warrants the utilization and allocation-change tradeoffs.
+25 November 2026. The authorized six-level reserve study is complete. **Present reserve as a parameter to choose according to the use case; no universal value is selected.** The previously suggested 4% is an illustrative compromise, not an agreed deployment default. Further buffer optimization is paused. **The user selected 7.5% reserve for all remaining experiments on 25 November 2026.** This fixes the experimental configuration while retaining use-case-dependent deployment choice. See the [model](../../../DPDRF-model.md) for current evaluation and manuscript priorities.
 
 ## Fixed setting
 

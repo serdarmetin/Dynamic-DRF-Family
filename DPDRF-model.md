@@ -538,7 +538,7 @@ Use separate controlled series for:
 - Dominant-share spread, holding arrival and session parameters fixed.
 - Capacity/task scale with demands and traces fixed; the completed pilot uses multipliers 1, 2, and 4, giving initial $k_0=1.5,3,6$.
 - Event intensity and mean session duration, separating a common rescaling of time from changes in expected population.
-- Explicit duration heterogeneity at fixed mean, if included in the final matrix; this remains unrun and is not assumed to benefit DPDRF.
+- Explicit duration heterogeneity at fixed mean, as the next sensitivity evaluation.
 
 Poisson arrivals and exponential sessions define the analytical case. Alternative duration distributions are numerical sensitivity cases, not automatic applications of Section 2. When isolating duration heterogeneity, first keep demands independent of duration. The exponential law already varies individual durations; a short/long mixture is an additional controlled experiment.
 
@@ -555,8 +555,6 @@ The timing pilots use two matched 10-unit prefixes, 200 initial users, arrival r
 
 Pool utilization by dividing total integrated utilization by total observed duration. Pool per-success task changes by dividing operations by successful subsequent recomputations; neither ratio is generally the arithmetic mean of per-run ratios. Report variation across independent traces and distinguish repeated policy evaluations on one trace from independent workloads.
 
-Tasks continuously consume the declared Leontief vectors in this model. Utilization is modeled consumption under that premise; no discrepancy from hardware task-execution traces is measured.
-
 ### 3.4 Timing and comparison boundaries
 
 Finite scheduler computation must affect event ordering if utilization during filling is measured. Postprocessing operation counts alone cannot reconstruct arbitrary counterfactual schedules. Save workload traces and replay them under explicit timing assumptions; include zero-computation controls at each capacity.
@@ -569,74 +567,52 @@ Section 2's arrival-accounting and renewal identities apply to its stated plain,
 
 ## 4. Comparative argument, evidence, and remaining work
 
-### 4.1 Final study frame
+### 4.1 Interpretation
 
-DPDRF exploits residual capacity as an admission buffer between full allocations. Its contribution is a mechanism and analysis, together with a characterization of when buffering offers a useful balance among utilization, lower-end service, computation, and interruptions. It need not dominate either DRF adaptation on every objective.
+The two DRF comparisons answer different questions. Non-resetting DRF measures the utilization and interruption cost of redistributing service. Resetting DRF measures the cost of fair readjustment through the specified release-all-and-refill policy. DPDRF trades some residual capacity for buffered admission and less frequent computation.
 
-The comparison has two complementary parts. Non-resetting DRF tests whether redistribution is worth its service benefit when incumbent work could continue. Resetting DRF tests the cost of repeatedly readjusting incumbent allocations under the specified release-all policy. Retain both: a cost incurred by resetting is not evidence that iterative DRF itself cannot keep up.
+| Requirement or operating regime | Observed trade-off |
+|---|---|
+| High utilization with uninterrupted incumbents | Non-resetting DRF retains high occupancy and no scheduler-induced stops, but has a wide service distribution and weaker lower-end service. |
+| Repeated readjustment at fast event timescales | DPDRF can exceed resetting DRF's utilization when repeated filling costs become material. Its advantage depends on capacity, demand spread and calibrated computation. |
+| Lower-end service protection | DPDRF and resetting DRF produce tighter session-average service distributions than non-resetting DRF. Compare accumulated-service lower percentiles separately. |
+| Prompt newcomer response | The sweep favors DPDRF on newcomer mean and tail first-service waiting. Initial-pool startup has a different distribution. |
+| Expensive task changes | DPDRF applies net changes and counts far fewer switches than release-all resetting DRF; non-resetting DRF has no scheduler-induced stops. |
+| Computation cheap relative to session duration | Resetting DRF retains higher utilization and can provide stronger lower-end service. |
 
-| Operating condition or requirement | Relevant DPDRF property | Evidence and scope |
-|---|---|---|
-| Assignment work is material relative to event intervals | Buffered admissions avoid repeated full allocation work and release/refill periods. | In the fast, capacity-scaled prototype, DPDRF exceeds resetting DRF's utilization at tested 2×/4× capacities. This is policy- and implementation-specific. |
-| Prompt newcomer admission matters | Most arrivals require only retained-target arithmetic and a fit check; full computations are infrequent. | The first sweep favors DPDRF on newcomer mean, p95 and p99 response in the tested cells. Initial-pool startup has a different tail distribution; no universal one-computation worst-case bound is claimed. |
-| Protecting the lower end of accumulated service matters | Incumbents can be readjusted while arrivals receive retained-target allocations between updates. | DPDRF improves measured lower service percentiles over non-resetting DRF. This is distributional evidence, not universal temporal max-min dominance. |
-| Task interruptions are costly | Apply net changes and retain unaffected incumbent tasks. | Far fewer switches than release-all resetting DRF were counted. Hardware-specific execution savings are not measured; non-resetting DRF has no scheduler-induced stops. |
-| Scheduler computation is cheap relative to the workload timescale | The computational utilization advantage weakens. | Resetting DRF can provide higher utilization and stronger lower-end service. DPDRF still computes and changes tasks less often under the tested rules. |
-| High occupancy and uninterrupted incumbent execution take priority | Buffering and redistribution may be unnecessary costs. | Non-resetting DRF retains high utilization with modest mean waiting and no scheduler-induced stops, but weaker lower-end service. |
+This is a conditional engineering comparison. It does not establish universal temporal max-min dominance, production speedups, an optimal reserve, or a cost unavoidable for every DRF adaptation. A DRF design that computes in the background and applies net changes would be a different comparator.
 
-“Between the alternatives” describes an allocation strategy, not a theorem that every metric lies numerically between them. At fast timescales DPDRF can improve both utilization and low-end service over resetting DRF; at slower timescales resetting DRF can outperform it on those objectives. The governing quantities include event intensity, active population, task counts, and computation times, not session duration alone.
+### 4.2 Current evidence
 
-### 4.2 Numerical checkpoint: first sweep batch
+The [first sweep report](experiments/incremental-drf-pilot/sweep-batch-01/README.md) is the primary numerical record: three reference demand spreads, three capacity multipliers, two independent replicate blocks, three timing conditions, and all three policies (162 trials). Capacity and policy comparisons share workloads; spread conditions use paired random seeds. The analytical core remains Sections 1–2.
 
-The [first sweep batch](experiments/incremental-drf-pilot/sweep-batch-01/README.md) is complete: three reference demand spreads (0.05, 0.15, 0.25), three capacity multipliers (1×, 2×, 4×), two independent replicate blocks, and three timing conditions (zero, one-second and one-minute mappings). Each case evaluates all three policies: 18 workload/capacity cases and 162 policy trials. Every replicate regenerates its initial pool and newcomer demands. Capacity and policy conditions share traces; spread conditions are paired through their random seeds. There are two independent replicate blocks, not 18 independent statistical replicates.
+The main findings are:
 
-At one-second mean residence, mean utilization differences between DPDRF and resetting DRF are:
-
-| Reference spread | 1× capacity: R1 / R2 | 2× capacity: R1 / R2 | 4× capacity: R1 / R2 |
-|---|---:|---:|---:|
-| 0.05 | -4.01 / -4.23 pp | -0.85 / -1.16 pp | +3.15 / +3.14 pp |
-| 0.15 | -3.21 / -2.91 pp | +1.76 / +1.87 pp | +8.89 / +9.23 pp |
-| 0.25 | +0.65 / +0.75 pp | +7.57 / +7.73 pp | +16.50 / +16.71 pp |
-
-Positive differences favor DPDRF. At 4× every spread/resource cell favors DPDRF in both replicates. At 2× the direction depends on spread. The small positive averages at spread 0.25/1× come from opposite replicate directions and do not establish a reliable crossover. Absolute resource utilization also varies with the sampled pool and its calibrated capacity ratio; paired differences and replicate ranges accompany the means.
+- At one-second mean residence and 4× capacity, DPDRF has higher utilization than resetting DRF for every tested spread and resource in both repetitions. At 2×, the direction depends on spread. The capacity/spread interaction is descriptive; separating assignment cost from reset frequency requires checking their counts.
+- At the one-minute mapping, resetting DRF has higher mean utilization in every tested spread/capacity/resource cell.
+- Non-resetting DRF maintains high utilization. DPDRF's pooled fifth-percentile accumulated service is approximately 1.7–3.1 times its value across the finite-time settings.
+- Newcomer mean, p95 and p99 waiting favor DPDRF over both comparators in the tested cells. The initial cohort prevents extending that ordering to every all-user tail statistic.
+- All 36 zero-cost oracle checks passed. No service-guarantee failure occurred within this batch's 10-unit horizons; lifetime observations remain censored.
 
 ![Utilization differences by spread, capacity, and timescale](experiments/incremental-drf-pilot/sweep-batch-01/utilization_regions.png)
 
-At the one-minute mapping, resetting DRF has higher mean utilization in all 18 resource cells. Non-resetting DRF maintains high utilization across the batch; its fast-scale mean resource utilizations range approximately 96.7–99.7%. The fast-scale modeled controller occupancy ranges are 0.17–0.33% for DPDRF, 15.2–54.5% for resetting DRF, and 4.38–5.16% for non-resetting DRF. These are calibrated prototype outputs, not production speed measurements or a demonstrated event-processing instability.
+The [scatterplot gallery](experiments/incremental-drf-pilot/sweep-batch-01/service-scatterplots/README.md) shows one completed user per point, including zero service, with the two repetitions pooled. Columns identify algorithms and rows identify reference demand spread. Session-average share and accumulated service are separate views; accumulated service also depends on residence duration. The primary report embeds representative figures and retains detailed tables, counts, and prototype timing limitations.
 
-Newcomer mean, p95 and p99 first-service response favor DPDRF over both comparators in all nine spread/capacity cells at both nonzero timing mappings. All-user response tails are different: the simultaneous initial pool includes startup costs, and DPDRF does not uniformly improve those percentiles over resetting DRF. The report keeps both cohorts and unserved counts; it does not silently discard startup to obtain a response advantage.
+Supporting pilots and their original settings are indexed in [experiments/README.md](experiments/README.md). In particular, near-minimum capacity produced service-guarantee failures, and the reserve regressions motivate treating buffer size as use-case dependent. These historical findings do not replace the current sweep.
 
-DPDRF's pooled fifth-percentile accumulated service is approximately 1.7–3.1 times non-resetting DRF's across the tested finite-time settings. This is lower-end distributional evidence, not a temporal max-min theorem. Raw records identify initial users, incomplete sessions and users departing unserved. Service distributions give each completed user equal weight.
+### 4.3 Presentation and application scope
 
-The batch records actual rolling residuals, duration-matched post-full references, response tails, controller work, switching, and completed allocation-interval variation. The nominal 7.5% reserve still limits extension extras only. All 36 zero-time oracle checks passed; no guarantee failure occurred in this batch, so its lifetimes remain censored at the 10-unit horizon.
+Present the results through representative service scatterplots and a compact comparison table covering utilization, lower-end service, absolute mean waiting, scheduler work, and separate task starts/stops. Group repeated parameter labels. Keep tail statistics, cohort breakdowns and run-to-run variation in supporting tables. Formal latency hypothesis testing is deferred; percentile win counts are descriptive.
 
-The earlier [three-policy pilot](experiments/incremental-drf-pilot/timing-nonreset-results/README.md) and [capacity-scaled pilot](experiments/incremental-drf-pilot/timing-capacity-results/README.md) retain their fixed-initial-pool observations. The [capacity-selection pilot](experiments/incremental-drf-pilot/capacity-sensitivity-results/README.md) observed early guarantee failures at initial $k_0=1.001$, while 1.5 and 1.999 reached their horizons. That threshold is PDRF's service-guarantee requirement, not a physical infeasibility theorem. The [reserve regressions](experiments/incremental-drf-pilot/reserve-refinement-results/README.md) remain the basis for treating reserve as use-case dependent; further reserve optimization is paused.
+Multi-agent AI belongs in the Discussion as a potential application. Where a joint output depends on several agents and resource shortages impair their processing, protecting lower-end allocation may matter to overall reliability. The present results motivate this possibility; measuring agent reliability or final output quality is a separate study.
 
-The [per-user scatterplot gallery](experiments/incremental-drf-pilot/sweep-batch-01/service-scatterplots/README.md) now covers all three policies, spreads and capacities at both physical timescales, using saved records only. Rows show demand spread and columns show algorithms. Separate figures show session-average dominant share and accumulated dominant-share service against per-task $ds_i$, with common axes, equal user weights, both replicate blocks pooled, and zero-service users retained. Completed cohorts match across policies; sessions censored at the horizon are excluded from these completed-session plots.
-
-These plots are central to presentation: they expose the wide service dispersion under non-resetting DRF and the tighter distributions under the two reallocating policies. Comparable concentration is empirical evidence, not proof of equal fairness. Accumulated service also reflects session duration; the session-average view removes that direct factor. The fast-scale capacity/spread interaction is descriptive; attributing it to assignment work versus reset frequency requires checking those components.
-
-Keep the main comparison reviewable: one compact table of utilization, lower-end service, absolute mean first-service waiting, computation and task starts/stops, with repeated parameter labels grouped. Embed representative scatterplots rather than merely linking image files. Tail waiting statistics, cohort details and run-to-run variation belong in supporting tables. Formal latency hypothesis testing is deferred; percentile win counts alone are not an inferential conclusion.
-
-### 4.3 Boundaries of the argument
-
-The core model and preliminary numerical evidence constitute the frame; the full operating region and uncertainty remain to be resolved. No exact crossover, universal optimal reserve, production speedup, deployment market value, or universal temporal-fairness theorem has been established.
-
-Resetting DRF is one explicit adaptation and intentionally releases all resources at a trigger. Its comparison with DPDRF includes that design choice. The non-resetting comparator controls against mistaking the cost of that choice for an inherent iterative-allocation defect. A different DRF reallocation design could have a different trade-off.
-
-Potential applications can be identified by their requirements: repeated fair readjustment, protection of lower-end service, and sensitivity to interruptions or controller work. An exact application match is not a prerequisite for completing this study. Finding an application or showing commercial value is separate from the scientific comparison. The [industry-context review](docs/utilization-context.md) remains background with different measurement assumptions.
-
-Multi-agent AI is a potential application for the Discussion only. Where a joint output depends on several agents and resource shortages impair their processing, protecting lower-end allocation may matter to system reliability. The present results motivate that possibility; they do not establish a mapping from resources to agent reliability or demonstrate improved output quality. Testing that relationship is a separate study and is not required to complete this paper.
+[Industry utilization observations](docs/utilization-context.md) provide commercial background, not matched scientific benchmarks. Their measurement assumptions differ from this model's declared-resource consumption.
 
 ### 4.4 Remaining work and manuscript route
 
-1. **Evaluate heterogeneous session durations.** This remains the next substantive workload question. Specify and approve a matched design before running it; test whether longer-lived incumbents change service dispersion, lower-end service and the trade-off between policies. Do not presume DPDRF superiority. No distribution family, parameter grid, run budget or new experiment start was agreed at this checkpoint.
-2. **Strengthen the numerical evidence.** Add independent repetitions and longer horizons where needed, and target temporal-load/timescale resolution using the first batch's variation. Preserve separate spread series and controlled capacity/task-scale comparisons, both DRF adaptations, shared workloads, zero-cost controls, actual residuals and separate start/stop counts. Keep the nominal 7.5% reserve; further buffer optimization remains paused.
-3. **Check computation and formal claims.** Tighten calibration and common timing boundaries; distinguish prototype timings from operation counts. Preserve Sections 1–2 for the plain instantaneous policy. Verify the extension and finite-computation semantics and prove any additional properties claimed in the manuscript. Capacity increases also raise non-resetting DRF's initial filling work; its relatively stable aggregate controller occupancy is not capacity invariance. Initialization is included and should remain distinguishable from subsequent operation.
-4. **Draft the manuscript section by section.** Begin with the model and algorithm, followed by the transient analysis, experimental design, results, and discussion/limitations. Write the introduction, related work and abstract after the core body is settled. Review conceptual framing before detailed mathematics. Lead the results with representative service scatterplots and compact trade-off tables. A first draft before the weekend and possible arXiv submission before the Berkeley application deadline are aspirations, not completed milestones; reserve time for author review and submission processing. Application-specific AI reliability validation remains outside this study.
+1. **Heterogeneous session durations.** Agree on a matched design and run budget, then test service dispersion, lower-end service and policy costs. Keep demands independent of duration initially. No distribution family, parameter grid or start has yet been approved; no advantage is presumed.
+2. **Numerical robustness.** Add repetitions, horizons and targeted temporal-load resolution where needed. Retain shared workloads, both DRF comparators, zero-cost controls, actual residuals and separate start/stop counts. Use the nominal 7.5% reserve; buffer optimization remains paused.
+3. **Consistency and computation.** Check calibration, timing boundaries and implementation semantics. Align claims for the extension and finite-computation variants with their evidence; retain the scope of the plain-policy analysis. Non-resetting DRF's initial filling also grows with capacity, even when its aggregate controller occupancy changes little.
+4. **Manuscript.** Draft model/algorithm, analysis, experimental design, results, and discussion; then write introduction, related work and abstract. Review conceptual framing before mathematical detail. Use the presentation conventions in Section 4.3. A first draft before the weekend and possible arXiv submission before the Berkeley deadline remain targets, allowing for author review and submission processing.
 
-Checkpoint: 27 November 2026. The scatterplots and their reproduction script are committed; no new simulations or hypothesis tests were launched during today's presentation/statistical discussion. Manuscript drafting has not yet begun.
-
-The conceptual comparison is now fixed; subsequent work should increase numerical resolution and validate the claims within this frame. The precise sweep matrix, run budget, repetitions and start still require explicit confirmation before new experiments. This documentation update launches no new workload runs.
-
-This is the sole current roadmap. The [experiment index](experiments/README.md) lists completed work; individual reports and the [25 November checkpoint](docs/checkpoint-2026-11-25.md) retain historical definitions and observations.
+As of 27 November 2026, the sweep and scatterplots are complete; heterogeneous-duration experiments and manuscript drafting have not begun. New workload experiments require explicit confirmation. This is the sole current roadmap; earlier checkpoints are historical.

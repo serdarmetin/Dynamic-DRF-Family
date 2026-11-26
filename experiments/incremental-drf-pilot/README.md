@@ -1,6 +1,6 @@
 # Incremental DRF with skipping: matched service pilot
 
-25 November 2026. **Historical plain-PDRF comparison**; subsequent extended and cutoff-arrival results are linked below. This is the first comparison of the agreed incremental DRF policy with the existing DPDRF policy. It is not a reproduction of the complete Volcano scheduler.
+25 November 2026. **Historical plain-PDRF comparison.** For the current three-policy results, see the [first sweep](sweep-batch-01/README.md) and [scatterplots](sweep-batch-01/service-scatterplots/README.md). The [model](../../DPDRF-model.md) defines current settings and the roadmap. This pilot is not a reproduction of the complete Volcano scheduler.
 
 ## Question and policy definitions
 
@@ -110,13 +110,6 @@ Most observed residual therefore originates at the full distributions. Tightenin
 Detailed values and snapshot decomposition are in `results/buffer_audit.json` and `results/buffer_snapshots.json`. Reproduce using `python experiments/incremental-drf-pilot/audit_buffer.py`. This audit and the axis change were postprocessing only. Subsequently authorized extended-PDRF and cutoff-reserve pilots are recorded separately below; the departure trigger remains unchanged.
 
 
-## Subsequent work and current selection
-
-- [Empirical buffer estimate](buffer-estimate.md): fixed-window net inflow statistics from saved ordinary-DPDRF traces; conditional estimates, not a policy-independent guarantee.
-- [Initial extended comparison](extended-results/README.md): historical nearest-rounded arrivals; includes the unreserved variant that was subsequently dropped.
-- [Cutoff reserve search](reserve-search-results/README.md): current 5%, 7.5%, and 10% candidates using the pre-extra share of the last granted extra task. Nearest rounding is superseded; no final reserve is selected.
-- [Consolidated checkpoint](../../docs/checkpoint-2026-11-25.md): absolute waiting-time convention, comparative findings, and agreed next directions.
-
 ## Raw archives
 
 Raw CSV/event files listed above and in the later reports are retained inside split ZIP archives, rather than duplicated as large unpacked files. Reassemble, verify, and extract before running raw-data validation or plotting. From the repository root:
@@ -127,8 +120,3 @@ python -m zipfile -e experiments/incremental-drf-pilot/results/raw_outputs.zip e
 ```
 
 Repeat with `extended-results` and `reserve-search-results` in place of `results`. Each directory's `raw_archive_manifest.json` records archive and part sizes and SHA-256 hashes. The helper verifies all parts and the joined archive. Existing `raw_manifest.json` files retain the original output hashes. The full simulation scripts regenerate the raw outputs, but should only be run after explicit confirmation. The assembly, extraction, and validation steps do not launch the recorded workload experiments.
-
-
-## Reserve tradeoff and use-case-dependent choice
-
-The [subsequent six-level refinement](reserve-refinement-results/README.md) presents regression plots and retains **reserve as a use-case-dependent parameter**. The 4% suggestion is illustrative, not an agreed default. Keep the cutoff arrival rule and 10% departure trigger. Further reserve experiments are paused; controller CPU, starts, and stops remain separate until a runtime/hardware context supplies comparable cost weights. Historical nearest-arrival and three-level results above retain their original definitions. The later fairness discussion uses equally weighted user distributions of accumulated service; this is distinct from the duration-weighted session-average distributions in the original plots.

@@ -1,6 +1,6 @@
 # Empirical reserve estimation from existing traces
 
-25 November 2026. Postprocessing only; no new simulation, extended allocation, policy change or random sample was run.
+25 November 2026. **Historical estimate from plain-policy traces**, not a current reserve-selection instruction. The [reserve regressions](reserve-refinement-results/README.md) record the later trade-off study; the [model](../../DPDRF-model.md) gives current settings. This estimate used saved data only.
 
 ## Quantity estimated
 

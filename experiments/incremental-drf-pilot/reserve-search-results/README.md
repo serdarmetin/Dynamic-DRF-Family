@@ -1,6 +1,6 @@
 # Initial buffer search using cutoff-based arrivals
 
-25 November 2026. Authorized comparison of 5%, 7.5% and 10% reserves with ordinary DPDRF as a current-execution control. No refinement runs have been started.
+25 November 2026. **Historical three-level search.** The [six-level refinement](../reserve-refinement-results/README.md) supersedes its reserve-selection discussion. The current experiments use 7.5%; the [model](../../../DPDRF-model.md) holds the roadmap. Numerical results below retain the original comparison against ordinary DPDRF.
 
 ## Mechanism
 

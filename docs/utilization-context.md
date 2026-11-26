@@ -1,6 +1,6 @@
 # Utilization: literature and industry context
 
-Checked 22 November 2026. This note interprets the current synthetic pilot; it does not introduce a new allocation rule, heuristic, or trigger.
+Checked 22 November 2026. **Commercial background, separate from the paper's matched scientific comparisons.** The synthetic values below refer to the dated departure-trigger pilot. Current results are in the [first sweep](../experiments/incremental-drf-pilot/sweep-batch-01/README.md).
 
 ## What is measured
 

@@ -1,10 +1,6 @@
 # DPDRF checkpoint — 25 November 2026
 
-**Later update:** the [six-level reserve refinement](../experiments/incremental-drf-pilot/reserve-refinement-results/README.md) is complete. Present **reserve as a use-case-dependent parameter**, retain the cutoff arrival rule and 10% departure trigger, and pause further buffer-size exploration. The earlier 4% suggestion is illustrative, not an agreed default. Its utilization is 93.45% / 85.51%; reducing reserve to 2.5% adds about one point per resource but increases measured CPU by 46% and full recomputations by 62%. Controller CPU, starts, and stops are regressed separately; execution costs remain parameters and must not be added across incompatible cost measures. The priority now is positioning the fairness/utilization tradeoff in suitable use cases.
-
-The subsequent fairness discussion also distinguishes equally weighted user distributions of accumulated dominant-share service from the historical duration-weighted session-average plots. A roughly 70% accumulated-service crossover was found for the historical nearest-arrival 7.5% variant; it must not be transferred to the current cutoff variant without postprocessing its own data.
-
-This checkpoint saves completed numerical work and the agreed policy decisions. The [model document](../DPDRF-model.md#4-research-status-and-remaining-work) holds the research roadmap. No new workload experiment is started by this update.
+**Historical checkpoint.** This records the methods and decisions at that date; it does not prescribe current settings or priorities. Use the [model and current roadmap](../DPDRF-model.md), [experiment index](../experiments/README.md), and [first sweep](../experiments/incremental-drf-pilot/sweep-batch-01/README.md) for the present study. Later updates formerly appended here have been consolidated into those documents.
 
 ## Setting and comparison
 
@@ -18,7 +14,7 @@ The direct benchmark is **non-preemptive incremental DRF with skipping**. It sta
 
 This is a direct DRF adaptation, not a reproduction of the complete Volcano scheduler. The [pinned Volcano implementation audit](volcano-derived-model.md) is retained as background. The earlier fresh-static-PDRF-at-every-event comparison remains diagnostic, rather than the main benchmark.
 
-## Current experimental extension
+## Experimental extension at this checkpoint
 
 The selected family is **extended DPDRF with a reserve and cutoff-based arrivals**:
 
@@ -83,7 +79,7 @@ The two agreed next investigations are **heterogeneous residence times** and **i
 - [Original incremental-DRF comparison and buffer audit](../experiments/incremental-drf-pilot/README.md).
 - [Empirical buffer estimator](../experiments/incremental-drf-pilot/buffer-estimate.md).
 - [Historical extended/nearest pilot](../experiments/incremental-drf-pilot/extended-results/README.md), including the demand-share fairness figure.
-- [Current cutoff reserve search](../experiments/incremental-drf-pilot/reserve-search-results/README.md).
+- [Three-level cutoff reserve search](../experiments/incremental-drf-pilot/reserve-search-results/README.md).
 - [Raw archive assembly instructions](../experiments/incremental-drf-pilot/README.md#raw-archives); all raw users, events, and full-allocation logs are retained in verified split archives.
 
 Saved validation reports cover scan-versus-heap DRF, independent service integration, full-extension and rounding boundaries, cutoff ties, non-fitting extras, absent cutoffs, historical controls, identical observation windows, and service conservation. Reproduction commands are recorded in the individual reports. No new simulation is needed to inspect this checkpoint.
