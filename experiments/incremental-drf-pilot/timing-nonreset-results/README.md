@@ -30,7 +30,7 @@ Non-resetting DRF retains higher utilization than both alternatives across these
 
 These controller figures are calibrated Python cost-model outputs, not production speed measurements or an algorithmic lower bound. In particular this implementation reconsiders blocked candidates after resource release. Heap selection is logarithmic, but event cost may include many feasibility checks and multiple task grants. A more optimized implementation could change controller occupancy. Task switching uses a separate cost model and is not assigned hardware-dependent latency here.
 
-With one-minute mean sessions (3.33 arrivals/s), non-resetting DRF also retains higher utilization; its modeled controller occupancy is below 0.09%. comparison.csv contains all nine non-resetting conditions, including zero-time controls; all_policies.csv joins them with the previously saved DPDRF/resetting-DRF data.
+With one-minute mean sessions (3.33 arrivals/s), non-resetting DRF retains high utilization and its modeled controller occupancy is below 0.09%. Resource-wise rankings are not uniform: at 4× capacity resetting DRF has slightly higher R1 utilization (99.37% versus 99.20%), while non-resetting DRF has higher R2 utilization (97.43% versus 92.04%). comparison.csv contains all nine non-resetting conditions, including zero-time controls; all_policies.csv joins them with the previously saved DPDRF/resetting-DRF data.
 
 ## Waiting and accumulated service
 

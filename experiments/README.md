@@ -1,10 +1,40 @@
-# Numerical checkpoint
+# Experiment index
 
-The original analytical core and early pilots use plain PDRF. Later, explicitly identified experiments add a one-pass extension, a reserved buffer, and cutoff-based newcomer allocations; these do not replace the original analysis implicitly. The separate one-resource literature comparison retains its published competitor's continuous allocation rule. All allocations use declared integer demands. Utilization is allocated capacity divided by total capacity, integrated over time. The [model document](../DPDRF-model.md) holds the research roadmap; this index records completed experiments.
+The [model document](../DPDRF-model.md) holds the sole current evaluation frame and roadmap. The comparison now includes DPDRF, non-resetting incremental DRF, and explicitly resetting DRF. The [25 November checkpoint](../docs/checkpoint-2026-11-25.md) and older reports retain their historical methods; they do not prescribe the current roadmap.
 
-The [25 November checkpoint](../docs/checkpoint-2026-11-25.md) is the current decision record. The current direct baseline is non-preemptive incremental DRF with skipping; fresh PDRF remains a diagnostic comparison. New numerical experiments require explicit user confirmation.
+The original analytical core concerns plain PDRF with instantaneous computation. Later experiments explicitly add the extension/cutoff policy and finite scheduler computation. Raw traces, code and calibration are retained so these results remain distinguishable. New workload runs require explicit confirmation.
 
-## Experiments
+## Current comparative evidence
+
+| Report | Question and scope | Recorded outcome |
+|---|---|---|
+| [Three-policy timing comparison](incremental-drf-pilot/timing-nonreset-results/README.md) | Add non-resetting DRF at 1×/2×/4× capacities using the same two trace prefixes and saved timing costs. | Non-resetting DRF retains high utilization and zero scheduler-induced stops; DPDRF improves measured lower-end accumulated service. All six zero-time controls reproduce the original incremental implementation. |
+| [Capacity-scaled timing pilot](incremental-drf-pilot/timing-capacity-results/README.md) | Fix demands/traces and vary initial k from 1.5 to 3 and 6; zero, one-second and one-minute timing mappings. | At the fast scale DPDRF overtakes the release-all resetting comparator's utilization at the tested 2×/4× settings; at the slower scale DRF retains higher utilization. Actual buffers change with capacity. |
+| [Initial timing-aware pilot](incremental-drf-pilot/timing-aware-results/README.md) | Baseline k = 1.5; events continue during scheduler computation. | A single DRF fill is slightly faster at this small baseline, but repeated resetting costs controller time and utilization. No sustained event backlog is shown. |
+| [Capacity-selection pilot](incremental-drf-pilot/capacity-sensitivity-results/README.md) | Four matched traces at initial k = 1.001, 1.5 and 1.999. | All near-minimum 1.001 runs fail early; 1.5 and 1.999 reach their horizons with similar utilization. Baseline 1.5 selected. |
+| [Reserve trade-off regressions](incremental-drf-pilot/reserve-refinement-results/README.md) | Six reserve settings on four matched 100-unit traces. | Reserve is use-case dependent; retain separate utilization, controller CPU and start/stop curves. Remaining experiments use 7.5%; further reserve optimization is paused. |
+
+![Utilization and controller comparison](incremental-drf-pilot/timing-nonreset-results/nonreset_comparison.png)
+
+![Accumulated service at 4× capacity](incremental-drf-pilot/timing-nonreset-results/nonreset_service.png)
+
+The current claim is a conditional trade-off. Resetting can improve low-end service over non-resetting DRF, while repeated release/refill may become expensive when allocation work is substantial relative to event intervals. DPDRF can avoid many such calculations and switches. This does not establish that iterative DRF inherently fails, that every interruptive DRF design has the same cost, or that DPDRF is universally temporally max-min fair.
+
+## Settings and measures
+
+The main experiments use two resources and declared integer demands. The baseline initial k is now 1.5; historical four-trace pilots use 1.999. Capacity ratios are calibrated by bisection and remain fixed per trajectory. The reference demand generator has center 0.5 and spread 0.15; actual dominant-share statistics are recorded after capacity calibration. These are synthetic controls, not calibrated production statistics.
+
+The timing-aware comparisons reuse two 10-unit prefixes, with 200 initial users, Poisson rate 200/unit and exponential mean residence one unit. One-second and one-minute mappings scale both arrival intervals and sessions. Costs are calibrated Python prototype process times, not production hardware speed measurements. Task execution changes have zero modeled delay and are counted separately.
+
+The current extension makes one ascending base-share pass, protects the 7.5% reserve against extension extras only, and uses the last successful extra's pre-extra share as the arrival cutoff. Base PDRF is not reduced if it leaves less than 7.5% residual. The relative departure trigger remains a greater-than-10% drop on every positive-reference resource. Floors follow multiplication by the unrounded target. Do not replace these settings with historical nearest-rounded or unreserved variants.
+
+Utilization is integrated over all observed time, including filling and unfinished intervals. Primary accumulated-service percentiles weight completed users equally; duration-weighted session-average percentiles in older plots are a distinct statistic. Ordinary mean waiting includes zero waits among served users, with unserved departures counted separately. Initialization, external departures, direct admissions and scheduler-induced starts/stops are distinguished.
+
+The capacity-selection experiment observed service-guarantee failures; the later timing pilots observed none. Censoring therefore remains important, and a full mean lifetime is not established by the latter runs. PDRF guarantee failure need not mean physical infeasibility of serving every user under another policy.
+
+## Historical experiments
+
+The table below preserves earlier results and their observation scopes. Its configurations and policy variants are not silently transferred into the current comparison.
 
 | Report | Question and scope | Recorded outcome |
 |---|---|---|
@@ -19,57 +49,19 @@ The [25 November checkpoint](../docs/checkpoint-2026-11-25.md) is the current de
 | [Cutoff-arrival reserve search](incremental-drf-pilot/reserve-search-results/README.md) | Ordinary control and 5%, 7.5%, 10% reserves on the same four traces | 5% attains 92.99% / 85.13% utilization at 2.65 times control CPU; no unique optimal reserve established. |
 | [Reserve tradeoff regressions](incremental-drf-pilot/reserve-refinement-results/README.md) | Six reserve levels on the same four traces; ordinary DPDRF control | Reserve choice depends on use case; plots separate post-full/rolling utilization, controller CPU, task starts, and task stops. Further reserve runs paused. |
 
-The original long-run extension is not an additional independent baseline replicate. The departure-trigger pilot is one policy trajectory sharing exogenous streams with baseline run 0. Counts of events and simulated duration do not replace independent workload replication.
+The one-resource continuous competitor is a separate historical screen and is not combined with the two-resource DRF comparison. Earlier unreserved extension and nearest-rounded arrival variants are not current candidates. Large event counts from a single long trajectory are not independent workload replication. Static task-count agreement with DRF is not unused-capacity measurement.
 
-## Shared dynamic configuration
+## Validation and reproduction
 
-There are two resources and 200 initial users, with the static pilot's calibrated capacity ratio and initial k = 1.999. Initial residual fractions are approximately 13.93% and 13.47%. Arrivals are Poisson at rate 200; each user has an independent exponential session of mean 1. Thus initial expected departure intensity is also 200, while subsequent departure intensity is the current population size. Capacities stay fixed.
+Individual reports link code, summaries, figures, exact workload settings, and raw-data hashes. Large raw outputs are stored in verified ZIP parts; use the shared assembler with the desired results directory:
 
-New declared demands follow the same reference-grid law as the initial sample. Reference normal-shaped parameters are center 0.5 and spread 0.15; final dominant-share statistics are recorded after capacity calibration. These are controlled synthetic settings, not calibrated server statistics.
+    python experiments/incremental-drf-pilot/assemble_raw.py --results experiments/incremental-drf-pilot/timing-nonreset-results
 
-The original arrival-only pilot retains its target after departures. The current policy additionally recomputes when a departure leaves a nonempty system with both resource allocations strictly below 90% of their respective post-recomputation references. Every successful full allocation resets the references. Either policy stops before applying a full allocation with k < 1.
+Extract the verified archive before raw-data postprocessing. The non-resetting timing runner reuses the saved traces/calibrations from the baseline and scaled timing directories. Retain the sibling directory layout. Source commands document reproduction, not permission to launch another workload run.
 
-## Matched policy comparison
+Focused checks and saved-data postprocessing are distinct from workload experiments. The finite-state equation checks concern the analytical core; the timing validator checks fixed-pool oracles, arrivals/departures during computation, occupancy, service integrals and non-resetting behavior:
 
-The earlier two-policy comparison below uses exactly the first 100 time units and 40,537 arrival/departure events of run 0. The new matched pilot extends that comparison to fresh PDRF and four trajectories.
+    python analysis/validate_departure_equations.py
+    python experiments/incremental-drf-pilot/validate_timed.py
 
-| Policy | Arrival-triggered recomputations | Departure-triggered recomputations | Resource 1 utilization | Resource 2 utilization |
-|---|---:|---:|---:|---:|
-| Original | 1 | 0 | 77.27% | 71.06% |
-| With 10% departure trigger | 16 | 15 | 85.93% | 79.01% |
-
-The variant raises allocated utilization by approximately 8.65 and 7.95 percentage points in this prefix, with more recomputations of both types. In its longer censored observation, it averages one full recomputation per 1,065.32 events. Unequal-horizon averages in the experiment table are descriptive, not a matched estimate of policy effect. The subsequent [matched fresh-PDRF pilot](matched-pdrf-pilot/README.md) compares four trajectories over common horizons; it should be used for the initial fresh-PDRF comparison.
-
-## Interpretation and averaging
-
-Residual capacity demonstrably serves newcomers between full allocations. In the original long trajectory, retaining a lower target after recomputation also permits prolonged lower utilization after departures. The experimental departure trigger addresses that behavior in the observed workload. Threshold choice, robustness across demand spreads, computation-time savings, and service-guarantee lifetime remain open.
-
-No observed trajectory reaches first service-guarantee failure. Reported operating times and final allocation intervals are right-censored; complete mean lifetime and complete mean interval duration are not established. The 32-run baseline's completed-only interval mean of 6.906 differs from total observed time divided by attempts, 96.97, because unfinished intervals contribute most observed time. Use duration-weighted utilization over all observed time, including censored intervals.
-
-Task-operation counts include only changes applied at successful full recomputations, excluding initialization and ordinary arrival/departure operations. Count starts and stops separately. The variant's long observation averages 115.80 such operations per recomputation.
-
-Static exact-match percentages against DRF count user allocations; they do not measure unused resources. The earlier approximately 60% task-count agreement cannot be interpreted as 40% unused capacity.
-
-The matched pilot observes similar pooled utilization to fresh PDRF, with 99.911% fewer full recomputations and 51.423% fewer total post-initialization task operations. Paired utilization differences change sign across trajectories; this is preliminary evidence under one demand/capacity regime, not a general superiority claim. Historical long-run averages above use different horizons and remain separate observations.
-
-The one-resource [continuous weighted-fairness screen](continuous-weighted-pilot/README.md) implements Section 4 Algorithm A with equal weights and no integer rounding for the competitor. Its four exogenous streams are each reused across eight random threshold choices. Results are a separate one-resource comparison and should not be merged with the two-resource averages above. It supports leaving a discrete adaptation aside at this screening stage.
-
-## Files and reproducibility
-
-Each report links its scripts, source parameters, summaries, and figures. Original baseline and static CSVs are retained directly. The departure-trigger pilot stores attempts, intervals, and the first 10,000 event rows in `results/raw_outputs.zip`; hashes are recorded in its summary. The event-index figure uses every post-event observation, without window averaging; the older baseline figure explicitly uses interval averages and binned replay integrals.
-
-The parameterized analytical model now includes both triggers. The saved historical scripts retain their original policy definitions. Focused equation checks can be run with `python analysis/validate_departure_equations.py`.
-
-The trigger engine depends on the retained engine in `failure-time-extension/run_dynamic.py`. The separate engines preserve the implementations used for the recorded experiments. Retain the sibling directory layout when reproducing.
-
-From the repository root, these focused checks do not rerun the long experiments:
-
-```sh
-python experiments/capacity-buffer-pilot/validate.py
-python experiments/low-buffer-recomputation-pilot/validate.py
-python experiments/utilization-trigger-pilot/validate.py
-python experiments/utilization-trigger-pilot/compare_prefix.py --output /tmp/dpdrf-paired-first-100.json
-```
-
-Compare that final JSON numerically with [the recorded matched prefix](utilization-trigger-pilot/results/paired_first_100.json). Python 3.12.14 was used; plotting dependencies are in [requirements-plots.txt](../requirements-plots.txt). Individual reports give simulation commands. Select a separate output directory for reruns, rather than overwriting the recorded results. Wall limits control execution time, not a reproducible simulated horizon; the trigger report also gives its exact event-count stopping option.
-
+Python 3.12.14 was used in the recorded runs; plotting dependencies are in [requirements-plots.txt](../requirements-plots.txt). Use fresh output directories rather than overwrite a numerical checkpoint. Historical wall-clock execution caps are not reproducible simulated horizons; consult each report's stopping rule.

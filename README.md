@@ -1,32 +1,38 @@
 # Dynamic Precomputed Dominant Resource Fairness
 
-DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. Fitting arrivals retain incumbent allocations; departures release capacity. Full allocations occur when a newcomer cannot be served at the retained target or a departure causes the configured utilization drop. The project studies utilization, per-user temporal service, computation, and task changes.
+DPDRF uses residual capacity as a buffer for newcomers between full allocations. Fitting arrivals leave incumbent allocations unchanged; departures release capacity. Full allocations occur on arrival insufficiency or the configured departure-induced utilization drop.
+
+The study characterizes a trade-off among **resource utilization, lower-end temporal service, scheduler computation, and task interruptions**. It compares DPDRF with both non-resetting incremental DRF and a specified resetting DRF adaptation. The contribution is conditional: buffering is useful in some operating regimes, while DRF's higher utilization can be preferable in others.
+
+## Study frame
+
+| Comparator | What the comparison establishes |
+|---|---|
+| Non-resetting DRF | Whether lower-end service gains justify DPDRF's utilization cost and incumbent task changes. Non-resetting DRF retains high utilization and has no scheduler-induced stops in the pilots. |
+| Resetting DRF | Whether buffering avoids costly repeated readjustment under the agreed release-all-and-refill policy. The benefit depends on allocated task counts and event timescale. |
+
+At 4× capacity and one-second mean sessions, the calibrated prototype reports utilization of 92.65% / 85.69% for DPDRF, 82.95% / 76.70% for resetting DRF, and 99.17% / 97.30% for non-resetting DRF. DPDRF improves the lower accumulated-service percentiles over non-resetting DRF and uses much less modeled controller work than resetting DRF. With one-minute mean sessions, resetting DRF becomes computationally affordable and provides higher utilization and stronger measured low-end service than DPDRF. These are preliminary policy-specific results, not universal rankings or production speed claims.
 
 ## Start here
 
-- [26 November three-policy comparison](experiments/incremental-drf-pilot/timing-nonreset-results/README.md): non-resetting DRF added on the same capacity scales, traces and calibrated costs; high utilization persists without resets, with a different lower-end service distribution.
+- [Model, evaluation frame, and sole roadmap](DPDRF-model.md): analytical core in Sections 1–2, matched comparison design in Section 3, and consolidated argument/evidence/remaining work in Section 4.
+- [Three-policy timing comparison](experiments/incremental-drf-pilot/timing-nonreset-results/README.md): current comparative results, service distributions, validation, and raw data.
+- [Capacity-scaled timing pilot](experiments/incremental-drf-pilot/timing-capacity-results/README.md): fixed demands/traces at 1×, 2×, and 4× capacity.
+- [Experiment index](experiments/README.md): completed protocols and historical results.
+- [Reserve trade-off regressions](experiments/incremental-drf-pilot/reserve-refinement-results/README.md): utilization and separate controller/start/stop costs.
 
-- [26 November capacity-scaled timing pilot](experiments/incremental-drf-pilot/timing-capacity-results/README.md): matched 1×/2×/4× capacities, calibrated scheduler time, utilization, and accumulated-service distributions.
+## Current settings and scope
 
-- [26 November timing-aware pilot](experiments/incremental-drf-pilot/timing-aware-results/README.md): finite scheduling time, resetting DRF without a reserve, matched controls, and implementation limitations.
+Use two resources, baseline initial $k_0=1.5$, a 7.5% extension reserve parameter, and the 10% relative departure-drop trigger. Capacity scale is varied explicitly when studying task-assignment work. The reserve limits extension extras; it does not reduce base PDRF allocations to impose an exact buffer fraction. Measure actual residuals.
 
-- [Model, analysis, and research roadmap](DPDRF-model.md): plain-PDRF analytical core with both triggers, transient analysis up to first service-guarantee failure, and current objectives.
-- [25 November 2026 checkpoint](docs/checkpoint-2026-11-25.md): completed incremental-DRF comparisons, reserve experiments, current policy decisions, and next investigations.
-- [Experiment overview](experiments/README.md): retained protocols, raw data, figures, and validation instructions.
-- [Utilization in the literature and industry](docs/utilization-context.md): commercial context with different measurement assumptions, not a matched scientific benchmark.
+Users declare fixed integer Leontief vectors without an explicit maximum task count. Tasks continuously consume those declared vectors in the model; utilization is not measured from hardware execution traces. Arrivals and session departures are exogenous.
 
-The current experimental variant adds one extension pass with a pre-extra-share arrival cutoff. The [completed reserve refinement](experiments/incremental-drf-pilot/reserve-refinement-results/README.md) presents reserve as a **use-case-dependent parameter**, with separate utilization, controller, start, and stop regressions. Further buffer-size exploration is paused. **Use 7.5% reserve in the remaining experiments**, as agreed on 25 November 2026; deployment settings remain use-case dependent. It improves utilization over ordinary DPDRF in the pilots; non-preemptive incremental DRF still has higher utilization, while DPDRF improves the observed lower end of session-average dominant-share service. These are preliminary four-trace results at one workload/capacity setting. A computational advantage over incremental DRF is not established. The plain-PDRF analysis and experimental extensions are explicitly distinguished.
+The original plain-PDRF analysis follows the transient process to first service-guarantee failure, without a stationary-distribution assumption. The one-pass extension/cutoff policy and finite-computation variants are distinguished explicitly; their temporal-service results are not a universal max-min theorem. The near-minimum capacity pilot did observe guarantee failures; many other runs remain censored at their horizons.
 
-Tasks are assumed to consume their declared integer Leontief demands continuously. Utilization represents modeled consumption, not measurement of physical hardware traces. The departure trigger remains a relative decrease greater than 10% on every referenced resource. The earlier baseline runs had no observed service-guarantee failure. The [capacity sensitivity pilot](experiments/incremental-drf-pilot/capacity-sensitivity-results/README.md) found early failures at initial k = 1.001; use **initial k = 1.5** for subsequent experiments. Both 1.5 and 1.999 completed that pilot's full horizons.
+Task starts and stops are counted separately from scheduler computation. Their hardware-dependent execution latency is not modeled. Industry observations remain [commercial context](docs/utilization-context.md), separate from matched scientific benchmarks.
 
-The timing-aware pilot compares a different, explicitly **resetting DRF** adaptation with DPDRF. At 200 users and the baseline capacity, its single DRF fill is slightly faster than the Python extended-PDRF calculation, but buffering avoids many repeated fills. Finite computation reduces DRF utilization at the one-second session scale; at the one-minute scale the loss is small, and DRF retains higher utilization in both tested cases. This is a calibrated prototype, not a production speed claim. Task starts/stops have no execution delay in this experiment.
+## Completion and reproduction
 
-The follow-up [capacity-scaled pilot](experiments/incremental-drf-pilot/timing-capacity-results/README.md) fixes demands and traces while increasing initial k from 1.5 to 3 and 6. At the one-second session scale, DPDRF exceeds the resetting-DRF comparator's utilization at the tested 2× and 4× capacities; at the one-minute scale DRF retains higher utilization. This is a policy- and implementation-specific crossover, not a universal threshold. Actual residuals are measured: the extension's 7.5% rule does not reduce base PDRF allocations, and at 4× a smaller buffer is permitted.
+The comparative frame is settled. Remaining work is numerical resolution of the operating region, independent repetitions and uncertainty, calibration/implementation checks, alignment of formal claims with the evaluated variants, and manuscript preparation. Exact sweep settings and starts require explicit confirmation; documentation and saved-data postprocessing do not launch new experiments.
 
-The [non-resetting follow-up](experiments/incremental-drf-pilot/timing-nonreset-results/README.md) separates iterative assignment from reset costs. Non-resetting DRF retains about 99% utilization and incurs no scheduler-induced task stops. At 4× capacity with one-second sessions, its modeled controller occupancy is 4.86%, versus 40.02% for resetting DRF and 0.188% for DPDRF. DPDRF improves the observed lower-end accumulated-service distribution, while non-resetting DRF retains higher utilization. These are prototype policy trade-offs, not a universal DRF runtime failure or temporal max-min theorem.
-
-## Reproduction
-
-The numerical core uses Python's standard library; recorded runs used Python 3.12.14. Figure dependencies are in [requirements-plots.txt](requirements-plots.txt). Reports specify parameters, seeds, validation, and commands. Raw archives are stored in verified parts; follow the [incremental pilot instructions](experiments/incremental-drf-pilot/README.md#raw-archives) before using raw-data postprocessing.
-
-Use separate output directories to preserve this checkpoint. Simulation commands document reproduction, not authorization to start another experiment: new runs require the user's explicit confirmation. Checks and postprocessing of retained results can be performed independently.
+The numerical core uses Python's standard library; recorded runs used Python 3.12.14. Plot dependencies are in [requirements-plots.txt](requirements-plots.txt). Each report gives parameters, checks, commands, and verified raw-archive parts. Use fresh output directories to preserve results. The [25 November checkpoint](docs/checkpoint-2026-11-25.md) is historical, not a second current roadmap.
