@@ -1,0 +1,10 @@
+[
+  {
+    "policy": "dpdrf",
+    "zero_matches_existing_oracle": true
+  },
+  {
+    "policy": "nonreset_drf",
+    "zero_matches_existing_oracle": true
+  }
+]

@@ -104,6 +104,7 @@ class Timed:
         self.reset_enabled=reset_enabled
         self.cf=tuple(map(float,caps));self.limit=tuple(map(int,caps))
         self.costs=calibration['by_population'];self.scale=seconds_per_unit
+        self.cost_cache={}
         self.users={i:engine.User(d,engine.weight(d,ratio)) for i,d in enumerate(demands)}
         self.pool=set(self.users);self.used=[0,0];self.area=[0.,0.];self.now=0.
         self.service=Service(caps)
@@ -118,14 +119,17 @@ class Timed:
 
     def cost(self,key):
         if self.scale==math.inf:return 0.
-        n=max(len(self.pool),1);knots=sorted(map(int,self.costs))
+        n=max(len(self.pool),1)
+        if (n,key) in self.cost_cache:return self.cost_cache[(n,key)]
+        knots=sorted(map(int,self.costs))
         # Linear interpolation between measured populations; proportional outside.
         if n<=knots[0]:v=self.costs[str(knots[0])][key]*n/knots[0]
         elif n>=knots[-1]:v=self.costs[str(knots[-1])][key]*n/knots[-1]
         else:
             a,b=next((a,b) for a,b in zip(knots,knots[1:]) if a<=n<=b)
             f=(n-a)/(b-a);v=(1-f)*self.costs[str(a)][key]+f*self.costs[str(b)][key]
-        return v/self.scale
+        value=v/self.scale;self.cost_cache[(n,key)]=value
+        return value
 
     def advance(self,t):
         assert t>=self.now
@@ -150,6 +154,8 @@ class Timed:
         self.attempts+=int(not self.initial)
         if self.kind=='drf':
             assert self.initial or self.reset_enabled
+            self.reset_stops=sum(self.users[i].tasks for i in self.pool)
+            self.reset_starts_base=self.starts
             for i in self.pool:self.change(i,0)
             self.filling=self.resetting=True
             self.schedule(('reset',),self.cost('drf_reset_seconds'))
@@ -180,6 +186,8 @@ class Timed:
             if counts is None:
                 self.failed=True;return
             # Departed users receive no assignment from the stale snapshot.
+            old_starts,old_stops=self.starts,self.stops
+            was_initial=self.initial
             live=[(i,count) for i,count in counts.items() if i in self.users]
             for i,count in live:
                 if count<self.users[i].tasks:self.change(i,count,initial=self.initial)
@@ -188,6 +196,8 @@ class Timed:
             self.target,self.cutoff=target,cutoff
             self.reference=self.used.copy();self.initial=False
             self.log.append(dict(time=self.now,kind='full_completed',k=float(k),
+                initial=int(was_initial),area=self.area.copy(),
+                recomputation_starts=self.starts-old_starts,recomputation_stops=self.stops-old_stops,
                 residual_percent=[100*(1-self.used[r]/self.cf[r]) for r in range(2)]))
         elif tag=='reset':
             self.heap=[(0,i) for i in self.pool];heapq.heapify(self.heap)
@@ -239,8 +249,12 @@ class Timed:
             elif self.filling:
                 self.filling=False
                 if self.resetting:
+                    was_initial=self.initial
                     self.reference=self.used.copy();self.resetting=False;self.initial=False
                     self.log.append(dict(time=self.now,kind='full_completed',
+                        initial=int(was_initial),area=self.area.copy(),
+                        recomputation_starts=self.starts-self.reset_starts_base,
+                        recomputation_stops=self.reset_stops,
                         residual_percent=[100*(1-self.used[r]/self.cf[r]) for r in range(2)]))
 
     def finish(self,t):

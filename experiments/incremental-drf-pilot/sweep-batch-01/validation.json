@@ -1,0 +1,7 @@
+{
+  "completed_cases": 18,
+  "independent_replicate_blocks": 2,
+  "oracle_checks": 36,
+  "zero_oracles_passed": true,
+  "failures": 0
+}

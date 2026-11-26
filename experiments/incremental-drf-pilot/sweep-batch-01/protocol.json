@@ -1,0 +1,31 @@
+{
+  "spreads": [
+    "0.05",
+    "0.15",
+    "0.25"
+  ],
+  "capacity_multipliers": [
+    1,
+    2,
+    4
+  ],
+  "independent_workloads": 2,
+  "initial_users": 200,
+  "generation_center": 0.5,
+  "reference_grid": 10000,
+  "arrival_rate": 200,
+  "departure_hazard": 1,
+  "horizon": 10,
+  "timing_mappings": {
+    "zero": null,
+    "one_second": 1,
+    "one_minute": 60
+  },
+  "initial_k_base": "1.5",
+  "reserve": "0.075",
+  "departure_drop": "0.10",
+  "demand_seed_base": 2026112700,
+  "event_seed": 20261127,
+  "replication": "Each replicate regenerates its initial pool and arrival demands; capacity and policy comparisons reuse the same demand/session trace.",
+  "status": "complete"
+}

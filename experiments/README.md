@@ -8,15 +8,16 @@ The original analytical core concerns plain PDRF with instantaneous computation.
 
 | Report | Question and scope | Recorded outcome |
 |---|---|---|
+| [First sweep batch](incremental-drf-pilot/sweep-batch-01/README.md) | Three reference demand spreads × three capacity scales × two replicate blocks; all three policies and zero/finite timing conditions. | 162 trials; 36 oracle checks. Fast-scale utilization crossover depends on spread and capacity; slower-scale resetting DRF retains higher utilization. Newcomer response and lower-end service remain distinct benefits. |
 | [Three-policy timing comparison](incremental-drf-pilot/timing-nonreset-results/README.md) | Add non-resetting DRF at 1×/2×/4× capacities using the same two trace prefixes and saved timing costs. | Non-resetting DRF retains high utilization and zero scheduler-induced stops; DPDRF improves measured lower-end accumulated service. All six zero-time controls reproduce the original incremental implementation. |
 | [Capacity-scaled timing pilot](incremental-drf-pilot/timing-capacity-results/README.md) | Fix demands/traces and vary initial k from 1.5 to 3 and 6; zero, one-second and one-minute timing mappings. | At the fast scale DPDRF overtakes the release-all resetting comparator's utilization at the tested 2×/4× settings; at the slower scale DRF retains higher utilization. Actual buffers change with capacity. |
 | [Initial timing-aware pilot](incremental-drf-pilot/timing-aware-results/README.md) | Baseline k = 1.5; events continue during scheduler computation. | A single DRF fill is slightly faster at this small baseline, but repeated resetting costs controller time and utilization. No sustained event backlog is shown. |
 | [Capacity-selection pilot](incremental-drf-pilot/capacity-sensitivity-results/README.md) | Four matched traces at initial k = 1.001, 1.5 and 1.999. | All near-minimum 1.001 runs fail early; 1.5 and 1.999 reach their horizons with similar utilization. Baseline 1.5 selected. |
 | [Reserve trade-off regressions](incremental-drf-pilot/reserve-refinement-results/README.md) | Six reserve settings on four matched 100-unit traces. | Reserve is use-case dependent; retain separate utilization, controller CPU and start/stop curves. Remaining experiments use 7.5%; further reserve optimization is paused. |
 
-![Utilization and controller comparison](incremental-drf-pilot/timing-nonreset-results/nonreset_comparison.png)
+![Initial operating-region map](incremental-drf-pilot/sweep-batch-01/utilization_regions.png)
 
-![Accumulated service at 4× capacity](incremental-drf-pilot/timing-nonreset-results/nonreset_service.png)
+The first batch has two independent replicate blocks; capacity and spread conditions are paired, not independent replications. Its report includes paired ranges, response-time cohorts, and actual residuals. The earlier three-policy report retains the accumulated-service curves for its fixed initial pool.
 
 The current claim is a conditional trade-off. Resetting can improve low-end service over non-resetting DRF, while repeated release/refill may become expensive when allocation work is substantial relative to event intervals. DPDRF can avoid many such calculations and switches. This does not establish that iterative DRF inherently fails, that every interruptive DRF design has the same cost, or that DPDRF is universally temporally max-min fair.
 

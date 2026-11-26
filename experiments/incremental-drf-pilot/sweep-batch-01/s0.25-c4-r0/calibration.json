@@ -1,0 +1,44 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "repetitions": 30,
+  "by_population": {
+    "100": {
+      "full_dpdrf_seconds": 0.0006178175000000001,
+      "drf_step_seconds": 1.1066061811505508e-06,
+      "drf_reset_seconds": 3.826e-06,
+      "dpdrf_dispatch_seconds": 9.436133333333333e-07,
+      "drf_dispatch_seconds": 2.4833933333333333e-07,
+      "drf_full_steps": 1634.0,
+      "full_dpdrf_range": [
+        0.000594132,
+        0.000656456
+      ]
+    },
+    "200": {
+      "full_dpdrf_seconds": 0.001029215,
+      "drf_step_seconds": 1.1671907188841203e-06,
+      "drf_reset_seconds": 7.5515000000000005e-06,
+      "dpdrf_dispatch_seconds": 8.777043333333333e-07,
+      "drf_dispatch_seconds": 2.425406666666667e-07,
+      "drf_full_steps": 3728.0,
+      "full_dpdrf_range": [
+        0.000992951,
+        0.001122045
+      ]
+    },
+    "400": {
+      "full_dpdrf_seconds": 0.002194644,
+      "drf_step_seconds": 1.2227096817510408e-06,
+      "drf_reset_seconds": 1.5378500000000002e-05,
+      "dpdrf_dispatch_seconds": 8.788726666666666e-07,
+      "drf_dispatch_seconds": 2.4617633333333334e-07,
+      "drf_full_steps": 7447.0,
+      "full_dpdrf_range": [
+        0.002093623,
+        0.002508596
+      ]
+    }
+  },
+  "scope": "Process CPU, observer/logging excluded; Python implementation calibration. Per-step mean charges failed-fit checks as well as grants. Dispatch is a microbenchmark approximation, not an instruction-level model."
+}
