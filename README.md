@@ -4,6 +4,8 @@ DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. Fitting 
 
 ## Start here
 
+- [26 November three-policy comparison](experiments/incremental-drf-pilot/timing-nonreset-results/README.md): non-resetting DRF added on the same capacity scales, traces and calibrated costs; high utilization persists without resets, with a different lower-end service distribution.
+
 - [26 November capacity-scaled timing pilot](experiments/incremental-drf-pilot/timing-capacity-results/README.md): matched 1×/2×/4× capacities, calibrated scheduler time, utilization, and accumulated-service distributions.
 
 - [26 November timing-aware pilot](experiments/incremental-drf-pilot/timing-aware-results/README.md): finite scheduling time, resetting DRF without a reserve, matched controls, and implementation limitations.
@@ -20,6 +22,8 @@ Tasks are assumed to consume their declared integer Leontief demands continuousl
 The timing-aware pilot compares a different, explicitly **resetting DRF** adaptation with DPDRF. At 200 users and the baseline capacity, its single DRF fill is slightly faster than the Python extended-PDRF calculation, but buffering avoids many repeated fills. Finite computation reduces DRF utilization at the one-second session scale; at the one-minute scale the loss is small, and DRF retains higher utilization in both tested cases. This is a calibrated prototype, not a production speed claim. Task starts/stops have no execution delay in this experiment.
 
 The follow-up [capacity-scaled pilot](experiments/incremental-drf-pilot/timing-capacity-results/README.md) fixes demands and traces while increasing initial k from 1.5 to 3 and 6. At the one-second session scale, DPDRF exceeds the resetting-DRF comparator's utilization at the tested 2× and 4× capacities; at the one-minute scale DRF retains higher utilization. This is a policy- and implementation-specific crossover, not a universal threshold. Actual residuals are measured: the extension's 7.5% rule does not reduce base PDRF allocations, and at 4× a smaller buffer is permitted.
+
+The [non-resetting follow-up](experiments/incremental-drf-pilot/timing-nonreset-results/README.md) separates iterative assignment from reset costs. Non-resetting DRF retains about 99% utilization and incurs no scheduler-induced task stops. At 4× capacity with one-second sessions, its modeled controller occupancy is 4.86%, versus 40.02% for resetting DRF and 0.188% for DPDRF. DPDRF improves the observed lower-end accumulated-service distribution, while non-resetting DRF retains higher utilization. These are prototype policy trade-offs, not a universal DRF runtime failure or temporal max-min theorem.
 
 ## Reproduction
 

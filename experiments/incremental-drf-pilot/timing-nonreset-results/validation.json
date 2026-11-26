@@ -1,0 +1,44 @@
+[
+  {
+    "capacity_multiplier": 1,
+    "run": 0,
+    "zero_matches_original_incremental_drf": true,
+    "matched_trace_hash": true,
+    "matched_completed_user_count": true
+  },
+  {
+    "capacity_multiplier": 1,
+    "run": 1,
+    "zero_matches_original_incremental_drf": true,
+    "matched_trace_hash": true,
+    "matched_completed_user_count": true
+  },
+  {
+    "capacity_multiplier": 2,
+    "run": 0,
+    "zero_matches_original_incremental_drf": true,
+    "matched_trace_hash": true,
+    "matched_completed_user_count": true
+  },
+  {
+    "capacity_multiplier": 2,
+    "run": 1,
+    "zero_matches_original_incremental_drf": true,
+    "matched_trace_hash": true,
+    "matched_completed_user_count": true
+  },
+  {
+    "capacity_multiplier": 4,
+    "run": 0,
+    "zero_matches_original_incremental_drf": true,
+    "matched_trace_hash": true,
+    "matched_completed_user_count": true
+  },
+  {
+    "capacity_multiplier": 4,
+    "run": 1,
+    "zero_matches_original_incremental_drf": true,
+    "matched_trace_hash": true,
+    "matched_completed_user_count": true
+  }
+]

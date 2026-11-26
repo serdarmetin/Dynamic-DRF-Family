@@ -36,8 +36,14 @@ def main():
     a,_,_,_=t.trial([],'drf',engine,ratio,caps,demands,cal,math.inf,1.)
     b,_,_,_=t.trial([],'drf',engine,ratio,caps,demands,cal,1.,1.)
     assert all(x>y for x,y in zip(a['utilization_percent'],b['utilization_percent']))
+    # Saturation followed by a non-fitting arrival must not reset incumbents.
+    trace=[(.1,'arrival',3,(3,1)),(.2,'departure',0,(3,1))]
+    result,_,_,state=t.trial(trace,'drf',engine,ratio,caps,demands,cal,math.inf,1.,reset_enabled=False)
+    assert result['full_attempts']==0 and result['scheduler_stops']==0
+    assert state.used==[sum(u.tasks*u.d[r] for u in state.users.values()) for r in range(2)]
     print('Passed: frozen-pool oracle, busy-time arrivals/departures, occupancy, '
-          'unserved departure, service integrals, and filling-time utilization loss.')
+          'unserved departure, service integrals, filling-time utilization loss, '
+          'and non-resetting saturation/departure behavior.')
 
 
 if __name__=='__main__':main()

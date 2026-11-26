@@ -99,8 +99,9 @@ def calibrate(engine,ratio,caps,demands):
 
 
 class Timed:
-    def __init__(self,kind,engine,ratio,caps,demands,calibration,seconds_per_unit):
+    def __init__(self,kind,engine,ratio,caps,demands,calibration,seconds_per_unit,reset_enabled=True):
         self.kind,self.engine,self.ratio,self.caps=kind,engine,ratio,caps
+        self.reset_enabled=reset_enabled
         self.cf=tuple(map(float,caps));self.limit=tuple(map(int,caps))
         self.costs=calibration['by_population'];self.scale=seconds_per_unit
         self.users={i:engine.User(d,engine.weight(d,ratio)) for i,d in enumerate(demands)}
@@ -148,6 +149,7 @@ class Timed:
     def full(self):
         self.attempts+=int(not self.initial)
         if self.kind=='drf':
+            assert self.initial or self.reset_enabled
             for i in self.pool:self.change(i,0)
             self.filling=self.resetting=True
             self.schedule(('reset',),self.cost('drf_reset_seconds'))
@@ -201,14 +203,14 @@ class Timed:
         elif tag=='event':
             kind,i=action[1:]
             if kind=='departure':
-                if self.pool and not self.filling and any(self.reference) and all(
+                if (self.kind!='drf' or self.reset_enabled) and self.pool and not self.filling and any(self.reference) and all(
                     10*self.used[r]<9*self.reference[r] for r in range(2) if self.reference[r]>0):
                     self.full()
             elif i in self.users:
                 self.pool.add(i);u=self.users[i]
                 if self.kind=='drf':
                     fits=all(self.used[r]+u.d[r]<=self.limit[r] for r in range(2))
-                    if not self.filling and not fits:self.full()
+                    if self.reset_enabled and not self.filling and not fits:self.full()
                     else:
                         heapq.heappush(self.heap,(0,i));self.filling=True
                 else:
@@ -257,8 +259,8 @@ class Timed:
                     mean_wait_served=statistics.mean(served) if served else None),records
 
 
-def trial(trace,kind,engine,ratio,caps,demands,calibration,scale,horizon):
-    p=Timed(kind,engine,ratio,caps,demands,calibration,scale)
+def trial(trace,kind,engine,ratio,caps,demands,calibration,scale,horizon,reset_enabled=True):
+    p=Timed(kind,engine,ratio,caps,demands,calibration,scale,reset_enabled)
     index=0;events=[]
     while True:
         p.dispatch()
