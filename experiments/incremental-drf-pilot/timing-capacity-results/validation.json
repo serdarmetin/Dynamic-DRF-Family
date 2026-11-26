@@ -1,0 +1,26 @@
+[
+  {
+    "scale": 1,
+    "matched_trace_hashes": true,
+    "matched_completed_user_counts": true,
+    "exact_scaled_capacities": true,
+    "no_failures": true,
+    "zero_dpdrf_existing_oracle": true
+  },
+  {
+    "scale": 2,
+    "matched_trace_hashes": true,
+    "matched_completed_user_counts": true,
+    "exact_scaled_capacities": true,
+    "no_failures": true,
+    "zero_dpdrf_existing_oracle": true
+  },
+  {
+    "scale": 4,
+    "matched_trace_hashes": true,
+    "matched_completed_user_counts": true,
+    "exact_scaled_capacities": true,
+    "no_failures": true,
+    "zero_dpdrf_existing_oracle": true
+  }
+]

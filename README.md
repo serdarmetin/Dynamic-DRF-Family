@@ -4,6 +4,8 @@ DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. Fitting 
 
 ## Start here
 
+- [26 November capacity-scaled timing pilot](experiments/incremental-drf-pilot/timing-capacity-results/README.md): matched 1×/2×/4× capacities, calibrated scheduler time, utilization, and accumulated-service distributions.
+
 - [26 November timing-aware pilot](experiments/incremental-drf-pilot/timing-aware-results/README.md): finite scheduling time, resetting DRF without a reserve, matched controls, and implementation limitations.
 
 - [Model, analysis, and research roadmap](DPDRF-model.md): plain-PDRF analytical core with both triggers, transient analysis up to first service-guarantee failure, and current objectives.
@@ -15,7 +17,9 @@ The current experimental variant adds one extension pass with a pre-extra-share 
 
 Tasks are assumed to consume their declared integer Leontief demands continuously. Utilization represents modeled consumption, not measurement of physical hardware traces. The departure trigger remains a relative decrease greater than 10% on every referenced resource. The earlier baseline runs had no observed service-guarantee failure. The [capacity sensitivity pilot](experiments/incremental-drf-pilot/capacity-sensitivity-results/README.md) found early failures at initial k = 1.001; use **initial k = 1.5** for subsequent experiments. Both 1.5 and 1.999 completed that pilot's full horizons.
 
-The timing-aware pilot compares a different, explicitly **resetting DRF** adaptation with DPDRF. At 200 users, its single DRF fill is slightly faster than the Python extended-PDRF calculation, but buffering avoids many repeated fills. Finite computation reduces DRF utilization at the one-second session scale; at the one-minute scale the loss is small, and DRF retains higher utilization in both tested cases. This is a calibrated prototype, not a production speed claim. Task starts/stops have no execution delay in this experiment.
+The timing-aware pilot compares a different, explicitly **resetting DRF** adaptation with DPDRF. At 200 users and the baseline capacity, its single DRF fill is slightly faster than the Python extended-PDRF calculation, but buffering avoids many repeated fills. Finite computation reduces DRF utilization at the one-second session scale; at the one-minute scale the loss is small, and DRF retains higher utilization in both tested cases. This is a calibrated prototype, not a production speed claim. Task starts/stops have no execution delay in this experiment.
+
+The follow-up [capacity-scaled pilot](experiments/incremental-drf-pilot/timing-capacity-results/README.md) fixes demands and traces while increasing initial k from 1.5 to 3 and 6. At the one-second session scale, DPDRF exceeds the resetting-DRF comparator's utilization at the tested 2× and 4× capacities; at the one-minute scale DRF retains higher utilization. This is a policy- and implementation-specific crossover, not a universal threshold. Actual residuals are measured: the extension's 7.5% rule does not reduce base PDRF allocations, and at 4× a smaller buffer is permitted.
 
 ## Reproduction
 

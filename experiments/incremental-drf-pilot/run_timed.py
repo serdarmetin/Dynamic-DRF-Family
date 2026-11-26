@@ -185,7 +185,8 @@ class Timed:
                 if count>=self.users[i].tasks:self.change(i,count,initial=self.initial)
             self.target,self.cutoff=target,cutoff
             self.reference=self.used.copy();self.initial=False
-            self.log.append(dict(time=self.now,kind='full_completed',k=float(k)))
+            self.log.append(dict(time=self.now,kind='full_completed',k=float(k),
+                residual_percent=[100*(1-self.used[r]/self.cf[r]) for r in range(2)]))
         elif tag=='reset':
             self.heap=[(0,i) for i in self.pool];heapq.heapify(self.heap)
             self.blocked=[];self.wake=False
@@ -237,13 +238,15 @@ class Timed:
                 self.filling=False
                 if self.resetting:
                     self.reference=self.used.copy();self.resetting=False;self.initial=False
-                    self.log.append(dict(time=self.now,kind='full_completed'))
+                    self.log.append(dict(time=self.now,kind='full_completed',
+                        residual_percent=[100*(1-self.used[r]/self.cf[r]) for r in range(2)]))
 
     def finish(self,t):
         self.advance(t);records=self.service.finish(t)
         served=[r['waiting_to_first'] for r in records if r['completed'] and r['waiting_to_first'] is not None]
         return dict(utilization_percent=[100*a/t for a in self.area],
                     full_attempts=self.attempts,full_completions=len(self.log),
+                    full_records=self.log,
                     initial_completed=int(not self.initial),failed=int(self.failed),
                     starts_excluding_initial=self.starts,initial_starts=self.initial_starts,
                     scheduler_stops=self.stops,departure_stops=self.departure_stops,
@@ -277,17 +280,21 @@ def trial(trace,kind,engine,ratio,caps,demands,calibration,scale,horizon):
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--output',type=Path,required=True)
+    ap.add_argument('--capacity-multiplier',default='1')
     args=ap.parse_args();out=args.output
     if out.exists():raise SystemExit('Choose a fresh output directory')
     out.mkdir(parents=True)
     here=Path(__file__).resolve().parent;root=here.parent
     engine=module(root/'failure-time-extension/run_dynamic.py','timed_engine')
     matched=module(root/'matched-pdrf-pilot/run_matched.py','timed_matched')
-    static,ratio,caps,demands=engine.load_inputs(root/'capacity-buffer-pilot/results',F('1.5'))
+    multiplier=F(args.capacity_multiplier)
+    if multiplier<=0:ap.error('Capacity multiplier must be positive')
+    initial_k=F('1.5')*multiplier
+    static,ratio,caps,demands=engine.load_inputs(root/'capacity-buffer-pilot/results',initial_k)
     calibration=calibrate(engine,ratio,caps,demands)
     (out/'calibration.json').write_text(json.dumps(calibration,indent=2)+'\n')
     print('Calibration: '+json.dumps(calibration['by_population']['200']),flush=True)
-    results=[];users=[];events=[];validation=[]
+    results=[];users=[];events=[];validation=[];fullrows=[]
     from run_extended import Policy
     for run in range(2):
         trace=list(matched.event_stream(engine,static,demands,run,20261123,200.,1.,10.))
@@ -296,6 +303,10 @@ def main():
         for label,scale in [('zero',math.inf),('1_second',1.),('60_seconds',60.)]:
             for kind in ('dpdrf','drf'):
                 result,rows,ev,p=trial(trace,kind,engine,ratio,caps,demands,calibration,scale,10.)
+                for row in result.pop('full_records'):
+                    fullrows.append(dict(run=run,timing=label,policy=kind,time=row['time'],
+                        kind=row['kind'],k=row.get('k',''),
+                        residual_1=row['residual_percent'][0],residual_2=row['residual_percent'][1]))
                 result.update(run=run,timing=label,policy=kind,trace_sha256=digest)
                 results.append(result)
                 for row in rows:row.update(run=run,timing=label,policy=kind)
@@ -310,15 +321,18 @@ def main():
                     assert p.attempts==oracle.attempts
                     assert all(math.isclose(a,b,abs_tol=1e-10) for a,b in zip(p.area,oracle.area))
                     validation.append(dict(run=run,zero_dpdrf_matches_existing_kernel=True))
-                print(json.dumps(result),flush=True)
+                print(json.dumps({k:v for k,v in result.items() if k!='full_records'}),flush=True)
         with gzip.open(out/f'trace_{run}.json.gz','wt') as f:json.dump(trace,f)
     keys=list(dict.fromkeys(k for r in users for k in r))
     with gzip.open(out/'users.csv.gz','wt',newline='') as f:
         w=csv.DictWriter(f,fieldnames=keys);w.writeheader();w.writerows(users)
     with gzip.open(out/'events.csv.gz','wt',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(events[0]));w.writeheader();w.writerows(events)
+    with gzip.open(out/'full_allocations.csv.gz','wt',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=list(fullrows[0]));w.writeheader();w.writerows(fullrows)
     (out/'summary.json').write_text(json.dumps(dict(results=results,
-        parameters=dict(k0='1.5',reserve='0.075',departure_drop='0.10',runs=2,horizon=10,
+        parameters=dict(k0=str(initial_k),capacity_multiplier=str(multiplier),
+                        reserve='0.075',departure_drop='0.10',runs=2,horizon=10,
                         arrival_rate=200,departure_hazard=1,seconds_per_unit=[None,1,60]),
         capacities=list(map(str,caps)),initial_demands=demands),indent=2)+'\n')
     (out/'validation.json').write_text(json.dumps(validation,indent=2)+'\n')

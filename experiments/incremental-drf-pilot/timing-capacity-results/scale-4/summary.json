@@ -1,0 +1,1125 @@
+{
+  "results": [
+    {
+      "utilization_percent": [
+        92.8132712295477,
+        86.45850046225961
+      ],
+      "full_attempts": 15,
+      "full_completions": 16,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 24492,
+      "initial_starts": 2511,
+      "scheduler_stops": 1406,
+      "departure_stops": 23225,
+      "drf_steps": 0,
+      "controller_busy_percent": 0.0,
+      "max_pending_events": 1,
+      "completed_users": 2007,
+      "unserved_completed": 0,
+      "mean_wait_served": 0.0,
+      "horizon": 10.0,
+      "run": 0,
+      "timing": "zero",
+      "policy": "dpdrf",
+      "trace_sha256": "8d79b7d2d83176c85c4d3eac1a2352bc1c0d1506550b492aad6bb81e32565d00"
+    },
+    {
+      "utilization_percent": [
+        99.95057242297693,
+        93.44154592499343
+      ],
+      "full_attempts": 2004,
+      "full_completions": 2005,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 5113325,
+      "initial_starts": 2596,
+      "scheduler_stops": 5088311,
+      "departure_stops": 24972,
+      "drf_steps": 5922540,
+      "controller_busy_percent": 0.0,
+      "max_pending_events": 1,
+      "completed_users": 2007,
+      "unserved_completed": 0,
+      "mean_wait_served": 0.0,
+      "horizon": 10.0,
+      "run": 0,
+      "timing": "zero",
+      "policy": "drf",
+      "trace_sha256": "8d79b7d2d83176c85c4d3eac1a2352bc1c0d1506550b492aad6bb81e32565d00"
+    },
+    {
+      "utilization_percent": [
+        92.64503988681909,
+        86.26475677300029
+      ],
+      "full_attempts": 15,
+      "full_completions": 16,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 24463,
+      "initial_starts": 2511,
+      "scheduler_stops": 1376,
+      "departure_stops": 23188,
+      "drf_steps": 0,
+      "controller_busy_percent": 0.20212019250725408,
+      "max_pending_events": 2,
+      "completed_users": 2007,
+      "unserved_completed": 0,
+      "mean_wait_served": 0.00011027683737486759,
+      "horizon": 10.0,
+      "run": 0,
+      "timing": "1_second",
+      "policy": "dpdrf",
+      "trace_sha256": "8d79b7d2d83176c85c4d3eac1a2352bc1c0d1506550b492aad6bb81e32565d00"
+    },
+    {
+      "utilization_percent": [
+        83.2271909295539,
+        77.6079980013939
+      ],
+      "full_attempts": 1180,
+      "full_completions": 1181,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 3004484,
+      "initial_starts": 2596,
+      "scheduler_stops": 2983398,
+      "departure_stops": 21045,
+      "drf_steps": 3502254,
+      "controller_busy_percent": 39.644662101860284,
+      "max_pending_events": 1,
+      "completed_users": 2007,
+      "unserved_completed": 0,
+      "mean_wait_served": 0.00025611633210002047,
+      "horizon": 10.0,
+      "run": 0,
+      "timing": "1_second",
+      "policy": "drf",
+      "trace_sha256": "8d79b7d2d83176c85c4d3eac1a2352bc1c0d1506550b492aad6bb81e32565d00"
+    },
+    {
+      "utilization_percent": [
+        92.81311978459027,
+        86.45834980636047
+      ],
+      "full_attempts": 15,
+      "full_completions": 16,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 24492,
+      "initial_starts": 2511,
+      "scheduler_stops": 1406,
+      "departure_stops": 23225,
+      "drf_steps": 0,
+      "controller_busy_percent": 0.003377931038182079,
+      "max_pending_events": 1,
+      "completed_users": 2007,
+      "unserved_completed": 0,
+      "mean_wait_served": 1.8229160445368716e-06,
+      "horizon": 10.0,
+      "run": 0,
+      "timing": "60_seconds",
+      "policy": "dpdrf",
+      "trace_sha256": "8d79b7d2d83176c85c4d3eac1a2352bc1c0d1506550b492aad6bb81e32565d00"
+    },
+    {
+      "utilization_percent": [
+        99.48078988745702,
+        92.99547102910424
+      ],
+      "full_attempts": 1984,
+      "full_completions": 1985,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 5061867,
+      "initial_starts": 2596,
+      "scheduler_stops": 5036972,
+      "departure_stops": 24853,
+      "drf_steps": 5862615,
+      "controller_busy_percent": 1.1060906314098102,
+      "max_pending_events": 1,
+      "completed_users": 2007,
+      "unserved_completed": 0,
+      "mean_wait_served": 3.6684612703733226e-06,
+      "horizon": 10.0,
+      "run": 0,
+      "timing": "60_seconds",
+      "policy": "drf",
+      "trace_sha256": "8d79b7d2d83176c85c4d3eac1a2352bc1c0d1506550b492aad6bb81e32565d00"
+    },
+    {
+      "utilization_percent": [
+        92.34234395465418,
+        84.84624215151919
+      ],
+      "full_attempts": 12,
+      "full_completions": 13,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 23716,
+      "initial_starts": 2511,
+      "scheduler_stops": 1220,
+      "departure_stops": 22693,
+      "drf_steps": 0,
+      "controller_busy_percent": 0.0,
+      "max_pending_events": 1,
+      "completed_users": 2021,
+      "unserved_completed": 0,
+      "mean_wait_served": 0.0,
+      "horizon": 10.0,
+      "run": 1,
+      "timing": "zero",
+      "policy": "dpdrf",
+      "trace_sha256": "7e3bb5a78a7ec309bff7aa798719d858c75083f985717d91acfe0561f02b7a9e"
+    },
+    {
+      "utilization_percent": [
+        99.73285266723704,
+        91.5252857322076
+      ],
+      "full_attempts": 2029,
+      "full_completions": 2030,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 5140660,
+      "initial_starts": 2596,
+      "scheduler_stops": 5116346,
+      "departure_stops": 24354,
+      "drf_steps": 5974124,
+      "controller_busy_percent": 0.0,
+      "max_pending_events": 1,
+      "completed_users": 2021,
+      "unserved_completed": 0,
+      "mean_wait_served": 0.0,
+      "horizon": 10.0,
+      "run": 1,
+      "timing": "zero",
+      "policy": "drf",
+      "trace_sha256": "7e3bb5a78a7ec309bff7aa798719d858c75083f985717d91acfe0561f02b7a9e"
+    },
+    {
+      "utilization_percent": [
+        92.6538405828402,
+        85.11240497423555
+      ],
+      "full_attempts": 12,
+      "full_completions": 13,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 23811,
+      "initial_starts": 2502,
+      "scheduler_stops": 1181,
+      "departure_stops": 22774,
+      "drf_steps": 0,
+      "controller_busy_percent": 0.17447008074555534,
+      "max_pending_events": 2,
+      "completed_users": 2021,
+      "unserved_completed": 1,
+      "mean_wait_served": 0.00010893541526347508,
+      "horizon": 10.0,
+      "run": 1,
+      "timing": "1_second",
+      "policy": "dpdrf",
+      "trace_sha256": "7e3bb5a78a7ec309bff7aa798719d858c75083f985717d91acfe0561f02b7a9e"
+    },
+    {
+      "utilization_percent": [
+        82.68036904715697,
+        75.79163427239838
+      ],
+      "full_attempts": 1202,
+      "full_completions": 1202,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 3051022,
+      "initial_starts": 2584,
+      "scheduler_stops": 3030767,
+      "departure_stops": 20569,
+      "drf_steps": 3564252,
+      "controller_busy_percent": 40.3875432896641,
+      "max_pending_events": 1,
+      "completed_users": 2021,
+      "unserved_completed": 0,
+      "mean_wait_served": 0.00026275532277144357,
+      "horizon": 10.0,
+      "run": 1,
+      "timing": "1_second",
+      "policy": "drf",
+      "trace_sha256": "7e3bb5a78a7ec309bff7aa798719d858c75083f985717d91acfe0561f02b7a9e"
+    },
+    {
+      "utilization_percent": [
+        92.34220199310826,
+        84.84609941833011
+      ],
+      "full_attempts": 12,
+      "full_completions": 13,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 23716,
+      "initial_starts": 2511,
+      "scheduler_stops": 1220,
+      "departure_stops": 22693,
+      "drf_steps": 0,
+      "controller_busy_percent": 0.0029165257110094467,
+      "max_pending_events": 1,
+      "completed_users": 2021,
+      "unserved_completed": 0,
+      "mean_wait_served": 1.7961387908668558e-06,
+      "horizon": 10.0,
+      "run": 1,
+      "timing": "60_seconds",
+      "policy": "dpdrf",
+      "trace_sha256": "7e3bb5a78a7ec309bff7aa798719d858c75083f985717d91acfe0561f02b7a9e"
+    },
+    {
+      "utilization_percent": [
+        99.25887611942115,
+        91.08808674142719
+      ],
+      "full_attempts": 2008,
+      "full_completions": 2009,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 5087667,
+      "initial_starts": 2596,
+      "scheduler_stops": 5063476,
+      "departure_stops": 24231,
+      "drf_steps": 5913295,
+      "controller_busy_percent": 1.11677491997103,
+      "max_pending_events": 1,
+      "completed_users": 2021,
+      "unserved_completed": 0,
+      "mean_wait_served": 7.708780874201653e-06,
+      "horizon": 10.0,
+      "run": 1,
+      "timing": "60_seconds",
+      "policy": "drf",
+      "trace_sha256": "7e3bb5a78a7ec309bff7aa798719d858c75083f985717d91acfe0561f02b7a9e"
+    }
+  ],
+  "parameters": {
+    "k0": "6",
+    "capacity_multiplier": "4",
+    "reserve": "0.075",
+    "departure_drop": "0.10",
+    "runs": 2,
+    "horizon": 10,
+    "arrival_rate": 200,
+    "departure_hazard": 1,
+    "seconds_per_unit": [
+      null,
+      1,
+      60
+    ]
+  },
+  "capacities": [
+    "28515661363579257787718707724770182111113199769013506093920981726726185278748086817470733564984997675861232915654102534664418724938300277792912504055353163848526541791673331070275806992899435891581882826986522211241338978/3589929859596092475598349320920125668396059681885217427677778780817056503322039478776045897576672328594705182224946564914334319301808355303006846015024406850893545870022678636463008994222215307484769452448264004175",
+    "32105780472809698807566869495878910288381983106486177066041297056432802999581979889789965985052113174124299290403955496613153278121743302249224409057121851790996535976450903785397359407139699129369962334915432056110226990369358082998272/3505982653666984838988823497708196632534823049665813710333192170924356974385645634852524759853004722872020523495000975041070903342125731594714358490086769584138060805477059257597799212147019081102593104250714461816796480905687425"
+  ],
+  "initial_demands": [
+    [
+      5483,
+      5474
+    ],
+    [
+      2702,
+      1584
+    ],
+    [
+      3578,
+      2039
+    ],
+    [
+      1483,
+      3877
+    ],
+    [
+      2142,
+      4615
+    ],
+    [
+      2757,
+      6979
+    ],
+    [
+      6662,
+      3204
+    ],
+    [
+      3575,
+      5399
+    ],
+    [
+      6120,
+      4542
+    ],
+    [
+      4064,
+      5313
+    ],
+    [
+      6097,
+      3307
+    ],
+    [
+      831,
+      5656
+    ],
+    [
+      3750,
+      6043
+    ],
+    [
+      3643,
+      1217
+    ],
+    [
+      2203,
+      4058
+    ],
+    [
+      5920,
+      4706
+    ],
+    [
+      4814,
+      4688
+    ],
+    [
+      1096,
+      4309
+    ],
+    [
+      2971,
+      5368
+    ],
+    [
+      130,
+      4675
+    ],
+    [
+      2790,
+      3804
+    ],
+    [
+      3375,
+      1724
+    ],
+    [
+      4132,
+      995
+    ],
+    [
+      2000,
+      3646
+    ],
+    [
+      3570,
+      3786
+    ],
+    [
+      1400,
+      5792
+    ],
+    [
+      562,
+      3486
+    ],
+    [
+      2627,
+      6472
+    ],
+    [
+      3215,
+      2532
+    ],
+    [
+      634,
+      7711
+    ],
+    [
+      4166,
+      970
+    ],
+    [
+      3153,
+      3959
+    ],
+    [
+      2862,
+      3828
+    ],
+    [
+      1353,
+      5589
+    ],
+    [
+      5288,
+      7196
+    ],
+    [
+      3892,
+      3460
+    ],
+    [
+      5398,
+      6994
+    ],
+    [
+      6478,
+      3479
+    ],
+    [
+      140,
+      5837
+    ],
+    [
+      996,
+      3964
+    ],
+    [
+      1098,
+      1879
+    ],
+    [
+      3338,
+      3925
+    ],
+    [
+      4833,
+      8184
+    ],
+    [
+      4560,
+      4280
+    ],
+    [
+      7143,
+      6711
+    ],
+    [
+      2116,
+      1222
+    ],
+    [
+      8129,
+      428
+    ],
+    [
+      818,
+      3039
+    ],
+    [
+      558,
+      1359
+    ],
+    [
+      1714,
+      4938
+    ],
+    [
+      6031,
+      1599
+    ],
+    [
+      5193,
+      5276
+    ],
+    [
+      6030,
+      3167
+    ],
+    [
+      3019,
+      5173
+    ],
+    [
+      3928,
+      4180
+    ],
+    [
+      2463,
+      934
+    ],
+    [
+      1899,
+      5235
+    ],
+    [
+      3996,
+      5411
+    ],
+    [
+      887,
+      6778
+    ],
+    [
+      6001,
+      5740
+    ],
+    [
+      4132,
+      2619
+    ],
+    [
+      3692,
+      6237
+    ],
+    [
+      2577,
+      4219
+    ],
+    [
+      4143,
+      4301
+    ],
+    [
+      901,
+      5822
+    ],
+    [
+      1384,
+      3220
+    ],
+    [
+      5653,
+      5837
+    ],
+    [
+      6528,
+      615
+    ],
+    [
+      5354,
+      4197
+    ],
+    [
+      4463,
+      6380
+    ],
+    [
+      4797,
+      4165
+    ],
+    [
+      1466,
+      2027
+    ],
+    [
+      7922,
+      3808
+    ],
+    [
+      5836,
+      137
+    ],
+    [
+      3266,
+      1019
+    ],
+    [
+      833,
+      2694
+    ],
+    [
+      3905,
+      6838
+    ],
+    [
+      1165,
+      4808
+    ],
+    [
+      2621,
+      3605
+    ],
+    [
+      1956,
+      830
+    ],
+    [
+      6133,
+      3742
+    ],
+    [
+      5019,
+      1892
+    ],
+    [
+      4702,
+      1077
+    ],
+    [
+      5176,
+      4259
+    ],
+    [
+      4669,
+      5871
+    ],
+    [
+      148,
+      4585
+    ],
+    [
+      1006,
+      2480
+    ],
+    [
+      4830,
+      3600
+    ],
+    [
+      2266,
+      6958
+    ],
+    [
+      5365,
+      3981
+    ],
+    [
+      441,
+      5529
+    ],
+    [
+      356,
+      985
+    ],
+    [
+      1367,
+      4166
+    ],
+    [
+      3816,
+      588
+    ],
+    [
+      6621,
+      3801
+    ],
+    [
+      3601,
+      5016
+    ],
+    [
+      197,
+      939
+    ],
+    [
+      4964,
+      6958
+    ],
+    [
+      7837,
+      683
+    ],
+    [
+      5095,
+      5596
+    ],
+    [
+      4981,
+      3987
+    ],
+    [
+      3393,
+      5946
+    ],
+    [
+      6828,
+      5743
+    ],
+    [
+      3334,
+      2310
+    ],
+    [
+      7675,
+      9507
+    ],
+    [
+      542,
+      5623
+    ],
+    [
+      7407,
+      1634
+    ],
+    [
+      3452,
+      3520
+    ],
+    [
+      3912,
+      5026
+    ],
+    [
+      1259,
+      2705
+    ],
+    [
+      2823,
+      3842
+    ],
+    [
+      768,
+      5177
+    ],
+    [
+      6822,
+      3803
+    ],
+    [
+      1527,
+      208
+    ],
+    [
+      5500,
+      6307
+    ],
+    [
+      5754,
+      5155
+    ],
+    [
+      4289,
+      5101
+    ],
+    [
+      2015,
+      4961
+    ],
+    [
+      3661,
+      6105
+    ],
+    [
+      5684,
+      3585
+    ],
+    [
+      7723,
+      958
+    ],
+    [
+      4415,
+      4507
+    ],
+    [
+      5168,
+      729
+    ],
+    [
+      1170,
+      2469
+    ],
+    [
+      6470,
+      9109
+    ],
+    [
+      532,
+      5434
+    ],
+    [
+      4911,
+      999
+    ],
+    [
+      1505,
+      47
+    ],
+    [
+      1561,
+      4798
+    ],
+    [
+      6294,
+      4285
+    ],
+    [
+      6779,
+      1208
+    ],
+    [
+      5412,
+      913
+    ],
+    [
+      3763,
+      682
+    ],
+    [
+      1052,
+      3634
+    ],
+    [
+      1777,
+      4936
+    ],
+    [
+      6515,
+      3603
+    ],
+    [
+      5174,
+      2578
+    ],
+    [
+      5043,
+      4307
+    ],
+    [
+      5335,
+      1168
+    ],
+    [
+      4403,
+      4869
+    ],
+    [
+      6080,
+      2403
+    ],
+    [
+      2420,
+      6136
+    ],
+    [
+      4002,
+      332
+    ],
+    [
+      2418,
+      1418
+    ],
+    [
+      885,
+      6314
+    ],
+    [
+      5182,
+      2376
+    ],
+    [
+      1337,
+      6101
+    ],
+    [
+      1081,
+      6669
+    ],
+    [
+      2988,
+      2593
+    ],
+    [
+      5153,
+      4892
+    ],
+    [
+      2694,
+      7253
+    ],
+    [
+      2171,
+      5961
+    ],
+    [
+      3369,
+      5252
+    ],
+    [
+      7829,
+      6702
+    ],
+    [
+      8803,
+      5902
+    ],
+    [
+      1288,
+      5542
+    ],
+    [
+      4142,
+      1977
+    ],
+    [
+      4466,
+      3746
+    ],
+    [
+      1929,
+      5486
+    ],
+    [
+      7667,
+      1621
+    ],
+    [
+      1245,
+      3569
+    ],
+    [
+      5286,
+      3076
+    ],
+    [
+      3845,
+      4355
+    ],
+    [
+      478,
+      8400
+    ],
+    [
+      910,
+      4786
+    ],
+    [
+      3802,
+      5945
+    ],
+    [
+      1397,
+      8040
+    ],
+    [
+      4462,
+      3224
+    ],
+    [
+      1106,
+      4594
+    ],
+    [
+      667,
+      3854
+    ],
+    [
+      1377,
+      3957
+    ],
+    [
+      2165,
+      561
+    ],
+    [
+      5239,
+      4288
+    ],
+    [
+      3470,
+      2974
+    ],
+    [
+      4404,
+      545
+    ],
+    [
+      5613,
+      2046
+    ],
+    [
+      719,
+      6916
+    ],
+    [
+      4372,
+      2014
+    ],
+    [
+      3016,
+      1875
+    ],
+    [
+      1688,
+      4631
+    ],
+    [
+      1089,
+      2236
+    ],
+    [
+      5134,
+      1224
+    ],
+    [
+      6899,
+      6423
+    ],
+    [
+      3865,
+      5799
+    ],
+    [
+      6030,
+      9244
+    ],
+    [
+      1494,
+      4902
+    ],
+    [
+      4205,
+      5114
+    ],
+    [
+      5370,
+      2384
+    ],
+    [
+      7679,
+      5628
+    ],
+    [
+      6516,
+      2050
+    ],
+    [
+      6235,
+      3763
+    ],
+    [
+      795,
+      4175
+    ],
+    [
+      706,
+      3380
+    ],
+    [
+      3930,
+      3178
+    ],
+    [
+      7136,
+      4388
+    ],
+    [
+      343,
+      3451
+    ],
+    [
+      5817,
+      6545
+    ],
+    [
+      5002,
+      4174
+    ],
+    [
+      4557,
+      4707
+    ],
+    [
+      2887,
+      1455
+    ]
+  ]
+}
