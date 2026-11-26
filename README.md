@@ -15,6 +15,7 @@ The [first sweep batch](experiments/incremental-drf-pilot/sweep-batch-01/README.
 
 ## Start here
 
+- [Per-user service scatterplots](experiments/incremental-drf-pilot/sweep-batch-01/service-scatterplots/README.md): session-average and accumulated service across all tested spreads, capacities and physical timescales.
 - [First sweep batch](experiments/incremental-drf-pilot/sweep-batch-01/README.md): demand-spread/capacity interaction, paired variability, response-time cohorts, and raw records.
 
 - [Model, evaluation frame, and sole roadmap](DPDRF-model.md): analytical core in Sections 1–2, matched comparison design in Section 3, and consolidated argument/evidence/remaining work in Section 4.
@@ -35,6 +36,6 @@ Task starts and stops are counted separately from scheduler computation. Their h
 
 ## Completion and reproduction
 
-The comparative frame is settled and the first spread/capacity batch is complete. Remaining work is more independent repetitions and longer horizons, targeted temporal-load resolution, calibration/implementation checks, alignment of formal claims with evaluated variants, and manuscript preparation. Exact sweep settings and starts require explicit confirmation; documentation and saved-data postprocessing do not launch new experiments.
+Checkpoint, 27 November 2026: the first spread/capacity batch and its per-user scatterplot gallery are complete. The next substantive evaluation is heterogeneous session durations, with the design and start still to be approved. Begin manuscript drafting with the model and algorithm, then analysis, experimental design and results; review conceptual framing before detailed mathematics. Strengthen repetitions/horizons and check calibration and formal claims as needed. Keep the main presentation compact, using representative scatterplots and a grouped comparison table; detailed latency statistics remain supporting material. Multi-agent AI belongs in the Discussion as a potential application; demonstrating an allocation-to-reliability relationship is a separate study. Exact sweep settings and starts require explicit confirmation; documentation and saved-data postprocessing do not launch new experiments.
 
 The numerical core uses Python's standard library; recorded runs used Python 3.12.14. Plot dependencies are in [requirements-plots.txt](requirements-plots.txt). Each report gives parameters, checks, commands, and verified raw-archive parts. Use fresh output directories to preserve results. The [25 November checkpoint](docs/checkpoint-2026-11-25.md) is historical, not a second current roadmap.
