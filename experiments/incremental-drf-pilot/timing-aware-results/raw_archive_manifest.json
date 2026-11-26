@@ -1,0 +1,12 @@
+{
+  "archive": "raw_outputs.zip",
+  "bytes": 3876301,
+  "sha256": "54d5ce6e964ff3fb39cd750e71e3e1e46b523bbb532293fbc933e2e9e16acf01",
+  "parts": [
+    {
+      "file": "raw_outputs.zip.part001",
+      "bytes": 3876301,
+      "sha256": "54d5ce6e964ff3fb39cd750e71e3e1e46b523bbb532293fbc933e2e9e16acf01"
+    }
+  ]
+}

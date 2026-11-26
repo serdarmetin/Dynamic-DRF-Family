@@ -1,0 +1,13 @@
+[
+  {
+    "run": 0,
+    "zero_dpdrf_matches_existing_kernel": true
+  },
+  {
+    "run": 1,
+    "zero_dpdrf_matches_existing_kernel": true
+  },
+  {
+    "focused_validator": "passed frozen-pool oracle, busy-time arrivals/departures, occupancy, unserved departure, service integrals, and finite-filling utilization loss"
+  }
+]

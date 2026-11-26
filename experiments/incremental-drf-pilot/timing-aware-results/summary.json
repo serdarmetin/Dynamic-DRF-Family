@@ -1,0 +1,1210 @@
+{
+  "results": [
+    {
+      "utilization_percent": [
+        92.42658533026214,
+        85.58538568700695
+      ],
+      "full_attempts": 18,
+      "full_completions": 19,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 6454,
+      "initial_starts": 603,
+      "scheduler_stops": 803,
+      "departure_stops": 5687,
+      "drf_steps": 0,
+      "controller_busy_percent": 0.0,
+      "max_pending_events": 1,
+      "completed_users": 2007,
+      "unserved_completed": 0,
+      "mean_wait_served": 0.0,
+      "horizon": 10.0,
+      "run": 0,
+      "timing": "zero",
+      "policy": "dpdrf",
+      "trace_sha256": "8d79b7d2d83176c85c4d3eac1a2352bc1c0d1506550b492aad6bb81e32565d00"
+    },
+    {
+      "utilization_percent": [
+        99.98124138345607,
+        94.69221670746539
+      ],
+      "full_attempts": 2004,
+      "full_completions": 2005,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 1277585,
+      "initial_starts": 637,
+      "scheduler_stops": 1271343,
+      "departure_stops": 6227,
+      "drf_steps": 2084841,
+      "controller_busy_percent": 0.0,
+      "max_pending_events": 1,
+      "completed_users": 2007,
+      "unserved_completed": 0,
+      "mean_wait_served": 0.0,
+      "horizon": 10.0,
+      "run": 0,
+      "timing": "zero",
+      "policy": "drf",
+      "trace_sha256": "8d79b7d2d83176c85c4d3eac1a2352bc1c0d1506550b492aad6bb81e32565d00"
+    },
+    {
+      "utilization_percent": [
+        92.42728503484027,
+        85.58540671897507
+      ],
+      "full_attempts": 18,
+      "full_completions": 19,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 6454,
+      "initial_starts": 603,
+      "scheduler_stops": 803,
+      "departure_stops": 5687,
+      "drf_steps": 0,
+      "controller_busy_percent": 0.2538077307099095,
+      "max_pending_events": 2,
+      "completed_users": 2007,
+      "unserved_completed": 0,
+      "mean_wait_served": 0.00011943710513227526,
+      "horizon": 10.0,
+      "run": 0,
+      "timing": "1_second",
+      "policy": "dpdrf",
+      "trace_sha256": "8d79b7d2d83176c85c4d3eac1a2352bc1c0d1506550b492aad6bb81e32565d00"
+    },
+    {
+      "utilization_percent": [
+        94.67734984456732,
+        89.4540169744461
+      ],
+      "full_attempts": 1641,
+      "full_completions": 1642,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 1046067,
+      "initial_starts": 637,
+      "scheduler_stops": 1040128,
+      "departure_stops": 5924,
+      "drf_steps": 1724773,
+      "controller_busy_percent": 18.214962448511343,
+      "max_pending_events": 1,
+      "completed_users": 2007,
+      "unserved_completed": 0,
+      "mean_wait_served": 0.0003014618375520354,
+      "horizon": 10.0,
+      "run": 0,
+      "timing": "1_second",
+      "policy": "drf",
+      "trace_sha256": "8d79b7d2d83176c85c4d3eac1a2352bc1c0d1506550b492aad6bb81e32565d00"
+    },
+    {
+      "utilization_percent": [
+        92.42659966630748,
+        85.58538744297263
+      ],
+      "full_attempts": 18,
+      "full_completions": 19,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 6454,
+      "initial_starts": 603,
+      "scheduler_stops": 803,
+      "departure_stops": 5687,
+      "drf_steps": 0,
+      "controller_busy_percent": 0.004230128845229747,
+      "max_pending_events": 1,
+      "completed_users": 2007,
+      "unserved_completed": 0,
+      "mean_wait_served": 1.982586123468956e-06,
+      "horizon": 10.0,
+      "run": 0,
+      "timing": "60_seconds",
+      "policy": "dpdrf",
+      "trace_sha256": "8d79b7d2d83176c85c4d3eac1a2352bc1c0d1506550b492aad6bb81e32565d00"
+    },
+    {
+      "utilization_percent": [
+        99.8734029765265,
+        94.5824471287508
+      ],
+      "full_attempts": 2000,
+      "full_completions": 2001,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 1274981,
+      "initial_starts": 637,
+      "scheduler_stops": 1268744,
+      "departure_stops": 6222,
+      "drf_steps": 2080287,
+      "controller_busy_percent": 0.3661481039796476,
+      "max_pending_events": 1,
+      "completed_users": 2007,
+      "unserved_completed": 0,
+      "mean_wait_served": 3.440385387498509e-06,
+      "horizon": 10.0,
+      "run": 0,
+      "timing": "60_seconds",
+      "policy": "drf",
+      "trace_sha256": "8d79b7d2d83176c85c4d3eac1a2352bc1c0d1506550b492aad6bb81e32565d00"
+    },
+    {
+      "utilization_percent": [
+        92.2930681443499,
+        84.00677444804012
+      ],
+      "full_attempts": 10,
+      "full_completions": 11,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 5946,
+      "initial_starts": 603,
+      "scheduler_stops": 427,
+      "departure_stops": 5553,
+      "drf_steps": 0,
+      "controller_busy_percent": 0.0,
+      "max_pending_events": 1,
+      "completed_users": 2021,
+      "unserved_completed": 0,
+      "mean_wait_served": 0.0,
+      "horizon": 10.0,
+      "run": 1,
+      "timing": "zero",
+      "policy": "dpdrf",
+      "trace_sha256": "7e3bb5a78a7ec309bff7aa798719d858c75083f985717d91acfe0561f02b7a9e"
+    },
+    {
+      "utilization_percent": [
+        99.91994279357792,
+        91.55937330632857
+      ],
+      "full_attempts": 2029,
+      "full_completions": 2030,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 1266410,
+      "initial_starts": 637,
+      "scheduler_stops": 1260406,
+      "departure_stops": 6003,
+      "drf_steps": 2097903,
+      "controller_busy_percent": 0.0,
+      "max_pending_events": 1,
+      "completed_users": 2021,
+      "unserved_completed": 0,
+      "mean_wait_served": 0.0,
+      "horizon": 10.0,
+      "run": 1,
+      "timing": "zero",
+      "policy": "drf",
+      "trace_sha256": "7e3bb5a78a7ec309bff7aa798719d858c75083f985717d91acfe0561f02b7a9e"
+    },
+    {
+      "utilization_percent": [
+        92.28904056071624,
+        84.00231929185051
+      ],
+      "full_attempts": 10,
+      "full_completions": 11,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 5946,
+      "initial_starts": 601,
+      "scheduler_stops": 427,
+      "departure_stops": 5551,
+      "drf_steps": 0,
+      "controller_busy_percent": 0.16379498239104673,
+      "max_pending_events": 2,
+      "completed_users": 2021,
+      "unserved_completed": 1,
+      "mean_wait_served": 0.00011627726647318543,
+      "horizon": 10.0,
+      "run": 1,
+      "timing": "1_second",
+      "policy": "dpdrf",
+      "trace_sha256": "7e3bb5a78a7ec309bff7aa798719d858c75083f985717d91acfe0561f02b7a9e"
+    },
+    {
+      "utilization_percent": [
+        94.5451065887963,
+        86.55641282161191
+      ],
+      "full_attempts": 1663,
+      "full_completions": 1664,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 1038848,
+      "initial_starts": 639,
+      "scheduler_stops": 1033132,
+      "departure_stops": 5720,
+      "drf_steps": 1736549,
+      "controller_busy_percent": 18.34743237609885,
+      "max_pending_events": 1,
+      "completed_users": 2021,
+      "unserved_completed": 0,
+      "mean_wait_served": 0.00033130069743207447,
+      "horizon": 10.0,
+      "run": 1,
+      "timing": "1_second",
+      "policy": "drf",
+      "trace_sha256": "7e3bb5a78a7ec309bff7aa798719d858c75083f985717d91acfe0561f02b7a9e"
+    },
+    {
+      "utilization_percent": [
+        92.29300307381155,
+        84.0067020140863
+      ],
+      "full_attempts": 10,
+      "full_completions": 11,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 5946,
+      "initial_starts": 603,
+      "scheduler_stops": 427,
+      "departure_stops": 5553,
+      "drf_steps": 0,
+      "controller_busy_percent": 0.002729915938270196,
+      "max_pending_events": 1,
+      "completed_users": 2021,
+      "unserved_completed": 0,
+      "mean_wait_served": 1.9223240263340574e-06,
+      "horizon": 10.0,
+      "run": 1,
+      "timing": "60_seconds",
+      "policy": "dpdrf",
+      "trace_sha256": "7e3bb5a78a7ec309bff7aa798719d858c75083f985717d91acfe0561f02b7a9e"
+    },
+    {
+      "utilization_percent": [
+        99.81119253058937,
+        91.45922415258548
+      ],
+      "full_attempts": 2022,
+      "full_completions": 2023,
+      "initial_completed": 1,
+      "failed": 0,
+      "starts_excluding_initial": 1262068,
+      "initial_starts": 637,
+      "scheduler_stops": 1256074,
+      "departure_stops": 5993,
+      "drf_steps": 2090824,
+      "controller_busy_percent": 0.3681653181797326,
+      "max_pending_events": 1,
+      "completed_users": 2021,
+      "unserved_completed": 0,
+      "mean_wait_served": 5.827346953279539e-06,
+      "horizon": 10.0,
+      "run": 1,
+      "timing": "60_seconds",
+      "policy": "drf",
+      "trace_sha256": "7e3bb5a78a7ec309bff7aa798719d858c75083f985717d91acfe0561f02b7a9e"
+    }
+  ],
+  "parameters": {
+    "k0": "1.5",
+    "reserve": "0.075",
+    "departure_drop": "0.10",
+    "runs": 2,
+    "horizon": 10,
+    "arrival_rate": 200,
+    "departure_hazard": 1,
+    "seconds_per_unit": [
+      null,
+      1,
+      60
+    ]
+  },
+  "capacities": [
+    "14257830681789628893859353862385091055556599884506753046960490863363092639374043408735366782492498837930616457827051267332209362469150138896456252027676581924263270895836665535137903496449717945790941413493261105620669489/7179859719192184951196698641840251336792119363770434855355557561634113006644078957552091795153344657189410364449893129828668638603616710606013692030048813701787091740045357272926017988444430614969538904896528008350",
+    "8026445118202424701891717373969727572095495776621544266510324264108200749895494972447491496263028293531074822600988874153288319530435825562306102264280462947749133994112725946349339851784924782342490583728858014027556747592339520749568/3505982653666984838988823497708196632534823049665813710333192170924356974385645634852524759853004722872020523495000975041070903342125731594714358490086769584138060805477059257597799212147019081102593104250714461816796480905687425"
+  ],
+  "initial_demands": [
+    [
+      5483,
+      5474
+    ],
+    [
+      2702,
+      1584
+    ],
+    [
+      3578,
+      2039
+    ],
+    [
+      1483,
+      3877
+    ],
+    [
+      2142,
+      4615
+    ],
+    [
+      2757,
+      6979
+    ],
+    [
+      6662,
+      3204
+    ],
+    [
+      3575,
+      5399
+    ],
+    [
+      6120,
+      4542
+    ],
+    [
+      4064,
+      5313
+    ],
+    [
+      6097,
+      3307
+    ],
+    [
+      831,
+      5656
+    ],
+    [
+      3750,
+      6043
+    ],
+    [
+      3643,
+      1217
+    ],
+    [
+      2203,
+      4058
+    ],
+    [
+      5920,
+      4706
+    ],
+    [
+      4814,
+      4688
+    ],
+    [
+      1096,
+      4309
+    ],
+    [
+      2971,
+      5368
+    ],
+    [
+      130,
+      4675
+    ],
+    [
+      2790,
+      3804
+    ],
+    [
+      3375,
+      1724
+    ],
+    [
+      4132,
+      995
+    ],
+    [
+      2000,
+      3646
+    ],
+    [
+      3570,
+      3786
+    ],
+    [
+      1400,
+      5792
+    ],
+    [
+      562,
+      3486
+    ],
+    [
+      2627,
+      6472
+    ],
+    [
+      3215,
+      2532
+    ],
+    [
+      634,
+      7711
+    ],
+    [
+      4166,
+      970
+    ],
+    [
+      3153,
+      3959
+    ],
+    [
+      2862,
+      3828
+    ],
+    [
+      1353,
+      5589
+    ],
+    [
+      5288,
+      7196
+    ],
+    [
+      3892,
+      3460
+    ],
+    [
+      5398,
+      6994
+    ],
+    [
+      6478,
+      3479
+    ],
+    [
+      140,
+      5837
+    ],
+    [
+      996,
+      3964
+    ],
+    [
+      1098,
+      1879
+    ],
+    [
+      3338,
+      3925
+    ],
+    [
+      4833,
+      8184
+    ],
+    [
+      4560,
+      4280
+    ],
+    [
+      7143,
+      6711
+    ],
+    [
+      2116,
+      1222
+    ],
+    [
+      8129,
+      428
+    ],
+    [
+      818,
+      3039
+    ],
+    [
+      558,
+      1359
+    ],
+    [
+      1714,
+      4938
+    ],
+    [
+      6031,
+      1599
+    ],
+    [
+      5193,
+      5276
+    ],
+    [
+      6030,
+      3167
+    ],
+    [
+      3019,
+      5173
+    ],
+    [
+      3928,
+      4180
+    ],
+    [
+      2463,
+      934
+    ],
+    [
+      1899,
+      5235
+    ],
+    [
+      3996,
+      5411
+    ],
+    [
+      887,
+      6778
+    ],
+    [
+      6001,
+      5740
+    ],
+    [
+      4132,
+      2619
+    ],
+    [
+      3692,
+      6237
+    ],
+    [
+      2577,
+      4219
+    ],
+    [
+      4143,
+      4301
+    ],
+    [
+      901,
+      5822
+    ],
+    [
+      1384,
+      3220
+    ],
+    [
+      5653,
+      5837
+    ],
+    [
+      6528,
+      615
+    ],
+    [
+      5354,
+      4197
+    ],
+    [
+      4463,
+      6380
+    ],
+    [
+      4797,
+      4165
+    ],
+    [
+      1466,
+      2027
+    ],
+    [
+      7922,
+      3808
+    ],
+    [
+      5836,
+      137
+    ],
+    [
+      3266,
+      1019
+    ],
+    [
+      833,
+      2694
+    ],
+    [
+      3905,
+      6838
+    ],
+    [
+      1165,
+      4808
+    ],
+    [
+      2621,
+      3605
+    ],
+    [
+      1956,
+      830
+    ],
+    [
+      6133,
+      3742
+    ],
+    [
+      5019,
+      1892
+    ],
+    [
+      4702,
+      1077
+    ],
+    [
+      5176,
+      4259
+    ],
+    [
+      4669,
+      5871
+    ],
+    [
+      148,
+      4585
+    ],
+    [
+      1006,
+      2480
+    ],
+    [
+      4830,
+      3600
+    ],
+    [
+      2266,
+      6958
+    ],
+    [
+      5365,
+      3981
+    ],
+    [
+      441,
+      5529
+    ],
+    [
+      356,
+      985
+    ],
+    [
+      1367,
+      4166
+    ],
+    [
+      3816,
+      588
+    ],
+    [
+      6621,
+      3801
+    ],
+    [
+      3601,
+      5016
+    ],
+    [
+      197,
+      939
+    ],
+    [
+      4964,
+      6958
+    ],
+    [
+      7837,
+      683
+    ],
+    [
+      5095,
+      5596
+    ],
+    [
+      4981,
+      3987
+    ],
+    [
+      3393,
+      5946
+    ],
+    [
+      6828,
+      5743
+    ],
+    [
+      3334,
+      2310
+    ],
+    [
+      7675,
+      9507
+    ],
+    [
+      542,
+      5623
+    ],
+    [
+      7407,
+      1634
+    ],
+    [
+      3452,
+      3520
+    ],
+    [
+      3912,
+      5026
+    ],
+    [
+      1259,
+      2705
+    ],
+    [
+      2823,
+      3842
+    ],
+    [
+      768,
+      5177
+    ],
+    [
+      6822,
+      3803
+    ],
+    [
+      1527,
+      208
+    ],
+    [
+      5500,
+      6307
+    ],
+    [
+      5754,
+      5155
+    ],
+    [
+      4289,
+      5101
+    ],
+    [
+      2015,
+      4961
+    ],
+    [
+      3661,
+      6105
+    ],
+    [
+      5684,
+      3585
+    ],
+    [
+      7723,
+      958
+    ],
+    [
+      4415,
+      4507
+    ],
+    [
+      5168,
+      729
+    ],
+    [
+      1170,
+      2469
+    ],
+    [
+      6470,
+      9109
+    ],
+    [
+      532,
+      5434
+    ],
+    [
+      4911,
+      999
+    ],
+    [
+      1505,
+      47
+    ],
+    [
+      1561,
+      4798
+    ],
+    [
+      6294,
+      4285
+    ],
+    [
+      6779,
+      1208
+    ],
+    [
+      5412,
+      913
+    ],
+    [
+      3763,
+      682
+    ],
+    [
+      1052,
+      3634
+    ],
+    [
+      1777,
+      4936
+    ],
+    [
+      6515,
+      3603
+    ],
+    [
+      5174,
+      2578
+    ],
+    [
+      5043,
+      4307
+    ],
+    [
+      5335,
+      1168
+    ],
+    [
+      4403,
+      4869
+    ],
+    [
+      6080,
+      2403
+    ],
+    [
+      2420,
+      6136
+    ],
+    [
+      4002,
+      332
+    ],
+    [
+      2418,
+      1418
+    ],
+    [
+      885,
+      6314
+    ],
+    [
+      5182,
+      2376
+    ],
+    [
+      1337,
+      6101
+    ],
+    [
+      1081,
+      6669
+    ],
+    [
+      2988,
+      2593
+    ],
+    [
+      5153,
+      4892
+    ],
+    [
+      2694,
+      7253
+    ],
+    [
+      2171,
+      5961
+    ],
+    [
+      3369,
+      5252
+    ],
+    [
+      7829,
+      6702
+    ],
+    [
+      8803,
+      5902
+    ],
+    [
+      1288,
+      5542
+    ],
+    [
+      4142,
+      1977
+    ],
+    [
+      4466,
+      3746
+    ],
+    [
+      1929,
+      5486
+    ],
+    [
+      7667,
+      1621
+    ],
+    [
+      1245,
+      3569
+    ],
+    [
+      5286,
+      3076
+    ],
+    [
+      3845,
+      4355
+    ],
+    [
+      478,
+      8400
+    ],
+    [
+      910,
+      4786
+    ],
+    [
+      3802,
+      5945
+    ],
+    [
+      1397,
+      8040
+    ],
+    [
+      4462,
+      3224
+    ],
+    [
+      1106,
+      4594
+    ],
+    [
+      667,
+      3854
+    ],
+    [
+      1377,
+      3957
+    ],
+    [
+      2165,
+      561
+    ],
+    [
+      5239,
+      4288
+    ],
+    [
+      3470,
+      2974
+    ],
+    [
+      4404,
+      545
+    ],
+    [
+      5613,
+      2046
+    ],
+    [
+      719,
+      6916
+    ],
+    [
+      4372,
+      2014
+    ],
+    [
+      3016,
+      1875
+    ],
+    [
+      1688,
+      4631
+    ],
+    [
+      1089,
+      2236
+    ],
+    [
+      5134,
+      1224
+    ],
+    [
+      6899,
+      6423
+    ],
+    [
+      3865,
+      5799
+    ],
+    [
+      6030,
+      9244
+    ],
+    [
+      1494,
+      4902
+    ],
+    [
+      4205,
+      5114
+    ],
+    [
+      5370,
+      2384
+    ],
+    [
+      7679,
+      5628
+    ],
+    [
+      6516,
+      2050
+    ],
+    [
+      6235,
+      3763
+    ],
+    [
+      795,
+      4175
+    ],
+    [
+      706,
+      3380
+    ],
+    [
+      3930,
+      3178
+    ],
+    [
+      7136,
+      4388
+    ],
+    [
+      343,
+      3451
+    ],
+    [
+      5817,
+      6545
+    ],
+    [
+      5002,
+      4174
+    ],
+    [
+      4557,
+      4707
+    ],
+    [
+      2887,
+      1455
+    ]
+  ],
+  "pooled": [
+    {
+      "timing": "zero",
+      "policy": "dpdrf",
+      "utilization_1": 92.35982673730602,
+      "utilization_2": 84.79608006752353,
+      "busy_percent": 0.0,
+      "full_attempts": 28,
+      "starts_excluding_initial": 12400,
+      "scheduler_stops": 1230,
+      "unserved_completed": 0,
+      "completed_users": 4028,
+      "drf_steps": 0,
+      "mean_wait_seconds": 0.0
+    },
+    {
+      "timing": "zero",
+      "policy": "drf",
+      "utilization_1": 99.950592088517,
+      "utilization_2": 93.12579500689698,
+      "busy_percent": 0.0,
+      "full_attempts": 4033,
+      "starts_excluding_initial": 2543995,
+      "scheduler_stops": 2531749,
+      "unserved_completed": 0,
+      "completed_users": 4028,
+      "drf_steps": 4182744,
+      "mean_wait_seconds": 0.0
+    },
+    {
+      "timing": "1_second",
+      "policy": "dpdrf",
+      "utilization_1": 92.35816279777825,
+      "utilization_2": 84.79386300541279,
+      "busy_percent": 0.2088013565504781,
+      "full_attempts": 28,
+      "starts_excluding_initial": 12400,
+      "scheduler_stops": 1230,
+      "unserved_completed": 1,
+      "completed_users": 4028,
+      "drf_steps": 0,
+      "mean_wait_seconds": 0.0001178520854920067
+    },
+    {
+      "timing": "1_second",
+      "policy": "drf",
+      "utilization_1": 94.61122821668181,
+      "utilization_2": 88.00521489802901,
+      "busy_percent": 18.281197412305097,
+      "full_attempts": 3304,
+      "starts_excluding_initial": 2084915,
+      "scheduler_stops": 2073260,
+      "unserved_completed": 0,
+      "completed_users": 4028,
+      "drf_steps": 3461322,
+      "mean_wait_seconds": 0.00031643312251170745
+    },
+    {
+      "timing": "60_seconds",
+      "policy": "dpdrf",
+      "utilization_1": 92.35980137005951,
+      "utilization_2": 84.79604472852947,
+      "busy_percent": 0.0034800223917499716,
+      "full_attempts": 28,
+      "starts_excluding_initial": 12400,
+      "scheduler_stops": 1230,
+      "unserved_completed": 0,
+      "completed_users": 4028,
+      "drf_steps": 0,
+      "mean_wait_seconds": 0.00011714102095863939
+    },
+    {
+      "timing": "60_seconds",
+      "policy": "drf",
+      "utilization_1": 99.84229775355794,
+      "utilization_2": 93.02083564066814,
+      "busy_percent": 0.36715671107969006,
+      "full_attempts": 4022,
+      "starts_excluding_initial": 2537049,
+      "scheduler_stops": 2524818,
+      "unserved_completed": 0,
+      "completed_users": 4028,
+      "drf_steps": 4171111,
+      "mean_wait_seconds": 0.000278280858966546
+    }
+  ]
+}

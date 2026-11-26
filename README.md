@@ -4,6 +4,8 @@ DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. Fitting 
 
 ## Start here
 
+- [26 November timing-aware pilot](experiments/incremental-drf-pilot/timing-aware-results/README.md): finite scheduling time, resetting DRF without a reserve, matched controls, and implementation limitations.
+
 - [Model, analysis, and research roadmap](DPDRF-model.md): plain-PDRF analytical core with both triggers, transient analysis up to first service-guarantee failure, and current objectives.
 - [25 November 2026 checkpoint](docs/checkpoint-2026-11-25.md): completed incremental-DRF comparisons, reserve experiments, current policy decisions, and next investigations.
 - [Experiment overview](experiments/README.md): retained protocols, raw data, figures, and validation instructions.
@@ -11,7 +13,9 @@ DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. Fitting 
 
 The current experimental variant adds one extension pass with a pre-extra-share arrival cutoff. The [completed reserve refinement](experiments/incremental-drf-pilot/reserve-refinement-results/README.md) presents reserve as a **use-case-dependent parameter**, with separate utilization, controller, start, and stop regressions. Further buffer-size exploration is paused. **Use 7.5% reserve in the remaining experiments**, as agreed on 25 November 2026; deployment settings remain use-case dependent. It improves utilization over ordinary DPDRF in the pilots; non-preemptive incremental DRF still has higher utilization, while DPDRF improves the observed lower end of session-average dominant-share service. These are preliminary four-trace results at one workload/capacity setting. A computational advantage over incremental DRF is not established. The plain-PDRF analysis and experimental extensions are explicitly distinguished.
 
-Tasks are assumed to consume their declared integer Leontief demands continuously. Utilization represents modeled consumption, not measurement of physical hardware traces. The departure trigger remains a relative decrease greater than 10% on every referenced resource. No observed DPDRF lifetime reaches service-guarantee failure.
+Tasks are assumed to consume their declared integer Leontief demands continuously. Utilization represents modeled consumption, not measurement of physical hardware traces. The departure trigger remains a relative decrease greater than 10% on every referenced resource. The earlier baseline runs had no observed service-guarantee failure. The [capacity sensitivity pilot](experiments/incremental-drf-pilot/capacity-sensitivity-results/README.md) found early failures at initial k = 1.001; use **initial k = 1.5** for subsequent experiments. Both 1.5 and 1.999 completed that pilot's full horizons.
+
+The timing-aware pilot compares a different, explicitly **resetting DRF** adaptation with DPDRF. At 200 users, its single DRF fill is slightly faster than the Python extended-PDRF calculation, but buffering avoids many repeated fills. Finite computation reduces DRF utilization at the one-second session scale; at the one-minute scale the loss is small, and DRF retains higher utilization in both tested cases. This is a calibrated prototype, not a production speed claim. Task starts/stops have no execution delay in this experiment.
 
 ## Reproduction
 
