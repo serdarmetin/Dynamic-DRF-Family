@@ -1,0 +1,17 @@
+{
+  "archive": "raw_outputs.zip",
+  "bytes": 6284189,
+  "sha256": "3177e6ad90d10b33972c4fd828dfa6e09e6a837b172bc4e4e02f2074fbeebae6",
+  "parts": [
+    {
+      "file": "raw_outputs.zip.part001",
+      "bytes": 4194304,
+      "sha256": "3bc3ac17fb0eb21f9085faae76b41e144069c8cd4e8c2990aab9da107b6e5cc3"
+    },
+    {
+      "file": "raw_outputs.zip.part002",
+      "bytes": 2089885,
+      "sha256": "dc0d3b422948eaeb68dc26e8b7016b4241e45e7032761bf35835686b3a149010"
+    }
+  ]
+}

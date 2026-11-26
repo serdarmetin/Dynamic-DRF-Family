@@ -1,0 +1,9 @@
+{
+  "initial_k_exact": true,
+  "live_event_occupancy_reconstruction": true,
+  "live_event_positive_service": true,
+  "exact_capacity_checks": "Policy.step and exact Fraction full_pdrf assertions",
+  "shared_events": true,
+  "independent_runs": 4,
+  "historical_1p999_exact_match_all_four_traces": true
+}
