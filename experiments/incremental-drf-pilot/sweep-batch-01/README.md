@@ -16,26 +16,31 @@ At 4× capacity and one-second sessions, DPDRF improves mean utilization over re
 
 Each table entry pools equal 10-unit horizons from two replicates. Values are resource 1 / resource 2 percentages. Per-replicate minima, maxima and sample standard deviations are in comparison.csv; two replicates do not support a precise confidence interval or a universal crossover estimate.
 
-| Spread | Capacity | Timescale | DPDRF | Resetting DRF | Non-resetting DRF |
-|---|---|---|---:|---:|---:|
-| 0.05 | 1× | 1 s | 88.36% / 90.62% | 92.37% / 94.84% | 99.68% / 99.69% |
-| 0.05 | 1× | 60 s | 88.36% / 90.62% | 95.92% / 98.54% | 99.67% / 99.67% |
-| 0.05 | 2× | 1 s | 88.28% / 89.70% | 89.13% / 90.86% | 99.42% / 99.39% |
-| 0.05 | 2× | 60 s | 88.36% / 89.76% | 95.62% / 97.48% | 99.39% / 99.28% |
-| 0.05 | 4× | 1 s | 87.16% / 88.61% | 84.01% / 85.47% | 99.16% / 98.89% |
-| 0.05 | 4× | 60 s | 87.50% / 88.94% | 95.25% / 96.89% | 99.14% / 98.95% |
-| 0.15 | 1× | 1 s | 85.12% / 90.12% | 88.33% / 93.03% | 98.64% / 99.74% |
-| 0.15 | 1× | 60 s | 85.12% / 90.12% | 93.22% / 98.13% | 98.74% / 99.75% |
-| 0.15 | 2× | 1 s | 85.70% / 90.44% | 83.94% / 88.57% | 97.77% / 99.55% |
-| 0.15 | 2× | 60 s | 85.69% / 90.43% | 92.95% / 98.03% | 97.81% / 99.55% |
-| 0.15 | 4× | 1 s | 86.48% / 91.12% | 77.59% / 81.89% | 96.83% / 99.17% |
-| 0.15 | 4× | 60 s | 86.48% / 91.13% | 92.60% / 97.73% | 96.92% / 99.19% |
-| 0.25 | 1× | 1 s | 87.84% / 88.06% | 87.18% / 87.31% | 98.74% / 99.05% |
-| 0.25 | 1× | 60 s | 87.68% / 87.88% | 95.67% / 95.95% | 98.76% / 99.02% |
-| 0.25 | 2× | 1 s | 88.40% / 88.55% | 80.82% / 80.83% | 97.47% / 98.58% |
-| 0.25 | 2× | 60 s | 88.41% / 88.56% | 95.50% / 95.72% | 97.59% / 98.60% |
-| 0.25 | 4× | 1 s | 89.16% / 89.28% | 72.66% / 72.56% | 96.68% / 98.20% |
-| 0.25 | 4× | 60 s | 89.03% / 89.14% | 95.04% / 95.13% | 96.75% / 98.24% |
+<table>
+<thead>
+<tr><th>Spread</th><th>Capacity</th><th>Timescale</th><th>DPDRF</th><th>Resetting DRF</th><th>Non-resetting DRF</th></tr>
+</thead>
+<tbody>
+<tr><td rowspan="6">0.05</td><td rowspan="2">1×</td><td>1 s</td><td align="right">88.36% / 90.62%</td><td align="right">92.37% / 94.84%</td><td align="right">99.68% / 99.69%</td></tr>
+<tr><td>60 s</td><td align="right">88.36% / 90.62%</td><td align="right">95.92% / 98.54%</td><td align="right">99.67% / 99.67%</td></tr>
+<tr><td rowspan="2">2×</td><td>1 s</td><td align="right">88.28% / 89.70%</td><td align="right">89.13% / 90.86%</td><td align="right">99.42% / 99.39%</td></tr>
+<tr><td>60 s</td><td align="right">88.36% / 89.76%</td><td align="right">95.62% / 97.48%</td><td align="right">99.39% / 99.28%</td></tr>
+<tr><td rowspan="2">4×</td><td>1 s</td><td align="right">87.16% / 88.61%</td><td align="right">84.01% / 85.47%</td><td align="right">99.16% / 98.89%</td></tr>
+<tr><td>60 s</td><td align="right">87.50% / 88.94%</td><td align="right">95.25% / 96.89%</td><td align="right">99.14% / 98.95%</td></tr>
+<tr><td rowspan="6">0.15</td><td rowspan="2">1×</td><td>1 s</td><td align="right">85.12% / 90.12%</td><td align="right">88.33% / 93.03%</td><td align="right">98.64% / 99.74%</td></tr>
+<tr><td>60 s</td><td align="right">85.12% / 90.12%</td><td align="right">93.22% / 98.13%</td><td align="right">98.74% / 99.75%</td></tr>
+<tr><td rowspan="2">2×</td><td>1 s</td><td align="right">85.70% / 90.44%</td><td align="right">83.94% / 88.57%</td><td align="right">97.77% / 99.55%</td></tr>
+<tr><td>60 s</td><td align="right">85.69% / 90.43%</td><td align="right">92.95% / 98.03%</td><td align="right">97.81% / 99.55%</td></tr>
+<tr><td rowspan="2">4×</td><td>1 s</td><td align="right">86.48% / 91.12%</td><td align="right">77.59% / 81.89%</td><td align="right">96.83% / 99.17%</td></tr>
+<tr><td>60 s</td><td align="right">86.48% / 91.13%</td><td align="right">92.60% / 97.73%</td><td align="right">96.92% / 99.19%</td></tr>
+<tr><td rowspan="6">0.25</td><td rowspan="2">1×</td><td>1 s</td><td align="right">87.84% / 88.06%</td><td align="right">87.18% / 87.31%</td><td align="right">98.74% / 99.05%</td></tr>
+<tr><td>60 s</td><td align="right">87.68% / 87.88%</td><td align="right">95.67% / 95.95%</td><td align="right">98.76% / 99.02%</td></tr>
+<tr><td rowspan="2">2×</td><td>1 s</td><td align="right">88.40% / 88.55%</td><td align="right">80.82% / 80.83%</td><td align="right">97.47% / 98.58%</td></tr>
+<tr><td>60 s</td><td align="right">88.41% / 88.56%</td><td align="right">95.50% / 95.72%</td><td align="right">97.59% / 98.60%</td></tr>
+<tr><td rowspan="2">4×</td><td>1 s</td><td align="right">89.16% / 89.28%</td><td align="right">72.66% / 72.56%</td><td align="right">96.68% / 98.20%</td></tr>
+<tr><td>60 s</td><td align="right">89.03% / 89.14%</td><td align="right">95.04% / 95.13%</td><td align="right">96.75% / 98.24%</td></tr>
+</tbody>
+</table>
 
 ![Utilization differences by spread, capacity, and timescale](utilization_regions.png)
 
@@ -53,20 +58,25 @@ Per-case summary files additionally record completed allocation-interval duratio
 
 Startup and newcomer response are reported separately, without discarding either cohort. In this short horizon about a tenth of completed users belong to the simultaneous initial pool. Their first-service delays include initialization, so all-user tail statistics need not describe ordinary arrival admission. The table counts settings (of nine spread/capacity cells) where DPDRF has a lower statistic; it is descriptive, not nine independent trials. Unserved users remain separate counts, not assigned an artificial finite first-service wait.
 
-| Cohort | Timescale | Statistic | Lower than resetting DRF | Lower than non-resetting DRF |
-|---|---|---|---:|---:|
-| All completed served users | 1 s | mean | 9/9 | 9/9 |
-| All completed served users | 1 s | p95 | 0/9 | 9/9 |
-| All completed served users | 1 s | p99 | 9/9 | 9/9 |
-| Newcomers only | 1 s | mean | 9/9 | 9/9 |
-| Newcomers only | 1 s | p95 | 9/9 | 9/9 |
-| Newcomers only | 1 s | p99 | 9/9 | 9/9 |
-| All completed served users | 60 s | mean | 9/9 | 9/9 |
-| All completed served users | 60 s | p95 | 0/9 | 9/9 |
-| All completed served users | 60 s | p99 | 0/9 | 9/9 |
-| Newcomers only | 60 s | mean | 9/9 | 9/9 |
-| Newcomers only | 60 s | p95 | 9/9 | 9/9 |
-| Newcomers only | 60 s | p99 | 9/9 | 9/9 |
+<table>
+<thead>
+<tr><th>Cohort</th><th>Timescale</th><th>Statistic</th><th>Lower than resetting DRF</th><th>Lower than non-resetting DRF</th></tr>
+</thead>
+<tbody>
+<tr><td rowspan="6">All completed served users</td><td rowspan="3">1 s</td><td>mean</td><td align="right">9/9</td><td align="right">9/9</td></tr>
+<tr><td>p95</td><td align="right">0/9</td><td align="right">9/9</td></tr>
+<tr><td>p99</td><td align="right">9/9</td><td align="right">9/9</td></tr>
+<tr><td rowspan="3">60 s</td><td>mean</td><td align="right">9/9</td><td align="right">9/9</td></tr>
+<tr><td>p95</td><td align="right">0/9</td><td align="right">9/9</td></tr>
+<tr><td>p99</td><td align="right">0/9</td><td align="right">9/9</td></tr>
+<tr><td rowspan="6">Newcomers only</td><td rowspan="3">1 s</td><td>mean</td><td align="right">9/9</td><td align="right">9/9</td></tr>
+<tr><td>p95</td><td align="right">9/9</td><td align="right">9/9</td></tr>
+<tr><td>p99</td><td align="right">9/9</td><td align="right">9/9</td></tr>
+<tr><td rowspan="3">60 s</td><td>mean</td><td align="right">9/9</td><td align="right">9/9</td></tr>
+<tr><td>p95</td><td align="right">9/9</td><td align="right">9/9</td></tr>
+<tr><td>p99</td><td align="right">9/9</td><td align="right">9/9</td></tr>
+</tbody>
+</table>
 
 Thus response-time claims must name the cohort and statistic. Mean response and newcomer admission tails can improve even when the all-user p95 is worse because of startup. No universal one-full-calculation worst-case bound is inferred from these observations.
 

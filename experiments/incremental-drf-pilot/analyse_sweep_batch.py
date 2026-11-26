@@ -5,6 +5,7 @@ import collections
 import csv
 import gzip
 import hashlib
+import html
 import json
 import math
 import statistics
@@ -19,6 +20,27 @@ import numpy as np
 def quant(v,p):
     v=sorted(v)
     return v[max(0,math.ceil(p*len(v))-1)] if v else None
+
+
+def hierarchical_table(headers,rows,group_columns=(0,1),numeric_columns=()):
+    """HTML row spans preserve nested labels in GitHub-rendered Markdown."""
+    lines=['<table>','<thead>','<tr>'+''.join('<th>'+html.escape(str(h))+'</th>' for h in headers)+'</tr>',
+           '</thead>','<tbody>']
+    for i,row in enumerate(rows):
+        cells=[]
+        for j,value in enumerate(row):
+            span=1
+            if j in group_columns:
+                key=tuple(row[:j+1])
+                if i and tuple(rows[i-1][:j+1])==key:continue
+                for following in rows[i+1:]:
+                    if tuple(following[:j+1])!=key:break
+                    span+=1
+            attrs=(f' rowspan="{span}"' if span>1 else '')
+            if j in numeric_columns:attrs+=' align="right"'
+            cells.append('<td'+attrs+'>'+html.escape(str(value))+'</td>')
+        lines.append('<tr>'+''.join(cells)+'</tr>')
+    return lines+['</tbody>','</table>']
 
 
 def main():
@@ -175,13 +197,16 @@ def main():
         'The three policies and finite-time event semantics are unchanged from the timing pilots. DPDRF uses the one-pass cutoff extension with nominal 7.5% reserve and a 10% departure trigger. Base PDRF is never reduced to impose a hard residual fraction. DRF has no reserve; the resetting comparator releases all incumbent allocations on a trigger, while the non-resetting comparator never resets after initialization. Task execution changes remain instantaneous and are counted separately. Costs are recalibrated for each workload/capacity using the shared Python kernels.','',
         '## Mean utilization','',
         'Each table entry pools equal 10-unit horizons from two replicates. Values are resource 1 / resource 2 percentages. Per-replicate minima, maxima and sample standard deviations are in comparison.csv; two replicates do not support a precise confidence interval or a universal crossover estimate.','',
-        '| Spread | Capacity | Timescale | DPDRF | Resetting DRF | Non-resetting DRF |',
-        '|---|---|---|---:|---:|---:|']
+        ]
+    utilization_rows=[]
     for sigma in (.05,.15,.25):
         for capacity in (1,2,4):
             for timing,label in [('one_second','1 s'),('one_minute','60 s')]:
                 vals=[get(sigma,capacity,timing,p) for p in ('dpdrf','reset_drf','nonreset_drf')]
-                lines.append(f'| {sigma} | {capacity}× | {label} | '+' | '.join(f"{v['utilization_1']:.2f}% / {v['utilization_2']:.2f}%" for v in vals)+' |')
+                utilization_rows.append([str(sigma),f'{capacity}×',label]+
+                    [f"{v['utilization_1']:.2f}% / {v['utilization_2']:.2f}%" for v in vals])
+    lines+=hierarchical_table(['Spread','Capacity','Timescale','DPDRF','Resetting DRF','Non-resetting DRF'],
+                             utilization_rows,numeric_columns=(3,4,5))
     lines += ['', '![Utilization differences by spread, capacity, and timescale](utilization_regions.png)', '',
         'Positive cells favor DPDRF over the specified resetting DRF adaptation. These are averages over two replicate blocks. paired_effects.csv reports within-replicate differences, their ranges, and how many replicates favor DPDRF; it does not treat the paired capacity/spread cells as independent replicates. Zero-cost controls are retained in comparison.csv so allocation differences are distinguishable from the net effect of scheduling time. The figures do not establish a universal threshold, and the non-resetting comparator remains a separate control against attributing release/refill costs to iterative allocation inherently.', '',
         '![Modeled controller work](controller_regions.png)', '',
@@ -201,10 +226,17 @@ def main():
     i=lines.index('## Validation and retained data')
     extra=['## Response-time cohorts','',
         'Startup and newcomer response are reported separately, without discarding either cohort. In this short horizon about a tenth of completed users belong to the simultaneous initial pool. Their first-service delays include initialization, so all-user tail statistics need not describe ordinary arrival admission. The table counts settings (of nine spread/capacity cells) where DPDRF has a lower statistic; it is descriptive, not nine independent trials. Unserved users remain separate counts, not assigned an artificial finite first-service wait.','',
-        '| Cohort | Timescale | Statistic | Lower than resetting DRF | Lower than non-resetting DRF |',
-        '|---|---|---|---:|---:|']
-    for r in response:
-        extra.append(f"| {r['cohort']} | {'1 s' if r['timing']=='one_second' else '60 s'} | {r['metric'].replace('_wait_seconds','')} | {r['dpdrf_lower_than_reset_drf']}/9 | {r['dpdrf_lower_than_nonreset_drf']}/9 |")
+        ]
+    response_rows=[]
+    for cohort in ('All completed served users','Newcomers only'):
+        for timing in ('one_second','one_minute'):
+            for r in response:
+                if r['cohort']==cohort and r['timing']==timing:
+                    response_rows.append([cohort,'1 s' if timing=='one_second' else '60 s',
+                        r['metric'].replace('_wait_seconds',''),
+                        f"{r['dpdrf_lower_than_reset_drf']}/9",f"{r['dpdrf_lower_than_nonreset_drf']}/9"])
+    extra+=hierarchical_table(['Cohort','Timescale','Statistic','Lower than resetting DRF',
+                               'Lower than non-resetting DRF'],response_rows,numeric_columns=(3,4))
     extra+=['', 'Thus response-time claims must name the cohort and statistic. Mean response and newcomer admission tails can improve even when the all-user p95 is worse because of startup. No universal one-full-calculation worst-case bound is inferred from these observations.', '']
     lines[i:i]=extra
     (out/'README.md').write_text('\n'.join(lines)+'\n')
