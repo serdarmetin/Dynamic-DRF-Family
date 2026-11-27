@@ -1,0 +1,82 @@
+\section{Plain DPDRF: residual capacity as an admission buffer}
+\label{sec:plain}
+\subsection{Full precomputation}
+For a nonempty active set $I$, let
+\begin{equation}
+\ds^{\ast}=\max_{i\in I}\ds_i,\qquad
+S_r=\sum_{i\in I}\frac{\ds^{\ast}}{\ds_i}d_{ir},\qquad
+k=\min_{r:S_r>0}\frac{R_r}{S_r}.
+\label{eq:pdrf}
+\end{equation}
+The vector $S$ is the absolute resource total of one scaled subcycle iteration. PDRF sets
+\begin{equation}
+h=k\ds^{\ast},\qquad p_i=\left\lfloor k\frac{\ds^{\ast}}{\ds_i}\right\rfloor
+=\left\lfloor\frac{h}{\ds_i}\right\rfloor.
+\label{eq:base}
+\end{equation}
+The calculation retains unrounded $k$ and floors only the final product. It does not floor $k$ before scaling individual ratios.
+
+\begin{proposition}[Feasibility and the service condition]
+The allocation in~\eqref{eq:base} is feasible. Moreover, $k\ge1$ is equivalent to every active user receiving at least one task from this full PDRF calculation.
+\end{proposition}
+\begin{proof}
+For every resource, $\sum_i p_i d_{ir}\le kS_r\le R_r$. If $k\ge1$, each $\ds^{\ast}/\ds_i\ge1$, so $p_i\ge1$. Conversely, a user attaining $\ds^{\ast}$ receives $\lfloor k\rfloor$ tasks, which is zero when $k<1$.
+\end{proof}
+The service condition is specific to this allocation scheme. Failure of $k\ge1$ does not prove that one task per user is physically infeasible under another allocation.
+
+\subsection{Event rules}
+After a successful full allocation, retain $h$ and the actual allocated totals $C_r^{\mathrm{ref}}=\sum_i p_i d_{ir}$. A newcomer receives $g=\lfloor h/\ds_i\rfloor$ if $g\ge1$ and $gd_{ir}\le L_r$ for every resource. Incumbent counts and the reference remain unchanged. A zero or non-fitting proposal triggers full PDRF on the enlarged user set.
+
+A departure releases the user's entire allocation. If users remain, recompute when
+\begin{equation}
+C_r<(1-\varepsilon)C_r^{\mathrm{ref}}
+\quad\text{for every }r\text{ with }C_r^{\mathrm{ref}}>0,
+\label{eq:departure-trigger}
+\end{equation}
+where $C_r=R_r-L_r$ and $\varepsilon=0.10$ in the experiments. This is a strict relative drop on all positive-reference resources, not an absolute ten-percentage-point utilization threshold. A successful recomputation resets the target and references. When the system empties, skip this trigger and retain the last target and references. An initially empty system initializes on its first arrival.
+
+Initialization must satisfy $k\ge1$. At the first later triggered calculation with $k<1$, record service-guarantee failure and stop observation without applying the candidate allocation. No post-failure rejection, resource expansion or recovery mechanism is assumed.
+
+\begin{algorithm}[t]
+\caption{Plain DPDRF event handling (instantaneous allocation)}
+\label{alg:plain}
+\begin{lstlisting}
+Recompute($I$):
+  Compute $S,k,h,p$ from the scaled subcycle calculation.
+  If $k<1$: record guarantee failure and stop.
+  Release decreases $[g_i-p_i]_+$ before increases $[p_i-g_i]_+$.
+  Set $g\gets p$; store $h$, residuals, and actual totals $C^{\mathrm{ref}}$.
+
+Arrival($i$):
+  Add $i$ with old count zero; set $p\gets\lfloor h/\ds_i\rfloor$.
+  If $p\ge1$ and $pd_{ir}\le L_r$ for every $r$:
+    Assign $p$ tasks to $i$; update residuals.
+  Otherwise: Recompute($I$).
+
+Departure($i$):
+  Remove $i$ and release $g_i d_i$.
+  If survivors remain and the relative departure trigger holds:
+    Recompute($I$).
+\end{lstlisting}
+\end{algorithm}
+
+\subsection{Allocation envelope and task changes}
+\begin{proposition}[Plain-policy allocation envelope]
+Under instantaneous event processing, between full allocations every active user satisfies
+\begin{equation}
+g_i=\lfloor h/\ds_i\rfloor,\qquad h-\ds_i<q_i\le h.
+\label{eq:envelope}
+\end{equation}
+Consequently, each user is less than one of its own tasks' dominant share behind the largest current allocated dominant share.
+\end{proposition}
+\begin{proof}
+Full allocation establishes the task formula. Fitting arrivals use the same formula at the retained target, and departures do not change surviving counts. The floor inequality gives the envelope. Since $\max_jq_j\le h$, the final claim follows.
+\end{proof}
+This is an interval-local property; $h$ can change across recomputations. DPDRF neither stores nor compensates for accumulated past service. Equation~\eqref{eq:envelope} is not a theorem of temporal max-min fairness.
+
+For a successful recomputation, apply $\Delta g_i=g_i^{\mathrm{new}}-g_i^{\mathrm{old}}$. Counts of task starts and stops are $\sum_i\pos{\Delta g_i}$ and $\sum_i\pos{-\Delta g_i}$. Releasing decreases first makes subsequent increases feasible, because every intermediate total is componentwise bounded by the feasible final total. Unchanged tasks can continue without modeled interruption. The departing user's ordinary release is accounted for separately.
+
+\subsection{What plain buffering offers and costs}
+Plain DPDRF computes a full allocation in $O(nm)$ arithmetic operations for $n$ users; a processed fitting arrival needs $O(m)$ arithmetic and feasibility checks. Its residuals arise from final integer floors and resource-demand mix. They are not an intentionally unused permanent partition: newcomers consume them and departures replenish them.
+
+The original matched four-trace pilot illustrates the mechanism. Plain DPDRF attains 85.92\% and 79.31\% utilization, with 142 full recomputations over 400 normalized time units. On the same traces, incremental non-resetting DRF attains 99.50\% and 98.37\%, but 658 of 80,188 completed sessions receive no service. These are instantaneous-computation pilots at initial $k_0=1.999$, not the later timing sweep. They motivate improving occupancy while preserving inexpensive admission and readjustment. Plain DPDRF remains available when the extension's additional computation is not worthwhile.

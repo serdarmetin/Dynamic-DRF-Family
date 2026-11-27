@@ -1,0 +1,36 @@
+\section{Discussion and limitations}
+\label{sec:discussion}
+\subsection{Aggregate efficiency and distributional quality}
+The central comparison is not whether DPDRF universally maximizes utilization. Non-resetting DRF supplies a useful high-occupancy endpoint with no scheduler-induced task stops. Its distributional drawbacks are measurable: weaker lower-end service, and an observed service-rate advantage associated with long residence. Resetting DRF substantially corrects the distribution, but its release-and-refill implementation incurs repeated work and task changes. DPDRF provides another balance through direct full allocation and buffered admission.
+
+These are different dimensions of quality, rather than quantitative performance opposed to an unmeasurable fairness concern. Service distributions, duration-type contrasts and operation counts quantify the choice. An application that values occupancy and uninterrupted incumbents may prefer non-resetting allocation. Seniority may itself be an intended entitlement in another setting; our comparison assigns no such duration-based priority. An application requiring frequent readjustment and lower-end protection can evaluate the cost of the reallocating approaches.
+
+\subsection{One mechanism, adjustable reserve}
+Zero-reserve DPDRF is the boundary case of the extension's reserve parameter. Positive reserve is justified by the additional reduction in full computations and allocation changes, not by an assumption that unused capacity is intrinsically desirable. The protected capacity remains available to arrivals. Total-capacity utilization therefore remains the system measure; post-full reference and rolling residuals explain how the buffer evolves.
+
+Plain DPDRF remains a simpler option supported by the historical matched pilots. Its smaller computational cost comes with lower occupancy and less direct control of residual size. Neither those pilots nor the six-level reserve regressions establish a universal preferred reserve. A deployment can use the measured vector
+\begin{equation}
+\bigl(U_1,\ldots,U_m,\ C_{\mathrm{sched}},\ N_{\mathrm{start}},\ N_{\mathrm{stop}}\bigr)
+\end{equation}
+to choose according to its priorities. Task execution costs may depend on state size, checkpointing, memory movement, lost progress and runtime. CPU process time and execution-side wall-clock delays should not be added without a justified common unit and overlap model.
+
+\subsection{Scope of the fairness argument}
+The allocation envelopes establish a local property around a retained target. The experiments establish conditional service distributions under stated dynamics. Neither compensates for historical service, and neither proves cumulative-service max-min optimality. A scheduler with historical accounting would solve a different problem and incur additional state and computation. The seniority effect is an observed tendency of the non-resetting policy in these workloads, not a universal claim about all DRF implementations or all user pairs.
+
+Our resetting comparator deliberately releases the entire pool. Its high operation counts are partly a consequence of that choice. A background DRF recomputation with net task changes, different reset triggers, or another iterative implementation could narrow its disadvantage. Conversely, execution-side interruption costs, omitted from our clocks, could increase the practical significance of fewer task changes. Those possibilities should not be substituted for measurements.
+
+\subsection{Potential applications}
+A possible application is a multi-agent AI system whose components compete for well-defined resources. If a joint output depends on several components and resource shortages impair their processing, protecting poorly served components may matter more than maximizing aggregate occupancy alone. The present allocation evidence motivates this use case; it establishes no mapping from resources to agent reliability and no improvement in final AI output. That evaluation is a separate study. The same distinction applies to contextual industry utilization figures: different demand and consumption assumptions prevent treating them as matched numerical benchmarks here.
+
+\subsection{Limits and reproducibility}
+Two independent sweep blocks and two duration-pilot blocks provide initial descriptive evidence. More repetitions would be needed for stronger uncertainty statements, and the synthetic distributions are not fitted to production traces. The two-resource pool omits machine placement, fragmentation across nodes, network topology and interference. Session endings are exogenous, so completion-time acceleration from receiving more resources is not modeled. Declared demands are assumed continuously consumed; adversarial declarations and consumption mismatch are outside the model.
+
+The timing results depend on calibrated Python kernels, exact-arithmetic choices and serial-controller semantics. They characterize a specified prototype, not a lower bound on DRF runtime or a production speedup. Task bindings have zero delay. Horizon censoring, especially for long sessions, is retained explicitly. A service-guarantee failure is an algorithmic stopping condition and does not establish that every feasible positive-service allocation has become impossible.
+
+The reproduction archive records source code, seeds, exact capacities, shared traces, timing calibrations, per-user integrals and split raw archives with hashes. Lightweight data accompanying this manuscript regenerate its tables and figures without new simulations. A development repository is maintained at \repo. Access remains restricted during manuscript preparation; public release and preprint submission require a separate author decision.
+
+\section{Conclusion}
+Dynamic allocation makes the distributional cost of high utilization visible. In the studied workloads, retaining incumbent allocations gives high occupancy but weaker lower-end service and a duration-related service advantage. Releasing and refilling the pool improves concentration at a computational and allocation-change cost. DPDRF uses precomputation and residual capacity to reduce that readjustment cost. Its one-pass extension makes reserve a parameter, including zero, while the plain mechanism remains available for a lower-computation operating point. The contribution is a mechanism, a transient plain-policy analysis, and a measured characterization of these trade-offs.
+
+\section*{Acknowledgments}
+ChatGPT assisted with mathematical checks, implementation, data analysis and manuscript preparation. The manuscript and its claims remain subject to the author's verification and approval.

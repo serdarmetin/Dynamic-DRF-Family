@@ -1,0 +1,91 @@
+\section{Transient analysis of the plain policy}
+\label{sec:analysis}
+We analyze the instantaneous plain policy under independent Poisson arrivals of rate $\lambda>0$, independent exponential sessions of rate $\delta>0$, and an independent finite-support demand law $\pi(d)$. Demands remain fixed within a session. The process starts from a valid post-initialization state. This analysis includes the departure trigger and stops at the first service-guarantee failure; no stationary-distribution assumption is introduced.
+
+\subsection{State and event classes}
+A state $S$ contains active counts $n_d$, the target $h$, and the post-full reference vector $C^{\mathrm{ref}}$. They determine
+\begin{equation}
+g(d;h)=\lfloor h/\ds(d)\rfloor,\quad
+C_r(S)=\sum_d n_d g(d;h)d_r,\quad L_r(S)=R_r-C_r(S).
+\end{equation}
+References cannot in general be reconstructed from $h$ alone. The additional state is necessary for~\eqref{eq:departure-trigger}, although implementation stores only one reference total per resource.
+
+Let $A(S)$ be the demand types whose positive retained-target proposal fits the residual vector, and let $p(S)=\sum_{d\in A(S)}\pi(d)$. Every other arrival triggers a full attempt. Split these types into $\mathcal C_A(S)$, for successful calculations, and $\mathcal F_A(S)$, for failures. Partition departing users into no-trigger $\mathcal D_0(S)$, successful-trigger $\mathcal D_s(S)$, and failed-trigger $\mathcal D_f(S)$. An empty surviving set belongs to the no-trigger class.
+
+Write $S^{+d}$ and $S^{-i}$ for ordinary event destinations, and $\Phi_A(S,d)$ and $\Phi_D(S,i)$ for successful full-allocation destinations including new references. For a state function $f$, define continuation-rate operators
+\begin{align}
+(\Omega f)(S)&=\lambda\sum_{d\in A(S)}\pi(d)f(S^{+d})
++\delta\sum_{i\in\mathcal D_0(S)}f(S^{-i}),\label{eq:omega}\\
+(\Gamma f)(S)&=\lambda\sum_{d\in\mathcal C_A(S)}\pi(d)f(\Phi_A(S,d))
++\delta\sum_{i\in\mathcal D_s(S)}f(\Phi_D(S,i)).\label{eq:gamma}
+\end{align}
+The total event rate is $q(S)=\lambda+n(S)\delta$. Arrival and departure attempt intensities are
+\begin{equation}
+a_A(S)=\lambda[1-p(S)],\qquad
+a_D(S)=\delta\bigl(|\mathcal D_s(S)|+|\mathcal D_f(S)|\bigr).
+\end{equation}
+Sums over users can equivalently be grouped by demand type with multiplicity $n_d$.
+
+\subsection{An allocation interval}
+Let $\theta$ be the time to the next full attempt of either trigger type. Define expected duration and integrated resource utilization
+\begin{equation}
+T(S)=\E_S[\theta],\qquad
+Q_r(S)=\E_S\!\left[\int_0^\theta u_r(X(s))\,ds\right].
+\label{eq:TQ}
+\end{equation}
+Conditioning on the next exponential holding time and event gives
+\begin{equation}
+qT=\ind+\Omega T,\qquad qQ_r=u_r+\Omega Q_r.
+\label{eq:interval}
+\end{equation}
+Ordinary events continue the interval; either attempt terminates it. A successful terminal allocation belongs to the next interval.
+
+Let $e_A(S)$ be the probability that the next attempt is arrival-triggered. Then
+\begin{equation}
+qe_A=a_A+\Omega e_A,\qquad
+A_{\mathrm{buf}}(S)=\lambda T(S)-e_A(S).
+\label{eq:arrivals}
+\end{equation}
+The second identity counts every arrival before the terminal event as buffer-served and includes the terminal arrival only when that event is arrival-triggered. Subtracting one unconditionally would incorrectly count a departure-triggered attempt as an arrival.
+
+For successful triggered recomputations, let $r_+(S)$ and $r_-(S)$ be the event rates multiplied by their applied task-start and task-stop counts. A newcomer has old count zero, and departure comparisons include survivors only. If $V_\pm(S)$ are expected applied operations at the next attempt, taking zero at failure,
+\begin{equation}
+qV_\pm=\Omega V_\pm+r_\pm.
+\label{eq:interval-ops}
+\end{equation}
+These counts exclude initialization, fitting-arrival starts and ordinary departure releases.
+
+\subsection{First service-guarantee failure}
+Let $\zeta$ be the first event time at which a triggered full calculation has $k<1$. Buffered arrivals are not subjected to an additional hypothetical static-allocation test. A trigger is not itself a failure, and a failed candidate is not applied.
+
+\begin{theorem}[Finite stopped characterization]
+\label{thm:finite}
+Let $N=\lfloor\sum_r R_r\rfloor$, $a=\lambda/(\lambda+N\delta)$, and $\beta=a^{N+1}$. The reachable live state space is finite. From every live state, failure is almost sure and
+\begin{equation}
+\frac1{q(S)}\le\mathcal T(S):=\E_S[\zeta]
+\le\frac{N+1}{\lambda\beta}<\infty.
+\label{eq:lifetime-bound}
+\end{equation}
+The killed generator is $G=\Omega+\Gamma-\mathrm{diag}(q)$. Expected lifetime and accumulated utilization satisfy
+\begin{equation}
+\mathcal T=(-G)^{-1}\ind,\qquad \mathcal Q_r=(-G)^{-1}u_r.
+\label{eq:lifetime}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Every live user holds a positive integer amount of at least one resource, so $n(S)\le N$. Finite demand support bounds the possible compositions; each successful full allocation determines a target and reference from such a composition. Retaining them between updates therefore gives finitely many reachable states.
+
+Whatever recomputations occur, $N+1$ consecutive arrivals without a departure must force failure, since more than $N$ positive-service users cannot fit. Each next event before stopping is an arrival with probability at least $a$. Hence every block of at most $N+1$ events reaches failure with conditional probability at least $\beta$, without requiring independent blocks. Expected event count is at most $(N+1)/\beta$, and each holding time has mean at most $1/\lambda$. Failure cannot precede the first event, giving the lower bound. Almost-sure absorption makes $-G$ invertible; first-event conditioning gives~\eqref{eq:lifetime}.
+\end{proof}
+The block bound proves finiteness; it is generally too loose for useful numerical lifetime prediction. Likewise, finite state space supplies an exact characterization, not a requirement to enumerate a production system's states.
+
+\subsection{Observation-weighted utilization and costs}
+Let $e_S$ select the initial state. For a finite observation horizon $t$,
+\begin{align}
+D_S(t)&=\E_S[\min(\zeta,t)]=\int_0^t e_S e^{Gs}\ind\,ds,\\
+Y_{r,S}(t)&=\E_S\!\left[\int_0^{\min(\zeta,t)}u_r(X(s))\,ds\right]
+=\int_0^t e_S e^{Gs}u_r\,ds.
+\end{align}
+Pooled duration-weighted utilization is $Y_{r,S}(t)/D_S(t)$; its complete-lifetime counterpart is $\mathcal Q_r/\mathcal T$. Neither is the expected individual-run ratio. Only pre-failure operating time is included.
+
+Successful recomputation counts and applied operation totals have the same reward form, $(-G)^{-1}$ times their event-reward rates. Failed attempts incur computation but no candidate-allocation changes. Appendix~\ref{app:analysis} gives trigger-specific identities, expected-visit aggregation, and survival-conditioned rolling utilization. These statements concern the plain instantaneous policy. The extension and finite-computation evaluation below retain their own explicit scope.

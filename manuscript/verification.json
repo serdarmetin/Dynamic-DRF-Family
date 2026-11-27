@@ -1,0 +1,43 @@
+{
+  "status": "First working draft; author review pending",
+  "date": "2026-11-27",
+  "pages": 23,
+  "checks": {
+    "resolved_references": true,
+    "no_overfull_boxes": true,
+    "visual_layout_review": true,
+    "new_workload_experiments": false
+  },
+  "sha256": {
+    "main.tex": "5f4d531aebe46d6f598c223c4b4717f70813e222a4fdaf570c2c9d1a26cdc4c9",
+    "main.bbl": "c935e455d17099728944fec31eb64e7b69083fd00ad71883548fed92f9253b93",
+    "references.bib": "2daf9765c6dc12fdd81adb25c6f354241d43c6dba38db41e7d0cf3ec31137d89",
+    "build.py": "ef51686e43c389fb5849955699dfa0fdc3b9f0d89c0705f96e67e03f65d6b397",
+    "build_assets.py": "e0870766fca154ee2def26853d8c04ab1878f6246ece3fa711485d32ac280cc8",
+    "README.md": "9a2e545f0b15e85ddabcfc0dad6c3c67dcdef6428d47ab3377a45f2c8c3e61dc",
+    "REVIEW.md": "c7f0d3d375bf22ad58f0fe6795a1ed49bfc2e48a19a74fbd002cb3eb2eb209a5",
+    "provenance.json": "059812f9a0498bf0d8f87678631c96a46bee593542f57a2d228e027386e11c43",
+    "sections/01-introduction.tex": "26fd063a32bb3d9f329881a2a5a194d592a615e2b0e2bc483697ef54cd8af24e",
+    "sections/02-model.tex": "ce089277e27d1e1bb98a3d566861b027ea526cb080a242e3de52b6b1c9dbc1f2",
+    "sections/03-plain.tex": "4b8fd60a7c044f192f83bac06756971bdc6602853cc85c3a9693025ef582424b",
+    "sections/04-analysis.tex": "405aff200c75f77293662f1a32a381db1adce6aa9031dea1fbc2076f2eace1c4",
+    "sections/05-extension.tex": "e306c7ea9ef31d2702cb8a494beb5aec6d2e49451bc41c4e1c449827864f801e",
+    "sections/06-evaluation.tex": "653102ae180af71024caf5dcb527e600a70405bcc93e7d0d13965ea3aa5ff7c9",
+    "sections/07-discussion.tex": "5263b9a36002b4de1b2cef2c60f636e805a55503444a73b42bf171363bac01d6",
+    "sections/08-appendix.tex": "f05446f0db730c0bbfd556e274d2dfb28fb2dadd615896065faa2412a226f574",
+    "tables/duration-service.tex": "4942d8cf20e3be756473043f9dc00848112e132bd5b79723f78b34b95ec104a5",
+    "tables/duration.tex": "905d3e98691baaa6e657fb45a6304756f348ded846778b081e496f9362060a6c",
+    "tables/plain.tex": "fd67a50e500b4527f4e2acb1f2442115c444db9b29ddbf7bf79cfcae26eb209d",
+    "tables/response.tex": "6751cd9daa5ed6cdfc697e7cbe403fa5f15b1bdbced3601823f6ae76378b0e6b",
+    "tables/sweep-grid.tex": "206809ab2f5a19736f461faf2af29c646143bbd372cfee78d84dcd92a31d798d",
+    "tables/system.tex": "09ef61e1cfe726694cfd77008882c93cc736ccf7c1533a9f6da93dffa0c92024",
+    "figures/reserve-tradeoff.pdf": "c3a7680e68eb72ed62e200831bd6aab12905768a894ac7361d48f8d299f75f72",
+    "figures/service-distribution.pdf": "e22d2355f8b210eb5578a7438cce9a83ed8de8d501392448cfb522d428991939",
+    "data/durations.csv": "51086e75cbfbd514776f2ab2fd9e7812d69d760e9c6b2b566e7fd8015fde2c35",
+    "data/model-source.md": "c2445d90c579fe85f1d4c7efad0c975d3dbeb7300b643590abd15786644bf4db",
+    "data/representative-service.csv": "cc19f2c694bc525dfd316d2f3d2b4ede7b0e5340ca1ab653bcf53eaf9e2f401a",
+    "data/reserve-summary.json": "9fdfaf68fd5dbd388be0d3e879a4eeabcf1661c97dc69ff33705026e27c23614",
+    "data/sweep.csv": "40664a778ce013a0c8ab6fe19f0b884ec7d435c4909bdeb6bd8cc61f7fdd2efa",
+    "DPDRF_manuscript.pdf": "2a3bfbf5f3222b33719477fef39a30769a5ddece8e6ff0710f262ccd5150edaa"
+  }
+}

@@ -1,0 +1,36 @@
+\section{Resources, sessions, and the dynamic comparison}
+\label{sec:model}
+There are $m$ resource types with fixed capacities $R_r>0$. A user $i$ is active during the exogenous session $[a_i,b_i)$. Its fixed, nonzero, nonnegative integer demand vector $d_i=(d_{i1},\ldots,d_{im})$ specifies the resources required by one task. Users supply no explicit maximum task count; the number of tasks they may be allocated is bounded by the allocation rule and finite capacities.
+
+If $g_i(t)$ tasks are allocated, resource consumption is $g_i(t)d_{ir}$. We assume continuous consumption according to the declared vector. Utilization is modeled consumption under this assumption, not measured hardware activity. Tasks retain their resources until the user departs or the scheduler changes the allocation; there are no separate per-task completion releases. Allocating more tasks does not shorten a session in this model.
+
+Define per-task and allocated dominant shares, utilization, and residual capacity as
+\begin{align}
+\ds_i&=\max_r\frac{d_{ir}}{R_r}, & q_i(t)&=g_i(t)\ds_i,\label{eq:shares}\\
+u_r(t)&=\frac{\sum_i g_i(t)d_{ir}}{R_r}, & L_r(t)&=R_r-\sum_i g_i(t)d_{ir}.\label{eq:util}
+\end{align}
+All shares use total fixed capacity. Neither residual capacity nor the extension reserve changes their denominator.
+
+\subsection{Two DRF adaptations}
+\label{sec:comparators}
+Both comparators select the user with the smallest current $q_i$, break ties by user ID, and assign one task if feasible. A non-fitting user is skipped and remains eligible for later reconsideration. Filling continues until no eligible user's next task fits. No explicit duration or seniority weight is supplied; IDs resolve otherwise equal shares. The skip rule is part of the benchmark definition, not an assertion that every discrete DRF formulation uses it.
+
+\paragraph{Non-resetting DRF (\NR).}
+Initial filling starts from zero. A newcomer joins at zero allocation; a departure releases its user's entire allocation. Incumbent counts never decrease before departure. The loop is continuously ready, rather than activated only at prescribed allocation periods. When all next tasks are blocked, users wait for a resource release.
+
+\paragraph{Resetting DRF (\RD).}
+The same loop is used, but a newcomer whose first task cannot fit outside an ongoing fill triggers release of all allocations and filling from zero. Arrivals during filling join without restarting it. A relative departure-drop trigger, defined below, also causes a reset outside filling. No reserve is imposed. The policy does not compensate for accumulated historical service.
+
+These alternatives separate retaining occupancy from paying for repeated redistribution. Release-all execution is an explicit design choice. A DRF implementation that computes a new allocation in the background and applies net differences would be a different comparator, potentially with a different cost.
+
+\subsection{Temporal service and the comparison objective}
+For a completed session, define
+\begin{equation}
+J_i=\int_{a_i}^{b_i}q_i(t)\,dt,
+\qquad
+\bar q_i=\frac{J_i}{b_i-a_i}.
+\label{eq:service}
+\end{equation}
+Waiting contributes zero to the integral. $J_i$ measures accumulated dominant-share service; $\bar q_i$ measures its session-average rate. Lower percentiles of $J_i$ give each completed user equal weight. We also examine $\bar q_i$ to distinguish allocation-rate differences from duration differences. Duration-weighting these user distributions would answer another question and is not used for the main service comparison.
+
+We compare resource utilization, lower-end service, first-service waiting, scheduling work, and task changes. These quantities do not collapse to a single ranking without application-specific priorities. In particular, high occupancy does not preclude a wide service distribution or an advantage associated with long residence.

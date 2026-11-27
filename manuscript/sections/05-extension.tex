@@ -1,0 +1,56 @@
+\section{An extension for controlling the reserve}
+\label{sec:extension}
+Plain PDRF does not independently choose its residual fraction. Increasing capacity can change rounded counts abruptly, so capacity alone is not a monotone buffer control. We instead use a one-pass extension with reserve parameter $\beta\in[0,1)$.
+
+\subsection{Full allocation and retained cutoff}
+First compute the unchanged base counts $p_i$ and target $h$. Fix an ordering by ascending base allocated share $p_i\ds_i$, breaking ties by user ID. Visit every user once. Grant one extra task only if the resulting resource totals satisfy
+\begin{equation}
+C_r+d_{ir}\le (1-\beta)R_r\quad\text{for every }r.
+\label{eq:reserve}
+\end{equation}
+Save the pre-extra share of the last user actually granted an extra task as cutoff $c$. If none receives an extra, disable the cutoff until the next full allocation. Reference totals for the departure trigger are the actual post-extension totals.
+
+The reserve constrains extras; it does not reduce the base allocation to enforce an exact residual fraction. If base PDRF already exceeds the extension budget on a resource, its feasible counts are retained. Later arrivals may consume the reserve. Accordingly, $\beta$ is not a permanently unavailable capacity fraction and the actual buffer must be measured.
+
+\subsection{Arrival rule and the zero-reserve boundary}
+A newcomer first proposes $p=\lfloor h/\ds_i\rfloor$. A zero or physically non-fitting base proposal triggers full recomputation. Otherwise, if $c$ exists and $p\ds_i\le c$, grant one additional task when that extra physically fits. Failure of the extra alone keeps the feasible base proposal and does not trigger recomputation. The target $h$ remains the unrounded base target.
+
+\begin{algorithm}[t]
+\caption{One-pass extension and cutoff admission}
+\label{alg:extension}
+\begin{lstlisting}
+ExtendedFull($I,\beta$):
+  Compute base $p,k,h$; stop if $k<1$.
+  Set $C_r\gets\sum_i p_i d_{ir}$; set $c$ undefined.
+  Fix order $O$ by $(p_i\ds_i,i)$ using base counts.
+  For each $i$ in $O$:
+    If $C_r+d_{ir}\le(1-\beta)R_r$ for every $r$:
+      Set $c\gets p_i\ds_i$, then $p_i\gets p_i+1$ and $C\gets C+d_i$.
+  Apply decreases before increases; retain $h,c,C^{\mathrm{ref}}\gets C$.
+
+ExtendedArrival($i$):
+  Add $i$ with old count zero; set $p\gets\lfloor h/\ds_i\rfloor$.
+  If $p<1$ or $pd_{ir}>L_r$ for some $r$:
+    ExtendedFull($I,\beta$).
+  Otherwise:
+    If $c$ exists, $p\ds_i\le c$, and $(p+1)d_{ir}\le L_r$ for every $r$:
+      Set $p\gets p+1$.
+    Assign $p$ tasks; retain incumbent counts and $h,c,C^{\mathrm{ref}}$.
+\end{lstlisting}
+\end{algorithm}
+
+This is one parameterized extended mechanism. At $\beta=0$ it protects no residual target, although rounding, demand mix and the one-pass limit can still leave capacity unallocated. Positive reserves can exchange some immediate occupancy for less frequent readjustment. Plain DPDRF is a separate simplification without the extra pass, not the zero-reserve setting of that pass.
+
+\begin{proposition}[Extended instantaneous allocation envelope]
+Whenever the extension and cutoff rules are applied instantaneously, each served user's count between full allocations is either $\lfloor h/\ds_i\rfloor$ or one more. Consequently,
+\begin{equation}
+h-\ds_i<q_i\le h+\ds_i.
+\label{eq:extended-envelope}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Full extension adds at most one task to each base count. A fitting arrival follows the same rule, and departures change no survivor's count. The floor inequalities therefore give~\eqref{eq:extended-envelope}.
+\end{proof}
+This envelope does not establish equality with a discrete DRF allocation or cumulative-service optimality. Under finite computation, it is not asserted for users waiting for processing or for every intermediate controller state.
+
+Full extension requires $O(nm+n\log n)$ arithmetic/comparison work, including sorting; a processed buffered arrival remains $O(m)$. Iterative filling instead depends on the number of assignment steps as well as user count. The later experiments measure the specified implementations rather than treating heap complexity alone as the entire scheduler cost.

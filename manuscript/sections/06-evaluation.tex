@@ -1,0 +1,76 @@
+\section{Experimental evaluation}
+\label{sec:evaluation}
+We distinguish three bodies of evidence: historical instantaneous pilots explaining plain DPDRF and the reserve trade-off; a finite-computation sweep comparing the three scheduling approaches with DPDRF at two reserve settings; and a longer duration-heterogeneity pilot. They retain their original parameters rather than being pooled as one experiment.
+
+\subsection{Workloads and capacities}
+The main sweep uses two resources, 200 initial users, Poisson arrival rate 200 per normalized time unit, and independent exponential sessions of mean one unit. For demand generation, choose a reference coordinate uniformly, draw integer magnitude $\ell\in\{1,\ldots,10^4\}$ with probabilities proportional to
+\begin{equation}
+\exp\!\left[-\frac{(\ell/10^4-0.5)^2}{2\sigma^2}\right],
+\end{equation}
+and draw the other demand uniformly from $\{0,\ldots,\ell-1\}$. These are absolute integer vectors. Reference spreads are $\sigma\in\{0.05,0.15,0.25\}$; the reference coordinate and spread are not claims about actual dominance or dominant-share variance after capacity calibration.
+
+For each initial pool, bisection calibrates the capacity ratio so the aggregate demand vectors scaled by inverse dominant shares have balanced resource saturation. Equivalently, for trial ratio $z=R_1/R_2$, solve
+\begin{equation}
+\sum_i\frac{d_{i1}-z d_{i2}}{\max(d_{i1},z d_{i2})}=0.
+\label{eq:balance}
+\end{equation}
+Freeze the resulting ratio as an exact rational and scale capacities to initial $k_0=1.5$. Multipliers $1,2,4$ give initial $k_0=1.5,3,6$. Actual $\ds_i$ values are recomputed from those capacities. Capacity calibration is initial; a later demand mix need not saturate both resources equally. Newcomers are not filtered below the initial or current maximum $\ds_i$.
+
+Two independent replicate blocks regenerate initial demands and dynamic streams. Within a block, capacity and policy comparisons reuse workloads; spread conditions use paired random seeds. Thus there are two independent blocks, not 18 independent workload repetitions. The 18 spread/capacity/replicate cases each evaluate four parameterized policy configurations under three timing conditions, giving 216 trials over 10-unit horizons.
+
+The zero-cost condition validates instantaneous behavior. One second or 60 seconds per normalized unit maps both arrival intervals and session durations to physical time, preserving expected population. The corresponding arrival rates are 200/s and approximately 3.33/s. Changing this common clock scale is distinct from changing duration heterogeneity.
+
+\subsection{Finite scheduling and measurement}
+Costs are calibrated Python process times, excluding logging and external service observation, then inserted into a serial controller clock. Interpolation uses measured populations of 100, 200 and 400; costs scale proportionally outside that range. DRF applies assignments as their computations complete. DPDRF retains incumbents while computing a processed-pool snapshot, omits departed candidates, applies decreases before increases, and processes pending arrivals FIFO. External departures release resources immediately. Events occur during computation, with external events preceding controller completions at exact ties.
+
+The unreserved catch-up retains saved DRF and dispatch costs. Paired reserved/unreserved full-kernel measurements adjust only the full-DPDRF cost through their ratio, anchoring comparisons to the saved calibration across execution machines. This is a prototype timing model, not a production scheduler benchmark. All initialization work is included. A very short session can end before being served, so the instantaneous positive-service condition is not silently asserted for every finite-clock arrival.
+
+Utilization is the integral of each resource's allocated fraction divided by observed duration. Its denominator remains total capacity because newcomers can use the reserve. \emph{Scheduler busy} is modeled computation time divided by observed time. Task starts and stops are separate counts; execution-side context-switch, migration and checkpoint/restore delays are zero in the simulation and are not included in scheduler busy. Non-initial starts include direct admissions; scheduler stops exclude ordinary departure releases. Historical reserve-pilot operation counts instead isolate incumbent changes during full recomputations.
+
+Service distributions give completed users equal weight and retain zero service. Ordinary absolute waiting averages include zero waits among served completed users; departures without service are counted separately. Startup and later-arrival cohorts are retained separately. Percentiles are nearest-rank summaries, not confidence levels. With two blocks, the sweep provides descriptive matched effects and repetition ranges; no user-level independence assumption or latency significance test is imposed.
+
+\subsection{Plain DPDRF and the buffer trade-off}
+The historical reserve study uses four matched 100-unit traces, initial $k_0=1.999$, and instantaneous scheduling. Table~\ref{tab:plain} compares plain DPDRF with the cutoff extension on those same traces and instrumentation. The plain option uses less computation and fewer full updates, at lower utilization. Its task changes need not all be smaller: fewer updates do not imply fewer changes at every update.
+\input{tables/plain}
+
+Across reserve settings from 2.5\% to 10\%, observed rolling utilization decreases while recomputation and controller cost also decrease (Figure~\ref{fig:reserve}). Trace-intercept regressions give descriptive utilization slopes of $-0.52$ and $-0.45$ percentage points per additional reserve point, with within-trace $R^2$ of 0.965 and 0.953. The fitted full-recomputation change is $-16.42\%$ per reserve point on a log response. These describe the tested range; they do not establish a functional law or optimum. We retain 7.5\% as a representative setting and zero as the boundary case.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/reserve-tradeoff.pdf}
+\caption{Historical matched reserve pilot: higher reserve exchanges rolling utilization for fewer full recomputations, lower controller CPU and different incumbent start/stop counts. Counts and CPU are totals over four 100-unit traces. CPU is a single diagnostic execution per trace; hardware switching delay is not estimated.}
+\label{fig:reserve}
+\end{figure}
+
+\subsection{Utilization, computation, response and task changes}
+Table~\ref{tab:system} gives representative main-sweep results at reference spread 0.15. Appendix~\ref{app:results} provides the full utilization grid; the accompanying archive retains individual trials and variation. Non-resetting DRF has the highest utilization, while the two reallocating approaches yield more concentrated service (Figure~\ref{fig:service}).
+
+\input{tables/system}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/service-distribution.pdf}
+\caption{Representative service distribution: reference spread 0.15, capacity multiplier 4, one-second mean sessions. Each point is one completed user; both repetitions are pooled with equal user weights and zero service retained. Axes match across panels. DPDRF is shown at two settings of one reserve parameter. The dashed line is one task throughout the session; the vertical scale is linear below 1\% and logarithmic above.}
+\label{fig:service}
+\end{figure}
+\FloatBarrier
+
+At the one-second mapping, unreserved DPDRF exceeds resetting DRF's mean utilization in 16 of 18 resource cells; at the one-minute mapping it does so in none. For reserved DPDRF, the larger-capacity fast cases are favorable, while smaller-capacity outcomes depend on demand spread. This interaction is consistent with the growing cost of repeated assignment work, although assignment count and reset frequency should not be conflated. Non-resetting DRF's initial filling also grows with capacity, even when its aggregate busy fraction changes little.
+
+Removing the DPDRF reserve raises utilization by 2.91--5.17 percentage points per resource across finite-clock conditions and increases full attempts by 11.6--24.0 times. Thus the zero-reserve boundary is useful in its own right, while buffering supplies an additional computational saving. In the illustrated one-second, 4-times-capacity cell, scheduler busy is approximately 0.20\% for reserved DPDRF, 3.00\% for zero reserve, 39.17\% for resetting DRF and 4.71\% for non-resetting DRF. This does not mean that useful incumbent execution is suspended throughout every scheduler-busy period.
+
+In the original three-configuration sweep, reserved DPDRF improves newcomer mean, p95 and p99 admission response over both DRF adaptations in every tested finite-time cell. Startup tails differ because initial DPDRF service follows a full computation while DRF can provide the first tasks during filling. The zero-reserve setting increases recomputation and does not uniformly improve waiting relative to resetting DRF. Appendix~\ref{app:results} gives absolute mean waiting and unserved counts for the representative cells.
+
+Task-operation differences are especially large against the release-all comparator: it stops incumbent tasks even when later filling restores similar counts. DPDRF changes only the difference. These are measured operation-count savings, not a measured execution-time speedup. Non-resetting DRF has zero scheduler-induced stops by construction.
+
+\subsection{Heterogeneous session durations and seniority}
+The duration pilot keeps demand generation independent of type and holds the overall mean at one. Arrivals are short-type with probability 0.8 and long-type with probability 0.2; conditional durations are exponential with means $5/14$ and $25/7$, a 10:1 ratio. A matched exponential baseline uses the same labels, arrivals, demands and base exponential draws, but labels do not affect duration. Expected population remains $\lambda\E[b_i-a_i]=200$; realized population and resource mix can differ.
+
+The pilot uses reference spread 0.15, capacities 1 and 4, two blocks, both physical mappings and all four configurations, totaling 64 trials. Horizons are 50 normalized units. Primary system measurements use time 10--50, reducing startup effects; primary user measurements concern arrivals at time 10 or later that complete before the common endpoint. Censored counts are recorded by type. Long-type users represent approximately 71.4\% of the expected active population despite being 20\% of arrivals. This length bias is a consequence of the mixture, not a change in its overall mean.
+
+For each condition we compare the equal-user mean $\bar q_i$ of long-type users with that of short-type users. Equal service rates would give ratio one; longer sessions would still accumulate more $J_i$ through duration alone. Table~\ref{tab:duration} shows the observed ranges over capacities and timescales.
+\input{tables/duration}
+
+Non-resetting DRF displays a duration-related service-rate advantage of 67--116\% in the mixture, compared with approximately parity for the independent baseline labels. Both DPDRF settings and resetting DRF remain much closer to parity. This supports the predicted seniority effect: longer-lived incumbents have more opportunities to acquire resources without later downward readjustment. It does not imply that every incumbent benefits or that chronological age alone determines allocation.
+
+Accumulated service remains a primary lower-end measure, but changing duration spread changes its distribution mechanically. The pilot therefore retains $J_i$ and $\bar q_i$ lower percentiles separately by type, with censoring counts (Appendix~\ref{app:duration}). A pooled $J_i$ decrease alone is not interpreted as reduced fairness. Completed-session selection also excludes more long sessions; the pilot is not an unbiased estimate of every future lifetime's service.
+
+\subsection{Validation}
+The full sweep passes 54 saved-default replay checks and 18 independent zero-cost unreserved oracles, alongside the original 36 zero-cost checks. The duration pilot passes 32 exact baseline-prefix replays and 24 independent zero-cost prefix checks. Integer feasibility, per-user service integrals, matched observation cohorts, raw-archive hashes and source-to-table consistency are checked. No guarantee failure occurs in these sweep or duration horizons; lifetimes remain censored. Earlier near-minimum-capacity pilots did observe failures. Absence of observed failure here is not a complete mean-lifetime estimate.

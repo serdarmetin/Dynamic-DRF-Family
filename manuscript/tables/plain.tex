@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\footnotesize
+\caption{Historical matched pilot: utilization (R1/R2, percent), full updates, controller CPU seconds and incumbent task-unit starts/stops. Totals cover four 100-unit traces, initial $k_0=1.999$, instantaneous scheduling. CPU instrumentation and workloads match across these rows.}
+\label{tab:plain}
+\begin{tabular}{lrrrr}
+\toprule
+Configuration & $U_1/U_2$ (\%) & Updates & CPU (s) & Starts/stops \\
+\midrule
+Plain DPDRF & 85.92 / 79.31 & 142 & 0.630 & 7,577 / 8,578 \\
+Extended, $\beta=.025$ & 94.49 / 86.46 & 1,501 & 2.820 & 15,100 / 33,516 \\
+Extended, $\beta=.075$ & 91.48 / 83.76 & 470 & 1.227 & 6,903 / 24,887 \\
+Extended, $\beta=.10$ & 90.61 / 83.12 & 384 & 1.126 & 6,100 / 25,291 \\
+\bottomrule
+\end{tabular}
+\end{table}

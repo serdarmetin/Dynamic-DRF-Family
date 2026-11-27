@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[pdftex]{graphicx}
+\usepackage{booktabs,multirow,array,longtable}
+\usepackage{float,listings}
+\floatstyle{ruled}
+\newfloat{algorithm}{tbp}{loa}
+\floatname{algorithm}{Algorithm}
+\lstset{basicstyle=\ttfamily\small,numbers=left,numberstyle=\tiny,
+        numbersep=7pt,mathescape=true,breaklines=true,columns=fullflexible,
+        keepspaces=true,xleftmargin=1.5em}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[pdftex,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{enumitem}
+\usepackage{placeins}
+\setlist{nosep}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ds}{ds}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\DP}{DPDRF}
+\newcommand{\NR}{NR-DRF}
+\newcommand{\RD}{R-DRF}
+\newcommand{\repo}{\url{https://github.com/serdarmetin/Dynamic-Precomputed-Dominant-Resource-Fairness}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Dynamic Precomputed Dominant Resource Fairness},
+            pdfauthor={Serdar Metin},pdfsubject={Working research manuscript}}
+\title{Dynamic Precomputed Dominant Resource Fairness:\\
+Utilization, Service Distribution, and Reallocation Cost}
+\author{Serdar Metin}
+\date{Working manuscript --- 27 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+High utilization does not by itself establish a desirable allocation of shared resources over time. An incremental dominant-resource scheduler can retain high occupancy while allowing long-lived incumbents to acquire and retain larger allocations than short-lived users. Releasing and refilling the resource pool can counter this disparity, but repeated assignment work and task changes impose a different cost. We introduce Dynamic Precomputed Dominant Resource Fairness (DPDRF), which uses residual capacity from a precomputed allocation to admit newcomers between full readjustments. We characterize the plain policy through its allocation envelope, service condition, and a transient stochastic model extending to the first service-guarantee failure, without assuming stationarity. A one-pass extension provides a reserve parameter, with zero reserve as its boundary case. Synthetic matched-workload experiments compare DPDRF at two reserve settings with non-resetting and release-all resetting DRF. Removing the reserve raises utilization by 2.91--5.17 percentage points in the tested finite-computation conditions, while increasing full recomputations by 11.6--24.0 times. In a mean-preserving short/long-session pilot, non-resetting DRF gives long-type users 1.67--2.16 times the mean session-average dominant share of short-type users; the reallocating approaches remain substantially closer to parity. The results identify a conditional trade-off among utilization, lower-end service, admission response, scheduling work, and allocation changes.
+\end{abstract}
+\input{sections/01-introduction}
+\input{sections/02-model}
+\input{sections/03-plain}
+\input{sections/04-analysis}
+\input{sections/05-extension}
+\input{sections/06-evaluation}
+\input{sections/07-discussion}
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\clearpage
+\appendix
+\input{sections/08-appendix}
+\end{document}
