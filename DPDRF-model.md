@@ -509,7 +509,7 @@ For unconditional stopped-horizon utilization, use $Y_{r,S}(t)$ and $D_S(t)$ fro
 
 ## 3. Evaluation design and measurement conventions
 
-### 3.1 Three policies and matched observation
+### 3.1 Policies and matched observation
 
 Use identical declared demand vectors, initial users, capacities, arrivals, and exogenous session departures for the compared policies. Sessions continue to age while users wait; completion times are not inferred from delivered work. The present results concern resource-holding sessions, not a model in which allocating more tasks shortens a job's lifetime.
 
@@ -518,6 +518,8 @@ Use identical declared demand vectors, initial users, capacities, arrivals, and 
 | Non-resetting DRF | Continually fill in ascending current allocated dominant share, skipping non-fitting users; newcomers enter at zero. | Initial fill only; incumbent task counts decrease only on external departure. No reserved buffer. |
 | Resetting DRF | Use the same iterative filling mechanism. A newcomer whose first task does not fit outside filling triggers a reset; arrivals during filling join without restarting it. | Release all allocations and fill from zero. The relative departure-drop trigger also applies outside filling. No reserved buffer or historical-service compensation. |
 | DPDRF | Admit from residual capacity at the retained target, using the current extension/cutoff rule when enabled. | Recompute on arrival insufficiency or the relative departure-drop trigger; apply task-count differences. |
+
+Reserved and unreserved extended DPDRF use the same cutoff arrival and net-change rules; only the extension reserve differs (7.5% versus zero). The full numerical comparison contains both variants alongside the two DRF adaptations.
 
 These are specified dynamic adaptations. Results for the release-all comparator must not be attributed to every possible interruptive DRF implementation. In particular, computing a DRF allocation in the background and applying only net changes would be a different comparator. Fresh PDRF at every event remains a diagnostic for the original buffering mechanism, not the main performance benchmark.
 
@@ -529,7 +531,7 @@ Observe each DPDRF variant to its defined first guarantee failure or prescribed 
 
 The main series has two resource types. Generate integer demands, calibrate the capacity ratio by bisection against aggregate normalized demands, and freeze capacities throughout each trajectory. Preserve the distinction between absolute demands and normalized dominant shares. Record the actual dominant-share mean, standard deviation, coefficient of variation, and task counts after calibration.
 
-The agreed baseline is initial $k_0=1.5$, with a 7.5% extension reserve parameter and a 10% relative departure-drop trigger. Keep $k$ unrounded before multiplying the user ratios and floor only the final task proposals. The extension makes one ascending base-allocated-dominant-share pass, grants at most one extra task per user when it fits the protected reserve, and saves the last granted extra's pre-extra share as the newcomer cutoff. Nearest-integer arrivals are historical. A small zero-reserve catch-up now uses the current cutoff rule; reserve changes are stated explicitly.
+The agreed baseline is initial $k_0=1.5$, with a 7.5% extension reserve parameter and a 10% relative departure-drop trigger. Keep $k$ unrounded before multiplying the user ratios and floor only the final task proposals. The extension makes one ascending base-allocated-dominant-share pass, grants at most one extra task per user when it fits the protected reserve, and saves the last granted extra's pre-extra share as the newcomer cutoff. Nearest-integer arrivals are historical. The full zero-reserve catch-up uses the current cutoff rule; reserve changes are stated explicitly.
 
 The reserve parameter limits extension extras; it does not reduce base PDRF allocations to force a given residual fraction. Measure actual post-full and rolling residuals. In the capacity-scaled pilot, 4× capacity permits buffers below 7.5% under the unchanged rule.
 
@@ -561,7 +563,7 @@ Finite scheduler computation must affect event ordering if utilization during fi
 
 Current costs are calibrated Python prototype measurements, with observer and logging work excluded, then inserted into a serial-controller timing model. They are not production scheduler speed measurements or asymptotic lower bounds. The implementation includes failed-fit checks and reconsideration of blocked users; heap selection alone does not determine complete event cost. Initial fixed-pool timings also depend on the total number of tasks assigned, not just user count.
 
-Task execution changes are treated as instantaneous and may be carried out independently of scheduling. Report switching counts without converting them to wall-clock delay. A deployment may later supply hardware-specific costs, but CPU time and switching/memory costs must not be added without a common unit and justified weights.
+Task execution changes are treated as instantaneous and may be carried out independently of scheduling. Scheduler busy is elapsed allocation computation divided by observation time; it excludes execution-side context-switch, checkpoint/restore and migration costs. Reduced allocation changes are a distinct contribution from reduced computation: retaining unaffected tasks can avoid deployment-specific state handling and execution disruption. Start/stop counts support that assessment without assuming each operation is one OS context switch. Report switching counts without converting them to wall-clock delay. A deployment may later supply hardware-specific costs, but CPU time and switching/memory costs must not be added without a common unit and justified weights.
 
 Section 2's arrival-accounting and renewal identities apply to its stated plain, instantaneous policy. The one-pass extension and delayed snapshots require their own stated checks; the existing analysis is not a temporal max-min theorem for them. Scientific comparisons use matched assumptions. Industry observations with different utilization definitions belong to commercial context, not the paper's matched benchmark.
 
@@ -584,7 +586,7 @@ This is a conditional engineering comparison. It does not establish universal te
 
 ### 4.2 Current evidence
 
-The [first sweep report](experiments/incremental-drf-pilot/sweep-batch-01/README.md) is the primary numerical record: three reference demand spreads, three capacity multipliers, two independent replicate blocks, three timing conditions, and all three policies (162 trials). Capacity and policy comparisons share workloads; spread conditions use paired random seeds. The analytical core remains Sections 1–2.
+The [first sweep report](experiments/incremental-drf-pilot/sweep-batch-01/README.md) retains the original three-policy numerical record: three reference demand spreads, three capacity multipliers, two independent replicate blocks, three timing conditions, and all three policies (162 trials). Capacity and policy comparisons share workloads; spread conditions use paired random seeds. The analytical core remains Sections 1–2.
 
 The main findings are:
 
@@ -600,7 +602,7 @@ The [scatterplot gallery](experiments/incremental-drf-pilot/sweep-batch-01/servi
 
 Supporting pilots and their original settings are indexed in [experiments/README.md](experiments/README.md). In particular, near-minimum capacity produced service-guarantee failures, and the reserve regressions motivate treating buffer size as use-case dependent. These historical findings do not replace the current sweep.
 
-The [unreserved catch-up](experiments/incremental-drf-pilot/unreserved-catchup-results/README.md) adds zero-reserve extended DPDRF on the saved spread-0.15 workloads at 1×/4× capacity, both repetitions and all three timing conditions. It isolates reserve while retaining the cutoff rule. Removing the reserve raises utilization by approximately 2.9–4.6 percentage points per resource but increases full attempts roughly 16–23 times relative to the reserved variant. At the fast mapping it exceeds resetting DRF's mean utilization at both capacities; at the slow mapping resetting DRF retains higher utilization. Its computation and scheduler-induced switches remain substantially below the release-all comparator. All 12 saved-default replays and four independent zero-cost checks passed; no guarantee failure occurred. These are a small matched extension, not a complete four-policy sweep. Total-capacity utilization remains the system outcome; post-full and rolling residuals separately explain the buffer's role.
+The [complete four-policy report](experiments/incremental-drf-pilot/unreserved-sweep-results/README.md) adds all 54 zero-reserve policy trials (12 reused and 42 additional) to the original 162 trials. It covers every spread, capacity, repetition and timing condition with the same cutoff rule and shared traces. Removing the reserve changes mean utilization by +2.91 to +5.17 percentage points per resource and full attempts by 11.6–24.0 times relative to reserved DPDRF. Unreserved DPDRF has higher mean utilization than resetting DRF in 16/18 resource cells at the fast mapping and 0/18 at the slow mapping. These are descriptive cell comparisons; paired ranges and individual trials remain available. All 54 saved-default replays, 18 independent zero-cost checks and cohort/integral checks passed. No failure occurred within the horizons. The [updated gallery](experiments/incremental-drf-pilot/unreserved-sweep-results/SCATTERPLOTS.md) embeds all four policies. Total-capacity utilization remains the system outcome; post-full and rolling residuals separately explain buffering.
 
 ### 4.3 Presentation and application scope
 
@@ -617,4 +619,4 @@ Multi-agent AI belongs in the Discussion as a potential application. Where a joi
 3. **Consistency and computation.** Check calibration, timing boundaries and implementation semantics. Align claims for the extension and finite-computation variants with their evidence; retain the scope of the plain-policy analysis. Non-resetting DRF's initial filling also grows with capacity, even when its aggregate controller occupancy changes little.
 4. **Manuscript.** Draft model/algorithm, analysis, experimental design, results, and discussion; then write introduction, related work and abstract. Review conceptual framing before mathematical detail. Use the presentation conventions in Section 4.3. A first draft before the weekend and possible arXiv submission before the Berkeley deadline remain targets, allowing for author review and submission processing.
 
-As of 27 November 2026, the sweep, scatterplots and small unreserved catch-up are complete; heterogeneous-duration experiments and manuscript drafting have not begun. New workload experiments require explicit confirmation. This is the sole current roadmap; earlier checkpoints are historical.
+As of 27 November 2026, the complete four-policy sweep and scatterplots are complete; heterogeneous-duration experiments and manuscript drafting have not begun. New workload experiments require explicit confirmation. This is the sole current roadmap; earlier checkpoints are historical.

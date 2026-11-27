@@ -1,5 +1,7 @@
 # Sweep batch 01: demand spread and capacity
 
+**Later complete comparison:** [four-policy report](../unreserved-sweep-results/README.md) and [updated plots](../unreserved-sweep-results/SCATTERPLOTS.md). Original results below are retained.
+
 27 November 2026. First numerical sweep batch under the consolidated three-policy frame. This is an initial resolution pass, not the final replication/long-horizon study.
 
 ## Design

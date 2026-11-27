@@ -1,5 +1,7 @@
 # Unreserved extended DPDRF: matched catch-up
 
+**Later complete comparison:** [four-policy report](../unreserved-sweep-results/README.md) and [updated plots](../unreserved-sweep-results/SCATTERPLOTS.md). Original results below are retained.
+
 27 November 2026. Authorized small follow-up, using the **current cutoff arrival rule** with zero extension reserve. The comparison includes reserved DPDRF, unreserved DPDRF, resetting DRF and non-resetting DRF. No-reserve means no protected residual target; rounding and the one-pass limit can still leave capacity unused.
 
 ## Matched design

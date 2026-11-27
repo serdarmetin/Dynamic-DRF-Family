@@ -1,0 +1,10 @@
+{
+  "all_policy_trials": 216,
+  "aggregate_cells": 108,
+  "matched_completed_cohorts": true,
+  "zero_service_retained": true,
+  "service_integrals": true,
+  "raw_archive_verified": true,
+  "default_replays": 54,
+  "unreserved_zero_oracles": 18
+}

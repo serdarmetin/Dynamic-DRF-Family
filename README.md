@@ -2,14 +2,13 @@
 
 DPDRF uses residual capacity as a buffer for newcomers between full allocations. Fitting arrivals leave incumbent allocations unchanged; departures replenish the buffer. Arrival insufficiency or a departure-induced utilization drop triggers reallocation through net task-count changes.
 
-The study compares DPDRF with non-resetting and release-all resetting DRF across five measures: **utilization, lower-end service, admission response, scheduler computation, and task changes**. The results characterize a trade-off whose balance depends on workload and allocation cost.
+The study compares reserved and unreserved DPDRF with non-resetting and release-all resetting DRF across five measures: **utilization, lower-end service, admission response, scheduler computation, and task changes**. The results characterize a trade-off whose balance depends on workload and allocation cost.
 
 ## Read the study
 
 - [Model and analysis](DPDRF-model.md): operation, transient analysis to first service-guarantee failure, evaluation methods, and the current roadmap.
-- [Unreserved catch-up](experiments/incremental-drf-pilot/unreserved-catchup-results/README.md): matched four-policy comparison isolating the reserve at two capacity scales.
-- [Current numerical report](experiments/incremental-drf-pilot/sweep-batch-01/README.md): the three-policy demand-spread/capacity sweep, comparisons, and validation.
-- [Service scatterplots](experiments/incremental-drf-pilot/sweep-batch-01/service-scatterplots/README.md): session-average and accumulated service, with matched axes and user cohorts.
+- [Current numerical report](experiments/incremental-drf-pilot/unreserved-sweep-results/README.md): complete four-policy demand-spread/capacity comparison, validation and buffer accounting.
+- [Service scatterplots](experiments/incremental-drf-pilot/unreserved-sweep-results/SCATTERPLOTS.md): all four policies, session-average and accumulated service, with matched axes and user cohorts.
 - [Experiment index](experiments/README.md): supporting pilots, historical studies, and reproduction instructions.
 
 ## Current configuration
@@ -20,6 +19,6 @@ The analytical model uses plain PDRF and instantaneous allocation. The current e
 
 ## Status and reproduction
 
-The first sweep, scatterplots and small unreserved catch-up are complete. Heterogeneous session durations are the next evaluation; manuscript drafting starts with the model and algorithm. See the [sole roadmap](DPDRF-model.md#44-remaining-work-and-manuscript-route) for priorities. New workload experiments require explicit confirmation.
+The full four-policy sweep and scatterplots are complete. Heterogeneous session durations are the next evaluation; manuscript drafting starts with the model and algorithm. See the [sole roadmap](DPDRF-model.md#44-remaining-work-and-manuscript-route) for priorities. New workload experiments require explicit confirmation.
 
 Recorded runs used Python 3.12.14. Plotting dependencies are in [requirements-plots.txt](requirements-plots.txt). Reports retain parameters, calibration, validation, and verified raw-archive parts. Use fresh output directories when reproducing experiments.

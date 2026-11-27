@@ -1,0 +1,15 @@
+{
+  "utilization_gain_range_pp": [
+    2.9129335412857102,
+    5.165220521463418
+  ],
+  "recomputation_ratio_range": [
+    11.609756097560975,
+    24.0
+  ],
+  "wins_vs_reset": {
+    "one_second": 16,
+    "one_minute": 0
+  },
+  "resource_cells_per_timescale": 18
+}

@@ -1,16 +1,16 @@
 # Experiment index
 
-The [model](../DPDRF-model.md) specifies the current policies, metrics and sole roadmap. The main comparison is DPDRF versus non-resetting DRF and release-all resetting DRF. New workload runs require explicit confirmation.
+The [model](../DPDRF-model.md) specifies the current policies, metrics and sole roadmap. The main comparison includes reserved and unreserved DPDRF, non-resetting DRF and release-all resetting DRF. New workload runs require explicit confirmation.
 
 ## Primary results
 
 | Report | Scope |
 |---|---|
-| [Unreserved catch-up](incremental-drf-pilot/unreserved-catchup-results/README.md) | Adds zero-reserve cutoff DPDRF at spread 0.15, capacity 1×/4×, both repetitions and all timing mappings; four-policy service plots and buffer accounting. |
+| [Complete four-policy sweep](incremental-drf-pilot/unreserved-sweep-results/README.md) | All spreads, capacities, repetitions and timing conditions; 216 policy trials, 108 aggregate cells and four-policy service plots. |
 | [First sweep batch](incremental-drf-pilot/sweep-batch-01/README.md) | Three demand spreads × three capacity scales × two replicate blocks; three policies and zero/finite scheduler timing. Main comparison tables and validation. |
-| [Per-user scatterplots](incremental-drf-pilot/sweep-batch-01/service-scatterplots/README.md) | Session-average and accumulated service across the sweep; equal user weights, matched completed cohorts, and zero-service users included. |
+| [Four-policy scatterplots](incremental-drf-pilot/unreserved-sweep-results/SCATTERPLOTS.md) | Session-average and accumulated service; matched completed cohorts, equal user weights and zero service retained. |
 
-![Operating-region map](incremental-drf-pilot/sweep-batch-01/utilization_regions.png)
+![Four-policy operating-region map](incremental-drf-pilot/unreserved-sweep-results/utilization_regions.png)
 
 The current baseline is $k_0=1.5$, a nominal 7.5% extension reserve and a 10% relative departure-drop trigger. Demand-spread and capacity series vary these stated controls explicitly. The reserve constrains extension extras; it is not an exact rolling-buffer target. See the model and report for measurement and timing conventions.
 
@@ -20,6 +20,7 @@ These reports explain design choices and calibration; retain their original work
 
 | Report | Purpose |
 |---|---|
+| [Initial unreserved catch-up](incremental-drf-pilot/unreserved-catchup-results/README.md) | First 12 zero-reserve trials, reused in the complete sweep. |
 | [Three-policy timing pilot](incremental-drf-pilot/timing-nonreset-results/README.md) | Non-resetting DRF added to the fixed-pool timing comparison at 1×/2×/4× capacity. |
 | [Capacity-scaled timing pilot](incremental-drf-pilot/timing-capacity-results/README.md) | Task-assignment cost versus capacity, using fixed demands/traces. |
 | [Initial timing pilot](incremental-drf-pilot/timing-aware-results/README.md) | Events continue while the scheduler computes. |
