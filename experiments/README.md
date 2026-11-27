@@ -6,6 +6,7 @@ The [model](../DPDRF-model.md) specifies the current policies, metrics and sole 
 
 | Report | Scope |
 |---|---|
+| [Session-duration pilot](incremental-drf-pilot/duration-heterogeneity-results/README.md) | Exponential baseline versus 80/20 short/long mixture at fixed overall mean; 64 trials, two capacity scales, post-warmup and type-specific service/censoring tables. |
 | [Complete four-policy sweep](incremental-drf-pilot/unreserved-sweep-results/README.md) | All spreads, capacities, repetitions and timing conditions; 216 policy trials, 108 aggregate cells and four-policy service plots. |
 | [First sweep batch](incremental-drf-pilot/sweep-batch-01/README.md) | Three demand spreads × three capacity scales × two replicate blocks; three policies and zero/finite scheduler timing. Main comparison tables and validation. |
 | [Four-policy scatterplots](incremental-drf-pilot/unreserved-sweep-results/SCATTERPLOTS.md) | Session-average and accumulated service; matched completed cohorts, equal user weights and zero service retained. |

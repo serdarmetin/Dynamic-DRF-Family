@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "horizon": 50,
+  "warmup": 10,
+  "arrival_rate": 200,
+  "mean_duration": 1,
+  "long_probability": 0.2,
+  "short_mean": 0.35714285714285715,
+  "long_mean": 3.5714285714285716,
+  "within_type": "exponential",
+  "spread": 0.15,
+  "capacity_multipliers": [
+    1,
+    4
+  ],
+  "repetitions": [
+    0,
+    1
+  ],
+  "initial_users": 200,
+  "initial_types": "same arrival mixture, not equilibrium population",
+  "timing": {
+    "one_second": 1,
+    "one_minute": 60
+  },
+  "policies": [
+    "dpdrf",
+    "unreserved_dpdrf",
+    "reset_drf",
+    "nonreset_drf"
+  ],
+  "demand_duration_independence": true,
+  "matched_arrivals_and_demands": true,
+  "calibration": "Reuse original reserved/DRF and saved unreserved catch-up costs unchanged",
+  "wall_seconds": 758.1882886080001,
+  "policy_trials": 64,
+  "zero_oracle_checks": 24,
+  "baseline_prefix_replays": 32
+}

@@ -186,12 +186,35 @@ Scheduler busy includes allocation computation only. Execution-side interruption
             for law in ('exponential','mixture'):
                 rows.append([timing,'×'+str(cap),law]+[f"{next(r['mean_q_long_over_short'] for r in contrasts if r['capacity']==cap and r['timing']==timing and r['law']==law and r['policy']==p):.3f}" for p in P])
     report+=table(['Timing','Capacity','Durations']+N,rows,(0,1))
+    nr=highlights['nonreset_drf']['mixture_long_short_ratio_range']
+    report+=f'In this pilot, non-resetting DRF gives long-type sessions {nr[0]:.2f}–{nr[1]:.2f} times the mean session-average share of short-type sessions under the mixture, versus approximately parity for independent labels in the baseline. The three reallocating policies remain much closer to parity. This supports the predicted duration-related allocation disparity in the non-resetting policy; it is descriptive evidence from two workload blocks, not a universal fairness theorem.\n\n'
+    report+='[Detailed service and censoring tables](SERVICE.md) retain both session-average and accumulated-service lower percentiles, rather than substituting the group-mean ratio for the original lower-end service measures.\n\n'
     report+='![Mixture session-average service](average-mixture-one_second-c4.png)\n\n![Baseline session-average service](average-exponential-one_second-c4.png)\n\nThe [full gallery](SCATTERPLOTS.md) includes both service measures, capacities and timescales.\n\n'
     report+='## Population and limitations\n\nAt fixed arrival rate and mean lifetime, expected long-run active population remains 200. However, long types make up about 71.4% of active users in the mixture despite representing only 20% of arrivals. Baseline long labels make up 20%. Empirical post-warmup composition and sampled duration means/CVs are in workload_statistics.json. A change in active-type composition is an intended consequence of duration heterogeneity, not an increase in offered mean population.\n\n'
+    report+=table(['Duration law','Repetition','Sampled mean duration','Sampled duration CV',
+                   'Mean active population, time 10–50','Long-type population fraction'],
+                  [[r['law'],str(r['replicate']),f"{r['sample_mean_duration']:.3f}",
+                    f"{r['sample_cv_duration']:.3f}",f"{r['postwarmup_mean_population']:.2f}",
+                    f"{100*r['postwarmup_long_population_fraction']:.2f}%"] for r in population],(0,))
+    report+='The mean is fixed in expectation. Realized population, demand mix and censoring can differ across duration settings even with shared arrivals and demands; the tables retain those differences rather than asserting exact sample balance.\n\n'
     failures=any(r['censored_by_guarantee_failure'] for r in results)
     report+=('A guarantee failure truncated one or more matched groups; consult common_horizon and discovered_failure fields.\n\n' if failures else 'No service-guarantee failure occurred. Lifetimes remain censored at the 50-unit horizon.\n\n')
     report+='Two repetitions and one demand spread form a pilot. Dependence among users, censoring of long sessions and finite startup history limit inference. These results test the duration-heterogeneity prediction; they do not extend the exponential Markov analysis to the mixture or establish production/AI reliability.\n\n## Data and reproduction\n\nProtocol, per-run summaries, exact capacities/calibrations, traces, true session metadata, user records and full-allocation logs are retained. The verified split raw archive contains compressed traces, session metadata and per-policy records. Extract with the shared assembler before raw-data postprocessing.\n\nRun run_duration_heterogeneity.py with a fresh output directory to reproduce the simulation, and analyse_duration_heterogeneity.py to regenerate this report. New workload runs require explicit confirmation.\n'
     (root/'README.md').write_text(report)
+    service='# Service by duration type\n\nCompleted sessions arriving at time ≥10, pooled over two repetitions with equal user weights. Zero service is retained. Censored sessions arrived in the same window but had not departed at the matched endpoint. J uses normalized mean-session time units; multiply by 1 or 60 for seconds. Baseline type labels do not affect duration.\n\n'
+    for timing in ('one_second','one_minute'):
+        service+=f'## {timing}\n\n';rows=[]
+        for cap in (1,4):
+            for law in ('exponential','mixture'):
+                for p,name in zip(P,N):
+                    for cohort in ('short','long'):
+                        v=lookup[law,cap,timing,p,cohort]
+                        rows.append(['×'+str(cap),law,name,cohort,str(v['completed']),str(v['censored']),
+                                     str(v['unserved']),f"{100*v['mean_q']:.4f}%",f"{100*v['q_p05']:.4f}%",
+                                     f"{100*v['J_p05']:.5f}"])
+        service+=table(['Capacity','Durations','Policy','Type','Completed','Censored','Unserved',
+                        'Mean average share','Average-share p05','J p05 (%·unit)'],rows,(0,1,2))
+    (root/'SERVICE.md').write_text(service)
     raw=sorted(root.rglob('*.gz'));archive=root/'raw_outputs.zip'
     with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_STORED) as z:
         for p in raw:z.write(p,str(p.relative_to(root)))

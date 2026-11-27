@@ -1,0 +1,42 @@
+{
+  "utilization_percent": [
+    89.54459765772472,
+    89.0483279243265
+  ],
+  "full_attempts": 67,
+  "full_completions": 68,
+  "initial_completed": 1,
+  "failed": 0,
+  "starts_excluding_initial": 28769,
+  "initial_starts": 528,
+  "scheduler_stops": 2530,
+  "departure_stops": 26268,
+  "drf_steps": 0,
+  "controller_busy_percent": 0.1937716479848123,
+  "max_pending_events": 3,
+  "completed_users": 10094,
+  "unserved_completed": 1,
+  "mean_wait_served": 3.0028497056306973e-05,
+  "horizon": 50.0,
+  "postwarmup_utilization_percent": [
+    89.31810526801601,
+    89.24252561861273
+  ],
+  "postwarmup_busy_percent": 0.1941260758223473,
+  "postwarmup_starts": 23201,
+  "postwarmup_stops": 2070,
+  "postwarmup_attempts": 55,
+  "first10_utilization_percent": [
+    90.45056721655946,
+    88.27153714718153
+  ],
+  "first10_busy_percent": 0.1923539366346724,
+  "law": "exponential",
+  "policy": "dpdrf",
+  "timing": "one_second",
+  "replicate": 0,
+  "capacity_multiplier": 1,
+  "common_horizon": 50.0,
+  "discovered_failure": false,
+  "censored_by_guarantee_failure": false
+}

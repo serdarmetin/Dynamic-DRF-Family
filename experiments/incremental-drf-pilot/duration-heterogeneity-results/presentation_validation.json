@@ -1,0 +1,10 @@
+{
+  "policy_trials": 64,
+  "service_cells": 96,
+  "matched_completed_cohorts": true,
+  "service_integrals": true,
+  "raw_archive_verified": true,
+  "baseline_prefix_replays": 32,
+  "zero_prefix_oracles": 24,
+  "guarantee_failure": false
+}

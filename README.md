@@ -7,6 +7,7 @@ The study compares reserved and unreserved DPDRF with non-resetting and release-
 ## Read the study
 
 - [Model and analysis](DPDRF-model.md): operation, transient analysis to first service-guarantee failure, evaluation methods, and the current roadmap.
+- [Session-duration pilot](experiments/incremental-drf-pilot/duration-heterogeneity-results/README.md): matched exponential and short/long-mixture workloads, with service by duration type.
 - [Current numerical report](experiments/incremental-drf-pilot/unreserved-sweep-results/README.md): complete four-policy demand-spread/capacity comparison, validation and buffer accounting.
 - [Service scatterplots](experiments/incremental-drf-pilot/unreserved-sweep-results/SCATTERPLOTS.md): all four policies, session-average and accumulated service, with matched axes and user cohorts.
 - [Experiment index](experiments/README.md): supporting pilots, historical studies, and reproduction instructions.
@@ -19,6 +20,6 @@ The analytical model uses plain PDRF and instantaneous allocation. The current e
 
 ## Status and reproduction
 
-The full four-policy sweep and scatterplots are complete. Heterogeneous session durations are the next evaluation; manuscript drafting starts with the model and algorithm. See the [sole roadmap](DPDRF-model.md#44-remaining-work-and-manuscript-route) for priorities. New workload experiments require explicit confirmation.
+The full four-policy sweep, scatterplots and first heterogeneous-duration pilot are complete. The next step is manuscript drafting, starting with the model and algorithm. See the [sole roadmap](DPDRF-model.md#44-remaining-work-and-manuscript-route) for priorities. New workload experiments require explicit confirmation.
 
 Recorded runs used Python 3.12.14. Plotting dependencies are in [requirements-plots.txt](requirements-plots.txt). Reports retain parameters, calibration, validation, and verified raw-archive parts. Use fresh output directories when reproducing experiments.
