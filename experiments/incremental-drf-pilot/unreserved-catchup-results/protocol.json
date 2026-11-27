@@ -1,0 +1,23 @@
+{
+  "source": "sweep-batch-01",
+  "spread": 0.15,
+  "capacities": [
+    1,
+    4
+  ],
+  "repetitions": [
+    0,
+    1
+  ],
+  "timing": [
+    "zero",
+    "one_second",
+    "one_minute"
+  ],
+  "reserve": "0",
+  "arrival_rule": "cutoff",
+  "horizon": 10,
+  "historical_policies": "Reused from saved sweep, not regenerated",
+  "status": "complete",
+  "wall_seconds": 9.974982663999981
+}

@@ -16,7 +16,7 @@ from pathlib import Path
 from run_comparison import module, Service
 
 
-def extended(engine, users, caps):
+def extended(engine, users, caps, reserve=F(3,40)):
     target,k,counts=engine.full_pdrf(users,caps)
     if counts is None:
         return target,k,None,None
@@ -24,7 +24,7 @@ def extended(engine, users, caps):
     cutoff=None
     for i in sorted(users,key=lambda i:(counts[i]*users[i].weight,i)):
         u=users[i]
-        if all(F(used[r]+u.d[r])<=caps[r]*F(37,40) for r in range(2)):
+        if all(F(used[r]+u.d[r])<=caps[r]*(1-reserve) for r in range(2)):
             cutoff=counts[i]*u.weight
             counts[i]+=1
             for r in range(2):used[r]+=u.d[r]
@@ -99,9 +99,11 @@ def calibrate(engine,ratio,caps,demands):
 
 
 class Timed:
-    def __init__(self,kind,engine,ratio,caps,demands,calibration,seconds_per_unit,reset_enabled=True):
+    def __init__(self,kind,engine,ratio,caps,demands,calibration,seconds_per_unit,reset_enabled=True,reserve=F(3,40)):
         self.kind,self.engine,self.ratio,self.caps=kind,engine,ratio,caps
         self.reset_enabled=reset_enabled
+        self.reserve=F(reserve)
+        assert 0<=self.reserve<1
         self.cf=tuple(map(float,caps));self.limit=tuple(map(int,caps))
         self.costs=calibration['by_population'];self.scale=seconds_per_unit
         self.cost_cache={}
@@ -161,7 +163,7 @@ class Timed:
             self.schedule(('reset',),self.cost('drf_reset_seconds'))
         else:
             subset={i:self.users[i] for i in self.pool}
-            result=extended(self.engine,subset,self.caps)
+            result=extended(self.engine,subset,self.caps,self.reserve)
             self.schedule(('full',result),self.cost('full_dpdrf_seconds'))
 
     def external(self,event):
@@ -273,8 +275,8 @@ class Timed:
                     mean_wait_served=statistics.mean(served) if served else None),records
 
 
-def trial(trace,kind,engine,ratio,caps,demands,calibration,scale,horizon,reset_enabled=True):
-    p=Timed(kind,engine,ratio,caps,demands,calibration,scale,reset_enabled)
+def trial(trace,kind,engine,ratio,caps,demands,calibration,scale,horizon,reset_enabled=True,reserve=F(3,40)):
+    p=Timed(kind,engine,ratio,caps,demands,calibration,scale,reset_enabled,reserve)
     index=0;events=[]
     while True:
         p.dispatch()

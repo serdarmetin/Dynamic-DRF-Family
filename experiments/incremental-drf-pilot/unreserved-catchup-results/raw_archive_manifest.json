@@ -1,0 +1,15 @@
+{
+  "file": "raw_outputs.zip",
+  "size": 2735098,
+  "sha256": "5c96ea9125da0e0c4b09fa924a3f05ea132719a3000e14d159c1b4f8ff00946a",
+  "members": [
+    "s0.15-c1-r0/users.csv.gz",
+    "s0.15-c1-r1/users.csv.gz",
+    "s0.15-c4-r0/users.csv.gz",
+    "s0.15-c4-r1/users.csv.gz",
+    "s0.15-c1-r0/full_allocations.json.gz",
+    "s0.15-c1-r1/full_allocations.json.gz",
+    "s0.15-c4-r0/full_allocations.json.gz",
+    "s0.15-c4-r1/full_allocations.json.gz"
+  ]
+}

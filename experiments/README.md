@@ -6,6 +6,7 @@ The [model](../DPDRF-model.md) specifies the current policies, metrics and sole 
 
 | Report | Scope |
 |---|---|
+| [Unreserved catch-up](incremental-drf-pilot/unreserved-catchup-results/README.md) | Adds zero-reserve cutoff DPDRF at spread 0.15, capacity 1×/4×, both repetitions and all timing mappings; four-policy service plots and buffer accounting. |
 | [First sweep batch](incremental-drf-pilot/sweep-batch-01/README.md) | Three demand spreads × three capacity scales × two replicate blocks; three policies and zero/finite scheduler timing. Main comparison tables and validation. |
 | [Per-user scatterplots](incremental-drf-pilot/sweep-batch-01/service-scatterplots/README.md) | Session-average and accumulated service across the sweep; equal user weights, matched completed cohorts, and zero-service users included. |
 
@@ -27,7 +28,7 @@ These reports explain design choices and calibration; retain their original work
 
 ## Historical development
 
-These records are retained for provenance and reproduction, not as current instructions or additional roadmaps. Older nearest-rounded arrivals, unreserved extension, $k_0=1.999$ and duration-weighted service statistics must be read under their original definitions.
+These records are retained for provenance and reproduction, not as current instructions or additional roadmaps. Older nearest-rounded arrivals, nearest-arrival unreserved extension, $k_0=1.999$ and duration-weighted service statistics must be read under their original definitions.
 
 | Report | Historical question |
 |---|---|

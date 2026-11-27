@@ -1,0 +1,98 @@
+[
+  {
+    "case": "s0.15-c1-r0",
+    "timing": "zero",
+    "default_replay_exact": true,
+    "zero_time_oracle": true,
+    "feasibility": true,
+    "service_integral_identity": true
+  },
+  {
+    "case": "s0.15-c1-r0",
+    "timing": "one_second",
+    "default_replay_exact": true,
+    "zero_time_oracle": false,
+    "feasibility": true,
+    "service_integral_identity": true
+  },
+  {
+    "case": "s0.15-c1-r0",
+    "timing": "one_minute",
+    "default_replay_exact": true,
+    "zero_time_oracle": false,
+    "feasibility": true,
+    "service_integral_identity": true
+  },
+  {
+    "case": "s0.15-c4-r0",
+    "timing": "zero",
+    "default_replay_exact": true,
+    "zero_time_oracle": true,
+    "feasibility": true,
+    "service_integral_identity": true
+  },
+  {
+    "case": "s0.15-c4-r0",
+    "timing": "one_second",
+    "default_replay_exact": true,
+    "zero_time_oracle": false,
+    "feasibility": true,
+    "service_integral_identity": true
+  },
+  {
+    "case": "s0.15-c4-r0",
+    "timing": "one_minute",
+    "default_replay_exact": true,
+    "zero_time_oracle": false,
+    "feasibility": true,
+    "service_integral_identity": true
+  },
+  {
+    "case": "s0.15-c1-r1",
+    "timing": "zero",
+    "default_replay_exact": true,
+    "zero_time_oracle": true,
+    "feasibility": true,
+    "service_integral_identity": true
+  },
+  {
+    "case": "s0.15-c1-r1",
+    "timing": "one_second",
+    "default_replay_exact": true,
+    "zero_time_oracle": false,
+    "feasibility": true,
+    "service_integral_identity": true
+  },
+  {
+    "case": "s0.15-c1-r1",
+    "timing": "one_minute",
+    "default_replay_exact": true,
+    "zero_time_oracle": false,
+    "feasibility": true,
+    "service_integral_identity": true
+  },
+  {
+    "case": "s0.15-c4-r1",
+    "timing": "zero",
+    "default_replay_exact": true,
+    "zero_time_oracle": true,
+    "feasibility": true,
+    "service_integral_identity": true
+  },
+  {
+    "case": "s0.15-c4-r1",
+    "timing": "one_second",
+    "default_replay_exact": true,
+    "zero_time_oracle": false,
+    "feasibility": true,
+    "service_integral_identity": true
+  },
+  {
+    "case": "s0.15-c4-r1",
+    "timing": "one_minute",
+    "default_replay_exact": true,
+    "zero_time_oracle": false,
+    "feasibility": true,
+    "service_integral_identity": true
+  }
+]
