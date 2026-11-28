@@ -12,8 +12,8 @@ The narrative defines users, tasks, sessions, dominant shares and service before
 
 ## Numerical evaluation: correction and redesign pending
 
-- Remove the departure-induced utilisation-drop full reset from DRF. Keep the DPDRF trigger.
-- Review timing coverage and recalibrate the corrected implementation before comparative runs.
+- Code correction completed: DRF no longer uses the departure-drop reset. Keep the DPDRF trigger. The new C engine matches corrected Python on 140 deterministic comparisons. Manuscript experimental text still needs revision.
+- Review timing coverage and calibrate native C before comparative runs; no C performance measurements have been made.
 - Separate arrival-rate and mean-session-duration series. The previous common rescaling did not isolate duration effects.
 - Remove the one-minute setting from the revised experiments and manuscript.
 - Agree capacity treatment, workload ranges, initialisation, horizons, repetitions, and computational budget.
@@ -45,4 +45,5 @@ The previous line-number review list referred to the superseded initial draft.
 Produce a clean, checked work before preprint submission. Oxford or Berkeley application timing does not determine the release date. Applications can describe a manuscript in preparation, with a provisional anticipated date if the author chooses.
 
 The [roadmap](../ROADMAP.md) is the sole active work plan. Repository visibility and submission status are unchanged.
+
 

@@ -1,6 +1,6 @@
 # Experiment index
 
-**28 November 2026: experimental redesign pending.** The current [model](../DPDRF-model.md) and [roadmap](../ROADMAP.md) supersede earlier experiment plans. The resetting-DRF implementation contains an unwanted departure-drop reset that must be removed, and timing coverage must be reviewed before new calibration and comparisons. The one-minute setting is removed from the revised design. Arrival-rate and mean-session-duration effects will be measured separately under an agreed protocol.
+**29 November 2026: experimental redesign pending.** The current [model](../DPDRF-model.md) and [roadmap](../ROADMAP.md) supersede earlier experiment plans. The unwanted departure-drop reset has been removed from Python DRF. The [C policies and event engine](../implementations/c/README.md) match corrected Python on 140 deterministic fixtures; timing coverage and native C calibration remain pending before new comparisons. The one-minute setting is removed from the revised design. Arrival-rate and mean-session-duration effects will be measured separately under an agreed protocol.
 
 Existing results below are historical records. They retain their original parameters and source versions; their comparative conclusions must be reassessed after correction. No experiments, workload replays, or timing benchmarks start without explicit confirmation.
 
@@ -70,3 +70,4 @@ python experiments/incremental-drf-pilot/validate_timed.py
 ```
 
 Recorded runs used Python 3.12.14; plotting dependencies are in [requirements-plots.txt](../requirements-plots.txt).
+

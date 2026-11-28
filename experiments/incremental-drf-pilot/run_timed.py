@@ -215,7 +215,7 @@ class Timed:
         elif tag=='event':
             kind,i=action[1:]
             if kind=='departure':
-                if (self.kind!='drf' or self.reset_enabled) and self.pool and not self.filling and any(self.reference) and all(
+                if self.kind!='drf' and self.pool and not self.filling and any(self.reference) and all(
                     10*self.used[r]<9*self.reference[r] for r in range(2) if self.reference[r]>0):
                     self.full()
             elif i in self.users:
@@ -262,13 +262,13 @@ class Timed:
     def finish(self,t):
         self.advance(t);records=self.service.finish(t)
         served=[r['waiting_to_first'] for r in records if r['completed'] and r['waiting_to_first'] is not None]
-        return dict(utilization_percent=[100*a/t for a in self.area],
+        return dict(utilization_percent=[100*a/t if t else None for a in self.area],
                     full_attempts=self.attempts,full_completions=len(self.log),
                     full_records=self.log,
                     initial_completed=int(not self.initial),failed=int(self.failed),
                     starts_excluding_initial=self.starts,initial_starts=self.initial_starts,
                     scheduler_stops=self.stops,departure_stops=self.departure_stops,
-                    drf_steps=self.steps,controller_busy_percent=100*self.busy_time/t,
+                    drf_steps=self.steps,controller_busy_percent=100*self.busy_time/t if t else None,
                     max_pending_events=self.max_queue,
                     completed_users=sum(r['completed'] for r in records),
                     unserved_completed=sum(r['completed'] and r['never_served'] for r in records),
@@ -357,3 +357,4 @@ def main():
 
 
 if __name__=='__main__':main()
+

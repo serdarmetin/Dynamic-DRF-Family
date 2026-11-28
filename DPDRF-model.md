@@ -255,7 +255,7 @@ Full extension costs O(nm + n log n), or O(n log n) for fixed resource count. Di
 
 ## 6. DRF comparison policies
 
-This section specifies the intended corrected comparators. The existing experimental code still needs the correction listed below.
+This section specifies the corrected comparators. The Python timing engine and the new C implementation omit the DRF departure-drop reset; replacement calibration and experiments remain pending.
 
 ### 6.1 Heap-based task assignment
 
@@ -275,11 +275,13 @@ Use the same heap procedure. Outside an ongoing fill, a newcomer whose first tas
 
 **DRF has no departure-induced utilisation-drop reset.** A departure releases resources and wakes incremental filling; this already restores utilisation without discarding incumbent allocations. No capacity reserve is imposed.
 
-### 6.4 Required implementation correction
+### 6.4 Implementation and validation status
 
-The [timing engine](experiments/incremental-drf-pilot/run_timed.py) currently applies the relative departure-drop test to resetting DRF as well as DPDRF. That transfer of the DPDRF trigger is unwanted.
+The [Python timing engine](experiments/incremental-drf-pilot/run_timed.py) no longer applies the relative departure-drop test to DRF. The trigger remains exclusive to DPDRF. An instantaneous initial failure now reports undefined zero-duration utilisation as null rather than dividing by zero.
 
-Correcting this code and reviewing/recalibrating its timing paths are pending. Historical DRF measurements used the earlier implementation. The interrupted replay check did not complete an audit of all experiments; it neither replaces corrected runs nor establishes the overhead of the checks.
+The [C implementation](implementations/c/README.md) ports both DRF policies, plain and extended DPDRF, and the shared event engine. It retains exact rational allocation arithmetic and integer heap ordering. Across 140 small deterministic comparisons, event/completion allocations, full-allocation records, resource integrals, per-user service, and operation counts match corrected Python.
+
+These checks are not workload experiments or performance evidence. Native C timing coverage and calibration must be reviewed before approved replacement comparisons. Historical measurements used the earlier implementation and remain unchanged.
 
 ## 7. Numerical evaluation: established criteria and pending design
 
@@ -342,4 +344,5 @@ The model foundations are recorded here and in the detailed analysis. [ROADMAP.m
 The manuscript directory now contains the author's uploaded working copy, with separate related-work, discussion and conclusion files, renumbered main inputs, consolidated back matter, and adjusted DRF pseudocode placement. The earlier repository draft is archived as the AI-generated initial draft. Appendix notation alignment and the experimental corrections remain pending; the structural import preserves the author's text and existing numerical assets.
 
 No workload execution, replay, calibration, public release, or manuscript submission is authorised by this documentation update.
+
 

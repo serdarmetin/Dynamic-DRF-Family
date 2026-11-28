@@ -38,6 +38,7 @@ The output is `DPDRF_working_draft.pdf`. Existing tables and figures are used by
 
 ## Evidence status
 
-This is the current editorial working copy, not a completed revised evaluation. The included numerical data and assets remain historical snapshots; `provenance.json` describes those inputs. The DRF departure-trigger correction, independent temporal experiment design, replacement results, and related work remain pending under the [roadmap](../ROADMAP.md). Source restructuring does not endorse the existing experimental statements or update their evidence.
+This is the current editorial working copy, not a completed revised evaluation. The included numerical data and assets remain historical snapshots; `provenance.json` describes those inputs. The DRF departure-trigger code correction and C port are complete. Native C calibration, independent temporal experiment design, replacement results, experimental-text revision and related work remain pending under the [roadmap](../ROADMAP.md). Source restructuring does not endorse the existing experimental statements or update their evidence.
 
 No experiments, workload replays, or timing benchmarks were run for this integration. Repository visibility and submission status are unchanged.
+

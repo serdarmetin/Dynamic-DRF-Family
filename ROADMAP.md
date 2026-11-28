@@ -1,6 +1,6 @@
 # DPDRF roadmap
 
-Updated 28 November 2026. This is the sole active roadmap. Dated reports and checkpoints record development history rather than additional work plans.
+Updated 29 November 2026. This is the sole active roadmap. Dated reports and checkpoints record development history rather than additional work plans.
 
 ## Objective and argument
 
@@ -33,20 +33,22 @@ The current entry points are:
 
 The previous model document is retained as a [dated archive](docs/archive/model-checkpoint-2026-11-27.md). Do not treat its experiment plan or publication targets as current instructions.
 
-## 2. Correct the DRF comparator and review timing coverage
+## 2. C implementation completed; timing review and calibration pending
 
 Before new comparative measurements:
 
-1. Remove the utilisation-drop full reset from DRF; retain it for DPDRF.
+1. Completed: remove the utilisation-drop full reset from DRF; retain it for DPDRF. Both corrected Python and C implement this distinction.
 2. Preserve DRF's heap ordering by allocated dominant share and user ID, one-task assignments, blocked-user reconsideration after releases, and retention of existing shares.
 3. For resetting DRF, retain the agreed arrival-insufficiency reset outside an ongoing fill. Arrivals during filling join without restarting it.
 4. Review which real operations the timing calibration covers: arrival/departure handling, heap operations, failed-fit checks, reset preparation, and full allocation. Calibrated time must correspond to the corrected implementation.
-5. Add explicit counters for reset causes, alongside attempts, completions, assignment steps, starts, and stops.
-6. Use small, agreed checks to verify the corrected event rules and measurement paths before the sweep.
+5. C now records arrival/departure reset causes, attempts, completions, assignment steps, starts and stops. Review counter coverage in the final measurement pipeline.
+6. Completed for policy/event correctness: 140 deterministic comparisons of C against corrected Python, including event states, service and operation counts. Timing measurement paths still need review.
 
 Absence of an observed trigger would not alone certify a fair runtime comparison. The previous replay audit was interrupted and is not a completed audit of the whole study. It is not a substitute for corrected measurements.
 
-No code correction, validation run, replay, or benchmark is claimed complete by this documentation update. Any executable checks and measurements will be scoped and confirmed before starting.
+The [C implementation](implementations/c/README.md) and the Python DRF correction are complete, with strict compilation and deterministic correctness checks. AddressSanitizer and UndefinedBehaviorSanitizer passed; LeakSanitizer could not run under this environment's process tracing. No workload replay, timing benchmark or new comparative experiment has been run.
+
+Keep Python workload generation, analysis and plotting. Use the C policies and shared event engine for the revised measurements after agreeing native C calibration scope. Historical Python calibration values must not be labelled C measurements. Timing benchmarks and experiments still require explicit confirmation.
 
 ## 3. Agree the independent experiment series
 
@@ -116,4 +118,5 @@ The structural import preserves the author's wording and corrections; it does no
 Prioritise a clean, checked article over Oxford or Berkeley application deadlines. Describe the work in applications as a manuscript in preparation; any anticipated preprint date is provisional.
 
 Compile and review the merged manuscript, confirm reproducibility, and settle release metadata before submission. No publication date, repository-visibility change, application upload, or preprint submission is authorised by this roadmap.
+
 

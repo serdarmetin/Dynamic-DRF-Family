@@ -16,7 +16,7 @@ The study examines **resource utilisation, lower-end service, admission response
 
 The current manuscript narrative covers the abstract, introduction, system model, plain DPDRF, arrival–departure analysis, extension, discussion, and conclusion. Related work remains to be written, and the numerical evaluation is being redesigned.
 
-The experimental comparator must be corrected: **DRF must not use DPDRF's departure-induced utilisation-drop reset**. DRF already resumes iterative filling when resources are released. The current implementation still contains that unwanted rule; correcting code, reviewing timing coverage, recalibrating, and producing replacement comparisons are pending.
+The unwanted departure-induced reset has been removed from the Python DRF comparator. A [C implementation](implementations/c/README.md) now provides the policies and shared event engine, with 140 deterministic comparisons against corrected Python. Native C timing calibration, timing-coverage review and replacement comparative measurements remain pending. Historical results have not been rerun.
 
 The one-minute/common-time-scaling condition has been removed from the revised study. New experiments will vary arrival rate and mean session duration separately, with ranges chosen in relation to measured algorithm execution times. Capacity treatment and the complete protocol remain to be agreed.
 
@@ -29,4 +29,5 @@ Users declare fixed integer Leontief demand vectors, with no explicit maximum ta
 **Experiments, workload replays, and timing benchmarks require explicit confirmation before they start.** Reading source files and saved records does not authorise rerunning them.
 
 Repository visibility is unchanged. Preprint publication follows completion and review of a clean study, rather than an application deadline.
+
 
