@@ -1,5 +1,7 @@
 # Four-policy DPDRF/DRF comparison
 
+> **Historical results — 28 November 2026 review.** These runs used the earlier resetting-DRF implementation, which includes an unwanted departure-induced utilisation-drop reset. Corrected implementation, timing review, calibration, and replacement comparisons are pending. The one-minute common-time-scaling condition is removed from the revised study. This report and its raw data are preserved unchanged below for provenance; see the [current roadmap](../../../ROADMAP.md).
+
 27 November 2026. Completed catch-up: **42 additional unreserved trials**, combined with 12 saved catch-up trials and 162 original comparator trials (216 policy trials).
 
 ## Design

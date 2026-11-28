@@ -1,38 +1,47 @@
-# Author review guide
+# Manuscript review and integration status
 
-The first draft is complete, with a compiled PDF, editable LaTeX and lightweight source data. Review one coherent component at a time; no new experiments are required simply to begin this review.
+Updated 28 November 2026. The author-edited draft is the basis for the next manuscript version. The repository's existing LaTeX, PDF, source ZIP, and data provenance describe the earlier 27 November snapshot.
 
-## Suggested order
+## Accepted narrative and analytical core
 
-1. **Narrative and model.** Start with Sections 1–3 (`01-introduction.tex`, `02-model.tex`, `03-plain.tex`). Confirm the intended progression, the explicit absence of maximum task demands, declared-resource consumption, resource-holding sessions, and the two precisely specified DRF adaptations.
-2. **Algorithm.** Review Algorithm 1 and Algorithm 2 alongside the “Full precomputation,” “Event rules,” and “Arrival rule and the zero-reserve boundary” paragraphs. The full calculation retains unrounded k; extension ordering uses base allocated dominant shares. Zero reserve removes a protected target but need not eliminate residuals. Departure triggering uses a strict relative drop on every positive-reference resource.
-3. **Mathematics.** Review Section 4 and Appendix A as a single derivation. The state includes the retained target and reference totals, failure means the PDRF service criterion k < 1, and expected visits replace a stationary-frequency postulate. The simple extended instantaneous envelope in Section 5 is stated separately from the plain-policy theory and finite-clock observations.
-4. **Evidence.** Review Section 6, especially cohort definitions, timing assumptions, the distinction between accumulated service and session-average share, and the fact that the reserve pilot and main sweep have different original settings. Tables are generated from saved inputs. Durations and arrivals share a mean/population target in expectation, not exact sample balance.
-5. **Claims and presentation.** Review the seniority interpretation and the discussion of task-change costs. Scheduler busy excludes execution-side switching, checkpointing and migration. Counts describe task units and are not equated with OS context switches. Two independent blocks support descriptive results; there is no latency significance test, universal fairness theorem, or production-runtime claim.
-6. **Author decisions before external use.** Approve the title, AI-assistance acknowledgment, author details, document status, and release wording. Related-work coverage is a focused first pass with verified primary sources, not an exhaustive novelty search. Decide whether the development repository should become public alongside a preprint; its visibility has not been changed.
+The author has reviewed the abstract, introduction, system model, plain DPDRF mechanism, extension, discussion, and conclusion. The arrival–departure chapter previously referred to as Chapter 4 is also accepted, including the portions previously left for detailed review.
 
-## Evidence used
+Do not continue to list that chapter as pending approval. The [current model](../DPDRF-model.md) and [detailed analysis](../docs/plain-policy-analysis.md) carry the accepted concepts into the repository.
 
-- Original plain-DPDRF versus incremental-DRF pilot: four matched 100-unit traces, initial k = 1.999; the original service quantiles are duration-weighted and are not silently relabeled as equal-user quantiles.
-- Six-level cutoff reserve pilot: matched utilization, full counts, policy CPU and incumbent task-change counters. Its plain control is available in the same instrumentation.
-- Complete sweep: 216 trials, two independent blocks, three demand spreads, three capacities, zero and two finite timing mappings. DPDRF is shown at zero and 7.5% reserve.
-- Duration pilot: 64 trials, 80/20 short/long exponential mixture with tenfold conditional mean ratio, fixed overall mean one, horizons 50 and warmup 10. The primary service cohort is completed arrivals at time 10 or later; censored long sessions remain identified.
+The narrative defines users, tasks, sessions, dominant shares and service before using them; explains dynamic DRF's retention/readjustment choices; introduces plain buffering; and then adds the reserve-controlled extension.
 
-## Draft status
+## Numerical evaluation: correction and redesign pending
 
-The PDF compiles with resolved references and no overfull layout boxes. Input hashes and figure conditions are recorded in `provenance.json`. The derivations and empirical interpretations still require author approval before the manuscript is represented as finalized or submitted. No new simulations, submission, public release, or application upload were performed in preparing this draft.
+- Remove the departure-induced utilisation-drop full reset from DRF. Keep the DPDRF trigger.
+- Review timing coverage and recalibrate the corrected implementation before comparative runs.
+- Separate arrival-rate and mean-session-duration series. The previous common rescaling did not isolate duration effects.
+- Remove the one-minute setting from the revised experiments and manuscript.
+- Agree capacity treatment, workload ranges, initialisation, horizons, repetitions, and computational budget.
+- Retain old reports and raw data as historical records, not replacement corrected evidence.
+- Revisit numerical claims, figures and captions after the approved corrected measurements.
 
-## Source locations in this draft
+No completed whole-study reset-trigger audit is claimed. No experiment, replay, or timing benchmark is authorised without explicit confirmation.
 
-Line numbers locate the current snapshot; paragraph and section names remain useful after edits.
+## Related work
 
-| Passage | Source |
-|---|---|
-| Full allocation | [sections/03-plain.tex, line 4](sections/03-plain.tex#L4) |
-| Event rules | [sections/03-plain.tex, line 28](sections/03-plain.tex#L28) |
-| Stopped-process theorem | [sections/04-analysis.tex, line 61](sections/04-analysis.tex#L61) |
-| Extension | [sections/05-extension.tex, line 6](sections/05-extension.tex#L6) |
-| Cutoff arrival | [sections/05-extension.tex, line 16](sections/05-extension.tex#L16) |
-| Timing assumptions | [sections/06-evaluation.tex, line 24](sections/06-evaluation.tex#L24) |
-| Duration pilot | [sections/06-evaluation.tex, line 64](sections/06-evaluation.tex#L64) |
-| Expected visits | [sections/08-appendix.tex, line 76](sections/08-appendix.tex#L76) |
+The related-work section remains to be developed through primary-source review with the author. The placeholder is intentional.
+
+## Source integration after author upload
+
+Preserve the author's actual text and minor corrections. Do not overwrite it from the earlier repository snapshot.
+
+- Create a separate related-work section file.
+- Separate discussion and conclusion.
+- Update the main input order.
+- Fix pseudocode placement, including the DRF heap procedure.
+- Align appendix notation with the reviewed chapter: total capacities R_r, event rate nu(S), and arrival-block probability based on rho.
+- Check definitions, labels, cross-references, tables, figures and bibliography.
+- Rebuild the source/PDF bundle only after the merge and evidence updates.
+
+The previous line-number review list has been removed because it referred to the superseded snapshot.
+
+## Release criterion
+
+Produce a clean, checked work before preprint submission. Oxford or Berkeley application timing does not determine the release date. Applications can describe a manuscript in preparation, with a provisional anticipated date if the author chooses.
+
+The [roadmap](../ROADMAP.md) is the sole active work plan. Repository visibility and submission status are unchanged.

@@ -1,6 +1,6 @@
 # Volcano allocation model derived from v1.13.0
 
-**Source-audit background.** The implemented comparison policies are defined in the [model](../DPDRF-model.md#31-policies-and-matched-observation); the experiments do not reproduce the complete Volcano scheduler.
+**Source-audit background.** The intended comparison policies and pending implementation correction are defined in the [model](../DPDRF-model.md#6-drf-comparison-policies); the experiments do not reproduce the complete Volcano scheduler.
 
 Source audit: 24 November 2026. Release commit: `943b8c23d402462b63f1e21f7f7a39129ba8d63c`.
 

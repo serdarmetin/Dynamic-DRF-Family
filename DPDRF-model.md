@@ -1,629 +1,344 @@
-# Dynamic Precomputed Dominant Resource Fairness
+# DPDRF: problem definition, preliminaries, and mechanisms
 
-## Purpose and scope
+Current specification, 28 November 2026. This document follows the author-reviewed manuscript narrative. The [roadmap](ROADMAP.md) gives the active work plan; the [analysis](docs/plain-policy-analysis.md) gives the accepted plain-policy derivations. Experimental corrections and redesign are identified separately from the mathematical model.
 
-DPDRF uses capacity left unallocated by PDRF as a buffer for newcomers. Fitting arrivals receive the allocation implied by the retained target without changing incumbent allocations; departures replenish the buffer. Full allocations are recomputed when the newcomer cannot be served at that target, or after the configured departure-induced utilization drop.
+## 1. Problem and contribution
 
-The study evaluates a conditional trade-off among resource utilization, lower-end temporal service, admission response time, scheduler computation, and task interruptions. It compares DPDRF with both non-resetting incremental DRF and an explicitly defined resetting DRF adaptation. The objective is to identify when buffering is useful and when DRF's higher allocation utilization is preferable, rather than establish universal superiority.
+Shared computing systems must distribute several resource types among users with heterogeneous task requirements. Aggregate resource utilisation describes how much capacity is occupied; it does not describe how service is distributed among users.
 
-Sections 1–2 specify the original plain-PDRF policy and its transient analysis from valid initialization to first service-guarantee failure, without a stationary-distribution postulate. Fairness is bounded within allocation intervals; there is no compensation for historical service across recomputations. Sections 3–4 distinguish that analytical core from the one-pass experimental extension and finite-computation timing model. Their guarantees are not substituted into one another implicitly.
+In a changing user pool, retaining allocations avoids interruption but can preserve shares acquired under earlier, lower competition. Reallocating can readjust service, at the cost of scheduling work and task allocation changes. DPDRF uses PDRF precomputation and residual capacity to manage this trade-off.
 
-## Document structure
+The narrative is:
 
-1. Operation and service guarantee.
-2. Stochastic analysis up to the first service-guarantee failure.
-3. Evaluation design and measurement conventions.
-4. Comparative argument, evidence, and remaining work.
+1. Define users, tasks, sessions, and dominant shares.
+2. Explain how the dynamic DRF policies retain or readjust allocations.
+3. Introduce plain DPDRF: residual capacity admits newcomers between full computations.
+4. Establish the plain mechanism's service condition, share bounds, and arrival–departure analysis.
+5. Introduce the PDRF extension and a configurable reserve.
+6. Evaluate utilisation, lower-end service, response, computation, and task changes under independently controlled workloads.
 
-## 1. Operation and service guarantee
+The algorithmic mechanism, analytical properties, and empirical results have distinct roles. Historical measurements motivate the design; corrected experiments will support the revised numerical conclusions.
 
-### 1.1 Resources, users, and sessions
+## 2. System model and preliminaries
 
-There are $m$ resource types with fixed capacities $R_r>0$, also denoted $B_r$ in the derivations.
+### 2.1 Resources, users, and tasks
 
-User $i$ is active from arrival $a_i$ until departure $b_i$. During this session, the user specifies fixed Leontief constraints through a nonzero, nonnegative integer per-task demand vector $d_i$. The user supplies no explicit maximum task count. PDRF allocates as many tasks as the allocation scheme permits under finite resource capacities, with no separate per-user upper bound on the number of tasks they may be allocated.
-
-We assume that each allocated task continuously utilizes resources according to its user-declared Leontief demand vector. Reported utilization therefore represents modeled consumption under this assumption; discrepancies between declared demands and actual consumption are outside the model, and hardware consumption is not measured from task execution traces.
-
-Use total system capacity to define dominant share everywhere:
+There are m resource types with fixed capacities R_r > 0. User i declares a fixed, nonzero demand vector with nonnegative integer components:
 
 ```math
-ds_i=\max_r\frac{d_{ir}}{R_r}>0.
+d_i=(d_{i1},\ldots,d_{im}),\qquad d_{ir}\in\mathbb Z_{\ge0}.
 ```
 
-The task count currently allocated to user $i$ is $g_i$, and residual capacity is $L_r=B_r-\sum_i g_i d_{ir}$. A departure releases the user's entire allocation. Allocations are constant between events.
+One task requires the full vector in fixed proportions: these are Leontief resource requirements. Allocating g_i tasks requires g_i d_ir units of resource r.
 
-### 1.2 Full PDRF allocation and minimum service
+Users do not declare explicit maximum task counts. The mechanism determines how many tasks they may be allocated within the fairness scheme and finite capacities.
 
-For a nonempty active set, define
+Each allocated task continuously utilises resources according to its declared vector. Reported utilisation is modelled consumption under that assumption, not hardware-consumption measurements from execution traces.
+
+### 2.2 Dominant shares and the fairness criterion
+
+The per-task dominant share and currently allocated dominant share are
 
 ```math
-ds^{\ast}=\max_i ds_i,
-\qquad
-S_r=\sum_i\frac{ds^{\ast}}{ds_i}d_{ir},
-\qquad
-k=\min_{r:S_r>0}\frac{B_r}{S_r}.
+ds_i=\max_{1\le r\le m}\frac{d_{ir}}{R_r},
+\qquad q_i(t)=g_i(t)ds_i.
 ```
 
-The full allocation sets
+A resource attaining the maximum is a dominant resource of user i. All shares use total fixed capacity; residual capacity and reserve parameters do not change their denominator.
+
+Max-min fairness recursively maximises the smallest shares: maximise the minimum, preserve that value while maximising the next-smallest share, and continue. Equivalently, the sorted shares are lexicographically maximised. DRF applies the criterion to dominant shares.
+
+For the task-by-task DRF procedure that stops at an infeasible minimum-share assignment, the allocated shares satisfy
 
 ```math
-h=kds^{\ast},
+q_i-ds_i\le\min_j q_j
+```
+
+for every allocated user. This task-level property is distinct from the skip rule used for continued dynamic filling in the comparison policies below.
+
+### 2.3 Sessions and events
+
+User i arrives at a_i and departs at b_i > a_i. Define
+
+```math
+\ell_i=b_i-a_i,\qquad
+\mathcal I(t)=\{i:a_i\le t<b_i\},\qquad
+n(t)=|\mathcal I(t)|.
+```
+
+A session is the user's residence in the system. Its duration is externally determined; allocating more tasks increases delivered service without shortening the session.
+
+Tasks hold their resources until the scheduler removes their allocation or the user departs. At departure all that user's allocations are released. There are no separate within-session task-completion events. Users may receive several concurrent tasks, and their task counts may change.
+
+### 2.4 Allocated resources, utilisation, and residual capacity
+
+```math
+C_r(t)=\sum_{i\in\mathcal I(t)}g_i(t)d_{ir},
 \qquad
-g_i=\left\lfloor k\frac{ds^{\ast}}{ds_i}\right\rfloor
+u_r(t)=\frac{C_r(t)}{R_r},
+\qquad
+L_r(t)=R_r-C_r(t).
+```
+
+Feasibility requires C_r(t) <= R_r for every r. L_r is an absolute quantity, whereas u_r and ds_i are fractions.
+
+For an observed interval,
+
+```math
+U_r(t_0,t_1)=
+\frac1{t_1-t_0}\int_{t_0}^{t_1}u_r(t)\,dt.
+```
+
+The residual capacity used to admit newcomers is a capacity buffer, not a waiting-task queue. Utilisation remains measured against total capacity.
+
+### 2.5 Service, response, and operational measurements
+
+For a completed session,
+
+```math
+J_i=\int_{a_i}^{b_i}q_i(t)\,dt,
+\qquad
+\bar q_i=\frac{J_i}{\ell_i}.
+```
+
+J_i measures accumulated dominant-share service; average share measures allocation intensity. Waiting with zero tasks contributes zero. Completed-user service distributions give each user equal weight and retain zero service. Initial and later-arrival cohorts, unserved departures, and incomplete sessions are distinguished.
+
+First-service waiting is elapsed absolute time from arrival to the first positive allocation. It is not duration-weighted. Users departing unserved are reported separately from observed waits among served users.
+
+Scheduler computation and execution of allocation changes are separate costs. Report full attempts, successful computations, assignment/fit steps, busy time, starts, and stops with explicit counting conventions. Do not equate task-unit changes with individual OS context switches or infer hardware switching delays from CPU computation.
+
+## 3. Plain DPDRF
+
+### 3.1 Full PDRF calculation
+
+For a nonempty active set I, define
+
+```math
+ds^{\ast}=\max_{i\in I}ds_i,\qquad
+S_r=\sum_{i\in I}\frac{ds^{\ast}}{ds_i}d_{ir},\qquad
+k=\min_{r:S_r>0}\frac{R_r}{S_r}.
+```
+
+A user attaining ds* is a pivot. In the [PDRF terminology](https://arxiv.org/abs/2507.08846), the collection of scaled demand bundles, one per user, is a subcycle. These subcycles may contain fractional task equivalents. The subcycle is scaled by k to the available capacities, and integer task counts are obtained afterward:
+
+```math
+h=kds^{\ast},\qquad
+p_i=\left\lfloor k\frac{ds^{\ast}}{ds_i}\right\rfloor
 =\left\lfloor\frac h{ds_i}\right\rfloor.
 ```
 
-Keep $k$ unrounded and floor only the final task count. Feasibility follows from $\sum_i g_i d_{ir}\le kS_r\le B_r$.
+Round only the final task count; do not floor k first. The implementation retains h without rounding for subsequent admissions.
 
-The operating premise is capacity for at least one full round of subcycle iteration: $k\ge1$, equivalently $B_r\ge S_r$ for every resource. It guarantees at least one task per active user. A zero-task proposal does not satisfy positive service. The integer cost $\sum_i\lfloor ds^{\ast}/ds_i\rfloor d_{ir}$ can be smaller than $S_r$; covering that cost alone does not establish $k\ge1$ for this calculation.
-
-Initialization must satisfy $k\ge1$. At a later full recomputation, failure of this condition is the stopping event defined in Section 2.7. Since the pivot's allocation is $\lfloor k\rfloor$, $k\ge1$ is equivalent to every user receiving at least one task from this full PDRF allocation. A failed check does not imply that one task per user is physically infeasible under a different allocation rule.
-
-### 1.3 Event rules
-
-1. **Initialization.** Run a full PDRF allocation for the initial nonempty set. Store $h$, the current task counts, the residual vector, and the allocated resource totals $C_r^{\mathrm{ref}}$ as the post-allocation references. If the system begins empty with no target, initialize at its first arrival.
-2. **Arrival.** For newcomer $i$, calculate $\lfloor h/ds_i\rfloor$. If this count is positive and its resource demand fits $L_r$ for every $r$, assign it and keep the incumbent counts and $h$.
-3. **Recomputation.** If the newcomer cannot be served by that rule, calculate full PDRF for the enlarged user set. If $k\ge1$, apply the allocation, replace $h$ and the task counts, and reset $C_r^{\mathrm{ref}}$ to the resulting allocated totals. If $k<1$, record the first service-guarantee failure and stop observation without applying that allocation. No rejection, waiting, or capacity-expansion policy after failure is needed for this stopped model.
-4. **Departure.** Remove the user and release their entire allocation. If users remain, test whether $C_r<(1-\varepsilon)C_r^{\mathrm{ref}}$ for every resource with positive reference, with current $\varepsilon=0.10$. If so, attempt full PDRF on the survivors, applying a successful allocation and resetting the target and references; stop without applying a failed $k<1$ calculation. Otherwise retain the incumbent counts, target, and references. Skip the trigger when the system empties and retain the target and references for later arrivals.
-
-Apply a full recomputation through $\Delta g_i=g_i^{\mathrm{new}}-g_i^{\mathrm{old}}$, with the newcomer's old count equal to zero at an arrival and only surviving users included after a departure. Release decreases before starting increases. Tasks retained by incumbents can continue undisturbed in the model.
-
-### 1.4 Fairness within an allocation interval
-
-Until the next full recomputation, the event rules preserve $g_i=\lfloor h/ds_i\rfloor$. Therefore, with $q_i=g_i ds_i$,
+Feasibility follows from
 
 ```math
-h-ds_i<q_i\le h.
+\sum_i p_i d_{ir}\le kS_r\le R_r.
 ```
 
-Each active user is less than one of their own tasks' dominant share behind the largest currently allocated dominant share. The target may change at each full allocation; this statement does not compare cumulative service across intervals.
+### 3.2 Minimum service and the stopping condition
 
-## 2. Stochastic analysis
+Capacity for at least one complete subcycle iteration means k >= 1. This is equivalent to every user receiving at least one task from the full PDRF calculation: every ratio ds*/ds_i is at least one, and a pivot receives floor(k) tasks.
 
-This analysis holds $B_r$ fixed and uses the share definition in Section 1. Here $B_r=R_r$. It first describes intervals ending at the next recomputation attempt, then connects successful attempts until the first service-guarantee failure. Time zero is a valid post-initialization state; initialization costs are recorded separately.
+Initialisation must satisfy this condition. The first later triggered computation with k < 1 is service-guarantee failure; observation stops before applying the failed allocation candidate.
 
-### 2.1 Arrival and departure model
+This is an algorithmic service condition. It does not establish that every feasible allocation serving all users has become impossible. Existing positive allocations can remain feasible even when a fresh PDRF calculation fails its subcycle condition.
 
-Arrivals form a Poisson process with rate $\lambda>0$. Sessions have independent exponential durations with departure rate $\delta>0$ and mean $\tau=1/\delta$. Demand vectors are independent draws, independent of arrivals and session durations, and remain fixed during a session. Departures release the entire allocation. Allocation changes are instantaneous in this stochastic model; computation and execution costs are evaluated separately.
+### 3.3 Stored state and direct admission
 
-### 2.2 Integer demand generation
+After a successful full allocation, retain:
 
-Use $d_{ir}$ for absolute integer per-task demands, $d_{ir}/R_r$ for normalized demands, and $ds_i=\max_r d_{ir}/R_r$. Choose the unique dominant resource $j$ with probability $1/m$. Assume $R_r\ge1$ in the chosen resource units.
+- the allocation level h;
+- each user's task count;
+- residual quantities L_r;
+- reference totals C_r^ref equal to the actual allocated quantities after that full allocation.
 
-Conditional on $j$, sample its positive integer demand $\ell$ with normal-shaped probabilities on the dominant-share scale,
-```math
-w_j(\ell)=
-\frac{\exp[-(\ell/R_j-\mu_{ds})^2/(2\sigma_{ds}^2)]}
-{\sum_{v=1}^{\lfloor R_j\rfloor}\exp[-(v/R_j-\mu_{ds})^2/(2\sigma_{ds}^2)]},
-\qquad \ell=1,\ldots,\lfloor R_j\rfloor,
-```
-with $\sigma_{ds}>0$. Set $d_{ij}=\ell$ and $ds_i=\ell/R_j$. For every $r\ne j$, independently sample
-```math
-d_{ir}\sim\mathrm{Unif}\{0,\ldots,\lceil R_rds_i\rceil-1\}.
-```
-The strict inequality $d_{ir}<R_rds_i$ ensures a unique dominant resource.
+For newcomer i, propose floor(h/ds_i). Admit directly if that count is positive and its whole resource bundle fits the residual capacities. Incumbent counts, h, and reference totals remain unchanged.
 
-The parameters $\mu_{ds}$ and $\sigma_{ds}$ control the distribution's center and spread. Discretization and restriction to feasible values change its actual mean and variance. The finite discrete model is the specification used in the sums below. A continuous normal density with negligible out-of-range probability can be used as an approximation, with its error assessed separately.
+A zero or non-fitting base proposal triggers full PDRF on the enlarged pool. A successful computation replaces h and the references.
 
-Let $\mathcal D$ be the finite support of generated vectors. With $M_r(x)=\lceil R_rx\rceil$, a vector $d$ with unique dominant resource $j$ has probability
-```math
-\pi(d)=\frac1m w_j(d_j)\prod_{r\ne j}\frac1{M_r(ds(d))}.
-```
-Each vector identifies its dominant resource uniquely, so these probabilities sum to one.
+An initially empty system initialises upon its first arrival. If a previously initialised pool empties, retain the last h and references; skip the departure trigger until users remain.
 
-### 2.3 State, references, and arrival fit
+### 3.4 Departures and the relative-drop trigger
 
-The state $S$ consists of active demand counts, target $h$, and reference allocation vector $C^{\mathrm{ref}}$. Current task counts and residuals are determined by these data:
+A departure releases its user's entire allocation. If survivors remain, full recomputation is triggered when
 
 ```math
-g(d;h)=\left\lfloor\frac h{ds(d)}\right\rfloor,\qquad
-C_r(S)=\sum_d n_d g(d;h)d_r,\qquad
-L_r(S)=B_r-C_r(S).
+C_r<(1-\varepsilon)C_r^{\mathrm{ref}}
+\quad\text{for every }r\text{ with }C_r^{\mathrm{ref}}>0.
 ```
 
-Here $n_d$ is the active count of demand type $d$. At every successful full allocation, set $C_r^{\mathrm{ref}}=C_r$ after applying the new counts. Between full allocations retain both $h$ and $C^{\mathrm{ref}}$, including when the system temporarily empties. A fitting arrival changes neither reference.
+The retained setting is epsilon = 0.10: a strict relative drop exceeding 10% on every positive-reference resource, not a ten-percentage-point utilisation drop. DPDRF uses this trigger because ordinary departures otherwise leave survivor counts unchanged.
 
-The permitted relative decrease is a fixed parameter $\varepsilon\in(0,1]$; the current policy uses $\varepsilon=0.10$. Define $\mathcal R_{\mathrm{ref}}(S)=\{r:C_r^{\mathrm{ref}}>0\}$. After user $i$ departs, first form $S^{-i}$ by removing that user while retaining the old target and references. The departure triggers full PDRF precisely when
+Direct arrivals and ordinary departures do not reset references. Every successful full allocation does. A triggered failure stops observation without applying the failed allocation candidate.
+
+### 3.5 Net allocation changes
+
+For a successful recomputation, apply
 
 ```math
-n(S^{-i})>0,\qquad
-C_r(S^{-i})<(1-\varepsilon)C_r^{\mathrm{ref}}
-\quad\text{for every }r\in\mathcal R_{\mathrm{ref}}(S).
+\Delta g_i=p_i-g_i,\qquad
+N_{\mathrm{start}}=\sum_i[\Delta g_i]_+,\qquad
+N_{\mathrm{stop}}=\sum_i[-\Delta g_i]_+.
 ```
 
-This uses the post-departure allocation and a strict relative decrease on every referenced resource, not an absolute utilization threshold. For the two-resource pilot, both references are positive and the exact check is $10C_r(S^{-i})<9C_r^{\mathrm{ref}}$ for both resources. Resources with zero reference are ignored, matching the saved implementation. The reference set is nonempty because every successful full allocation serves a nonempty set with nonzero demands. Setting $\varepsilon=1$ disables departure triggers and recovers the original arrival-triggered policy.
+Here [x]_+ = max(x,0), the newcomer's old count is zero, and departure recomputations include survivors only. Ordinary departure releases are counted separately.
 
-A newcomer is served without recomputation when its positive task bundle fits:
+Apply decreases before increases. This keeps intermediate resource totals bounded by the feasible final allocation. Tasks retained in both old and new allocations need not be interrupted.
+
+### 3.6 Share bounds and cost
+
+PDRF's fixed-pool discrepancy bounds compare its count p_i with the corresponding original DRF count:
 
 ```math
-A(h,L)=\{d\in\mathcal D:
-g(d;h)\ge1,\quad g(d;h)d_r\le L_r\ \forall r\},
-\qquad
-p(h,L)=\sum_{d\in A(h,L)}\pi(d).
+-1\le p_i-g_i^{\mathrm{DRF}}<\frac{ds^{\ast}}{ds_i}.
 ```
 
-When placement already guarantees positive service, the count condition is redundant; it introduces no separate probability factor. Let $S^{+d}$ denote the state after a fitting arrival. Every arrival outside $A(h,L)$ triggers full recomputation.
-
-#### Finite state representation
-
-Identical demand types need no user identities under independent exponential sessions: type $d$ departures occur at rate $n_d\delta$, and arrivals at rate $\lambda\pi(d)$. Grouping is an analytical device, not an implementation requirement. Include any initial demand types absent from the arrival support with zero arrival probability.
-
-Every live user holds a positive integer amount of at least one resource, so
+The rounding formula also gives
 
 ```math
-n(S)=\sum_d n_d\le N,\qquad
-N=\left\lfloor\sum_r B_r\right\rfloor.
+h-ds_i<p_i ds_i\le h.
 ```
 
-Finite demand support and bounded counts give finitely many compositions. Each successful full allocation determines $h$ and $C^{\mathrm{ref}}$ from one such composition. Thus the reference-augmented state space is finite. Reference values cannot be reconstructed from the current target alone: different compositions can yield the same target and different rounded totals. This state augmentation is needed for the trigger, although implementation only stores one reference total per resource.
+Plain DPDRF preserves the latter bound between full allocations: direct arrivals use the retained formula and departures leave surviving counts unchanged. Thus every active user is less than its own per-task dominant share below the largest current allocated dominant share. The level can change on recomputation; there is no historical-service offset.
 
-### 2.4 Event classes and recomputation intensity
+Full PDRF requires O(nm) arithmetic work; a direct admission or ordinary departure requires O(m). For fixed m these are linear and constant time in n, respectively.
 
-Write $\mathcal C_A(S)$ and $\mathcal F_A(S)$ for arrival types outside $A(h,L)$ whose full PDRF calculation succeeds or fails:
+## 4. Accepted arrival–departure analysis
+
+The [detailed analysis](docs/plain-policy-analysis.md) is reviewed and accepted, as the author confirmed on 28 November 2026. The chapter is no longer pending mathematical review.
+
+Its workload is independent Poisson arrivals of rate lambda, independent exponential session durations of rate delta, and independent demands from a finite distribution pi(d). It starts after valid initialisation and treats event handling as instantaneous.
+
+The state contains demand-type counts, h, and the reference totals. It distinguishes ordinary events, successful full attempts, and failures. This yields:
+
+- expected duration T(S) and integrated utilisation Q_r(S) until the next full attempt;
+- expected directly admitted arrivals within that interval;
+- first-failure time zeta, its expected lifetime, and accumulated utilisation;
+- finite-horizon and rolling measurements, operation counts, and aggregation across intervals.
+
+The detailed document retains the mathematical derivations. Demand generation for experiments is specified separately; the theory allows a general finite demand law.
+
+## 5. Extension and reserve control
+
+### 5.1 Full allocation
+
+Compute the unchanged base PDRF counts and level h. Fix an ascending order of base allocated dominant shares p_i ds_i, with user ID breaking ties.
+
+Make one pass. For each user, grant at most one additional task if the resulting totals satisfy
 
 ```math
-\mathcal C_A(S)=\{d\notin A(h,L):k(S,d)\ge1\},
-\qquad
-\mathcal F_A(S)=\{d\notin A(h,L):k(S,d)<1\}.
+C_r+d_{ir}\le(1-\beta)R_r
+\quad\text{for every }r,\qquad \beta\in[0,1).
 ```
 
-For $d\in\mathcal C_A(S)$, let $\Phi_A(S,d)$ be the successful post-allocation state, with its new target and references. A failed calculation is not applied.
+Update totals after every successful extra. A non-fitting extra is skipped, and the pass continues.
 
-Partition possible departing users into $\mathcal D_0(S)$ (no trigger), $\mathcal D_s(S)$ (trigger and $k\ge1$ on the remaining set), and $\mathcal D_f(S)$ (trigger and $k<1$). An empty remaining set belongs to the no-trigger case. For a successful triggered departure, $\Phi_D(S,i)$ is the full allocation on the survivors, including reset references. Failure at either trigger is retained in the definition because the policy checks $k$ at every full attempt. Existing positive rounded service alone does not certify the full subcycle criterion for a changed demand set.
+The reserve limits extras; it does not reduce base counts to force an exact residual fraction. Later arrivals can consume the residual reserve.
 
-The total event intensity remains $q(S)=\lambda+n(S)\delta$. The attempt intensities are
+Retain the pre-extra allocated dominant share of the last user granted an extra as c. If none receives an extra, c is undefined. Store the actual post-extension totals as departure-trigger references. Retain the unrounded base h.
+
+### 5.2 Newcomers and the zero-reserve boundary
+
+First calculate floor(h/ds_i). A zero or physically non-fitting base proposal triggers full recomputation. Otherwise the newcomer is eligible for one extra when c exists and its base allocated dominant share is at most c. Grant that extra only when it physically fits.
+
+The comparison with c is made before the extra. If only the extra fails to fit, keep the feasible base proposal without triggering recomputation. Direct admission retains h, c, references, and incumbent counts.
+
+At beta = 0 the extension protects no reserve target, although indivisible tasks and the one-pass limit can leave residual capacity. Zero reserve is a setting of the extension, not a separate algorithm. Plain DPDRF omits the extra pass and threshold altogether.
+
+The base service test k >= 1 is checked before applying the extension. Each instantaneous extended allocation is either the base count or one more, giving
 
 ```math
-a_A(S)=\lambda[1-p(h,L)],\qquad
-a_D(S)=\delta\bigl(|\mathcal D_s(S)|+|\mathcal D_f(S)|\bigr).
+h-ds_i<q_i\le h+ds_i.
 ```
 
-The next-event probabilities are $\lambda p/q$ for a buffered arrival, $a_A/q$ for an arrival attempt, $\delta|\mathcal D_0|/q$ for an ordinary departure, and $a_D/q$ for a departure attempt. Their sum is one.
+Full extension costs O(nm + n log n), or O(n log n) for fixed resource count. Direct admission remains O(m).
 
-For any state function $f$, define two unnormalized continuation operators:
+## 6. DRF comparison policies
+
+This section specifies the intended corrected comparators. The existing experimental code still needs the correction listed below.
+
+### 6.1 Heap-based task assignment
+
+Eligible users are ordered in a minimum heap by (allocated dominant share, unique user ID). IDs increase in arrival order; initial IDs follow input order. Ties therefore favour earlier IDs.
+
+A processed arrival enters at zero allocation. Each assignment step selects the minimum, attempts one task, and reinserts the user with its updated share after success. A user whose next task does not fit moves to a blocked set and is reconsidered after resource releases. Her existing allocation is retained.
+
+Arrivals can enter between iterative assignments. A zero-share newcomer precedes positive-share users at the next selection; it does not cancel an assignment already being computed. Direct DPDRF admission instead calculates a complete proposed task count without repeated heap selection.
+
+### 6.2 Non-resetting DRF
+
+Start initial filling from zero. Retain incumbent task counts until departure, and resume feasible heap assignments when resources are available. No full reset or reserved capacity is imposed after initialisation.
+
+### 6.3 Resetting DRF
+
+Use the same heap procedure. Outside an ongoing fill, a newcomer whose first task cannot fit triggers release of all allocations and filling from zero. Arrivals during filling join without restarting it.
+
+**DRF has no departure-induced utilisation-drop reset.** A departure releases resources and wakes incremental filling; this already restores utilisation without discarding incumbent allocations. No capacity reserve is imposed.
+
+### 6.4 Required implementation correction
+
+The [timing engine](experiments/incremental-drf-pilot/run_timed.py) currently applies the relative departure-drop test to resetting DRF as well as DPDRF. That transfer of the DPDRF trigger is unwanted.
+
+Correcting this code and reviewing/recalibrating its timing paths are pending. Historical DRF measurements used the earlier implementation. The interrupted replay check did not complete an audit of all experiments; it neither replaces corrected runs nor establishes the overhead of the checks.
+
+## 7. Numerical evaluation: established criteria and pending design
+
+### 7.1 Independent temporal parameters
+
+Plan two separate series:
+
+- Vary mean session duration while keeping arrival rate fixed.
+- Vary arrival rate while keeping the session-duration distribution fixed.
+
+Choose ranges in relation to measured execution times of full allocation, iterative filling, and direct event handling. The expected population is lambda times mean session duration. Capacity handling, initial conditions, horizons, repetitions, and the timing protocol must therefore be settled before running.
+
+The former one-second/one-minute mappings scaled arrivals and sessions together. They did not isolate a session-duration effect. The one-minute setting is removed altogether from the revised study.
+
+Demand-spread, capacity/task-scale, and duration-heterogeneity series remain part of the protocol discussion. A fixed-mean duration mixture is distinct from changing mean session duration.
+
+### 7.2 Demand generation and capacities
+
+The recorded generator uses two resources and a grid G_d = 10^4. Choose a reference coordinate with equal probability. Draw integer magnitude ell in {1,...,G_d} with probability proportional to
 
 ```math
-(\Omega f)(S)=
-\lambda\sum_{d\in A(h,L)}\pi(d)f(S^{+d})
-+\delta\sum_{i\in\mathcal D_0(S)}f(S^{-i}),
+\exp\left[-\frac{(\ell/G_d-0.5)^2}{2\sigma^2}\right].
 ```
+
+Assign ell to that coordinate and draw the other uniformly from {0,...,ell-1}. These are absolute integer demands. After capacity calibration, the selected reference coordinate need not remain dominant. Sigma controls the generating distribution, not the actual post-calibration dominant-share standard deviation.
+
+For the initial pool, bisection chooses z = R_1/R_2 satisfying
 
 ```math
-(\Gamma f)(S)=
-\lambda\sum_{d\in\mathcal C_A(S)}\pi(d)f(\Phi_A(S,d))
-+\delta\sum_{i\in\mathcal D_s(S)}f(\Phi_D(S,i)).
+\sum_{i\in I_0}
+\frac{d_{i1}-z d_{i2}}{\max(d_{i1},z d_{i2})}=0.
 ```
 
-$\Omega$ continues within the same allocation interval; $\Gamma$ continues the lifetime after a successful full allocation. Sums over users can equivalently be grouped by demand type with multiplicity $n_d$.
+This makes the resource quantities required for one full subcycle iteration proportional to their respective capacities. Freeze the ratio and choose an absolute capacity scale. Actual dominant shares are computed from the resulting capacities.
 
-The residual drift from ordinary events is
+The previous initial k0 and capacity multipliers are recorded historical settings. Their treatment under changing expected population is an open protocol decision.
 
-```math
-\delta\sum_{i\in\mathcal D_0(S)}g_i d_{ir}
--\lambda\sum_{d\in A(h,L)}\pi(d)g(d;h)d_r.
-```
+### 7.3 Matched observations and timing
 
-For a successful departure attempt the whole event changes residuals by $L_r(\Phi_D(S,i))-L_r(S)$, including the initial release. For a successful arrival attempt use $L_r(\Phi_A(S,d))-L_r(S)$. Add these changes times their event rates to obtain the live-event drift. Failed attempts are stopping events; no failed candidate allocation is applied.
+Within a comparison, policies receive identical declared demands, arrivals, session departures, capacities, and observation windows. Sessions continue to age while users wait.
 
-### 2.5 Time, utilization, and arrivals within an allocation interval
+The finite-computation clock must allow events during scheduling. DPDRF retains incumbents during a snapshot computation and applies net changes; DRF assigns tasks as individual computations complete. Event-dispatch semantics, pending-event handling, initial filling, and ties in physical time must be documented.
 
-Let $\theta$ be time to the next full recomputation attempt, triggered by either event type. Define
+The revised calibration must cover the corrected executable operations on a common basis. Existing Python microbenchmarks are historical calibration data. Hardware switching, migration, and checkpoint costs remain separate from computation.
 
-```math
-T(S)=\mathbb E_S[\theta],\qquad
-Q_r(S)=\mathbb E_S\!\left[\int_0^\theta u_r(X(s))\,ds\right],
-\qquad
-u_r(S)=C_r(S)/B_r.
-```
+Report interval and total utilisation, actual buffers, directly served arrivals, service distributions, absolute waiting, unserved users, trigger-specific attempts, task operations, incomplete work, and censored lifetimes. A completed-only mean interval and attempt count divided by total observed time are different summaries when observation ends during an interval.
 
-Both have units of time. Integrate the pre-event allocation up to the terminal event; the allocation following that attempt belongs to the next interval if it succeeds.
+### 7.4 Evidence and application scope
 
-Condition on the exponentially distributed next-event time, whose mean is $1/q(S)$, and its event class. Ordinary events continue; either attempt ends the interval. Hence
+Saved pilots, sweeps, tables, and plots remain available through the [experiment index](experiments/README.md). Comparative numerical conclusions must be revisited after implementation correction and approved replacement runs.
 
-```math
-\boxed{q(S)T(S)=1+(\Omega T)(S),\qquad
-q(S)Q_r(S)=u_r(S)+(\Omega Q_r)(S).}
-```
+Potential multi-agent AI applications belong in the discussion: resource-distribution effects may matter where poorly served components limit a joint result. The study does not measure agent reliability or output quality.
 
-The reference vector is part of each destination state in these equations.
+Industry utilisation reports use different assumptions and remain [commercial context](docs/utilization-context.md), rather than matched scientific benchmarks.
 
-#### Finiteness and bounds
+## 8. Work status and source integration
 
-From any live state, $N+1$ consecutive arrivals without departures must trigger an attempt. Before that attempt, each next event is an arrival with conditional probability at least $a=\lambda/(\lambda+N\delta)$. Put $\beta=a^{N+1}>0$. Each block of at most $N+1$ events therefore has conditional probability at least $\beta$ of reaching an attempt. Every holding time has mean at most $1/\lambda$, giving
+The accepted foundations are recorded here and in the detailed analysis. [ROADMAP.md](ROADMAP.md) governs the remaining work.
 
-```math
-\frac1{q(S)}\le T(S)\le\frac{N+1}{\lambda\beta}<\infty,
-\qquad 0\le Q_r(S)\le T(S).
-```
+The manuscript directory contains the earlier 27 November repository snapshot. The author subsequently edited the full draft. Integrate the author's source bundle when supplied, preserving those edits, splitting related work/discussion/conclusion into convenient files, aligning appendix notation, and fixing pseudocode placement.
 
-An earlier departure attempt can only shorten this time. The former lower bound $1/\lambda$ does not apply: an interval may now end before any arrival. The block bound establishes finiteness, not a useful numerical estimate. The finite interval equations have unique solutions. With $M=\mathrm{diag}(q)-\Omega$ as a matrix on live states, $T=M^{-1}\mathbf1$ and $Q_r=M^{-1}u_r$.
-
-#### Arrival accounting at the terminal event
-
-Let $e_A(S)$ be the probability that the next attempt is arrival-triggered. Conditioning on the next event gives
-
-```math
-q(S)e_A(S)=a_A(S)+(\Omega e_A)(S).
-```
-
-Every arrival before the terminal event is buffer-served; the terminal event contributes one further arrival precisely when it is arrival-triggered. Stopping the compensated Poisson arrival count is valid because $\mathbb E\theta<\infty$. Thus
-
-```math
-\boxed{A_{\mathrm{buf}}(S)=\lambda T(S)-e_A(S).}
-```
-
-Equivalently $qA_{\mathrm{buf}}=\lambda p+\Omega A_{\mathrm{buf}}$. The original formula $\lambda T-1$ is recovered only when departure triggers are disabled. Departures that replenish the buffer are already represented in the state evolution.
-
-### 2.6 Applied task changes at full attempts
-
-For a successful arrival attempt, count the newcomer with old allocation zero:
-
-```math
-C_{A,+}(S,d)=g_{\mathrm{new}}'
-+\sum_{i\ \mathrm{incumbent}}[g_i'-g_i]_+,\qquad
-C_{A,-}(S,d)=\sum_{i\ \mathrm{incumbent}}[g_i-g_i']_+,
-```
-
-where $[x]_+=\max(x,0)$. For a successful departure attempt, compare allocations only on survivors:
-
-```math
-C_{D,+}(S,i)=\sum_{j\ne i}[g_j'-g_j]_+,\qquad
-C_{D,-}(S,i)=\sum_{j\ne i}[g_j-g_j']_+.
-```
-
-The departing user's release is an ordinary departure operation and is excluded from recomputation costs. Initial assignments and fitting-arrival starts are also excluded. Release decreases before starting increases; retained tasks can continue undisturbed in the model.
-
-Define the successful-recomputation operation rates
-
-```math
-r_\pm(S)=
-\lambda\sum_{d\in\mathcal C_A(S)}\pi(d)C_{A,\pm}(S,d)
-+\delta\sum_{i\in\mathcal D_s(S)}C_{D,\pm}(S,i).
-```
-
-Let $V_\pm(S)$ be expected applied starts/stops at the next attempt, zero if it fails. Then
-
-```math
-q(S)V_\pm(S)=(\Omega V_\pm)(S)+r_\pm(S).
-```
-
-A failed candidate allocation incurs no applied recomputation operations, but its computation is counted. At a departure failure, the user's departure has already occurred; no further changes or shutdown operations after stopping are included.
-
-### 2.7 First service-guarantee failure and finite lifetime
-
-Start from a valid post-initialization state $S_0$. Let $\dagger$ be absorbing failure, and let $\zeta$ be the first event time at which a triggered full PDRF calculation has $k<1$. This includes both trigger types. Observe allocations on $[0,\zeta)$.
-
-A buffer-served arrival is not followed by a hypothetical static-PDRF test: it already receives positive feasible service. A trigger itself is not failure. A failed full PDRF calculation need not imply physical infeasibility of one task per user under another allocation. If initialization fails, lifetime is zero; otherwise initialization costs are separate.
-
-#### Almost-sure absorption
-
-Whatever successful recomputations occur, $N+1$ consecutive arrivals with no departures must force failure: more than $N$ positive-service users cannot fit. The conditional event-block probability is at least $\beta$ from Section 2.5, uniformly over the reference-augmented live states. Therefore
-
-```math
-\Pr_S(\zeta<\infty)=1,\qquad
-\frac1{q(S)}\le\mathcal T(S):=\mathbb E_S[\zeta]
-\le\frac{N+1}{\lambda\beta}<\infty.
-```
-
-This does not require independent blocks. The same block argument bounds event-count tails geometrically and establishes finite second moments. The lower bound again uses the first event time, since a departure may trigger failure.
-
-#### Generator, moments, and survival
-
-For a live-state function $f$, the killed generator is
-
-```math
-Gf=\Omega f+\Gamma f-qf.
-```
-
-All arrival and departure destinations, including reset references, are included through the two operators. Define failure intensities
-
-```math
-b_A(S)=\lambda\sum_{d\in\mathcal F_A(S)}\pi(d),\qquad
-b_D(S)=\delta|\mathcal D_f(S)|,\qquad b=b_A+b_D.
-```
-
-Transitions to failure have zero continuation, and $G\mathbf1=-b$. Conditioning on the first event gives
-
-```math
-q(S)\mathcal T(S)=1+(\Omega\mathcal T)(S)+(\Gamma\mathcal T)(S),
-```
-
-and, for $\mathcal T_2(S)=\mathbb E_S[\zeta^2]$,
-
-```math
-q(S)\mathcal T_2(S)=
-2\mathcal T(S)+(\Omega\mathcal T_2)(S)+(\Gamma\mathcal T_2)(S).
-```
-
-Because absorption occurs from every reachable live state, $-G$ is invertible:
-
-```math
-\mathcal T=(-G)^{-1}\mathbf1,\qquad
-\mathcal T_2=2(-G)^{-2}\mathbf1,\qquad
-\mathrm{Var}_S(\zeta)=\mathcal T_2(S)-\mathcal T(S)^2.
-```
-
-Let $e_S$ select the initial state and $\mathbf1$ be the ones vector. Survival and failure density are
-
-```math
-s_S(t)=\Pr_S(\zeta>t)=e_S e^{Gt}\mathbf1,\qquad
-f_S(t)=e_S e^{Gt}b.
-```
-
-The probabilities of eventual failure at an arrival or departure are respectively
-
-```math
-F_A=(-G)^{-1}b_A,\qquad F_D=(-G)^{-1}b_D,\qquad
-F_A+F_D=\mathbf1.
-```
-
-The state system can be too large to enumerate in practice; finiteness supplies an exact characterization, not an implementation requirement.
-
-### 2.8 Lifetime utilization, counts, and operations
-
-Let $\mathcal Q_r(S)$ be expected accumulated utilization up to $\zeta$. The lifetime first-event equation replaces the constant $1$ by $u_r(S)$, so
-
-```math
-(-G)\mathcal Q_r=u_r,\qquad
-0\le\mathcal Q_r(S)\le\mathcal T(S).
-```
-
-For finite horizon $t$,
-
-```math
-D_S(t)=\mathbb E_S[\min(\zeta,t)]
-=\int_0^t e_S e^{Gs}\mathbf1\,ds,\qquad
-Y_{r,S}(t)=\mathbb E_S\!\left[\int_0^{\min(\zeta,t)}
-u_r(X(s))\,ds\right]
-=\int_0^t e_S e^{Gs}u_r\,ds.
-```
-
-$Y_{r,S}(t)/D_S(t)$ is pooled duration-weighted utilization across independent runs; $\mathcal Q_r(S)/\mathcal T(S)$ is its complete-lifetime counterpart. Neither is the expected individual-run ratio. Include only actual pre-failure operating duration, without post-failure idle time.
-
-#### Trigger-specific recomputation counts
-
-Define successful attempt rates
-
-```math
-r_{A,s}(S)=\lambda\sum_{d\in\mathcal C_A(S)}\pi(d),\qquad
-r_{D,s}(S)=\delta|\mathcal D_s(S)|.
-```
-
-Expected successful counts and buffered-arrival counts solve
-
-```math
-(-G)\mathcal N_A=r_{A,s},\qquad
-(-G)\mathcal N_D=r_{D,s},\qquad
-\mathcal N=\mathcal N_A+\mathcal N_D,\qquad
-(-G)\mathcal A_{\mathrm{buf}}=\lambda p.
-```
-
-There is exactly one final failed attempt. Expected full attempts are $\mathcal N+1$, split as $\mathcal N_A+F_A$ and $\mathcal N_D+F_D$ by trigger. The corrected lifetime arrival identity is
-
-```math
-\boxed{\mathcal A_{\mathrm{buf}}(S)+\mathcal N_A(S)+F_A(S)
-=\lambda\mathcal T(S).}
-```
-
-Only arrival-triggered attempts count as arrivals. It would be incorrect to substitute total $\mathcal N$ or to assume the final attempt is an arrival.
-
-As a second accounting check, let $\mathcal D_{\mathrm{ord}}=(-G)^{-1}(\delta|\mathcal D_0|)$ be expected nontriggering departures and let $\mathcal H=(-G)^{-1}n$ be expected integrated live population. Then
-
-```math
-\mathcal D_{\mathrm{ord}}+\mathcal N_D+F_D=\delta\mathcal H.
-```
-
-These stopping identities follow from the compensators of the arrival and departure counts; bounded population and finite expected lifetime ensure integrability.
-
-#### Applied operations and computation costs
-
-Expected applied starts/stops over the lifetime satisfy
-
-```math
-(-G)\mathcal V_\pm=r_\pm.
-```
-
-The pooled mean operations per successful full recomputation is $(\mathcal V_++\mathcal V_-)/\mathcal N$ when $\mathcal N>0$. Pooled successful and attempted recomputation rates are $\mathcal N/\mathcal T$ and $(\mathcal N+1)/\mathcal T$. These are lifetime ratios, not averages of individual-run ratios. A run with no successful full recomputation has no per-success mean.
-
-If $c_A(S,d)$ and $c_D(S,i)$ are costs of full attempts, including failed ones, define
-
-```math
-r_{\mathrm{comp}}(S)=
-\lambda\sum_{d\notin A(h,L)}\pi(d)c_A(S,d)
-+\delta\sum_{i\in\mathcal D_s(S)\cup\mathcal D_f(S)}c_D(S,i).
-```
-
-Then expected total computation cost is $(-G)^{-1}r_{\mathrm{comp}}$. These costs do not advance the stochastic clock without an additional execution-delay model.
-
-### 2.9 Combining intervals through expected visits
-
-Let $\mathcal E$ be reachable post-initialization and successful post-recomputation states, including their references. For destination $S'\in\mathcal E$, let $J_{S'}(x)$ be the probability that the next full attempt succeeds and produces $S'$, starting from intermediate state $x$. First-event conditioning gives
-
-```math
-q(x)J_{S'}(x)=(\Omega J_{S'})(x)
-+\lambda\sum_{d\in\mathcal C_A(x)}
-\pi(d)\mathbf1_{\{\Phi_A(x,d)=S'\}}
-+\delta\sum_{i\in\mathcal D_s(x)}
-\mathbf1_{\{\Phi_D(x,i)=S'\}}.
-```
-
-Define $P(S,S')=J_{S'}(S)$. Its row sum is one minus the probability that the next attempt fails. From an initial row distribution $\eta$ on $\mathcal E$, expected numbers of interval starts are
-
-```math
-\omega=\eta+\omega P=\eta(I-P)^{-1}.
-```
-
-Almost-sure failure with finite expected event count makes the inverse well defined. $\omega$ gives the expected number of visits to each post-allocation state before failure. The original aggregation identities remain valid with the revised interval quantities:
-
-```math
-\mathbb E_\eta[\zeta]=\sum_S\omega(S)T(S),\qquad
-\mathbb E_\eta\!\left[\int_0^\zeta u_r(X(s))\,ds\right]
-=\sum_S\omega(S)Q_r(S),
-```
-
-```math
-\mathbb E_\eta[\text{applied recomputation operations}]
-=\sum_S\omega(S)[V_+(S)+V_-(S)],
-```
-
-```math
-\mathbb E_\eta[\text{full attempts}]=\sum_S\omega(S),\qquad
-\mathbb E_\eta[\text{successful full recomputations}]
-=\sum_S\omega(S)-1.
-```
-
-Both trigger types now end intervals. The last interval ends in failure.
-
-### 2.10 Rolling utilization on surviving windows
-
-For a window of duration $W$ completed at time $t\ge W$ before failure,
-
-```math
-\bar u_r(t;W)=
-\frac1W\int_{t-W}^t u_r(X(s))\,ds
-=1-\frac1{WB_r}\int_{t-W}^t L_r(s)\,ds,
-\qquad t<\zeta.
-```
-
-For its expectation among runs surviving to the window endpoint, let $\mathrm{diag}(u_r)$ be the diagonal matrix of live-state utilization values. Then
-
-```math
-\boxed{
-\mathbb E_S[\bar u_r(t;W)\mid\zeta>t]
-=
-\frac{
-\displaystyle\int_{t-W}^t
-e_S e^{Gs}\mathrm{diag}(u_r)
-e^{G(t-s)}\mathbf1\,ds
-}{
-W\,s_S(t)
-}.
-}
-```
-
-The integrand first reaches the state at time $s$, weights its utilization, and then requires survival from $s$ to $t$. This is explicit conditioning of a measurement on a completed pre-failure window; it does not alter the arrival process or restart failed runs. Report survival probability $s_S(t)$ alongside this conditional utilization, since the surviving runs can be a selected subset.
-
-For unconditional stopped-horizon utilization, use $Y_{r,S}(t)$ and $D_S(t)$ from Section 2.8. Replacing a conditional residual expectation by an unconditional one would mix different observation conventions.
-
-
-## 3. Evaluation design and measurement conventions
-
-### 3.1 Policies and matched observation
-
-Use identical declared demand vectors, initial users, capacities, arrivals, and exogenous session departures for the compared policies. Sessions continue to age while users wait; completion times are not inferred from delivered work. The present results concern resource-holding sessions, not a model in which allocating more tasks shortens a job's lifetime.
-
-| Policy | Arrivals and resource releases | Incumbent reallocation |
-|---|---|---|
-| Non-resetting DRF | Continually fill in ascending current allocated dominant share, skipping non-fitting users; newcomers enter at zero. | Initial fill only; incumbent task counts decrease only on external departure. No reserved buffer. |
-| Resetting DRF | Use the same iterative filling mechanism. A newcomer whose first task does not fit outside filling triggers a reset; arrivals during filling join without restarting it. | Release all allocations and fill from zero. The relative departure-drop trigger also applies outside filling. No reserved buffer or historical-service compensation. |
-| DPDRF | Admit from residual capacity at the retained target, using the current extension/cutoff rule when enabled. | Recompute on arrival insufficiency or the relative departure-drop trigger; apply task-count differences. |
-
-Reserved and unreserved extended DPDRF use the same cutoff arrival and net-change rules; only the extension reserve differs (7.5% versus zero). The full numerical comparison contains both variants alongside the two DRF adaptations.
-
-These are specified dynamic adaptations. Results for the release-all comparator must not be attributed to every possible interruptive DRF implementation. In particular, computing a DRF allocation in the background and applying only net changes would be a different comparator. Fresh PDRF at every event remains a diagnostic for the original buffering mechanism, not the main performance benchmark.
-
-The analytical core and early pilots use instantaneous computation. In the finite-computation prototype, DRF applies assignments as their calculations finish and incorporates events between steps. DPDRF retains incumbent allocations while calculating a processed-pool snapshot, discards departed users' candidate assignments, releases decreases before applying increases, and processes pending arrivals FIFO. External departures release resources immediately. Initialization computation is included in the timing pilots. A session can end before receiving service; the analytical model's instantaneous positive-service premise must not be asserted unchanged for this extension.
-
-Observe each DPDRF variant to its defined first guarantee failure or prescribed horizon, and report lifetimes separately. Use a common endpoint when comparing policies on a shared trace: the earliest applicable failure or experiment end. DRF permits waiting and has no equivalent full-subcycle failure criterion. A failed PDRF calculation does not establish physical infeasibility under every allocation rule. Record initial cohorts, incomplete sessions, failed initialization, and unfinished filling/recomputation periods explicitly.
-
-### 3.2 Workload controls and current settings
-
-The main series has two resource types. Generate integer demands, calibrate the capacity ratio by bisection against aggregate normalized demands, and freeze capacities throughout each trajectory. Preserve the distinction between absolute demands and normalized dominant shares. Record the actual dominant-share mean, standard deviation, coefficient of variation, and task counts after calibration.
-
-The agreed baseline is initial $k_0=1.5$, with a 7.5% extension reserve parameter and a 10% relative departure-drop trigger. Keep $k$ unrounded before multiplying the user ratios and floor only the final task proposals. The extension makes one ascending base-allocated-dominant-share pass, grants at most one extra task per user when it fits the protected reserve, and saves the last granted extra's pre-extra share as the newcomer cutoff. Nearest-integer arrivals are historical. The full zero-reserve catch-up uses the current cutoff rule; reserve changes are stated explicitly.
-
-The reserve parameter limits extension extras; it does not reduce base PDRF allocations to force a given residual fraction. Measure actual post-full and rolling residuals. In the capacity-scaled pilot, 4× capacity permits buffers below 7.5% under the unchanged rule.
-
-Use separate controlled series for:
-
-- Dominant-share spread, holding arrival and session parameters fixed.
-- Capacity/task scale with demands and traces fixed; the completed pilot uses multipliers 1, 2, and 4, giving initial $k_0=1.5,3,6$.
-- Event intensity and mean session duration, separating a common rescaling of time from changes in expected population.
-- Explicit duration heterogeneity at fixed mean, evaluated in the first short/long-mixture pilot.
-
-Poisson arrivals and exponential sessions define the analytical case. Alternative duration distributions are numerical sensitivity cases, not automatic applications of Section 2. When isolating duration heterogeneity, first keep demands independent of duration. The exponential law already varies individual durations; a short/long mixture is an additional controlled experiment.
-
-The timing pilots use two matched 10-unit prefixes, 200 initial users, arrival rate 200/unit, and exponential mean residence one unit. A one-second mapping means 200 arrivals/s and one-second mean residence; a one-minute mapping means 3.33 arrivals/s and one-minute mean residence. These are explicit physical-time mappings, not claims of a production workload fit. Older four-trace results use 100-unit horizons and initial $k_0=1.999$; retain their historical settings.
-
-### 3.3 Measures and averaging
-
-- **Utilization and buffers.** Integrate each resource's allocation fraction over the full observed time, including filling, computation, and unfinished final intervals. Report percentages, interval-to-interval variation, actual residual vectors, and arrivals served without full recomputation. Hold post-full utilization over its subsequent interval only as a duration-matched accounting reference, not a counterfactual.
-- **Temporal service.** Record $J_i=\int_{a_i}^{b_i}g_i(t)ds_i\,dt$ and session-average share $\bar q_i=J_i/(b_i-a_i)$, including waiting as zero service. The primary accumulated-service distribution weights each completed user equally. Report its minimum, lower percentiles, median, and distribution curves. Session-average and duration-weighted measures are separate, clearly labeled statistics. Identify initial users and report incomplete sessions separately.
-- **Waiting and non-service.** Report ordinary absolute mean and tail waiting to first service among served users, including zero waits, plus positive-wait summaries and counts departing unserved. Do not duration-weight waiting or silently exclude unserved users from service distributions.
-- **Computation.** Record total controller work/time, modeled busy fraction when computation advances the clock, heap/fit steps, full attempts, successful recomputations, and unfinished work. Separate initialization and trigger types. A single calculation's cost and its frequency are distinct. Non-resetting DRF has no directly equivalent count of completed full reallocations after initialization.
-- **Task operations.** Count starts and stops separately, distinguishing initialization, external departures, direct admissions, and scheduler-induced changes. DPDRF applies net differences; release-all DRF stops existing tasks even if the final allocation later restores the same count. Counting only final net differences would understate that comparator's executed operations. Preserve counts per successful recomputation and totals over matched horizons.
-- **Guarantee lifetime.** Report failure times, survival at observation horizons, and censoring. Where failures remain unobserved, do not claim a complete mean lifetime. Completed-only interval durations and attempt counts divided by total observed time are different summaries when final intervals are unfinished.
-
-Pool utilization by dividing total integrated utilization by total observed duration. Pool per-success task changes by dividing operations by successful subsequent recomputations; neither ratio is generally the arithmetic mean of per-run ratios. Report variation across independent traces and distinguish repeated policy evaluations on one trace from independent workloads.
-
-### 3.4 Timing and comparison boundaries
-
-Finite scheduler computation must affect event ordering if utilization during filling is measured. Postprocessing operation counts alone cannot reconstruct arbitrary counterfactual schedules. Save workload traces and replay them under explicit timing assumptions; include zero-computation controls at each capacity.
-
-Current costs are calibrated Python prototype measurements, with observer and logging work excluded, then inserted into a serial-controller timing model. They are not production scheduler speed measurements or asymptotic lower bounds. The implementation includes failed-fit checks and reconsideration of blocked users; heap selection alone does not determine complete event cost. Initial fixed-pool timings also depend on the total number of tasks assigned, not just user count.
-
-Task execution changes are treated as instantaneous and may be carried out independently of scheduling. Scheduler busy is elapsed allocation computation divided by observation time; it excludes execution-side context-switch, checkpoint/restore and migration costs. Reduced allocation changes are a distinct contribution from reduced computation: retaining unaffected tasks can avoid deployment-specific state handling and execution disruption. Start/stop counts support that assessment without assuming each operation is one OS context switch. Report switching counts without converting them to wall-clock delay. A deployment may later supply hardware-specific costs, but CPU time and switching/memory costs must not be added without a common unit and justified weights.
-
-Section 2's arrival-accounting and renewal identities apply to its stated plain, instantaneous policy. The one-pass extension and delayed snapshots require their own stated checks; the existing analysis is not a temporal max-min theorem for them. Scientific comparisons use matched assumptions. Industry observations with different utilization definitions belong to commercial context, not the paper's matched benchmark.
-
-## 4. Comparative argument, evidence, and remaining work
-
-### 4.1 Interpretation
-
-The two DRF comparisons answer different questions. Non-resetting DRF measures the utilization and interruption cost of redistributing service. Resetting DRF measures the cost of fair readjustment through the specified release-all-and-refill policy. DPDRF trades some residual capacity for buffered admission and less frequent computation.
-
-| Requirement or operating regime | Observed trade-off |
-|---|---|
-| High utilization with uninterrupted incumbents | Non-resetting DRF retains high occupancy and no scheduler-induced stops, but has a wide service distribution and weaker lower-end service. |
-| Repeated readjustment at fast event timescales | DPDRF can exceed resetting DRF's utilization when repeated filling costs become material. Its advantage depends on capacity, demand spread and calibrated computation. |
-| Lower-end service protection | DPDRF and resetting DRF produce tighter session-average service distributions than non-resetting DRF. Compare accumulated-service lower percentiles separately. |
-| Prompt newcomer response | The sweep favors DPDRF on newcomer mean and tail first-service waiting. Initial-pool startup has a different distribution. |
-| Expensive task changes | DPDRF applies net changes and counts far fewer switches than release-all resetting DRF; non-resetting DRF has no scheduler-induced stops. |
-| Computation cheap relative to session duration | Resetting DRF retains higher utilization and can provide stronger lower-end service. |
-
-This is a conditional engineering comparison. It does not establish universal temporal max-min dominance, production speedups, an optimal reserve, or a cost unavoidable for every DRF adaptation. A DRF design that computes in the background and applies net changes would be a different comparator.
-
-### 4.2 Current evidence
-
-The [first sweep report](experiments/incremental-drf-pilot/sweep-batch-01/README.md) retains the original three-policy numerical record: three reference demand spreads, three capacity multipliers, two independent replicate blocks, three timing conditions, and all three policies (162 trials). Capacity and policy comparisons share workloads; spread conditions use paired random seeds. The analytical core remains Sections 1–2.
-
-The main findings are:
-
-- At one-second mean residence and 4× capacity, DPDRF has higher utilization than resetting DRF for every tested spread and resource in both repetitions. At 2×, the direction depends on spread. The capacity/spread interaction is descriptive; separating assignment cost from reset frequency requires checking their counts.
-- At the one-minute mapping, resetting DRF has higher mean utilization in every tested spread/capacity/resource cell.
-- Non-resetting DRF maintains high utilization. DPDRF's pooled fifth-percentile accumulated service is approximately 1.7–3.1 times its value across the finite-time settings.
-- Newcomer mean, p95 and p99 waiting favor DPDRF over both comparators in the tested cells. The initial cohort prevents extending that ordering to every all-user tail statistic.
-- All 36 zero-cost oracle checks passed. No service-guarantee failure occurred within this batch's 10-unit horizons; lifetime observations remain censored.
-
-![Utilization differences by spread, capacity, and timescale](experiments/incremental-drf-pilot/sweep-batch-01/utilization_regions.png)
-
-The [scatterplot gallery](experiments/incremental-drf-pilot/sweep-batch-01/service-scatterplots/README.md) shows one completed user per point, including zero service, with the two repetitions pooled. Columns identify algorithms and rows identify reference demand spread. Session-average share and accumulated service are separate views; accumulated service also depends on residence duration. The primary report embeds representative figures and retains detailed tables, counts, and prototype timing limitations.
-
-Supporting pilots and their original settings are indexed in [experiments/README.md](experiments/README.md). In particular, near-minimum capacity produced service-guarantee failures, and the reserve regressions motivate treating buffer size as use-case dependent. These historical findings do not replace the current sweep.
-
-The [complete four-policy report](experiments/incremental-drf-pilot/unreserved-sweep-results/README.md) adds all 54 zero-reserve policy trials (12 reused and 42 additional) to the original 162 trials. It covers every spread, capacity, repetition and timing condition with the same cutoff rule and shared traces. Removing the reserve changes mean utilization by +2.91 to +5.17 percentage points per resource and full attempts by 11.6–24.0 times relative to reserved DPDRF. Unreserved DPDRF has higher mean utilization than resetting DRF in 16/18 resource cells at the fast mapping and 0/18 at the slow mapping. These are descriptive cell comparisons; paired ranges and individual trials remain available. All 54 saved-default replays, 18 independent zero-cost checks and cohort/integral checks passed. No failure occurred within the horizons. The [updated gallery](experiments/incremental-drf-pilot/unreserved-sweep-results/SCATTERPLOTS.md) embeds all four policies. Total-capacity utilization remains the system outcome; post-full and rolling residuals separately explain buffering.
-
-The [session-duration pilot](experiments/incremental-drf-pilot/duration-heterogeneity-results/README.md) compares an exponential baseline with an 80% short / 20% long hyperexponential mixture, conditional means 5/14 and 25/7 (10:1 ratio, overall mean one). It keeps arrival rate and demand generation fixed, uses capacities 1×/4× and both physical timescales, and follows two workload blocks for 50 units (64 policy trials). Primary system measurements use time 10–50; service tables use completed arrivals from time 10 onward, retaining zero service and reporting censored sessions separately.
-
-Non-resetting DRF's long-type users receive 1.67–2.16 times short-type users' mean session-average share in the pooled mixture conditions, versus approximately parity for the independent baseline labels. The three reallocating policies remain much closer to parity. This supports the predicted duration-related allocation disparity; the [service appendix](experiments/incremental-drf-pilot/duration-heterogeneity-results/SERVICE.md) also retains within-type lower percentiles of accumulated service. The group ratio is an explanatory statistic, not a replacement for those criteria. Changes in pooled accumulated service alone cannot isolate fairness when the duration distribution changes.
-
-All 32 baseline-prefix replays and 24 zero-cost prefix oracles passed; no guarantee failure occurred. The [gallery](experiments/incremental-drf-pilot/duration-heterogeneity-results/SCATTERPLOTS.md) separates duration types. The experiment changes no allocation policy and does not extend the exponential analytical model to the mixture. Actual duration means, active populations and censoring are recorded; the overall mean is fixed in expectation.
-
-### 4.3 Presentation and application scope
-
-Present the results through representative service scatterplots and a compact comparison table covering utilization, lower-end service, absolute mean waiting, scheduler work, and separate task starts/stops. Group repeated parameter labels. Keep tail statistics, cohort breakdowns and run-to-run variation in supporting tables. Formal latency hypothesis testing is deferred; percentile win counts are descriptive.
-
-Multi-agent AI belongs in the Discussion as a potential application. Where a joint output depends on several agents and resource shortages impair their processing, protecting lower-end allocation may matter to overall reliability. The present results motivate this possibility; measuring agent reliability or final output quality is a separate study.
-
-[Industry utilization observations](docs/utilization-context.md) provide commercial background, not matched scientific benchmarks. Their measurement assumptions differ from this model's declared-resource consumption.
-
-### 4.4 Remaining work and manuscript route
-
-A [complete first manuscript draft](manuscript/README.md) is available with a compiled PDF, source bundle and review guide. Its central narrative is aggregate utilization versus service distribution: the two dynamic DRF adaptations motivate plain DPDRF, residual capacity motivates the buffer–utilization trade-off, and the one-pass extension supplies reserve control. DPDRF at zero reserve is a boundary parameter setting, not a separate algorithm. Historical plain-policy pilots retain a lower-computation alternative.
-
-1. **Author review.** Review the complete working manuscript, beginning with conceptual framing, model and algorithm, then the mathematical derivations and empirical interpretation. Use one representative sweep scatterplot in the paper and retain the full gallery as supplementary material when the repository is made public. Multi-agent AI remains a potential application in the Discussion, not a separate empirical study here.
-2. **Targeted robustness and consistency checks.** Use gaps exposed by the draft to decide whether further repetitions, horizons or implementation checks are needed. Preserve matched workloads, both DRF adaptations, both DPDRF reserve settings, actual residuals and separate task-change counts. Align formal claims with the extension and finite-computation evidence; the plain instantaneous analysis keeps its original scope.
-3. **Finalize presentation.** Keep grouped comparison tables and visible representative plots. Report duration types and censoring in the heterogeneous pilot, absolute waiting and separate startup cohorts, and allocation-change savings independently of scheduler computation. Further buffer optimization remains paused.
-
-As of 27 November 2026, the four-policy sweep and first heterogeneous-duration pilot are complete; a complete first manuscript draft is available and author review is next. The first-draft milestone is complete. Possible arXiv submission before the Berkeley deadline remains a target, allowing for author review and submission processing. New workload experiments require explicit confirmation. This is the sole current roadmap; earlier checkpoints are historical.
+No workload execution, replay, calibration, public release, or manuscript submission is authorised by this documentation update.

@@ -1,0 +1,121 @@
+# DPDRF roadmap
+
+Updated 28 November 2026. This is the sole active roadmap. Dated reports and checkpoints record development history rather than additional work plans.
+
+## Objective and argument
+
+Develop a coherent study of dynamic multi-resource allocation: define the service problem, show how retaining and readjusting allocations produce different outcomes, introduce plain DPDRF, and then use the extension's reserve parameter to control the utilisation–recomputation trade-off. The evaluation must identify the operating conditions under which the differences matter.
+
+The comparison covers utilisation, lower-end accumulated service and session-average share, admission response, scheduling computation, and separate task starts/stops. It does not select conditions solely to favour one algorithm.
+
+## Accepted foundations
+
+- The revised abstract and introduction establish the narrative and define concepts before use.
+- The system model specifies fixed integer per-task Leontief demands, no declared maximum task counts, externally determined sessions, and continuous consumption of declared resources.
+- Plain DPDRF retains the unrounded level h, admits positive fitting proposals, uses its own relative departure-drop trigger, and applies net task-count changes.
+- The arrival–departure analysis reviewed as Chapter 4 is accepted, including its interval, lifetime, and observation-horizon derivations. It does not remain on the pending-review list.
+- The one-pass extension uses a reserve parameter and retains the last successful extra assignment's pre-extra allocated dominant share as the newcomer threshold.
+- Zero reserve is a boundary setting of the extension. Plain DPDRF remains the simpler option without that pass.
+- Discussion and conclusion frame the result as a measured trade-off. Multi-agent AI remains a potential application for discussion.
+
+Related work is still outstanding. Numerical interpretation and final claims must be revisited after correcting the comparator and redesigning the experiments.
+
+## 1. Consolidate the repository — current documentation checkpoint
+
+Carry the accepted narrative into the problem definition and preliminaries. Separate current specification, accepted theory, implementation defects, historical measurements, and future experiments.
+
+The current entry points are:
+
+- [Model and preliminaries](DPDRF-model.md).
+- [Accepted plain-policy analysis](docs/plain-policy-analysis.md).
+- [Experiment index](experiments/README.md).
+- [Manuscript review status](manuscript/REVIEW.md).
+
+The previous model document is retained as a [dated archive](docs/archive/model-checkpoint-2026-11-27.md). Do not treat its experiment plan or publication targets as current instructions.
+
+## 2. Correct the DRF comparator and review timing coverage
+
+Before new comparative measurements:
+
+1. Remove the utilisation-drop full reset from DRF; retain it for DPDRF.
+2. Preserve DRF's heap ordering by allocated dominant share and user ID, one-task assignments, blocked-user reconsideration after releases, and retention of existing shares.
+3. For resetting DRF, retain the agreed arrival-insufficiency reset outside an ongoing fill. Arrivals during filling join without restarting it.
+4. Review which real operations the timing calibration covers: arrival/departure handling, heap operations, failed-fit checks, reset preparation, and full allocation. Calibrated time must correspond to the corrected implementation.
+5. Add explicit counters for reset causes, alongside attempts, completions, assignment steps, starts, and stops.
+6. Use small, agreed checks to verify the corrected event rules and measurement paths before the sweep.
+
+Absence of an observed trigger would not alone certify a fair runtime comparison. The previous replay audit was interrupted and is not a completed audit of the whole study. It is not a substitute for corrected measurements.
+
+No code correction, validation run, replay, or benchmark is claimed complete by this documentation update. Any executable checks and measurements will be scoped and confirmed before starting.
+
+## 3. Agree the independent experiment series
+
+Replace the former common rescaling of arrivals and sessions with separate controlled series:
+
+| Series | Vary | Hold fixed |
+|---|---|---|
+| Session duration | Mean session duration | Arrival rate and the chosen duration-law shape |
+| Arrival intensity | Arrival rate | Session-duration distribution |
+| Demand spread | Demand-generation spread | Chosen temporal parameters |
+| Capacity/task scale | Capacity scale | Demands and event traces |
+| Duration heterogeneity | Duration spread/type mixture at a fixed overall mean | Arrival rate and independent demand law |
+
+The one-minute common-time-scaling condition is removed altogether from the revised experiment design and paper. Old files remain archived.
+
+Choose temporal ranges against **measured algorithm execution times**, including full DRF filling and full DPDRF recomputation as well as direct admission. Do not determine relevance from a heap operation or an admission microbenchmark alone. Keep a common timing basis across algorithms.
+
+Before approving runs, settle:
+
+- Capacity treatment as expected population changes. With Poisson arrivals and independent exogenous sessions, expected population is lambda times mean session duration; fixing arrival rate while varying duration changes population and resource pressure.
+- Initial population and allocation state for each condition, including how startup is separated from later operation.
+- Physical-time units, observation horizon, warmup where justified, repetitions, and stopping/censoring rules.
+- Which demand spreads, capacity levels, and reserve settings are necessary for a reviewable design.
+- Calibration platform, arithmetic representation, measurement coverage, and the run-time budget.
+
+There is no independently prescribed aggregate departure stream: each user's sampled session duration determines departure. Conditional aggregate departure intensity follows from the population and duration law.
+
+The retained reserve choices are beta = 0 and beta = 0.075 unless explicitly revised. The latter is a representative pilot choice, not an established optimum. Baseline k0 = 1.5 and capacity multipliers from the previous study are historical starting points for protocol discussion, not an automatic new sweep.
+
+## 4. Run only the approved corrected experiments
+
+After confirmation of the protocol and computational budget:
+
+- Use the same workload trace across policies within each comparison.
+- Distinguish independent workload repetitions from evaluations on a shared trace.
+- Save source revisions, parameters, calibration, traces, trigger causes, raw per-user service, operation counts, failures, and incomplete observations.
+- Record arrivals and departures that occur while the scheduler computes.
+- Preserve total-capacity utilisation, actual residuals, and buffer-served admissions.
+- Keep scheduler computation separate from task execution changes.
+- Label corrected outputs separately from historical reports; do not silently overwrite or merge incompatible measurements.
+
+**No workload experiments, replays, or timing benchmarks start without explicit user confirmation.** A request to inspect existing records is not permission to replay the workload.
+
+## 5. Analyse and present the corrected results
+
+Organise results around the five comparison criteria and their dependence on scheduling pressure. Keep session duration, arrival rate, expected population, and capacity pressure explicit.
+
+Use compact grouped tables, representative service scatterplots, run-to-run variation, and a supporting gallery. Present accumulated service and session-average share separately. Waiting times are absolute; unserved and incomplete users are reported explicitly. Keep buffer-size regression as an adjustable trade-off rather than selecting a universal optimum.
+
+Do not carry old numerical superiority claims into the revised paper until the corrected measurements support them.
+
+## 6. Complete related work and integrate the author-edited source
+
+Review primary literature with the author and write the related-work section around the study's actual assumptions and contribution.
+
+After the author uploads the edited source bundle:
+
+- Preserve the author's wording and corrections.
+- Give related work its own section file.
+- Separate discussion and conclusion for convenient editing.
+- Update the main input order and pseudocode placement.
+- Align appendix notation with the reviewed arrival–departure chapter.
+- Update numerical tables, captions, plots, and claims from the corrected dataset.
+- Check definitions, labels, references, bibliography, and source/PDF correspondence.
+
+The repository's current LaTeX/PDF bundle is the earlier 27 November snapshot. It must not overwrite the later author-edited draft.
+
+## 7. Final review and release
+
+Prioritise a clean, checked article over Oxford or Berkeley application deadlines. Describe the work in applications as a manuscript in preparation; any anticipated preprint date is provisional.
+
+Compile and review the merged manuscript, confirm reproducibility, and settle release metadata before submission. No publication date, repository-visibility change, application upload, or preprint submission is authorised by this roadmap.

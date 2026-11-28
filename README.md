@@ -1,30 +1,31 @@
 # Dynamic Precomputed Dominant Resource Fairness
 
-DPDRF uses residual capacity as a buffer for newcomers between full allocations. Fitting arrivals leave incumbent allocations unchanged; departures replenish the buffer. Arrival insufficiency or a departure-induced utilization drop triggers reallocation through net task-count changes.
+DPDRF adapts PDRF to a changing user pool. Residual capacity serves as an admission buffer: newcomers can receive tasks without changing incumbent allocations, while departures replenish the buffer. Full reallocations use precomputation and apply only task-count differences. A one-pass extension provides a configurable reserve, including the zero-reserve boundary.
 
-The study compares DPDRF, with reserve as a parameter including zero, against non-resetting and release-all resetting DRF across five measures: **utilization, lower-end service, admission response, scheduler computation, and task changes**. The results characterize a trade-off whose balance depends on workload and allocation cost.
+The study examines **resource utilisation, lower-end service, admission response, scheduler computation, and task allocation changes**. Its comparison policies are non-resetting DRF and release-all resetting DRF. The central question is how the cost of readjusting allocations changes the balance among these measures.
 
-## Read the study
+## Start here
 
-- [Working manuscript](manuscript/README.md): complete first draft, compiled PDF, editable source, and author review guide.
+- [Problem definition, preliminaries, and mechanisms](DPDRF-model.md).
+- [Plain-policy arrival–departure analysis](docs/plain-policy-analysis.md): reviewed and accepted.
+- [Current roadmap](ROADMAP.md): the sole active work plan.
+- [Manuscript status and source snapshot](manuscript/README.md).
+- [Experiment archive and correction status](experiments/README.md).
 
-- [Model and analysis](DPDRF-model.md): operation, transient analysis to first service-guarantee failure, evaluation methods, and the current roadmap.
-- [Session-duration pilot](experiments/incremental-drf-pilot/duration-heterogeneity-results/README.md): matched exponential and short/long-mixture workloads, with service by duration type.
-- [Current numerical report](experiments/incremental-drf-pilot/unreserved-sweep-results/README.md): complete four-policy demand-spread/capacity comparison, validation and buffer accounting.
-- [Service scatterplots](experiments/incremental-drf-pilot/unreserved-sweep-results/SCATTERPLOTS.md): all four policies, session-average and accumulated service, with matched axes and user cohorts.
-- [Experiment index](experiments/README.md): supporting pilots, historical studies, and reproduction instructions.
+## Current checkpoint — 28 November 2026
 
+The author-reviewed narrative now covers the abstract, introduction, system model, plain DPDRF, arrival–departure analysis, extension, discussion, and conclusion. The arrival–departure chapter is accepted; it is no longer awaiting detailed review. Related work remains to be written, and the numerical evaluation is being redesigned.
 
-The manuscript proceeds from dynamic DRF's distributional drawbacks to plain DPDRF, the buffer–utilization trade-off, and the one-pass extension that controls the reserve. Zero reserve is a boundary setting of the extended mechanism; plain DPDRF remains a simpler lower-computation option.
+The experimental comparator must be corrected: **DRF must not use DPDRF's departure-induced utilisation-drop reset**. DRF already resumes iterative filling when resources are released. The current implementation still contains that unwanted rule; correcting code, reviewing timing coverage, recalibrating, and producing replacement comparisons are pending.
 
-## Current configuration
+The one-minute/common-time-scaling condition has been removed from the revised study. New experiments will vary arrival rate and mean session duration separately, with ranges chosen in relation to measured algorithm execution times. Capacity treatment and the complete protocol remain to be agreed.
 
-Two resources; fixed declared integer Leontief demands with no explicit upper task-count limit; baseline initial $k_0=1.5$; nominal 7.5% extension reserve; 10% relative departure-drop trigger. The reserve constrains extension extras, not the base allocation. Capacity multipliers and demand spread vary in the sweep.
+Existing result files, tables, plots, calibrations, and compiled manuscript bundles are preserved as dated development records. They are not replacement results for the corrected comparator and revised design.
 
-The analytical model uses plain PDRF and instantaneous allocation. The current experiments add the one-pass extension, cutoff arrivals, and calibrated scheduler computation. Their scopes are distinguished in the model. Tasks consume their declared demands; hardware consumption and task-switch latency are not measured.
+## Working conventions
 
-## Status and reproduction
+Users declare fixed integer Leontief demand vectors, with no explicit maximum task count. Modelled consumption follows those declarations. Session endings are externally specified. Total capacity is the denominator for dominant shares and utilisation. Task execution changes are counted separately from scheduler computation; hardware switching delays are not estimated.
 
-The full four-policy sweep, scatterplots and first heterogeneous-duration pilot are complete. The complete first manuscript draft is now available. The next step is author review, starting with the model and algorithm. See the [sole roadmap](DPDRF-model.md#44-remaining-work-and-manuscript-route) for priorities. New workload experiments require explicit confirmation.
+**Experiments, workload replays, and timing benchmarks require explicit confirmation before they start.** Reading source files and saved records does not authorise rerunning them.
 
-Recorded runs used Python 3.12.14. Plotting dependencies are in [requirements-plots.txt](requirements-plots.txt). Reports retain parameters, calibration, validation, and verified raw-archive parts. Use fresh output directories when reproducing experiments.
+Repository visibility is unchanged. Preprint publication follows completion and review of a clean study, rather than an application deadline.

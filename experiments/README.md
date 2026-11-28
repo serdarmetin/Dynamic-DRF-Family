@@ -1,8 +1,10 @@
 # Experiment index
 
-The [model](../DPDRF-model.md) specifies the current policies, metrics and sole roadmap. The main comparison includes reserved and unreserved DPDRF, non-resetting DRF and release-all resetting DRF. New workload runs require explicit confirmation.
+**28 November 2026: experimental redesign pending.** The current [model](../DPDRF-model.md) and [roadmap](../ROADMAP.md) supersede earlier experiment plans. The resetting-DRF implementation contains an unwanted departure-drop reset that must be removed, and timing coverage must be reviewed before new calibration and comparisons. The one-minute setting is removed from the revised design. Arrival-rate and mean-session-duration effects will be measured separately under an agreed protocol.
 
-## Primary results
+Existing results below are historical records. They retain their original parameters and source versions; their comparative conclusions must be reassessed after correction. No experiments, workload replays, or timing benchmarks start without explicit confirmation.
+
+## Historical comparison results
 
 | Report | Scope |
 |---|---|
@@ -13,7 +15,7 @@ The [model](../DPDRF-model.md) specifies the current policies, metrics and sole 
 
 ![Four-policy operating-region map](incremental-drf-pilot/unreserved-sweep-results/utilization_regions.png)
 
-The current baseline is $k_0=1.5$, a nominal 7.5% extension reserve and a 10% relative departure-drop trigger. Demand-spread and capacity series vary these stated controls explicitly. The reserve constrains extension extras; it is not an exact rolling-buffer target. See the model and report for measurement and timing conventions.
+The archived baseline used $k_0=1.5$, a nominal 7.5% extension reserve, and the 10% relative departure-drop trigger in the earlier implementation. The intended corrected DRF comparator has no such departure reset. Parameter choices for the new independent sweeps remain to be agreed. The reserve constrains extension extras; it is not an exact rolling-buffer target. See the model and report for measurement and timing conventions.
 
 ## Supporting experiments
 
@@ -26,7 +28,7 @@ These reports explain design choices and calibration; retain their original work
 | [Capacity-scaled timing pilot](incremental-drf-pilot/timing-capacity-results/README.md) | Task-assignment cost versus capacity, using fixed demands/traces. |
 | [Initial timing pilot](incremental-drf-pilot/timing-aware-results/README.md) | Events continue while the scheduler computes. |
 | [Capacity selection](incremental-drf-pilot/capacity-sensitivity-results/README.md) | Near-minimum service-guarantee failures and selection of baseline $k_0=1.5$. |
-| [Reserve trade-off regressions](incremental-drf-pilot/reserve-refinement-results/README.md) | Utilization, CPU and separate start/stop curves across six reserve settings. Further reserve optimization is paused. |
+| [Reserve trade-off regressions](incremental-drf-pilot/reserve-refinement-results/README.md) | Utilization, CPU and separate start/stop curves across six reserve settings. Reserve trade-off evidence under the historical protocol. |
 
 ## Historical development
 
@@ -48,7 +50,7 @@ These records are retained for provenance and reproduction, not as current instr
 
 Large event counts from one trajectory are not independent workload repetitions. Historical wall-clock execution caps are distinct from reproducible simulated horizons.
 
-## Reproduction and validation
+## Historical reproduction and validation
 
 Reports specify workloads, calibration, source commands and hashes. Large raw files are stored in verified split ZIP archives. For example:
 
@@ -60,7 +62,7 @@ python experiments/incremental-drf-pilot/plot_sweep_service.py
 
 Assembly, extraction and plotting use saved data; they do not run allocation experiments. Keep sibling directories when reproducing reports that reuse earlier traces or calibrations. Use fresh output directories for new simulations.
 
-Focused validators:
+Historical validation commands (execute only after agreeing their scope):
 
 ```bash
 python analysis/validate_departure_equations.py
