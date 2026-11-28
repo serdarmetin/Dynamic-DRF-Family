@@ -9,7 +9,8 @@
     "Renumber section files 01 through 10 and update main.tex",
     "Compile existing figures and tables by default; explicit option to regenerate saved assets",
     "Keep the DRF pseudocode inside its policy subsection and restore indentation",
-    "Provide build-only bullet-font compatibility in minimal TeX runtimes"
+    "Provide build-only bullet-font compatibility in minimal TeX runtimes",
+    "Set title to Dynamic Precomputed Dominant Resource Fairness and date to 28 November 2026 at author request"
   ],
   "expanded_tex_content_preserved_ignoring_whitespace": false,
   "section_files": [
