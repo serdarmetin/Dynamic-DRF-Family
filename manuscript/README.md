@@ -1,28 +1,43 @@
-# DPDRF manuscript
+# DPDRF working manuscript
 
-**Repository source/PDF snapshot: 27 November 2026. Superseded in review by the author's edited draft.**
+This is the author's edited working copy, imported from `dpdrf.tar.gz` on 28 November 2026 and reorganised for section-by-section editing. The earlier repository draft is preserved separately as the [AI-generated initial draft](ai-generated-initial-draft/README.md).
 
-The author has since revised the manuscript's narrative and exposition. The current specification is in [the model](../DPDRF-model.md), and [the roadmap](../ROADMAP.md) records the experimental correction and redesign. The source and compiled files linked below remain the earlier snapshot; they will be replaced by a checked merge of the author's source bundle when supplied.
+- [Working PDF](DPDRF_working_draft.pdf)
+- [Editable source bundle](DPDRF_working_source.zip)
+- [Main source](main.tex)
+- [Review and remaining work](REVIEW.md)
 
-- [Read the earlier compiled snapshot](DPDRF_manuscript.pdf).
-- [Download the earlier editable source snapshot](DPDRF_source.zip).
-- [Review and integration status](REVIEW.md).
-- [Main LaTeX source](main.tex); section files are in `sections/`.
+## File organisation
 
-The narrative proceeds from the distributional drawbacks of the two dynamic DRF adaptations to plain DPDRF, residual capacity as an admission buffer, and a one-pass extension with a reserve parameter. Zero reserve is a boundary setting of the extension, not a fourth scheduling approach. Plain DPDRF remains available as the simpler, lower-computation alternative.
+| File | Contents |
+|---|---|
+| `sections/01-introduction.tex` | Introduction |
+| `sections/02-related-work.tex` | Related-work placeholder |
+| `sections/03-model.tex` | System model and definitions |
+| `sections/04-plain.tex` | Plain DPDRF |
+| `sections/05-analysis.tex` | Arrival–departure analysis |
+| `sections/06-extension.tex` | Extension and reserve control |
+| `sections/07-evaluation.tex` | Numerical evaluation |
+| `sections/08-discussion.tex` | Discussion |
+| `sections/09-conclusion.tex` | Conclusion |
+| `sections/10-back-matter.tex` | AI acknowledgement, references, and appendices |
 
-The earlier manuscript snapshot is self-contained: it includes the plain-policy analysis, pseudocode, matched numerical comparisons, one representative service scatterplot, reserve trade-off plots, and supplementary tables. The full experimental galleries remain in the repository rather than being reproduced wholesale in the paper. The duration-mixture evidence supports a seniority interpretation for non-resetting DRF without asserting a universal temporal max-min theorem.
+The numbered main sections match filenames 01–09. File 10 is an organisational container: acknowledgements and references remain unnumbered, and appendices retain lettered numbering. Tables and figures remain in their existing directories. No `algorithms/` directory is required; pseudocode stays with its section.
+
+The author's wording, equations, labels, tables, and figures have been retained. The DRF pseudocode's float placement and indentation were adjusted to keep it within the comparison-policy subsection. See `structure-check.json` for source and asset checks.
 
 ## Build
 
-Use Python with NumPy and Matplotlib, and a TeX Live distribution containing pdfLaTeX, BibTeX, AMS mathematics, graphicx, booktabs, multirow, float, listings, microtype, hyperref, enumitem and placeins:
+With Python and a TeX Live installation containing pdfLaTeX, BibTeX, AMS mathematics, graphicx, booktabs, multirow, float, listings, microtype, hyperref, enumitem and placeins:
 
     python build.py
 
-Alternatively, compile `main.tex` with pdfLaTeX, run BibTeX, then compile twice more. The source package includes prebuilt figure PDFs and the bibliography output, so figures need not be regenerated to compile it. `build_assets.py` regenerates tables and figures from lightweight saved data; it never runs workload experiments.
+The output is `DPDRF_working_draft.pdf`. Existing tables and figures are used by default. Alternatively run pdfLaTeX, BibTeX, then pdfLaTeX twice on `main.tex`.
 
-`provenance.json` records input hashes and selected conditions. The data under `data/` are snapshots of the existing reports, not new measurements. Large raw traces and detailed galleries remain under `experiments/`.
+`python build.py --refresh-assets` explicitly regenerates assets from saved data and additionally needs NumPy and Matplotlib. It does not run workload experiments. Asset regeneration was not performed for this import.
 
-The numerical comparisons in this snapshot used the earlier DRF implementation and included the now-removed one-minute setting. They await the correction and redesign specified in the roadmap. Preprint publication is not tied to application deadlines.
+## Evidence status
 
-This is a working manuscript before preprint submission. Its current status is not an arXiv submission, journal submission, or peer-reviewed publication. Repository access remains unchanged. No affiliation, contact address, or venue has been assumed for the author.
+This is the current editorial working copy, not a completed revised evaluation. The included numerical data and assets remain historical snapshots; `provenance.json` describes those inputs. The DRF departure-trigger correction, independent temporal experiment design, replacement results, and related work remain pending under the [roadmap](../ROADMAP.md). Source restructuring does not endorse the existing experimental statements or update their evidence.
+
+No experiments, workload replays, or timing benchmarks were run for this integration. Repository visibility and submission status are unchanged.

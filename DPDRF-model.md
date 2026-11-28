@@ -339,6 +339,7 @@ Industry utilisation reports use different assumptions and remain [commercial co
 
 The model foundations are recorded here and in the detailed analysis. [ROADMAP.md](ROADMAP.md) governs the remaining work.
 
-The manuscript directory contains the earlier 27 November repository snapshot. The author subsequently edited the full draft. Integrate the author's source bundle when supplied, preserving those edits, splitting related work/discussion/conclusion into convenient files, aligning appendix notation, and fixing pseudocode placement.
+The manuscript directory now contains the author's uploaded working copy, with separate related-work, discussion and conclusion files, renumbered main inputs, consolidated back matter, and adjusted DRF pseudocode placement. The earlier repository draft is archived as the AI-generated initial draft. Appendix notation alignment and the experimental corrections remain pending; the structural import preserves the author's text and existing numerical assets.
 
 No workload execution, replay, calibration, public release, or manuscript submission is authorised by this documentation update.
+

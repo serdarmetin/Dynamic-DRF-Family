@@ -1,0 +1,606 @@
+\section{Experimental Evaluation}
+\label{sec:evaluation}
+
+The evaluation examines the trade-offs among resource
+utilisation, service distribution, admission response,
+scheduler computation, and task allocation changes.
+It comprises three groups of experiments:
+\begin{enumerate}
+	\item instantaneous-computation pilots examining plain
+	DPDRF and the reserve parameter;
+	\item a matched-workload comparison of DPDRF with resetting
+	and non-resetting DRF under finite computation times;
+	\item a heterogeneous-session-duration experiment examining
+	the seniority effect.
+\end{enumerate}
+The groups retain their respective workload parameters.
+Results are compared within matched experiments.
+
+\subsection{Demand generation}
+
+We use two resource types. To generate a demand vector,
+first choose one of its two coordinates with equal
+probability. Let $G_d=10^4$ and draw an integer magnitude
+$\ell\in\{1,\ldots,G_d\}$ according to
+\begin{equation}
+	\Pr(\ell=j)=
+	\frac{
+		\exp\left[-\frac{(j/G_d-\mu)^2}{2\sigma^2}\right]
+	}{
+		\sum_{v=1}^{G_d}
+		\exp\left[-\frac{(v/G_d-\mu)^2}{2\sigma^2}\right]
+	},
+	\qquad \mu=0.5.
+	\label{eq:demand-generation}
+\end{equation}
+This is a discretised, truncated Gaussian distribution
+over the reference magnitude $\ell/G_d$.
+
+Assign $\ell$ to the chosen coordinate and draw the other
+coordinate uniformly from $\{0,\ldots,\ell-1\}$.
+The resulting vector is nonzero, has integer components,
+and has one strictly larger coordinate.
+
+The main comparison uses
+\[
+\sigma\in\{0.05,0.15,0.25\}.
+\]
+Resource capacities are calibrated after generating the
+initial demand pool. Dominant shares are then calculated
+against those capacities. Consequently, the selected
+reference coordinate need not remain the dominant resource
+after calibration, and $\sigma$ controls the generating
+distribution rather than directly specifying the final
+dominant-share standard deviation.
+
+Newcomers draw independent demand vectors from the same
+generating distribution. Their demands are not restricted
+to keep their dominant shares below the initial or current
+maximum dominant share.
+
+\subsection{Capacity calibration}
+
+For each initial demand pool, we construct capacities
+whose ratio balances the aggregate demands after scaling
+users by their inverse dominant shares. This avoids
+arbitrarily making one resource much more restrictive
+than the other at initialisation.
+
+For a trial capacity ratio $z=R_1/R_2$, define
+\[
+F(z)=
+\sum_{i\in I_0}
+\frac{d_{i1}-z d_{i2}}
+{\max(d_{i1},z d_{i2})},
+\]
+where $I_0$ is the initial user set. We solve
+\begin{equation}
+	F(z)=0
+	\label{eq:balance}
+\end{equation}
+by bisection. This makes the resource quantities required for one full
+subcycle iteration proportional to their respective capacities.
+
+The calibrated ratio is stored as an exact rational
+representation of the numerical result. Allocation
+calculations then use exact rational arithmetic.
+With this ratio fixed, both capacities are scaled
+to give initial subcycle count $k_0=1.5$.
+
+Capacity multipliers $1$, $2$, and $4$ therefore produce
+initial subcycle counts
+\[
+k_0\in\{1.5,3,6\}.
+\]
+Dominant shares are recomputed from the resulting
+capacities. Calibration is performed only at
+initialisation; the changing demand pool need not
+remain balanced afterward.
+
+\subsection{Compared scheduling policies}
+\label{sec:comparators}
+
+We compare three scheduling approaches, with DPDRF
+evaluated at two settings of its reserve parameter:
+$\beta=0$ and $\beta=0.075$. These represent the boundary
+case of no protected reserve and a positive reserve selected
+from the pilot experiments as a representative compromise
+between resource utilisation and recomputation frequency.
+
+Both DRF policies maintain eligible users in a minimum
+heap, ordered by $(q_i,i)$, where $q_i$ is the user's
+current allocated dominant share and $i$ is its unique
+ID. IDs increase in arrival order, so ties favour the
+earlier user. Initial users receive IDs according to
+their input order.
+
+When an arrival is processed, the newcomer is inserted
+into the heap with zero allocated dominant share.
+Each allocation step removes the minimum entry,
+attempts to assign one task, and reinserts the user
+with its updated share if the assignment succeeds.
+When a user's next allocation is infeasible, she is
+placed in a blocked set and reconsidered when resources
+are released. Her existing allocation is retained.
+
+Allocations are therefore interleaved across users.
+A user is not assigned its entire eventual allocation
+in one operation. New arrivals can enter while
+iterative filling is in progress. At the next heap
+selection, a newcomer with zero allocated share
+precedes users with positive shares. It does not
+cancel an assignment already being computed.
+
+This differs from DPDRF, which computes a newcomer's
+task count directly from the retained allocation
+level and checks the resulting resource requirement.
+DPDRF does not maintain a heap for repeated
+minimum-share task selection.
+
+Algorithm~\ref{alg:drf-heap} describes the shared DRF
+assignment procedure. The resetting policy additionally
+releases existing allocations and rebuilds the heap
+when a reset is triggered.
+\paragraph{Non-resetting DRF (NR-DRF).}
+Initial allocation starts from zero. Newcomers enter
+at zero allocation, while departures release their
+entire allocations. Incumbent task counts do not
+decrease before departure. The scheduler continues
+assigning tasks according to the heap order, updating
+the heap after each assignment, rather than waiting
+for a prescribed allocation period.
+
+\paragraph{Resetting DRF (R-DRF).}
+The same assignment procedure is used, but a newcomer
+whose first task cannot fit triggers release of all
+existing allocations and filling from zero, provided
+a filling operation is not already in progress.
+Arrivals during filling are inserted into the heap
+without restarting that operation. Outside filling,
+the relative departure-trigger rule in
+Equation~\eqref{eq:departure-trigger}, with
+$\varepsilon=0.10$, also triggers a reset.
+No capacity reserve is imposed.
+
+\paragraph{DPDRF.}
+Full computations use the extension and admission
+threshold described in Section~\ref{sec:extension}.
+A zero or non-fitting base proposal triggers a full
+computation. Departures use the same relative-drop
+parameter $\varepsilon=0.10$.
+The reserve settings are two operating points of
+the same mechanism.
+
+None of the policies receives an explicit priority
+based on session duration or accumulated historical
+service.
+
+\begin{algorithm}[htbp]
+	\caption{Heap-based DRF assignment}
+	\label{alg:drf-heap}
+	\begin{lstlisting}
+Initialise:
+  Set every initial user's allocation $g_i\gets0$.
+  Build heap $H$ with entries $(0,i)$.
+  Set blocked set $B\gets\varnothing$.
+
+Arrival($i$):
+  Set $g_i\gets0$.
+  Insert $(0,i)$ into $H$.
+
+Departure($i$):
+  Release $g_i d_i$ and remove $i$ from the active pool.
+  Invalidate any heap or blocked entry for $i$.
+  Return active blocked users to $H$.
+  Clear $B$.
+
+AssignmentStep:
+  Remove the active user $i$ with minimum $(q_i,i)$.
+  Compute the proposed one-task assignment.
+  On completion:
+    If $i$ has departed: discard the proposal.
+    Otherwise, if $d_{ir}\le L_r$ for every $r$:
+      Set $g_i\gets g_i+1$.
+      Update residual capacities.
+      Insert $(g_i ds_i,i)$ into $H$.
+    Otherwise:
+      Place $i$ in $B$.
+
+Filling:
+  Process arrivals and departures between assignment steps.
+  Continue assignment steps while $H$ is nonempty.
+  If no eligible task fits, wait for further events.
+
+Reset:
+  Release all active users' allocations.
+  Set every active user's allocation to zero.
+  Rebuild $H$ with entries $(0,i)$; clear $B$.
+  Resume filling.
+\end{lstlisting}
+\end{algorithm}
+\FloatBarrier
+
+\subsection{Arrival and departure workloads}
+
+The main comparison starts with 200 users and uses
+Poisson arrivals at rate 200 per normalised time unit.
+Sessions are independent exponential random variables
+with mean one unit. The observation horizon is
+10 normalised units.
+
+We generate two independent repetition blocks.
+Within each block, policy and capacity comparisons
+use the same demands, arrivals, and departures.
+Demand-spread conditions use paired random seeds.
+The design therefore contains
+\[
+3\text{ spreads}\times
+3\text{ capacities}\times
+2\text{ repetitions}
+=18
+\]
+workload cases.
+
+Each case evaluates the four configurations under
+three computation-time conditions, giving 216 trials.
+The conditions are instantaneous computation,
+one physical second per normalised unit, and
+60 physical seconds per normalised unit.
+
+Both arrival intervals and session durations are
+mapped to physical time using the same factor.
+The two finite-time conditions therefore have mean
+session durations of one second and one minute,
+with arrival rates of 200/s and approximately
+3.33/s, respectively. Their expected populations
+are unchanged. This common time scaling changes
+the importance of computation relative to workload
+events without changing session-duration heterogeneity.
+
+\subsection{Scheduler computation and event handling}
+
+We calibrate scheduling costs from Python process-time
+measurements and insert them into a simulated serial
+controller clock. Logging and external measurement
+of service are excluded from the calibrated operations.
+Costs are interpolated between measurements at
+populations of 100, 200, and 400, and scaled
+proportionally outside that range.
+
+DRF applies task assignments as their computations
+complete. DPDRF retains incumbent allocations while
+computing a snapshot of the processed user pool.
+When that computation finishes, departed users are
+omitted, allocation decreases are applied before
+increases, and pending arrivals are processed in
+first-in, first-out order.
+
+External departures release resources immediately.
+Arrivals and departures continue to occur during
+scheduler computation. At exact time ties, external
+events are processed before controller completions.
+Initial filling is included in the measured
+observation period.
+
+The zero-reserve experiments retain the saved DRF
+and event-dispatch calibration. Paired measurements
+of the full DPDRF computations at zero and positive
+reserve adjust the full-computation cost through
+their measured ratio. This preserves the calibration
+basis across execution environments.
+
+The timing model accounts for scheduler computation.
+Task execution changes are counted separately:
+context switching, checkpointing, restoration, and
+migration introduce no additional simulated delay.
+A sufficiently short session can end before its
+arrival is processed, so unserved users remain
+possible under finite computation times.
+
+\subsection{Measurements}
+
+Resource utilisation is calculated using
+Equation~\eqref{eq:average-util}. The denominator
+is total capacity, including capacity available
+as an admission buffer.
+
+\emph{Scheduler busy} is the total time occupied by
+simulated scheduling operations divided by observed
+duration. It includes initialisation. It does not
+mean that incumbent task execution is suspended
+throughout that time.
+
+We report full-computation attempts after
+initialisation, task-unit starts, and scheduler-induced
+task-unit stops. Starts include direct admissions.
+Stops exclude ordinary releases at user departure.
+In the earlier reserve pilot, the reported operation
+counts specifically concern incumbent changes during
+full reallocations.
+
+User service is measured by accumulated dominant-share
+service $J_i$ and session-average dominant share
+$\bar q_i$, defined in Section~\ref{sec:model}.
+Completed users receive equal weight, including users
+with zero service. Initial users and subsequent
+arrivals are also examined separately.
+
+First-service waiting is measured in absolute time.
+Mean waiting includes zero waits among served,
+completed users. Users departing without service
+are counted separately. We also report selected
+percentiles: p95 and p99 are the waiting times at
+or below which 95\% and 99\% of the observed waits
+fall, using the nearest-rank convention.
+
+The comparisons are descriptive matched-workload
+measurements. Reported user observations are not
+treated as independent workload repetitions.
+
+\subsection{Plain DPDRF and the reserve trade-off}
+
+The initial reserve study uses four matched
+100-unit traces, initial $k_0=1.999$, and
+instantaneous scheduling. Scheduler CPU is recorded
+but does not advance the workload clock in this pilot.
+
+Table~\ref{tab:plain} compares plain DPDRF with the
+extension on the same traces. Plain DPDRF performs
+fewer full computations and uses less controller
+CPU, with lower resource utilisation. Task changes
+do not follow recomputation counts mechanically:
+fewer updates need not produce smaller totals
+for every type of allocation change.
+
+\input{tables/plain}
+
+Figure~\ref{fig:reserve} shows the trade-off across
+reserve settings from 2.5\% to 10\%. Increasing the
+reserve reduces observed utilisation, full
+recomputation frequency, and controller CPU cost
+over this range.
+
+Regressions with separate intercepts for each trace
+give utilisation slopes of $-0.52$ and $-0.45$
+percentage points per additional percentage point
+of reserve, with within-trace $R^2$ values of
+0.965 and 0.953. A log-response regression for
+full recomputation counts gives a fitted relative
+decrease of 16.42\% per additional reserve point.
+These fits describe the measured trade-off over
+the tested range.
+
+We use 7.5\% as a representative positive-reserve
+setting in subsequent comparisons, together with
+the zero-reserve boundary. The appropriate operating
+point depends on the value assigned to utilisation,
+scheduler work, and task allocation changes.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\linewidth]
+	{figures/reserve-tradeoff.pdf}
+	\caption{Matched reserve pilot. Utilisation and
+		operational costs across reserve settings.
+		CPU and operation counts are totals over four
+		100-unit traces. Incumbent task changes concern
+		full reallocations. Dotted reference lines identify
+		plain DPDRF where shown.}
+	\label{fig:reserve}
+\end{figure}
+
+\subsection{Utilisation and scheduling cost}
+
+Table~\ref{tab:system} presents representative results
+at reference spread $\sigma=0.15$. The complete
+utilisation grid is provided in
+Appendix~\ref{app:results}.
+
+\input{tables/system}
+
+Non-resetting DRF achieves the highest aggregate
+utilisation. The comparison between resetting DRF
+and DPDRF depends on both capacity and workload
+timescale.
+
+Under one-second mean sessions, zero-reserve DPDRF
+exceeds resetting DRF's mean utilisation in 16
+of the 18 resource-specific comparison cells.
+Under one-minute mean sessions, resetting DRF
+has higher utilisation in all 18 cells.
+These cells represent nine spread--capacity
+conditions, with two resource measurements per
+condition and repetitions averaged.
+
+Increasing capacity increases the number of task
+assignments required to fill the pool. In the
+one-second condition, repeated filling therefore
+has a larger effect on resetting DRF's delivered
+utilisation. At the longer timescale, computation
+occupies a smaller fraction of session duration.
+
+Removing the DPDRF reserve increases utilisation
+by 2.91--5.17 percentage points per resource across
+the finite-time conditions, while increasing full
+computation attempts by factors of 11.6--24.0.
+The buffer therefore provides a substantial
+reduction in recomputation frequency.
+
+For the illustrated condition with one-second mean
+sessions, $\sigma=0.15$, and capacity multiplier
+four, scheduler busy is approximately 0.20\%
+for DPDRF with 7.5\% reserve, 3.00\% with zero
+reserve, 39.17\% for resetting DRF, and 4.71\%
+for non-resetting DRF.
+
+Non-resetting DRF also incurs a larger initial
+filling workload as capacity increases, even
+where its overall busy fraction changes little.
+Unlike resetting DRF, it does not repeatedly
+release and refill the existing pool.
+
+\subsection{Service distribution, response, and task changes}
+
+Figure~\ref{fig:service} plots each completed user's
+session-average dominant share against its per-task
+dominant share. Both repetitions are pooled with
+equal user weights, and users receiving zero
+service are retained.
+
+The more concentrated distributions under DPDRF
+and resetting DRF show the distributional effect
+of readjusting incumbent allocations. Non-resetting
+DRF maintains higher utilisation but produces a
+wider service distribution and weaker service
+at its lower end.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\linewidth]
+	{figures/service-distribution.pdf}
+	\caption{Service distribution at reference spread
+		0.15, capacity multiplier four, and one-second
+		mean sessions. Each point represents one completed
+		user. Axes match across panels. The dashed line
+		represents one task allocated throughout a session.
+		The vertical scale is linear below 1\% and
+		logarithmic above.}
+	\label{fig:service}
+\end{figure}
+\FloatBarrier
+
+DPDRF with 7.5\% reserve has lower newcomer mean,
+p95, and p99 first-service waiting than both DRF
+policies in every tested finite-time condition.
+Initial-user waiting has a different structure:
+DRF can begin serving users during initial filling,
+whereas initial DPDRF assignments follow completion
+of the full calculation.
+
+Zero-reserve DPDRF recomputes more frequently and
+does not uniformly improve waiting relative to
+resetting DRF. Absolute mean waiting, unserved
+counts, and lower-end accumulated service for
+the representative conditions appear in
+Appendix~\ref{app:results}.
+
+The task-operation comparison distinguishes the
+two reallocating mechanisms. Resetting DRF stops
+all incumbent tasks before refilling, even when
+subsequent assignments restore similar task
+counts. DPDRF applies only the differences between
+existing and newly computed counts. Its measured
+stop counts are consequently much smaller.
+Non-resetting DRF introduces no scheduler-induced
+task stops.
+
+\subsection{Heterogeneous session durations}
+
+To examine whether retaining allocations favours
+longer-lived users, we introduce two session types.
+Each user is independently assigned to the short
+type with probability 0.8 or the long type with
+probability 0.2. Conditional durations are
+exponential, with means
+\[
+\mathbb{E}[\ell_i\mid\text{short}]=\frac{5}{14},
+\qquad
+\mathbb{E}[\ell_i\mid\text{long}]=\frac{25}{7}.
+\]
+The long-type mean is ten times the short-type
+mean, while the overall mean remains one:
+\[
+0.8\frac{5}{14}+0.2\frac{25}{7}=1.
+\]
+
+A matched baseline assigns the same independent
+type labels but gives both types exponential
+durations of mean one. The baseline and mixture
+share arrival times, demands, type labels, and
+underlying unit-exponential draws; mixture
+durations are obtained by multiplying those
+draws by the corresponding conditional means.
+Demand generation is independent of session type.
+
+The pilot uses $\sigma=0.15$, capacity multipliers
+one and four, two repetition blocks, both physical
+time mappings, and all four policy configurations.
+Together with the two duration laws, this gives
+64 trials.
+
+Each trial lasts 50 normalised units. Primary
+system measurements use time 10--50 to reduce
+startup effects. Primary user measurements
+include users arriving at or after time 10 and
+completing before the common observation endpoint.
+Incomplete sessions are counted separately by type.
+
+The overall expected population remains 200.
+In the mixture, long-type users account for
+approximately 71.4\% of the expected active
+population despite representing only 20\% of
+arrivals, because they remain active longer.
+
+\subsection{Seniority and allocation intensity}
+
+For each condition, we compare the equal-user
+mean session-average dominant share of long-type
+users with that of short-type users. Their ratio
+is one when the two groups receive equal mean
+allocation intensity. Longer sessions would
+still accumulate more total service through
+duration alone.
+
+\input{tables/duration}
+
+Table~\ref{tab:duration} reports the ratios across
+capacities and physical timescales. With independent
+baseline labels, non-resetting DRF gives approximately
+equal mean allocation intensity to the two groups.
+Under the duration mixture, long-type users receive
+1.67--2.16 times the mean session-average dominant
+share of short-type users.
+
+Both DPDRF settings and resetting DRF remain
+substantially closer to parity. These results
+support the seniority interpretation: longer-lived
+users have more opportunities to acquire resources,
+and non-resetting DRF retains those allocations
+as competition changes.
+
+Accumulated service $J_i$ and average share
+$\bar q_i$ are reported separately by type in
+Appendix~\ref{app:duration}. This distinction matters
+because changing session duration changes accumulated
+service even without changing allocation intensity.
+Completed-session measurements also omit a larger
+proportion of long sessions; the corresponding
+incomplete-session counts accompany the results.
+
+\subsection{Validation and observation endpoints}
+
+Validation checks cover allocation feasibility,
+per-user service integrals, shared workload traces,
+observation cohorts, and consistency between saved
+measurements and reported tables.
+
+The main comparison passes 54 saved-default replay
+checks and 18 independent zero-computation-cost
+checks for zero-reserve DPDRF, in addition to the
+original 36 zero-cost checks. The duration pilot
+passes 32 exact baseline-prefix replays and
+24 independent zero-cost prefix checks.
+Raw result archives are accompanied by hashes.
+
+No service-guarantee failure occurs within the
+main-comparison or duration-pilot horizons.
+Their lifetime observations are therefore
+right-censored: the experiments establish operation
+through the observation endpoint, not the eventual
+time to failure. Earlier near-minimum-capacity
+pilots did observe service-guarantee failures.
+
+The results collectively describe how utilisation,
+service distribution, response, computation, and
+task changes vary across the tested operating
+conditions.

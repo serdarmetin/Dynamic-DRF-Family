@@ -9,7 +9,7 @@ The study examines **resource utilisation, lower-end service, admission response
 - [Problem definition, preliminaries, and mechanisms](DPDRF-model.md).
 - [Plain-policy arrival–departure analysis](docs/plain-policy-analysis.md).
 - [Current roadmap](ROADMAP.md): the sole active work plan.
-- [Manuscript status and source snapshot](manuscript/README.md).
+- [Working manuscript and source organisation](manuscript/README.md).
 - [Experiment archive and correction status](experiments/README.md).
 
 ## Current checkpoint — 28 November 2026
@@ -20,7 +20,7 @@ The experimental comparator must be corrected: **DRF must not use DPDRF's depart
 
 The one-minute/common-time-scaling condition has been removed from the revised study. New experiments will vary arrival rate and mean session duration separately, with ranges chosen in relation to measured algorithm execution times. Capacity treatment and the complete protocol remain to be agreed.
 
-Existing result files, tables, plots, calibrations, and compiled manuscript bundles are preserved as dated development records. They are not replacement results for the corrected comparator and revised design.
+The author's uploaded draft is now the [working manuscript](manuscript/README.md), with separate related-work and conclusion files and consolidated back matter. The [AI-generated initial draft](manuscript/ai-generated-initial-draft/README.md) is archived separately. Existing numerical results, tables, plots, and calibrations remain dated development records, not replacement evidence for the corrected comparator and revised design.
 
 ## Working conventions
 
@@ -29,3 +29,4 @@ Users declare fixed integer Leontief demand vectors, with no explicit maximum ta
 **Experiments, workload replays, and timing benchmarks require explicit confirmation before they start.** Reading source files and saved records does not authorise rerunning them.
 
 Repository visibility is unchanged. Preprint publication follows completion and review of a clean study, rather than an application deadline.
+

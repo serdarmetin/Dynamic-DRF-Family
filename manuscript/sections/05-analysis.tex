@@ -1,0 +1,437 @@
+\section{Arrival--Departure Analysis}
+\label{sec:analysis}
+
+We analyse plain DPDRF under a probabilistic workload model.
+The aim is to characterise how long an allocation remains
+in effect, how residual capacity is used between full
+computations, and how the system operates up to its first
+service-guarantee failure.
+
+Throughout this section, event handling and allocation
+computation are instantaneous. Time passes between events,
+while the allocation remains fixed.
+
+\subsection{Workload assumptions}
+
+Users arrive according to a Poisson process with rate
+$\lambda>0$. Thus, the expected number of arrivals during
+an interval of length $t$ is $\lambda t$.
+
+Session durations are independent exponential random
+variables with rate $\delta>0$ and mean $1/\delta$.
+The exponential distribution is memoryless: the remaining
+duration of an active session has the same distribution
+regardless of its elapsed duration. Consequently, if
+$n$ users are active, the total departure rate is $n\delta$.
+
+Each arriving user independently draws a demand vector
+$d$ from a finite set $\mathcal{D}$, with probability
+$\pi(d)$, where
+\[
+\pi(d)\ge0,
+\qquad
+\sum_{d\in\mathcal{D}}\pi(d)=1.
+\]
+Demand vectors are nonzero and have nonnegative integer
+components. They remain fixed throughout a session.
+Demand draws, arrival times, and session durations are
+mutually independent.
+
+The analysis starts immediately after a valid initial
+allocation. Any demand types present initially can be
+included in $\mathcal{D}$ with arrival probability zero.
+
+\subsection{System state}
+
+Users with the same demand vector receive the same
+allocation under plain DPDRF while the retained level
+$h$ remains unchanged. We can therefore describe the
+active pool by demand-type counts rather than individual
+user identities.
+
+Let $n_d$ be the number of active users with demand vector
+$d$. Define
+\[
+ds(d)=\max_{1\le r\le m}\frac{d_r}{R_r},
+\qquad
+g(d;h)=\left\lfloor\frac{h}{ds(d)}\right\rfloor.
+\]
+A state is
+\[
+S=\bigl((n_d)_{d\in\mathcal{D}},h,C^{\mathrm{ref}}\bigr),
+\]
+where $C^{\mathrm{ref}}$ contains the resource totals
+recorded after the last successful full allocation.
+
+The state determines the population size, allocated
+resource quantities, residual capacities, and utilisation:
+\begin{align}
+	n(S)&=\sum_{d\in\mathcal{D}}n_d,\\
+	C_r(S)&=\sum_{d\in\mathcal{D}}n_d g(d;h)d_r,\\
+	L_r(S)&=R_r-C_r(S),\\
+	u_r(S)&=\frac{C_r(S)}{R_r}.
+\end{align}
+
+The reference totals are included because the departure
+trigger compares current use with the last full
+allocation. The retained level $h$ alone does not
+determine those totals.
+
+Write $X(t)$ for the state at time $t$. Given $X(t)$,
+the workload assumptions and allocation rules determine
+the distribution of the next event and its resulting
+state.
+
+\subsection{Ordinary events and full-computation attempts}
+
+An event either changes the state without a full
+computation or triggers a full-computation attempt.
+An attempt may succeed or reach service-guarantee failure.
+
+For arrivals, define the directly admissible demand types
+as
+\[
+A(S)=
+\left\{
+d\in\mathcal{D}:
+g(d;h)\ge1,\
+g(d;h)d_r\le L_r(S)\ \text{for every }r
+\right\}.
+\]
+The probability that an arriving demand can be served
+directly is
+\[
+p(S)=\sum_{d\in A(S)}\pi(d).
+\]
+An arrival outside $A(S)$ triggers a full computation
+over the enlarged pool. Let $\mathcal{C}_A(S)$ denote
+the demand types for which that computation succeeds,
+and $\mathcal{F}_A(S)$ those for which it fails. Thus,
+\[
+\mathcal{D}
+=A(S)\mathbin{\dot\cup}\mathcal{C}_A(S)
+\mathbin{\dot\cup}\mathcal{F}_A(S),
+\]
+where $\dot\cup$ denotes a disjoint union.
+
+Departures are classified according to their effect
+after releasing the departing user's allocation:
+\begin{itemize}
+	\item $\mathcal{D}_0(S)$ contains users whose departures
+	do not trigger a full computation;
+	\item $\mathcal{D}_s(S)$ contains users whose departures
+	trigger a successful full computation;
+	\item $\mathcal{D}_f(S)$ contains users whose departures
+	trigger a failed full computation.
+\end{itemize}
+A departure that empties the pool belongs to
+$\mathcal{D}_0(S)$.
+
+Departure sums below run over individual users.
+Equivalently, they can be grouped by demand type,
+multiplying each contribution by the number of users
+of that type.
+
+Let $S^{+d}$ denote the state after directly admitting
+a demand $d$, and $S^{-i}$ the state after an ordinary
+departure of user $i$. These events retain $h$ and
+$C^{\mathrm{ref}}$.
+
+Let $\Phi_A(S,d)$ and $\Phi_D(S,i)$ denote the states
+following successful arrival-triggered and
+departure-triggered full computations. These states
+include the newly calculated level and reference totals.
+
+\subsection{Transition rates}
+
+The total rate of arrivals and departures in state $S$ is
+\[
+\nu(S)=\lambda+n(S)\delta.
+\]
+The expected time to the next event is therefore
+$1/\nu(S)$. The next event is an arrival with probability
+$\lambda/\nu(S)$; each active user departs next with
+probability $\delta/\nu(S)$.
+
+For compactness, define two operators acting on any
+state-dependent quantity $f$. The first collects
+ordinary events:
+\begin{equation}
+	(\Omega f)(S)
+	=
+	\lambda\sum_{d\in A(S)}\pi(d)f(S^{+d})
+	+
+	\delta\sum_{i\in\mathcal{D}_0(S)}f(S^{-i}).
+	\label{eq:omega}
+\end{equation}
+The second collects successful full computations:
+\begin{equation}
+	(\Gamma f)(S)
+	=
+	\lambda\sum_{d\in\mathcal{C}_A(S)}
+	\pi(d)f(\Phi_A(S,d))
+	+
+	\delta\sum_{i\in\mathcal{D}_s(S)}
+	f(\Phi_D(S,i)).
+	\label{eq:gamma}
+\end{equation}
+These expressions weight the value at each destination
+by the rate of the event leading to it. Failed
+computations have no continuing destination because
+observation stops.
+
+The rates at which full-computation attempts are
+triggered by arrivals and departures are
+\begin{align}
+	a_A(S)&=\lambda[1-p(S)],\\
+	a_D(S)&=\delta\bigl(
+	|\mathcal{D}_s(S)|+|\mathcal{D}_f(S)|
+	\bigr).
+\end{align}
+Both rates include successful and failed attempts.
+
+\subsection{Duration and utilisation of an allocation interval}
+
+An allocation interval begins after a successful full
+allocation and ends at the next full-computation attempt.
+Ordinary arrivals and departures may occur within it.
+For the recursive calculations, we also consider the
+remaining interval starting from any state reached
+before that attempt.
+
+Let $\theta$ be the time from the current state to the
+next attempt. Define
+\begin{equation}
+	T(S)=\mathbb{E}_S[\theta],
+	\qquad
+	Q_r(S)=
+	\mathbb{E}_S\left[
+	\int_0^\theta u_r(X(s))\,ds
+	\right].
+	\label{eq:TQ}
+\end{equation}
+The subscript $S$ means that the process starts in
+state $S$. Thus, $T(S)$ is the expected remaining
+interval duration, and $Q_r(S)$ is its expected
+accumulated utilisation of resource $r$.
+
+Before the next event, the allocation remains unchanged.
+This contributes expected duration $1/\nu(S)$ and
+expected accumulated utilisation $u_r(S)/\nu(S)$.
+An ordinary event continues the interval from its
+destination; an attempt terminates it. Conditioning
+on that next event therefore gives
+\begin{align}
+	\nu(S)T(S)&=1+(\Omega T)(S),\\
+	\nu(S)Q_r(S)&=u_r(S)+(\Omega Q_r)(S).
+	\label{eq:interval}
+\end{align}
+
+A successful terminal allocation begins the next
+interval. Its subsequent operation is not included
+in the current interval's $T$ or $Q_r$.
+
+For repeated intervals beginning in state $S$, the
+pooled duration-weighted utilisation is
+\[
+\frac{Q_r(S)}{T(S)}.
+\]
+This divides expected accumulated utilisation by
+expected operating time. It differs from averaging
+each interval's utilisation ratio with equal weight.
+
+\subsection{Arrivals served from residual capacity}
+
+Let $e_A(S)$ be the probability that the next
+full-computation attempt is arrival-triggered.
+Conditioning on the next event gives
+\begin{equation}
+	\nu(S)e_A(S)
+	=a_A(S)+(\Omega e_A)(S).
+	\label{eq:terminal-arrival}
+\end{equation}
+An immediate arrival-triggered attempt contributes
+one to this probability; ordinary events continue
+the calculation.
+
+Let $A_{\mathrm{buf}}(S)$ be the expected number of
+arrivals admitted directly before the interval ends.
+The expected total number of arrivals up to and
+including its terminal event is $\lambda T(S)$.
+The terminal event contributes one arrival only
+when it is arrival-triggered. Consequently,
+\begin{equation}
+	A_{\mathrm{buf}}(S)
+	=\lambda T(S)-e_A(S).
+	\label{eq:arrivals}
+\end{equation}
+This accounts for the buffer's admission function
+while distinguishing arrival-triggered and
+departure-triggered interval endings.
+
+\subsection{First service-guarantee failure}
+
+Let $\zeta$ denote the time to the first triggered
+full computation yielding $k<1$. A full-computation
+trigger is not itself a failure: observation continues
+after every successful attempt.
+
+Direct admissions are checked using the retained-level
+rule in Section~\ref{sec:plain}. They are not subjected
+to an additional hypothetical full PDRF calculation.
+The failed allocation candidate is never applied.
+
+We first establish that the time to failure has a
+finite expectation under the stated workload model.
+
+\begin{theorem}[Finite expected time to failure]
+	\label{thm:finite}
+	Let
+	\[
+	N=\left\lfloor\sum_{r=1}^{m}R_r\right\rfloor,
+	\qquad
+	\rho=\frac{\lambda}{\lambda+N\delta}.
+	\]
+	The reachable states before failure form a finite set.
+	Starting from any such state $S$, failure occurs with
+	probability one, and
+	\begin{equation}
+		\frac{1}{\nu(S)}
+		\le
+		\mathcal{T}(S):=\mathbb{E}_S[\zeta]
+		\le
+		\frac{N+1}{\lambda\rho^{N+1}}
+		<\infty.
+		\label{eq:lifetime-bound}
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	Every active user before failure receives at least
+	one task. Since each demand vector has nonnegative
+	integer components and is nonzero, each such user
+	requires at least one unit of some resource.
+	Feasibility therefore implies $n(S)\le N$.
+	
+	The finite demand set and bounded population give
+	finitely many possible demand compositions. Each
+	successful full computation determines its level
+	and references from one of these compositions.
+	Retaining those values between computations
+	therefore also gives finitely many reachable states.
+	
+	Starting from any live state, $N+1$ consecutive
+	arrivals without a departure must force failure:
+	more than $N$ positive-service users cannot fit.
+	Before failure, the probability that the next event
+	is an arrival is at least $\rho$. A block of at most
+	$N+1$ events therefore reaches failure with conditional
+	probability at least $\rho^{N+1}$.
+	
+	The expected number of events to failure is at most
+	$(N+1)/\rho^{N+1}$. Each holding time has conditional
+	mean at most $1/\lambda$, giving the upper bound.
+	Failure cannot occur before the first event, whose
+	expected waiting time is $1/\nu(S)$.
+\end{proof}
+
+The upper bound establishes finiteness; it is generally
+too loose to serve as a practical lifetime estimate.
+More precise values follow from the state equations.
+
+\subsection{Expected lifetime and accumulated utilisation}
+
+Index the reachable pre-failure states, treating a
+state-dependent quantity as a column vector.
+The operators $\Omega$ and $\Gamma$ can then be
+represented by matrices of transition rates.
+
+Define
+\begin{equation}
+	G=\Omega+\Gamma-\mathrm{diag}(\nu),
+	\label{eq:generator}
+\end{equation}
+where $\mathrm{diag}(\nu)$ is the diagonal matrix
+with entries $\nu(S)$. The matrix $G$ describes
+ordinary events and successful reallocations while
+allowing probability to leave the pre-failure states
+at a failed attempt.
+
+Let $\mathbf{1}$ be the column vector of ones and
+define
+\[
+\mathcal{Q}_r(S)=
+\mathbb{E}_S\left[
+\int_0^\zeta u_r(X(s))\,ds
+\right].
+\]
+First-event conditioning now continues after both
+ordinary events and successful reallocations:
+\begin{align}
+	\nu(S)\mathcal{T}(S)
+	&=1+(\Omega\mathcal{T})(S)
+	+(\Gamma\mathcal{T})(S),\\
+	\nu(S)\mathcal{Q}_r(S)
+	&=u_r(S)+(\Omega\mathcal{Q}_r)(S)
+	+(\Gamma\mathcal{Q}_r)(S).
+\end{align}
+Hence,
+\begin{equation}
+	\mathcal{T}=(-G)^{-1}\mathbf{1},
+	\qquad
+	\mathcal{Q}_r=(-G)^{-1}u_r.
+	\label{eq:lifetime}
+\end{equation}
+The inverse exists because the finite-state process
+reaches failure with probability one and has finite
+expected lifetime.
+
+The ratio
+\[
+\frac{\mathcal{Q}_r(S)}{\mathcal{T}(S)}
+\]
+gives pooled duration-weighted utilisation over
+complete pre-failure lifetimes starting in state $S$.
+Unlike $Q_r(S)/T(S)$, it includes all successful
+reallocation intervals before failure.
+
+\subsection{Finite observation horizons}
+
+Experiments may end before service-guarantee failure.
+For an observation horizon $t$, only the operating
+period $[0,\min(\zeta,t)]$ is included.
+
+Let $e_S$ be the row vector selecting initial state
+$S$. The row vector $e_S e^{Gs}$ gives the probabilities
+of occupying the pre-failure states at elapsed time
+$s$, where $e^{Gs}$ is the matrix exponential.
+Its row sum is the probability of surviving without
+failure to time $s$.
+
+Expected observed duration and accumulated utilisation
+are therefore
+\begin{align}
+	D_S(t)
+	&=\mathbb{E}_S[\min(\zeta,t)]
+	=\int_0^t e_S e^{Gs}\mathbf{1}\,ds,\\
+	Y_{r,S}(t)
+	&=\mathbb{E}_S\left[
+	\int_0^{\min(\zeta,t)}u_r(X(s))\,ds
+	\right]
+	=\int_0^t e_S e^{Gs}u_r\,ds.
+\end{align}
+Their ratio
+\[
+\frac{Y_{r,S}(t)}{D_S(t)}
+\]
+is the pooled duration-weighted utilisation over the
+observed pre-failure operating time. As the horizon
+increases, it approaches the corresponding
+complete-lifetime ratio.
+
+Recomputation counts, task allocation changes, and
+computation costs can be accumulated over the same
+intervals by assigning their respective contributions
+to each event. Appendix~\ref{app:analysis} develops
+these quantities, together with lifetime variation
+and rolling-window utilisation.

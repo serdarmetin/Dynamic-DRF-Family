@@ -1,6 +1,6 @@
 # Manuscript review and integration status
 
-Updated 28 November 2026. The author-edited draft is the basis for the next manuscript version. The repository's existing LaTeX, PDF, source ZIP, and data provenance describe the earlier 27 November snapshot.
+Updated 28 November 2026. The author's uploaded draft is now the working source. The earlier repository version is archived as the AI-generated initial draft. Numerical data and assets remain historical snapshots pending corrected experiments.
 
 ## Narrative and analytical core
 
@@ -26,22 +26,23 @@ No completed whole-study reset-trigger audit is claimed. No experiment, replay, 
 
 The related-work section remains to be developed through primary-source review with the author. The placeholder is intentional.
 
-## Source integration after author upload
+## Source integration completed
 
-Preserve the author's actual text and minor corrections. Do not overwrite it from the earlier repository snapshot.
+- Imported the author's uploaded source without changing its prose or equations.
+- Extracted related work into `02-related-work.tex` and conclusion into `09-conclusion.tex`.
+- Renumbered the main section files and updated `main.tex`.
+- Collected the AI acknowledgement, references and appendices in `10-back-matter.tex`.
+- Kept the DRF heap pseudocode within its policy subsection and restored indentation.
+- Compiled the reorganised source and checked references and content preservation.
+- Archived the earlier source, PDF, and bundle under `ai-generated-initial-draft/`.
 
-- Create a separate related-work section file.
-- Separate discussion and conclusion.
-- Update the main input order.
-- Fix pseudocode placement, including the DRF heap procedure.
-- Align appendix notation with the arrival–departure chapter: total capacities R_r, event rate nu(S), and arrival-block probability based on rho.
-- Check definitions, labels, cross-references, tables, figures and bibliography.
-- Rebuild the source/PDF bundle only after the merge and evidence updates.
+Still pending: align appendix notation with the arrival–departure chapter (total capacities R_r, event rate nu(S), and arrival-block probability based on rho); revise experimental text and assets after corrected measurements; complete related work. These scientific edits were not folded into the structural import.
 
-The previous line-number review list has been removed because it referred to the superseded snapshot.
+The previous line-number review list referred to the superseded initial draft.
 
 ## Release criterion
 
 Produce a clean, checked work before preprint submission. Oxford or Berkeley application timing does not determine the release date. Applications can describe a manuscript in preparation, with a provisional anticipated date if the author chooses.
 
 The [roadmap](../ROADMAP.md) is the sole active work plan. Repository visibility and submission status are unchanged.
+

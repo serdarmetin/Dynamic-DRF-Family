@@ -1,0 +1,46 @@
+\begin{thebibliography}{1}
+
+\bibitem{ghodsi2011drf}
+Ali Ghodsi, Matei Zaharia, Benjamin Hindman, Andy Konwinski, Scott Shenker, and
+  Ion Stoica.
+\newblock Dominant resource fairness: Fair allocation of multiple resource
+  types.
+\newblock In {\em 8th USENIX Symposium on Networked Systems Design and
+  Implementation}. USENIX Association, 2011.
+
+\bibitem{kash2014dynamic}
+Ian Kash, Ariel~D. Procaccia, and Nisarg Shah.
+\newblock No agent left behind: Dynamic fair division of multiple resources.
+\newblock {\em Journal of Artificial Intelligence Research}, 51:579--603, 2014.
+\newblock \url{https://doi.org/10.1613/jair.4405}.
+
+\bibitem{metin2025precomputed}
+Serdar Metin.
+\newblock Precomputed dominant resource fairness.
+\newblock arXiv:2507.08846v5, 2025.
+\newblock Revised 2 November 2026. \url{https://arxiv.org/abs/2507.08846v5}.
+
+\bibitem{narayanan2020gavel}
+Deepak Narayanan, Keshav Santhanam, Fiodar Kazhamiaka, Amar Phanishayee, and
+  Matei Zaharia.
+\newblock Heterogeneity-aware cluster scheduling policies for deep learning
+  workloads.
+\newblock In {\em 14th USENIX Symposium on Operating Systems Design and
+  Implementation}, pages 481--498. USENIX Association, 2020.
+
+\bibitem{qiao2021pollux}
+Aurick Qiao, Sang~Keun Choe, Suhas~Jayaram Subramanya, Willie Neiswanger,
+  Qirong Ho, Hao Zhang, Gregory~R. Ganger, and Eric~P. Xing.
+\newblock Pollux: Co-adaptive cluster scheduling for goodput-optimized deep
+  learning.
+\newblock In {\em 15th USENIX Symposium on Operating Systems Design and
+  Implementation}, pages 1--18. USENIX Association, 2021.
+
+\bibitem{volcanodrf}
+{Volcano Project}.
+\newblock {Volcano} scheduler drf plugin, version 1.13.0.
+\newblock Source code, commit 943b8c23d402.
+\newblock Audited 24 November 2026.
+  \url{https://github.com/volcano-sh/volcano/tree/v1.13.0/pkg/scheduler}.
+
+\end{thebibliography}

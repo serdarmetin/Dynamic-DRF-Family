@@ -98,24 +98,22 @@ Use compact grouped tables, representative service scatterplots, run-to-run vari
 
 Do not carry old numerical superiority claims into the revised paper until the corrected measurements support them.
 
-## 6. Complete related work and integrate the author-edited source
+## 6. Complete related work and revise the working manuscript
 
-Review primary literature with the author and write the related-work section around the study's actual assumptions and contribution.
+The author's uploaded source has been integrated as the working copy. Related work and conclusion now have separate files; section filenames and the main input order are renumbered; AI acknowledgement, references and appendices share one back-matter file. The DRF pseudocode stays in its policy subsection. The reorganised source compiles and preserves the uploaded manuscript's content. The earlier repository draft is archived as the AI-generated initial draft.
 
-After the author uploads the edited source bundle:
+Remaining work:
 
-- Preserve the author's wording and corrections.
-- Give related work its own section file.
-- Separate discussion and conclusion for convenient editing.
-- Update the main input order and pseudocode placement.
+- Review primary literature with the author and write related work.
 - Align appendix notation with the arrival–departure chapter.
-- Update numerical tables, captions, plots, and claims from the corrected dataset.
-- Check definitions, labels, references, bibliography, and source/PDF correspondence.
+- Correct the experimental specification and replace numerical tables, captions, plots, and claims using approved corrected measurements.
+- Recheck definitions, labels, references, bibliography, and source/PDF correspondence after substantive edits.
 
-The repository's current LaTeX/PDF bundle is the earlier 27 November snapshot. It must not overwrite the later author-edited draft.
+The structural import preserves the author's wording and corrections; it does not resolve the pending experimental redesign.
 
 ## 7. Final review and release
 
 Prioritise a clean, checked article over Oxford or Berkeley application deadlines. Describe the work in applications as a manuscript in preparation; any anticipated preprint date is provisional.
 
 Compile and review the merged manuscript, confirm reproducibility, and settle release metadata before submission. No publication date, repository-visibility change, application upload, or preprint submission is authorised by this roadmap.
+
