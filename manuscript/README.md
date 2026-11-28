@@ -2,7 +2,7 @@
 
 **Repository source/PDF snapshot: 27 November 2026. Superseded in review by the author's edited draft.**
 
-The author has since reviewed and revised the abstract, introduction, model, plain mechanism, arrival–departure analysis, extension, discussion, and conclusion. The arrival–departure chapter is accepted. The current specification is in [the model](../DPDRF-model.md), and [the roadmap](../ROADMAP.md) records the experimental correction and redesign. The source and compiled files linked below remain the earlier snapshot; they will be replaced by a checked merge of the author's source bundle when supplied.
+The author has since revised the manuscript's narrative and exposition. The current specification is in [the model](../DPDRF-model.md), and [the roadmap](../ROADMAP.md) records the experimental correction and redesign. The source and compiled files linked below remain the earlier snapshot; they will be replaced by a checked merge of the author's source bundle when supplied.
 
 - [Read the earlier compiled snapshot](DPDRF_manuscript.pdf).
 - [Download the earlier editable source snapshot](DPDRF_source.zip).

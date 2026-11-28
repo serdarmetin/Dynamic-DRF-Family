@@ -7,14 +7,14 @@ The study examines **resource utilisation, lower-end service, admission response
 ## Start here
 
 - [Problem definition, preliminaries, and mechanisms](DPDRF-model.md).
-- [Plain-policy arrival–departure analysis](docs/plain-policy-analysis.md): reviewed and accepted.
+- [Plain-policy arrival–departure analysis](docs/plain-policy-analysis.md).
 - [Current roadmap](ROADMAP.md): the sole active work plan.
 - [Manuscript status and source snapshot](manuscript/README.md).
 - [Experiment archive and correction status](experiments/README.md).
 
 ## Current checkpoint — 28 November 2026
 
-The author-reviewed narrative now covers the abstract, introduction, system model, plain DPDRF, arrival–departure analysis, extension, discussion, and conclusion. The arrival–departure chapter is accepted; it is no longer awaiting detailed review. Related work remains to be written, and the numerical evaluation is being redesigned.
+The current manuscript narrative covers the abstract, introduction, system model, plain DPDRF, arrival–departure analysis, extension, discussion, and conclusion. Related work remains to be written, and the numerical evaluation is being redesigned.
 
 The experimental comparator must be corrected: **DRF must not use DPDRF's departure-induced utilisation-drop reset**. DRF already resumes iterative filling when resources are released. The current implementation still contains that unwanted rule; correcting code, reviewing timing coverage, recalibrating, and producing replacement comparisons are pending.
 

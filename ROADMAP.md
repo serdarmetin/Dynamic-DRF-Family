@@ -8,12 +8,12 @@ Develop a coherent study of dynamic multi-resource allocation: define the servic
 
 The comparison covers utilisation, lower-end accumulated service and session-average share, admission response, scheduling computation, and separate task starts/stops. It does not select conditions solely to favour one algorithm.
 
-## Accepted foundations
+## Model and manuscript foundations
 
 - The revised abstract and introduction establish the narrative and define concepts before use.
 - The system model specifies fixed integer per-task Leontief demands, no declared maximum task counts, externally determined sessions, and continuous consumption of declared resources.
 - Plain DPDRF retains the unrounded level h, admits positive fitting proposals, uses its own relative departure-drop trigger, and applies net task-count changes.
-- The arrival–departure analysis reviewed as Chapter 4 is accepted, including its interval, lifetime, and observation-horizon derivations. It does not remain on the pending-review list.
+- The arrival–departure analysis contains the interval, lifetime, and observation-horizon derivations.
 - The one-pass extension uses a reserve parameter and retains the last successful extra assignment's pre-extra allocated dominant share as the newcomer threshold.
 - Zero reserve is a boundary setting of the extension. Plain DPDRF remains the simpler option without that pass.
 - Discussion and conclusion frame the result as a measured trade-off. Multi-agent AI remains a potential application for discussion.
@@ -22,12 +22,12 @@ Related work is still outstanding. Numerical interpretation and final claims mus
 
 ## 1. Consolidate the repository — current documentation checkpoint
 
-Carry the accepted narrative into the problem definition and preliminaries. Separate current specification, accepted theory, implementation defects, historical measurements, and future experiments.
+Carry the manuscript narrative into the problem definition and preliminaries. Separate current specification, analytical model, implementation defects, historical measurements, and future experiments.
 
 The current entry points are:
 
 - [Model and preliminaries](DPDRF-model.md).
-- [Accepted plain-policy analysis](docs/plain-policy-analysis.md).
+- [Plain-policy analysis](docs/plain-policy-analysis.md).
 - [Experiment index](experiments/README.md).
 - [Manuscript review status](manuscript/REVIEW.md).
 
@@ -108,7 +108,7 @@ After the author uploads the edited source bundle:
 - Give related work its own section file.
 - Separate discussion and conclusion for convenient editing.
 - Update the main input order and pseudocode placement.
-- Align appendix notation with the reviewed arrival–departure chapter.
+- Align appendix notation with the arrival–departure chapter.
 - Update numerical tables, captions, plots, and claims from the corrected dataset.
 - Check definitions, labels, references, bibliography, and source/PDF correspondence.
 

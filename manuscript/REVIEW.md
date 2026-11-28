@@ -2,11 +2,11 @@
 
 Updated 28 November 2026. The author-edited draft is the basis for the next manuscript version. The repository's existing LaTeX, PDF, source ZIP, and data provenance describe the earlier 27 November snapshot.
 
-## Accepted narrative and analytical core
+## Narrative and analytical core
 
-The author has reviewed the abstract, introduction, system model, plain DPDRF mechanism, extension, discussion, and conclusion. The arrival–departure chapter previously referred to as Chapter 4 is also accepted, including the portions previously left for detailed review.
+The author has reviewed the abstract, introduction, system model, plain DPDRF mechanism, extension, discussion, and conclusion.
 
-Do not continue to list that chapter as pending approval. The [current model](../DPDRF-model.md) and [detailed analysis](../docs/plain-policy-analysis.md) carry the accepted concepts into the repository.
+The [current model](../DPDRF-model.md) and [detailed analysis](../docs/plain-policy-analysis.md) carry the manuscript's model and concepts into the repository.
 
 The narrative defines users, tasks, sessions, dominant shares and service before using them; explains dynamic DRF's retention/readjustment choices; introduces plain buffering; and then adds the reserve-controlled extension.
 
@@ -34,7 +34,7 @@ Preserve the author's actual text and minor corrections. Do not overwrite it fro
 - Separate discussion and conclusion.
 - Update the main input order.
 - Fix pseudocode placement, including the DRF heap procedure.
-- Align appendix notation with the reviewed chapter: total capacities R_r, event rate nu(S), and arrival-block probability based on rho.
+- Align appendix notation with the arrival–departure chapter: total capacities R_r, event rate nu(S), and arrival-block probability based on rho.
 - Check definitions, labels, cross-references, tables, figures and bibliography.
 - Rebuild the source/PDF bundle only after the merge and evidence updates.
 

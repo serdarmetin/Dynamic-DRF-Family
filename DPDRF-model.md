@@ -1,6 +1,6 @@
 # DPDRF: problem definition, preliminaries, and mechanisms
 
-Current specification, 28 November 2026. This document follows the author-reviewed manuscript narrative. The [roadmap](ROADMAP.md) gives the active work plan; the [analysis](docs/plain-policy-analysis.md) gives the accepted plain-policy derivations. Experimental corrections and redesign are identified separately from the mathematical model.
+Current specification, 28 November 2026. This document follows the manuscript narrative. The [roadmap](ROADMAP.md) gives the active work plan; the [analysis](docs/plain-policy-analysis.md) gives the plain-policy derivations. Experimental corrections and redesign are identified separately from the mathematical model.
 
 ## 1. Problem and contribution
 
@@ -203,9 +203,9 @@ Plain DPDRF preserves the latter bound between full allocations: direct arrivals
 
 Full PDRF requires O(nm) arithmetic work; a direct admission or ordinary departure requires O(m). For fixed m these are linear and constant time in n, respectively.
 
-## 4. Accepted arrival–departure analysis
+## 4. Arrival–departure analysis
 
-The [detailed analysis](docs/plain-policy-analysis.md) is reviewed and accepted, as the author confirmed on 28 November 2026. The chapter is no longer pending mathematical review.
+The [detailed analysis](docs/plain-policy-analysis.md) develops the plain-policy arrival–departure model.
 
 Its workload is independent Poisson arrivals of rate lambda, independent exponential session durations of rate delta, and independent demands from a finite distribution pi(d). It starts after valid initialisation and treats event handling as instantaneous.
 
@@ -337,7 +337,7 @@ Industry utilisation reports use different assumptions and remain [commercial co
 
 ## 8. Work status and source integration
 
-The accepted foundations are recorded here and in the detailed analysis. [ROADMAP.md](ROADMAP.md) governs the remaining work.
+The model foundations are recorded here and in the detailed analysis. [ROADMAP.md](ROADMAP.md) governs the remaining work.
 
 The manuscript directory contains the earlier 27 November repository snapshot. The author subsequently edited the full draft. Integrate the author's source bundle when supplied, preserving those edits, splitting related work/discussion/conclusion into convenient files, aligning appendix notation, and fixing pseudocode placement.
 

@@ -1,8 +1,8 @@
 # Plain DPDRF: arrival–departure analysis
 
-**Status: reviewed and accepted by the author, 28 November 2026.** This is the detailed analytical companion to the [current model](../DPDRF-model.md). It retains the established derivations for plain DPDRF, including the departure trigger, interval rewards, and first service-guarantee failure.
+This is the detailed analytical companion to the [current model](../DPDRF-model.md). It retains the established derivations for plain DPDRF, including the departure trigger, interval rewards, and first service-guarantee failure.
 
-Notation follows the reviewed chapter: R_r denotes total capacity, nu(S) the total event rate, and rho the lower bound on an event being an arrival. The generic finite demand law is specified here; the experimental generator is defined in the model's evaluation preliminaries.
+Notation follows the manuscript: R_r denotes total capacity, nu(S) the total event rate, and rho the lower bound on an event being an arrival. The generic finite demand law is specified here; the experimental generator is defined in the model's evaluation preliminaries.
 
 In matrix equations, state functions are column vectors indexed by reachable pre-failure states; $\mathbf1$ denotes the column vector of ones, and $\mathrm{diag}(\nu)$ the diagonal matrix of event rates.
 
