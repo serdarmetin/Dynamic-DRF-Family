@@ -104,7 +104,6 @@ def main():
     ax.set_xticks(range(1, len(labels) + 1))
     ax.set_xticklabels(labels, rotation=15)
     ax.set_ylabel("Per-user average dominant share")
-    ax.tick_params(axis="x", labelrotation=15)
     fig.tight_layout()
     fig.savefig(output / "average_share_by_algorithm.png", dpi=160)
     plt.close(fig)
