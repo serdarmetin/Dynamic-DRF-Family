@@ -209,6 +209,19 @@ def calibrate(engine, ratio, caps, demands, lower=100, upper=400,
 
     check_interval(lower, upper)
 
+    dispatch_samples = {
+        population: row["dpdrf_dispatch_seconds"]
+        for population, row in knots.items()
+    }
+    dispatch_samples.update({
+        population: row["measured"]["dpdrf_dispatch_seconds"]
+        for population, row in validation.items()
+    })
+    constant_dispatch = statistics.fmean(dispatch_samples.values())
+
+    for row in knots.values():
+        row["dpdrf_dispatch_seconds"] = constant_dispatch
+
     return {
         "python": platform.python_version(),
         "platform": platform.platform(),
