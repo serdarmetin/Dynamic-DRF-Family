@@ -31,7 +31,7 @@ Before the scheduler split, AddressSanitizer and UndefinedBehaviorSanitizer pass
 
 ## Arithmetic and data structures
 
-Demand coordinates, task counts and resource totals use `unsigned long`; inputs are assumed to fit those types. Capacities, dominant shares, targets, cutoffs and buffer calculations use native `long double`. Event times and observation integrals use `double`, matching the Python event clock. Floating-point rounding can affect decisions at exact boundaries.
+Demand coordinates, task counts and resource totals use `unsigned long`; inputs are assumed to fit those types. Capacities are floored to integer resource units after scaling. Dominant shares, targets, cutoffs and buffer calculations use native `long double`. Event times and observation integrals use `double`, matching the Python event clock. Floating-point rounding can affect decisions at exact boundaries.
 
 The per-task weight is the dominant share `max(d_1 / C_1, d_2 / C_2)`. DPDRF computes the target and buffer cutoff in these share units using `long double`.
 
@@ -59,11 +59,11 @@ python analyse_results.py ../../experiments/native-c/results
 
 Each `run_XXXX` directory contains the shared `workload.json` and `nrdrf.jsonl`, `rdrf.jsonl`, `dpdrf_reserve_0.jsonl`, and `dpdrf_reserve_7p5.jsonl`. The controller defaults to instantaneous simulated controller costs. Pass `--calibration path.json` when a measured calibration table is available. `analyse_results.py` writes `summary.csv`, `users.csv`, utilisation-over-time plots, and a per-user average-share plot under `analysis/`.
 
-A minimal workload is included as `example-workload.json`. Its artificial costs demonstrate the interface only. Input keys are `policy`, exact rational-string `capacities`, `initial_demands`, a sorted `trace` of `[time, "arrival"|"departure", user_id, [d_1,d_2]]`, `calibration.by_population`, `seconds_per_unit`, `horizon`, and optional rational-string `reserve`.
+A minimal workload is included as `example-workload.json`. Its artificial costs demonstrate the interface only. Input keys are `policy`, `capacities` (floored to integer units after applying the scale), `initial_demands`, a sorted `trace` of `[time, "arrival"|"departure", user_id, [d_1,d_2]]`, `calibration.by_population`, `seconds_per_unit`, `horizon`, and optional rational-string `reserve`.
 
 Output contains `full_completed` records with time, totals, cumulative utilisation areas and residual percentages; a `summary` with utilisation, failure/censoring endpoint, task operations, attempts, completions, controller occupancy, pending-event peak, and arrival/departure reset counts; and per-user accumulated service, session-average share, absolute waiting and completion status. An initially failed instantaneous allocation has zero observation time; utilisation and controller occupancy are `null` in that case. Optional `--states` adds detailed state records for validation; omit it for future measurements.
 
-Each C executable reads fixed-order whitespace-delimited fields from stdin: two capacity tokens and one reserve token in `numerator/denominator` form, horizon and number of cost knots, each population knot and its five costs, initial-user count and event count, initial demands, then event rows `time A|D id d_1 d_2`. The executable fixes the policy. The parser assumes valid, ordered input and performs no validation. See `encode()` for the serializer.
+Each C executable reads fixed-order whitespace-delimited fields from stdin: two integer capacity tokens and one reserve token in `numerator/denominator` form, horizon and number of cost knots, each population knot and its five costs, initial-user count and event count, initial demands, then event rows `time A|D id d_1 d_2`. The executable fixes the policy. The parser assumes valid, ordered input and performs no validation. See `encode()` for the serializer.
 
 ## Remaining work
 
