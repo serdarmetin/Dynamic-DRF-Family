@@ -4,7 +4,7 @@
 
 The experiment flow is: a Python controller generates one workload, runs the NRDRF and RDRF executables and runs DPDRF with two reserve values, then saves four separate JSONL outputs. A separate Python analysis script reads those files and writes tables and plots.
 
-Each file below has its own description page, including its purpose, input/output filenames and connections to other components. Each algorithm source has its own policy and `main`; `scheduler.c` supplies common event simulation and accounting and is compiled into each executable.
+Each file below has its own description page, including its purpose, input/output filenames and connections to other components. Each algorithm source has its own policy and `main`; `scheduler.c` supplies common event simulation and accounting and is compiled into each executable. See the [scheduler function guide](scheduler.md) for descriptions of its functions.
 
 <table>
 <thead>
