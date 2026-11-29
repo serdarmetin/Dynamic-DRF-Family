@@ -2,7 +2,7 @@
 
 [Overall structure](../README.md) · [Source file](../../c/scheduler.c)
 
-Provides the shared finite-computation event loop, workload parsing, controller clock, event queue, resource and service accounting, and output records. It reads the fixed whitespace input format without validating it. It has no `main`; each algorithm source passes its policy table to `scheduler_main`.
+Provides the shared finite-computation event loop, workload parsing, controller clock, event queue, resource and service accounting, and output records. It reads the fixed whitespace input format without validating it. Native `long double` arithmetic replaces GMP for capacity, share, target, and buffer calculations. It has no `main`; each algorithm source passes its policy table to `scheduler_main`.
 
 **Input:** Valid fixed-order whitespace fields on standard input, supplied by `run_c.py`.
 
