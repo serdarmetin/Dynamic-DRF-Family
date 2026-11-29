@@ -1,11 +1,11 @@
 """Historical DPDRF dispatch microbenchmark; retained for audit only.
 
-This benchmark is erroneous as a proxy for runtime dispatch cost. It
-recomputes engine.weight() inside the timed loop, whereas the simulator
-computes and stores a user's weight before dispatch. It also omits parts
-of the runtime admission handler. Do not use its measurements for
-calibration or interpolation. The corrected calibration precomputes the
-(weight, demand) inputs before starting the timer.
+This version includes dominant-share calculation, floor division, the
+extra-allocation threshold, and a demand-capacity check. It is not a
+faithful admission benchmark because that check compares the proposed
+allocation with total capacity and ignores resources already occupied
+by active users. The current calibration checks the proposal against
+residual capacity. Do not use this archived version for calibration.
 """
 
 import statistics
