@@ -2,8 +2,8 @@
   "new_timing_calibration": false,
   "workload_replays": false,
   "comparative_sweeps": false,
-  "refactor_status": "scheduler_sources_split; validation not rerun",
-  "note": "The recorded checks below predate the scheduler source split and do not validate the current source layout.",
+  "refactor_status": "three_standalone_executables; validation not rerun",
+  "note": "The recorded checks below predate the standalone executable split and do not validate the current source layout.",
   "previous_validation": {
     "date": "2026-11-29",
     "scope": "Small deterministic correctness fixtures only",
