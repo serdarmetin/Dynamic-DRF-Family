@@ -2,8 +2,8 @@
 
 [Overall structure](../README.md) · [Source file](../../c/scheduler_nrdrf.c) · [Header](../../c/scheduler_nrdrf.h)
 
-Implements NRDRF, including the minimum-share heap fill, step completion, blocked-user reconsideration, policy table, and program `main`.
+A complete NRDRF program. It owns the event loop, measurement accounting, reset/fill behavior, minimum-share heap, blocked-user handling and `main`.
 
-**Input/output:** Reads the common workload format and writes JSON lines. The input contains no algorithm selector; this executable is fixed to NRDRF.
+**Input/output:** Reads the fixed workload format and writes JSON lines. The policy is fixed to NRDRF; normal controller runs omit optional state snapshots.
 
-**Connections:** Calls the generic event engine and accounting helpers declared in `scheduler_internal.h`.
+**Connections:** Uses only `scheduler_nrdrf.h` and the C standard library plus `libm`. Its shared mechanics are intentionally repeated in the other scheduler programs.
