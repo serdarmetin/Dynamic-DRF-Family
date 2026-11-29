@@ -11,6 +11,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include "scheduler_internal.h"
+#include "scheduler_nrdrf.h"
+#include "scheduler_rdrf.h"
+#include "scheduler_dpdrf.h"
+#include "scheduler_plain_dpdrf.h"
 
 void *alloc(size_t n,size_t size) {
     REQUIRE(!size||n<=SIZE_MAX/size,"allocation overflow");
