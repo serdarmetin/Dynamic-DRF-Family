@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Check linear interpolation at the saved interior population of each profile."""
+"""Check complexity-aware endpoint predictions at the saved midpoint."""
 
 import json
+import math
 import statistics
 from pathlib import Path
 
@@ -32,14 +33,38 @@ def main():
         low = data[str(LOWER)]
         middle = data[str(HOLDOUT)]
         high = data[str(UPPER)]
-        fraction = (HOLDOUT - LOWER) / (UPPER - LOWER)
+        def coordinate(key, population):
+            logn = math.log2(population + 1)
+            if key == "full_dpdrf_seconds":
+                return population * logn
+            if key in ("drf_step_seconds", "drf_dispatch_seconds"):
+                return logn
+            if key == "drf_reset_seconds":
+                return population
+            return 0
 
         for key in KEYS:
-            predicted = low[key] + fraction * (high[key] - low[key])
+            if key == "dpdrf_dispatch_seconds":
+                predicted = (low[key] + high[key]) / 2
+            else:
+                fraction = (
+                    coordinate(key, HOLDOUT) - coordinate(key, LOWER)
+                ) / (coordinate(key, UPPER) - coordinate(key, LOWER))
+                predicted = low[key] + fraction * (high[key] - low[key])
             measured = middle[key]
             errors[key].append(abs(predicted - measured) / measured * 100)
 
-    result = {"profiles": len(profiles), "holdout_population": HOLDOUT}
+    result = {
+        "profiles": len(profiles),
+        "holdout_population": HOLDOUT,
+        "models": {
+            "full_dpdrf_seconds": "n log2(n + 1)",
+            "drf_step_seconds": "log2(n + 1)",
+            "drf_reset_seconds": "n",
+            "dpdrf_dispatch_seconds": "constant (mean of endpoint times)",
+            "drf_dispatch_seconds": "log2(n + 1)",
+        },
+    }
     for key, values in errors.items():
         result[key] = {
             "mean_absolute_relative_error_percent": statistics.mean(values),
