@@ -27,11 +27,11 @@ make sanitize
 
 The last recorded set of 140 small deterministic comparisons covered both instantaneous and finite scheduler clocks, both extension reserves, both DPDRF reserve settings and both DRF policies, queued arrivals/departures, arrivals during filling, exact event/completion ties, stale snapshots, service failure, emptying and refilling, zero coordinates, rational capacity boundaries, large exact weights, and unfinished initial allocations. Those comparisons validated the pre-split single-file implementation. The executable split has not yet been compiled or rechecked; the recorded result is historical, not validation of these files.
 
-Before the scheduler split, AddressSanitizer and UndefinedBehaviorSanitizer passed the fixtures. LeakSanitizer could not run under that environment's process tracing; locally the sanitizer suite was run with `ASAN_OPTIONS=detect_leaks=0`. The current executable layout has not been rebuilt or checked. `validation.json` preserves the prior result and marks the split as unvalidated.
+Before the scheduler split, AddressSanitizer and UndefinedBehaviorSanitizer passed the fixtures. LeakSanitizer could not run under that environment's process tracing; locally the sanitizer suite was run with `ASAN_OPTIONS=detect_leaks=0`. The current executable layout and unchecked input parser have not been rebuilt or checked. `validation.json` preserves the prior result and marks the split as unvalidated.
 
 ## Arithmetic and data structures
 
-Demand coordinates, task counts and resource totals use `unsigned long`, with capacity and task-count representability checks. Exact capacity fractions, scaling levels and cutoffs use GMP rationals; weight/share comparisons use GMP integers. Thus no floating-point tolerance changes floor boundaries, fit decisions or heap ties. Event times and observation integrals use `double`, matching the Python event clock.
+Demand coordinates, task counts and resource totals use `unsigned long`. Inputs are assumed to fit those types. Exact capacity fractions, scaling levels and cutoffs use GMP rationals; weight/share comparisons use GMP integers. Thus no floating-point tolerance changes floor boundaries, fit decisions or heap ties. Event times and observation integrals use `double`, matching the Python event clock.
 
 The capacity ratio is derived exactly from the two supplied capacities. The equivalent integer weight is `max(d_1 * ratio.denominator, d_2 * ratio.numerator)`; it is proportional to the per-task dominant share. The target stored by the implementation is the allocation level in these integer-weight units, equivalent to the Python reference's target and to retaining unrounded h.
 
@@ -63,7 +63,7 @@ A minimal workload is included as `example-workload.json`. Its artificial costs 
 
 Output contains `full_completed` records with time, totals, cumulative utilisation areas and residual percentages; a `summary` with utilisation, failure/censoring endpoint, task operations, attempts, completions, controller occupancy, pending-event peak, and arrival/departure reset counts; and per-user accumulated service, session-average share, absolute waiting and completion status. An initially failed instantaneous allocation has zero observation time; utilisation and controller occupancy are `null` in that case. Optional `--states` adds detailed state records for validation; omit it for future measurements.
 
-Each C executable accepts the adapter's text format directly on stdin: magic/version, two capacities, reserve, horizon and number of cost knots, each population knot and its five costs, initial-user count and event count, initial demands, then event rows `time A|D id d_1 d_2`. The executable fixes the policy; the input contains no algorithm selector. See `encode()` for the exact serializer.
+Each C executable reads fixed-order whitespace-delimited fields from stdin: two capacities, reserve, horizon and number of cost knots, each population knot and its five costs, initial-user count and event count, initial demands, then event rows `time A|D id d_1 d_2`. The executable fixes the policy. The parser assumes valid, ordered input and performs no validation. See `encode()` for the serializer.
 
 ## Remaining work
 
