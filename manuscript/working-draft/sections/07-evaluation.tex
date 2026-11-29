@@ -293,11 +293,14 @@ the measurements at 100 and 400 in the appropriate
 complexity coordinate, and compared with the observed value.
 Mean absolute relative errors were 4.2\% for full DPDRF
 computation, 2.4\% for a DRF allocation step, 3.3\% for
-DRF reset preparation, 8.5\% for DPDRF dispatch, and 2.8\%
-for DRF dispatch. The DPDRF dispatch holdout error reached
-31.0\%, consistent with measurement noise in this
-short, constant-time operation; it is therefore treated as
-constant and does not trigger additional knots. This check
+DRF reset preparation, and 8.5\% for DPDRF dispatch. The
+DPDRF dispatch holdout error reached 31.0\%, consistent
+with measurement noise in this short, constant-time
+operation; it is therefore treated as constant and does not
+trigger additional knots. The archived DRF dispatch
+benchmark used a two-entry heap, so it cannot validate
+population-dependent heap insertion; the revised calibration
+measures insertion into a population-sized heap. This check
 tests the broad 100--400 interval, not the individual
 100--200 and 200--400 intervals. It is reproducible with
 \texttt{analysis/validate\_timing\_interpolation.py}.
