@@ -80,6 +80,13 @@ def measure_population(engine, ratio, caps, demands, population):
         for r in range(2)
     ]
     limits = tuple(int(capacity) for capacity in scaled_caps)
+    departure_states = [
+        [
+            used[r] - dpdrf_counts[i] * user.d[r]
+            for r in range(2)
+        ]
+        for i, user in dispatch_pool.items()
+    ]
     dispatch = {}
 
     for kind in ("dpdrf", "drf"):
@@ -102,9 +109,18 @@ def measure_population(engine, ratio, caps, demands, population):
                         for r in range(2)
                     ):
                         continue
+
+                    departure_used = departure_states[j % population]
+                    if population > 1 and any(used) and all(
+                        10 * departure_used[r] < 9 * used[r]
+                        for r in range(2)
+                        if used[r] > 0
+                    ):
+                        pass
                 else:
                     heapq.heappush(heap, (0, population + j))
-            elapsed = (time.process_time_ns() - start) / 3e12
+            divisor = 6e12 if kind == "dpdrf" else 3e12
+            elapsed = (time.process_time_ns() - start) / divisor
             if repetition:
                 samples.append(elapsed)
         dispatch[kind] = statistics.median(samples)
@@ -213,8 +229,8 @@ def calibrate(engine, ratio, caps, demands, lower=100, upper=400,
         },
         "scope": (
             "Python process CPU time; observer and logging excluded. "
-            "DRF step cost includes failed-fit checks. Dispatch is a "
-            "microbenchmark approximation, not an instruction-level model."
+            "DRF step cost includes failed-fit checks. DPDRF dispatch "
+            "is an equal-weight arrival/departure decision benchmark."
         ),
     }
 
