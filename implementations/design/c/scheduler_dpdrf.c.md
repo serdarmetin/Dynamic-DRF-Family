@@ -2,8 +2,8 @@
 
 [Overall structure](../README.md) · [Source file](../../c/scheduler_dpdrf.c) · [Header](../../c/scheduler_dpdrf.h)
 
-Implements extended DPDRF as a self-contained policy module: full allocation, direct newcomer admission, departure-drop recomputation, and the one-pass reserve-controlled extra-task allocation.
+Implements DPDRF full allocation, direct newcomer admission, the departure-drop trigger, reserve-controlled extra-task allocation, and program `main`.
 
-**Input/output:** No independent input or output; the shared engine supplies events and the configured reserve.
+**Input/output:** Reads the common workload format and writes JSON lines. Its reserve input selects the 0% or 7.5% buffer run; the executable is fixed to DPDRF.
 
-**Connections:** Uses generic exact-arithmetic, pool, capacity, and accounting helpers from `scheduler_internal.h`.
+**Connections:** Calls generic exact-arithmetic, pool, capacity, and accounting helpers declared in `scheduler_internal.h`.
