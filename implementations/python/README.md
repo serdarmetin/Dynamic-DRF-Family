@@ -1,0 +1,16 @@
+# Python reference and shared utilities
+
+This directory contains the Python reference code used to check the C implementation, plus a utility for assembling saved raw-data archives.
+
+| File | Purpose |
+|---|---|
+| `scheduling_reference.py` | Reference scheduling policies and simulated event handling; accepts workloads and action costs from its caller, with no timing measurements or standalone runs. |
+| `run_comparison.py` | Shared user-service accounting, incremental DRF reference and module-loading helpers. Its historical command-line comparison entry point is retained. |
+| `run_extended.py` | Extended DPDRF reference shared by historical pilots and checks; retains its historical command-line entry point. |
+| `legacy_python_calibration.py` | Old Python timing helper for archived runners; not used to measure C scheduling costs. |
+| `check_scheduling.py` | Small reference scheduling checks; does not launch a workload sweep. |
+| `assemble_raw.py` | Joins saved archive parts and verifies their hashes. Specify the archive directory with `--results`. |
+
+The C comparison check remains at [`implementations/c/check.py`](../c/check.py) and imports the reference from this directory. Pilot-specific scripts are beside their reports under [`pilots/`](../../pilots/README.md). Earlier comparison runners and result sets are retained under [`obsoloted-trajectories/incremental-drf/`](../../obsoloted-trajectories/incremental-drf/README.md).
+
+The existing C validation record describes the checks performed before this layout change; its source hashes remain historical provenance. This reorganisation does not claim new test, benchmark or experiment results.

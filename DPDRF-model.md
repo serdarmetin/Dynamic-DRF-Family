@@ -277,7 +277,7 @@ Use the same heap procedure. Outside an ongoing fill, a newcomer whose first tas
 
 ### 6.4 Implementation and validation status
 
-The [Python scheduling reference](experiments/incremental-drf-pilot/scheduling_reference.py) no longer applies the relative departure-drop test to DRF. The trigger remains exclusive to DPDRF. An instantaneous initial failure now reports undefined zero-duration utilisation as null rather than dividing by zero.
+The [Python scheduling reference](implementations/python/scheduling_reference.py) no longer applies the relative departure-drop test to DRF. The trigger remains exclusive to DPDRF. An instantaneous initial failure now reports undefined zero-duration utilisation as null rather than dividing by zero.
 
 The [C implementation](implementations/c/README.md) ports both DRF policies, plain and extended DPDRF, and the shared event engine. It retains exact rational allocation arithmetic and integer heap ordering. Across 140 small deterministic comparisons, event/completion allocations, full-allocation records, resource integrals, per-user service, and operation counts match corrected Python.
 

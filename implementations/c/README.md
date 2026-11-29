@@ -11,7 +11,7 @@ The [software design document](../../docs/software-design.md) introduces the fil
 - `dpdrf`: extended DPDRF with configurable reserve, including zero reserve.
 - `plain`: DPDRF without the extra-task pass.
 
-**Only DPDRF uses the 10% relative departure-drop trigger.** The corresponding unwanted check was also removed from the Python reference `experiments/incremental-drf-pilot/scheduling_reference.py`. Historical results are unchanged.
+**Only DPDRF uses the 10% relative departure-drop trigger.** The corresponding unwanted check was also removed from the Python reference `implementations/python/scheduling_reference.py`. Historical results are unchanged.
 
 ## Build and correctness checks
 

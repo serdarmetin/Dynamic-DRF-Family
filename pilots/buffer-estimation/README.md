@@ -46,4 +46,4 @@ These are absorption-horizon targets, not instructions to recompute periodically
 - Fixed windows crossing resets are flagged by count in the machine-readable results (142 of 4,000 at horizon 0.1). Reset-dependent recorded allocations make the estimates conditional on the old policy.
 - Four workload trajectories supply descriptive estimates, not independent 4,000-replicate trials or out-of-sample statistical guarantees. No normal confidence interval or universal optimality claim is made.
 
-Reproduce the postprocessing with `python experiments/incremental-drf-pilot/estimate_buffer.py`. Detailed interval and fixed-window summaries are in `results/buffer_estimate.json` and `results/buffer_interval_requirements.json`.
+Reproduce the postprocessing with `python pilots/buffer-estimation/estimate_buffer.py`. Detailed interval and fixed-window summaries are in `results/buffer_estimate.json` and `results/buffer_interval_requirements.json`.

@@ -1,0 +1,65 @@
+name: Complete unreserved DPDRF sweep
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'obsoloted-trajectories/incremental-drf/workflows/complete-unreserved-sweep.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: complete-unreserved-sweep
+  cancel-in-progress: false
+
+jobs:
+  complete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install plotting dependencies
+        run: python -m pip install -r requirements-plots.txt
+      - name: Compile and check timing engine
+        run: |
+          python -m py_compile obsoloted-trajectories/incremental-drf/run_unreserved_sweep.py obsoloted-trajectories/incremental-drf/analyse_unreserved_sweep.py obsoloted-trajectories/incremental-drf/finalize_unreserved_sweep.py
+          python implementations/python/check_scheduling.py
+      - name: Extract verified saved inputs
+        run: |
+          python implementations/python/assemble_raw.py --results obsoloted-trajectories/incremental-drf/sweep-batch-01
+          python -m zipfile -e obsoloted-trajectories/incremental-drf/sweep-batch-01/raw_outputs.zip obsoloted-trajectories/incremental-drf/sweep-batch-01
+          python -m zipfile -e obsoloted-trajectories/incremental-drf/unreserved-catchup-results/raw_outputs.zip obsoloted-trajectories/incremental-drf/unreserved-catchup-results
+      - name: Run remaining 42 policy trials
+        run: python obsoloted-trajectories/incremental-drf/run_unreserved_sweep.py --output obsoloted-trajectories/incremental-drf/unreserved-sweep-results
+      - name: Regenerate four-policy tables plots and text
+        run: |
+          python obsoloted-trajectories/incremental-drf/analyse_unreserved_sweep.py
+          python obsoloted-trajectories/incremental-drf/finalize_unreserved_sweep.py
+      - name: Preserve outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unreserved-sweep-results
+          path: obsoloted-trajectories/incremental-drf/unreserved-sweep-results/
+          if-no-files-found: ignore
+      - name: Commit validated report and data
+        run: |
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          root=Path('obsoloted-trajectories/incremental-drf/unreserved-sweep-results')
+          files=[str(p) for p in root.rglob('*') if p.is_file() and p.suffix not in ('.gz','.zip','.tmp')]
+          files += ['README.md','DPDRF-model.md','experiments/README.md','docs/volcano-derived-model.md',
+                    'obsoloted-trajectories/incremental-drf/sweep-batch-01/README.md',
+                    'obsoloted-trajectories/incremental-drf/unreserved-catchup-results/README.md']
+          subprocess.run(['git','add','--']+files,check=True)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Complete four-policy sweep with remaining unreserved trials"
+          git push origin HEAD:main

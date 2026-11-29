@@ -50,6 +50,6 @@ CPU timing measures policy event transitions, excluding logging and independent 
 
 Exact initial k checks, positive live allocations, resource feasibility, and independent occupancy reconstruction at every successful event all passed. All four 1.999 traces exactly reproduce the earlier 7.5% reserve refinement integrals and operation counters. Trace hashes match. Summary JSON includes per-run own-stop and common-prefix statistics, exact capacities and initial demands.
 
-Run `python experiments/incremental-drf-pilot/run_capacity_sensitivity.py` from the repository root to reproduce into a fresh results directory. The script refuses to overwrite existing results.
+Run `python pilots/capacity-sensitivity/run_capacity_sensitivity.py` from the repository root to reproduce into a fresh results directory. The script refuses to overwrite existing results.
 
-Raw event logs are archived in verified parts. Reassemble with `python experiments/incremental-drf-pilot/assemble_raw.py --results pilots/capacity-sensitivity`, then extract `raw_outputs.zip`. The ZIP contains events.csv.gz; full_allocations.csv, summary.json, and validation.json are stored directly. No further workload experiments were run.
+Raw event logs are archived in verified parts. Reassemble with `python implementations/python/assemble_raw.py --results pilots/capacity-sensitivity`, then extract `raw_outputs.zip`. The ZIP contains events.csv.gz; full_allocations.csv, summary.json, and validation.json are stored directly. No further workload experiments were run.

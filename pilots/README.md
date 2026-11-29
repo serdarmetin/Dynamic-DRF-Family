@@ -15,4 +15,4 @@ These studies explain the origin of parameter choices; they do not establish tha
 
 Superseded or backtracked experimental paths belong in [obsoloted-trajectories](../obsoloted-trajectories/README.md); comparative experiment reports are indexed under [experiments](../experiments/README.md).
 
-Shared runners and analysis scripts that serve other experiments remain under `experiments/`; their paths now point to these pilot folders. The capacity-buffer and departure-trigger folders retain their own scripts. Buffer-estimation data are under its `results/` subfolder. Historical numerical records and archive contents are unchanged.
+Pilot-specific runners, checks and analysis scripts are now in their respective pilot folders. Shared Python reference code and archive assembly are under [`implementations/python/`](../implementations/python/README.md). Some historical runners also use the earlier helpers retained in `experiments/`. Historical numerical records and archive contents are unchanged.

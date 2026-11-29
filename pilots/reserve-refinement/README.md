@@ -69,14 +69,14 @@ The independent Fraction reference passes 10,500 transitions, including 126 exac
 
 `summary.json` contains original per-run/pooled measurements; `validation.json` contains the checks. `tradeoff.csv` adds the dynamic decomposition; `decision.json` records the deployment-dependent interpretation and regression coefficients. The postprocessing script verifies its regression slope against an explicit trace-intercept least-squares design. No new workload was generated to create the plots or decomposition.
 
-Raw users, events, and full-allocation logs are retained in verified split ZIP archives. Follow [assembly instructions](../../experiments/incremental-drf-pilot/README.md#raw-archives), using `--results pilots/reserve-refinement`. Postprocessing does not rewrite raw archives. Reproduction commands:
+Raw users, events, and full-allocation logs are retained in verified split ZIP archives. Follow [assembly instructions](../../obsoloted-trajectories/incremental-drf/README.md#raw-archives), using `--results pilots/reserve-refinement`. Postprocessing does not rewrite raw archives. Reproduction commands:
 
 ```bash
 # Starting another workload simulation requires user confirmation.
-python experiments/incremental-drf-pilot/run_reserve_search.py --output /tmp/dpdrf-reserve-rerun --reserves 0.025 0.04 0.05 0.06 0.075 0.10
+python pilots/reserve-search/run_reserve_search.py --output /tmp/dpdrf-reserve-rerun --reserves 0.025 0.04 0.05 0.06 0.075 0.10
 # Existing-data checks and plots:
-python experiments/incremental-drf-pilot/validate_reserve_refinement.py
-python experiments/incremental-drf-pilot/analyse_reserve_refinement.py
+python pilots/reserve-refinement/validate_reserve_refinement.py
+python pilots/reserve-refinement/analyse_reserve_refinement.py
 ```
 
 Analysis and validation read the retained `pilots/reserve-refinement` directory. Core scripts use the standard library; plotting uses NumPy and Matplotlib. The recorded workload run, including final CSV writing, took approximately 46 seconds. The next stage is use-case selection, rather than continued reserve optimization.

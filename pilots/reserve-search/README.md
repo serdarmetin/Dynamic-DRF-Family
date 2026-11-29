@@ -70,11 +70,11 @@ Independent Fraction-based direct-model validation checks 6,000 dynamic transiti
 Reproduce from the repository root:
 
 ```bash
-python experiments/incremental-drf-pilot/run_reserve_search.py
-python experiments/incremental-drf-pilot/validate_reserve_search.py
-python experiments/incremental-drf-pilot/plot_reserve_search.py
+python pilots/reserve-search/run_reserve_search.py
+python pilots/reserve-search/validate_reserve_search.py
+python pilots/reserve-search/plot_reserve_search.py
 ```
 
 The simulation and controller portion completed in approximately 18 seconds before final output writing and postprocessing. This is an exploratory four-trace pilot at one demand-spread/capacity setting, not a completed buffer optimization or general fairness result.
 
-Raw files are retained in verified split ZIP parts. Follow [assembly and extraction instructions](../../experiments/incremental-drf-pilot/README.md#raw-archives) before postprocessing. Simulation commands are reproduction instructions; starting new experiments requires explicit user confirmation.
+Raw files are retained in verified split ZIP parts. Follow [assembly and extraction instructions](../../obsoloted-trajectories/incremental-drf/README.md#raw-archives) before postprocessing. Simulation commands are reproduction instructions; starting new experiments requires explicit user confirmation.
