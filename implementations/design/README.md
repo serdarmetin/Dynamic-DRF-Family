@@ -6,21 +6,26 @@ The intended experiment flow is: Python prepares and saves the workload; the C s
 
 Each file below has its own description page, including its purpose, input/output filenames and connections to other components. Function breakdowns and data structures will be added separately, one file at a time.
 
-| Component | File description |
-|---|---|
-| C workflow | [`scheduler.c`](c/scheduler.c.md) |
-| C workflow | [`run_c.py`](c/run_c.py.md) |
-| C workflow | [`example-workload.json`](c/example-workload.json.md) |
-| Build and checks | [`Makefile`](c/Makefile.md) |
-| Build and checks | [`check.py`](c/check.py.md) |
-| Python reference | [`scheduling_reference.py`](python/scheduling_reference.py.md) |
-| Python reference | [`run_comparison.py`](python/run_comparison.py.md) |
-| Python reference | [`run_extended.py`](python/run_extended.py.md) |
-| Historical helper | [`legacy_python_calibration.py`](python/legacy_python_calibration.py.md) |
-| Build and checks | [`check_scheduling.py`](python/check_scheduling.py.md) |
-| Saved-data utility | [`assemble_raw.py`](python/assemble_raw.py.md) |
-| Historical experiments | [`run_sweep_batch.py`](historical/run_sweep_batch.py.md) |
-| Historical experiments | [`analyse_sweep_batch.py`](historical/analyse_sweep_batch.py.md) |
-| Historical experiments | [`plot_sweep_service.py`](historical/plot_sweep_service.py.md) |
+<table>
+<thead>
+<tr><th>Component</th><th>File description</th></tr>
+</thead>
+<tbody>
+<tr><td rowspan="3" valign="top">C workflow</td><td><a href="c/scheduler.c.md"><code>scheduler.c</code></a></td></tr>
+<tr><td><a href="c/run_c.py.md"><code>run_c.py</code></a></td></tr>
+<tr><td><a href="c/example-workload.json.md"><code>example-workload.json</code></a></td></tr>
+<tr><td rowspan="3" valign="top">Build and checks</td><td><a href="c/Makefile.md"><code>Makefile</code></a></td></tr>
+<tr><td><a href="c/check.py.md"><code>check.py</code></a></td></tr>
+<tr><td><a href="python/check_scheduling.py.md"><code>check_scheduling.py</code></a></td></tr>
+<tr><td rowspan="3" valign="top">Python reference</td><td><a href="python/scheduling_reference.py.md"><code>scheduling_reference.py</code></a></td></tr>
+<tr><td><a href="python/run_comparison.py.md"><code>run_comparison.py</code></a></td></tr>
+<tr><td><a href="python/run_extended.py.md"><code>run_extended.py</code></a></td></tr>
+<tr><td valign="top">Raw-data archive assembly</td><td><a href="python/assemble_raw.py.md"><code>assemble_raw.py</code></a></td></tr>
+<tr><td rowspan="3" valign="top">Historical experiments</td><td><a href="historical/run_sweep_batch.py.md"><code>run_sweep_batch.py</code></a></td></tr>
+<tr><td><a href="historical/analyse_sweep_batch.py.md"><code>analyse_sweep_batch.py</code></a></td></tr>
+<tr><td><a href="historical/plot_sweep_service.py.md"><code>plot_sweep_service.py</code></a></td></tr>
+<tr><td valign="top">Historical Python timing</td><td><a href="python/legacy_python_calibration.py.md"><code>legacy_python_calibration.py</code></a></td></tr>
+</tbody>
+</table>
 
 `workload.json` and `observations.jsonl` are example user-chosen names. Fixed filenames are identified in each file's page. Pilot-specific code and results are indexed under [pilots](../../pilots/README.md); superseded experiments are indexed under [obsoloted-trajectories](../../obsoloted-trajectories/README.md).
