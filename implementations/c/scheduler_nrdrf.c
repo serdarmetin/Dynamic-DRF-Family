@@ -71,3 +71,8 @@ const SchedulerOps nrdrf_scheduler={
     .reset_complete=nrdrf_reset_complete,
     .step_complete=nrdrf_step_complete
 };
+
+
+int main(int argc,char **argv) {
+    return scheduler_main(&nrdrf_scheduler,argc,argv);
+}
