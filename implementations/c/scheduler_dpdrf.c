@@ -19,7 +19,7 @@ static void dpdrf_start_full(Engine *s, bool departure) {
         for (int r = 0; r < 2; r++) totals[r] += u->d[r] / u->weight;
     }
 
-    s->pool_snapshot_n = n;
+    s->work_count = n;
     s->candidate_target = 0.0L;
     if (n) {
         s->candidate_target = INFINITY;
@@ -96,12 +96,12 @@ static void dpdrf_full_complete(Engine *s) {
         return;
     }
 
-    for (size_t j = 0; j < s->pool_snapshot_n; j++) {
+    for (size_t j = 0; j < s->work_count; j++) {
         size_t id = s->work_ids[j];
         User *u = &s->u[id];
         if (u->live && u->candidate < u->tasks) change(s, id, u->candidate);
     }
-    for (size_t j = 0; j < s->pool_snapshot_n; j++) {
+    for (size_t j = 0; j < s->work_count; j++) {
         size_t id = s->work_ids[j];
         User *u = &s->u[id];
         if (u->live && u->candidate >= u->tasks) change(s, id, u->candidate);
