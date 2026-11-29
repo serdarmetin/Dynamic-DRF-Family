@@ -17,14 +17,9 @@ engine = module(ROOT / 'experiments/failure-time-extension/run_dynamic.py', 'c_c
 ORIGINAL_EXTENDED = timed.extended
 
 
-def plain(engine, users, caps, reserve):
-    target, k, counts = engine.full_pdrf(users, caps)
-    return target, k, counts, None
-
-
 def oracle(policy, caps, demands, trace, calibration, scale, horizon, reserve):
-    timed.extended = plain if policy == 'plain' else ORIGINAL_EXTENDED
-    p = timed.Timed('dpdrf' if policy in ('dpdrf', 'plain') else 'drf',
+    timed.extended = ORIGINAL_EXTENDED
+    p = timed.Timed('dpdrf' if policy == 'dpdrf' else 'drf',
                     engine, caps[0] / caps[1], caps, demands, calibration,
                     scale, policy != 'nrdrf', reserve)
     states, index = [], 0
@@ -56,7 +51,12 @@ def close(a, b):
 
 
 def main():
-    binary = sys.argv[1] if len(sys.argv) > 1 else './dpdrf'
+    from argparse import ArgumentParser
+    parser = ArgumentParser()
+    parser.add_argument('bin_dir', nargs='?', type=Path, default=Path(__file__).resolve().parent)
+    parser.add_argument('--sanitize', action='store_true')
+    args = parser.parse_args()
+    bin_dir = args.bin_dir
     cases = [
         ('ties', (12, 12), [(1, 1), (1, 1), (3, 2)], [], 1.),
         ('departure_drop', (24, 24), [(1, 1)] * 3,
@@ -95,10 +95,12 @@ def main():
     for name, caps, demands, trace, horizon in cases:
         caps = tuple(map(F, caps))
         for scale in (math.inf, 1.):
-            for policy, reserve in [('plain', F(0)), ('dpdrf', F(0)),
-                                     ('dpdrf', F(3, 40)), ('nrdrf', F(0)), ('rdrf', F(0))]:
+            for policy, reserve in [('dpdrf', F(0)), ('dpdrf', F(3, 40)),
+                                     ('nrdrf', F(0)), ('rdrf', F(0))]:
                 label = (name, scale, policy, str(reserve))
                 try:
+                    suffix = '-sanitize' if args.sanitize else ''
+                    binary = bin_dir / (policy + suffix)
                     records = run(binary, policy, caps, demands, trace, calibration,
                                   scale, horizon, reserve, states=True)
                     expected, users, states = oracle(policy, caps, demands, trace,
@@ -139,7 +141,8 @@ def main():
                 checked += 1
     # Invalid inputs must fail rather than silently corrupt the trace.
     import subprocess
-    for text in ('bad header\n', 'DPDRF_C_V1 nrdrf\n0 10\n0\n1 1\n1 0 0 0 0 0\n1 0\n1 1\n'):
+    binary = bin_dir / ('nrdrf' + ('-sanitize' if args.sanitize else ''))
+    for text in ('bad header\n', 'SCHEDULER_C_V2\n0 10\n0\n1 1\n1 0 0 0 0 0\n1 0\n1 1\n'):
         assert subprocess.run([binary], input=text, text=True, capture_output=True).returncode != 0
     print(json.dumps({'deterministic_comparisons': checked, 'state_by_state_match': True,
                       'service_and_operation_counts_match': True, 'drf_departure_resets': 0,
