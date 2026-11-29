@@ -11,6 +11,8 @@ The [software design document](../design/README.md) introduces the files and the
 - `dpdrf`: extended DPDRF with configurable reserve, including zero reserve.
 - `plain`: DPDRF without the extra-task pass.
 
+The event engine and shared accounting remain in `scheduler.c`. Policy callbacks are defined in `scheduler_nrdrf.c`, `scheduler_rdrf.c`, `scheduler_dpdrf.c`, and `scheduler_plain_dpdrf.c`; `scheduler_drf.c` contains heap-fill operations shared by the DRF schedulers. `scheduler_internal.h` defines the internal state and callback interface.
+
 **Only DPDRF uses the 10% relative departure-drop trigger.** The corresponding unwanted check was also removed from the Python reference `implementations/python/scheduling_reference.py`. Historical results are unchanged.
 
 ## Build and correctness checks
@@ -24,9 +26,9 @@ make check
 make sanitize
 ```
 
-The 140 small deterministic comparisons cover both instantaneous and finite scheduler clocks, both extension reserves, plain DPDRF, both DRF policies, queued arrivals/departures, arrivals during filling, exact event/completion ties, stale snapshots, service failure, emptying and refilling, zero coordinates, rational capacity boundaries, large exact weights, and unfinished initial allocations. They compare each external/completion state, full-allocation records, resource integrals, per-user service/waiting, and operation counts against corrected Python. They are correctness fixtures, not workload sweeps or timing measurements.
+The last recorded set of 140 small deterministic comparisons covered both instantaneous and finite scheduler clocks, both extension reserves, plain DPDRF, both DRF policies, queued arrivals/departures, arrivals during filling, exact event/completion ties, stale snapshots, service failure, emptying and refilling, zero coordinates, rational capacity boundaries, large exact weights, and unfinished initial allocations. Those comparisons validated the pre-split single-file implementation. The scheduler split has not yet been compiled or rechecked; the recorded result is historical, not validation of these files.
 
-AddressSanitizer and UndefinedBehaviorSanitizer passed the fixtures. LeakSanitizer cannot run under this environment's process tracing; locally the sanitizer suite was run with `ASAN_OPTIONS=detect_leaks=0`. On a normal host `make sanitize` uses the host's default leak-check behaviour. `validation.json` records the scope and limitation.
+Before the scheduler split, AddressSanitizer and UndefinedBehaviorSanitizer passed the fixtures. LeakSanitizer could not run under that environment's process tracing; locally the sanitizer suite was run with `ASAN_OPTIONS=detect_leaks=0`. The current split has not been rebuilt or checked. `validation.json` preserves the prior result and marks the split as unvalidated.
 
 ## Arithmetic and data structures
 

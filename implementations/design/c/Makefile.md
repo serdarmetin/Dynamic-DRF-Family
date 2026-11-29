@@ -4,7 +4,7 @@
 
 Builds the C executable and provides commands for checking it.
 
-**Input:** `scheduler.c`, the C compiler, and GMP. Check targets also use `check.py` and the Python reference.
+**Input:** The shared engine, scheduler modules, internal header, the C compiler, and GMP. Check targets also use `check.py` and the Python reference.
 
 **Output:** `dpdrf`, or `dpdrf-sanitize` for the sanitizer build. Check results are printed.
 
