@@ -11,9 +11,14 @@ KEYS = ('full_dpdrf_seconds', 'drf_step_seconds', 'drf_reset_seconds',
         'dpdrf_dispatch_seconds', 'drf_dispatch_seconds')
 
 
+def rational_text(value):
+    value = Fraction(value)
+    return f'{value.numerator}/{value.denominator}'
+
+
 def encode(caps, demands, trace, calibration, scale, horizon,
            reserve=Fraction(3, 40)):
-    lines = [' '.join(str(Fraction(c)) for c in caps), str(Fraction(reserve)),
+    lines = [' '.join(rational_text(c) for c in caps), rational_text(reserve),
              format(horizon, '.17g') + ' ' + str(len(calibration['by_population']))]
     for n, costs in sorted(calibration['by_population'].items(), key=lambda x: int(x[0])):
         lines.append(str(n) + ' ' + ' '.join(format(costs[k] / scale, '.17g') for k in KEYS))
