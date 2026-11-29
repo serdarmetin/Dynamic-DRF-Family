@@ -30,10 +30,11 @@ static void dpdrf_start_full(Engine *s, bool departure) {
             }
         }
     }
-    s->candidate_k = n ? s->candidate_target / max_weight : 0.0L;
+    long double candidate_k = n ? s->candidate_target / max_weight : 0.0L;
+    s->candidate_valid = candidate_k >= 1.0L;
     s->candidate_has_cutoff = false;
 
-    if (s->candidate_k >= 1.0L) {
+    if (s->candidate_valid) {
         unsigned long used[2] = {0, 0};
         for (size_t j = 0; j < n; j++) {
             User *u = &s->u[s->work_ids[j]];
@@ -90,7 +91,7 @@ static void dpdrf_departure(Engine *s, size_t id) {
 }
 
 static void dpdrf_full_complete(Engine *s) {
-    if (s->candidate_k < 1.0L) {
+    if (!s->candidate_valid) {
         s->failed = true;
         return;
     }
