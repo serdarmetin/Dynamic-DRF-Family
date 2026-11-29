@@ -2,9 +2,9 @@
 
 ## 1. Overall structure
 
-The intended experiment flow is: Python prepares and saves the workload; the C scheduler processes that workload; Python analyses the saved observations and produces tables and plots. The stages run separately. The dedicated preparation and analysis scripts for the redesigned C experiments are still to be defined.
+The experiment flow is: a Python controller generates one workload, runs the NRDRF and RDRF executables and runs DPDRF with two reserve values, then saves four separate JSONL outputs. A separate Python analysis script reads those files and writes tables and plots.
 
-Each file below has its own description page, including its purpose, input/output filenames and connections to other components. Function breakdowns and data structures will be added separately, one file at a time.
+Each file below has its own description page, including its purpose, input/output filenames and connections to other components. Each algorithm source defines a program entry point; the common event engine is linked into each executable.
 
 <table>
 <thead>
@@ -19,9 +19,9 @@ Each file below has its own description page, including its purpose, input/outpu
 <tr><td><a href="c/scheduler_rdrf.h.md"><code>scheduler_rdrf.h</code></a></td></tr>
 <tr><td><a href="c/scheduler_dpdrf.c.md"><code>scheduler_dpdrf.c</code></a></td></tr>
 <tr><td><a href="c/scheduler_dpdrf.h.md"><code>scheduler_dpdrf.h</code></a></td></tr>
-<tr><td><a href="c/scheduler_plain_dpdrf.c.md"><code>scheduler_plain_dpdrf.c</code></a></td></tr>
-<tr><td><a href="c/scheduler_plain_dpdrf.h.md"><code>scheduler_plain_dpdrf.h</code></a></td></tr>
 <tr><td><a href="c/run_c.py.md"><code>run_c.py</code></a></td></tr>
+<tr><td><a href="c/run_experiment.py.md"><code>run_experiment.py</code></a></td></tr>
+<tr><td><a href="c/analyse_results.py.md"><code>analyse_results.py</code></a></td></tr>
 <tr><td><a href="c/example-workload.json.md"><code>example-workload.json</code></a></td></tr>
 <tr><td rowspan="3" valign="top">Build and checks</td><td><a href="c/Makefile.md"><code>Makefile</code></a></td></tr>
 <tr><td><a href="c/check.py.md"><code>check.py</code></a></td></tr>
@@ -37,4 +37,4 @@ Each file below has its own description page, including its purpose, input/outpu
 </tbody>
 </table>
 
-`workload.json` and `observations.jsonl` are example user-chosen names. Fixed filenames are identified in each file's page. Pilot-specific code and results are indexed under [pilots](../../pilots/README.md); superseded experiments are indexed under [obsoloted-trajectories](../../obsoloted-trajectories/README.md).
+The controller writes fixed workload and result filenames under its output directory; the analysis script writes its tables and figures in an `analysis` subdirectory. Pilot-specific code and results are indexed under [pilots](../../pilots/README.md); superseded experiments are indexed under [obsoloted-trajectories](../../obsoloted-trajectories/README.md).
