@@ -150,3 +150,8 @@ const SchedulerOps dpdrf_scheduler={
     .reset_complete=NULL,
     .step_complete=NULL
 };
+
+
+int main(int argc,char **argv) {
+    return scheduler_main(&dpdrf_scheduler,argc,argv);
+}
