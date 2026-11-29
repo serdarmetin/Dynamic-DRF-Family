@@ -16,7 +16,7 @@ Each algorithm source contains its own `main` and policy logic and builds to a s
 
 ## Build and correctness checks
 
-Requires a C11 compiler, Make, pkg-config and GMP development headers/library. Python 3 is needed for the controller, analysis, and checks; Matplotlib is needed to generate plots.
+Requires a C11 compiler and Make. Python 3 is needed for the controller, analysis, and checks; Matplotlib is needed to generate plots. Python 3 is needed for the controller, analysis, and checks; Matplotlib is needed to generate plots.
 
 ```sh
 cd implementations/c
@@ -31,9 +31,9 @@ Before the scheduler split, AddressSanitizer and UndefinedBehaviorSanitizer pass
 
 ## Arithmetic and data structures
 
-Demand coordinates, task counts and resource totals use `unsigned long`. Inputs are assumed to fit those types. Exact capacity fractions, scaling levels and cutoffs use GMP rationals; weight/share comparisons use GMP integers. Thus no floating-point tolerance changes floor boundaries, fit decisions or heap ties. Event times and observation integrals use `double`, matching the Python event clock.
+Demand coordinates, task counts and resource totals use `unsigned long`; inputs are assumed to fit those types. Capacities, dominant shares, targets, cutoffs and buffer calculations use native `long double`. Event times and observation integrals use `double`, matching the Python event clock. Floating-point rounding can affect decisions at exact boundaries.
 
-The capacity ratio is derived exactly from the two supplied capacities. The equivalent integer weight is `max(d_1 * ratio.denominator, d_2 * ratio.numerator)`; it is proportional to the per-task dominant share. The target stored by the implementation is the allocation level in these integer-weight units, equivalent to the Python reference's target and to retaining unrounded h.
+The per-task weight is the dominant share `max(d_1 / C_1, d_2 / C_2)`. DPDRF computes the target and buffer cutoff in these share units using `long double`.
 
 DRF uses a binary minimum heap ordered by allocated dominant share and then user ID. Full heap construction and blocked-user reinsertion use bottom-up heapification. A dense active-user index supports constant-time pool insertion/removal. Full PDRF computations iterate the active pool, not the entire historical user list. Extension ordering uses a stable merge sort over base allocated shares and makes exactly one extra-task pass. Direct admission performs no active-pool scan.
 
@@ -63,7 +63,7 @@ A minimal workload is included as `example-workload.json`. Its artificial costs 
 
 Output contains `full_completed` records with time, totals, cumulative utilisation areas and residual percentages; a `summary` with utilisation, failure/censoring endpoint, task operations, attempts, completions, controller occupancy, pending-event peak, and arrival/departure reset counts; and per-user accumulated service, session-average share, absolute waiting and completion status. An initially failed instantaneous allocation has zero observation time; utilisation and controller occupancy are `null` in that case. Optional `--states` adds detailed state records for validation; omit it for future measurements.
 
-Each C executable reads fixed-order whitespace-delimited fields from stdin: two capacities, reserve, horizon and number of cost knots, each population knot and its five costs, initial-user count and event count, initial demands, then event rows `time A|D id d_1 d_2`. The executable fixes the policy. The parser assumes valid, ordered input and performs no validation. See `encode()` for the serializer.
+Each C executable reads fixed-order whitespace-delimited fields from stdin: two capacity tokens and one reserve token in `numerator/denominator` form, horizon and number of cost knots, each population knot and its five costs, initial-user count and event count, initial demands, then event rows `time A|D id d_1 d_2`. The executable fixes the policy. The parser assumes valid, ordered input and performs no validation. See `encode()` for the serializer.
 
 ## Remaining work
 
