@@ -2,7 +2,6 @@
 #define DPDRF_SCHEDULER_INTERNAL_H
 
 #include <errno.h>
-#include <gmp.h>
 #include <limits.h>
 #include <math.h>
 #include <stdbool.h>
@@ -13,7 +12,7 @@
 
 typedef struct {
     unsigned long d[2], tasks, candidate;
-    mpz_t weight;
+    long double weight;
     bool live, pool, initial, seen, completed;
     size_t position;
     double arrival,last,integral,zero,first,end;
@@ -50,8 +49,7 @@ struct Engine {
     size_t ne, index, action_id, pooln;
     Cost *cost;
     size_t nc;
-    mpq_t cap[2], reserve, target, candidate_target, candidate_k, cutoff, candidate_cutoff;
-    mpz_t ratio_num,ratio_den,cmpa,cmpb;
+    long double cap[2], reserve, target, candidate_target, candidate_k, cutoff, candidate_cutoff;
     unsigned long limit[2],used[2],reference[2];
     bool initial, filling, resetting, wake, failed, has_cutoff, candidate_has_cutoff, verbose;
     Action action;
@@ -75,7 +73,7 @@ void pool_remove(Engine *s, size_t id);
 void full(Engine *s, bool departure);
 void sort(Engine *s, size_t *v, size_t *tmp, size_t lo, size_t hi);
 void schedule(Engine *s, Action action, int key);
-unsigned long proposal(mpq_t target, mpz_t weight);
+unsigned long proposal(long double target, long double weight);
 void set_weight(Engine *s, User *u);
 int scheduler_main(const SchedulerOps *ops, int argc);
 
