@@ -11,9 +11,9 @@ The [software design document](../design/README.md) introduces the files and the
 - `dpdrf`: extended DPDRF with configurable reserve, including zero reserve.
 - `plain`: DPDRF without the extra-task pass.
 
-The event engine and shared accounting remain in `scheduler.c`. Policy callbacks are defined in `scheduler_nrdrf.c`, `scheduler_rdrf.c`, `scheduler_dpdrf.c`, and `scheduler_plain_dpdrf.c`; `scheduler_drf.c` contains heap-fill operations shared by the DRF schedulers. `scheduler_internal.h` defines the internal state and callback interface.
+The event engine and generic accounting remain in `scheduler.c`. Each algorithm has a self-contained source/header pair: `scheduler_nrdrf.c`/`.h`, `scheduler_rdrf.c`/`.h`, `scheduler_dpdrf.c`/`.h`, and `scheduler_plain_dpdrf.c`/`.h`. The two DRF files intentionally repeat their heap-fill mechanics so each policy can be read independently. `scheduler_internal.h` defines the shared engine state and callback interface.
 
-**Only DPDRF uses the 10% relative departure-drop trigger.** The corresponding unwanted check was also removed from the Python reference `implementations/python/scheduling_reference.py`. Historical results are unchanged.
+**Both DPDRF variants use the 10% relative departure-drop trigger.** The corresponding unwanted check was also removed from the Python reference `implementations/python/scheduling_reference.py`. Historical results are unchanged.
 
 ## Build and correctness checks
 
