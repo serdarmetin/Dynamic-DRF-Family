@@ -75,13 +75,12 @@ size_t pop(Engine *s);
 void heapify(Engine *s);
 void full_record(Engine *s);
 void pool_add(Engine *s, size_t id);
+void pool_remove(Engine *s, size_t id);
 void full(Engine *s, bool departure);
 void sort(Engine *s, size_t *v, size_t *tmp, size_t lo, size_t hi);
 void schedule(Engine *s, Action action, int key);
 unsigned long proposal(mpq_t target, mpz_t weight);
 void set_weight(Engine *s, User *u);
-void pool_add(Engine *s, size_t id);
-void pool_remove(Engine *s, size_t id);
-void full(Engine *s, bool departure);
+int scheduler_main(const SchedulerOps *ops, int argc, char **argv);
 
 #endif
