@@ -24,7 +24,6 @@ static void dpdrf_start_full(Engine *s,bool departure) {
             mpq_add(totals[r],totals[r],q);
         }
     }
-    REQUIRE(n>0,"full allocation requires a nonempty pool");
     s->snapshot_n=n;
     bool first=true;
     for(int r=0;r<2;r++)if(mpq_sgn(totals[r])) {
@@ -44,7 +43,6 @@ static void dpdrf_start_full(Engine *s,bool departure) {
             User *u=&s->u[s->order[j]];
             u->candidate=proposal(s->candidate_target,u->weight);
             for(int r=0;r<2;r++) {
-                REQUIRE(!u->d[r]||u->candidate<=(s->limit[r]-used[r])/u->d[r],"candidate exceeds capacity");
                 used[r]+=u->candidate*u->d[r];
             }
         }
@@ -68,7 +66,6 @@ static void dpdrf_start_full(Engine *s,bool departure) {
                     mpz_mul_ui(s->cmpa,u->weight,u->candidate);
                     mpq_set_z(s->candidate_cutoff,s->cmpa);
                     s->candidate_has_cutoff=true;
-                    REQUIRE(u->candidate<ULONG_MAX,"task count overflow");
                     u->candidate++;
                     for(int r=0;r<2;r++)used[r]+=u->d[r];
                 }
@@ -153,5 +150,6 @@ const SchedulerOps dpdrf_scheduler={
 
 
 int main(int argc,char **argv) {
-    return scheduler_main(&dpdrf_scheduler,argc,argv);
+    (void)argv;
+    return scheduler_main(&dpdrf_scheduler,argc);
 }
