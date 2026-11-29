@@ -267,13 +267,13 @@ physical second or 60 physical seconds. Scheduling costs
 are measured as Python process CPU time and converted to
 normalised units using the same mapping before they are
 charged to the simulated serial controller clock. Logging
-and external measurement of service are excluded.
+and external measurement of service are excluded. The C
+simulator takes no time measurements during a run.
 
 The timing model represents five operation classes:
 full DPDRF computation, one DRF allocation step, DRF reset
-preparation, DPDRF dispatch, and DRF dispatch. The saved
-calibration measures costs at populations 100, 200, and
-400. Costs are linearly interpolated between adjacent
+preparation, DPDRF dispatch, and DRF dispatch. The saved Python-reference calibration table contains
+costs measured at populations 100, 200, and 400. Costs are linearly interpolated between adjacent
 measured populations. Outside the measured range,
 costs are scaled proportionally from the nearest endpoint.
 
@@ -305,6 +305,15 @@ tolerance or contains no interior integer population.
 This adaptive calibration has not yet replaced the saved
 100, 200, and 400 population table or its simulation
 results.
+
+For every controller operation, the C simulator reads its
+duration from the supplied table, selecting the operation
+class and interpolating by the current admitted population.
+It adds that duration to the simulated controller clock.
+The workload trace supplies event times; overlap with a
+busy controller follows from comparing those event times
+with operation completion times, not from a separate
+concurrency estimate.
 
 The event simulator advances a serial controller clock by
 each operation's calibrated duration. Arrivals and
