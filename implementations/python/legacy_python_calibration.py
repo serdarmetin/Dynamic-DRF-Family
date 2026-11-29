@@ -101,7 +101,6 @@ def measure_population(engine, ratio, caps, demands, population):
         dispatch[kind] = statistics.median(samples)
 
     return {
-        "population": population,
         "full_dpdrf_seconds": statistics.median(full),
         "drf_step_seconds": statistics.median(step),
         "drf_reset_seconds": statistics.median(reset),
@@ -124,7 +123,7 @@ def complexity(key, population):
     return 0
 
 
-def interpolate(lower, upper, population):
+def interpolate(lower, upper, left, right, population):
     prediction = {}
 
     for key in KEYS:
@@ -133,8 +132,8 @@ def interpolate(lower, upper, population):
             continue
 
         x = complexity(key, population)
-        x0 = complexity(key, lower["population"])
-        x1 = complexity(key, upper["population"])
+        x0 = complexity(key, left)
+        x1 = complexity(key, right)
         fraction = (x - x0) / (x1 - x0)
         prediction[key] = lower[key] + fraction * (upper[key] - lower[key])
 
@@ -155,8 +154,10 @@ def calibrate(engine, ratio, caps, demands, lower=100, upper=400,
 
         midpoint = (left + right) // 2
         predicted = interpolate(
-            {**knots[str(left)], "population": left},
-            {**knots[str(right)], "population": right},
+            knots[str(left)],
+            knots[str(right)],
+            left,
+            right,
             midpoint,
         )
         measured = measure_population(
