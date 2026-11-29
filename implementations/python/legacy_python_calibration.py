@@ -9,6 +9,7 @@ import argparse
 import heapq
 import importlib.util
 import json
+import math
 import platform
 import statistics
 import sys
@@ -79,6 +80,10 @@ def measure_population(engine, ratio, caps, demands, population):
     for kind in ("dpdrf", "drf"):
         samples = []
         for repetition in range(31):
+            if kind == "drf":
+                heap = [(i / population, i) for i in range(population)]
+                heapq.heapify(heap)
+
             start = time.process_time_ns()
             for j in range(3000):
                 demand = users_at_size[j % population]
@@ -89,15 +94,14 @@ def measure_population(engine, ratio, caps, demands, population):
                         tasks += 1
                     all(tasks * demand[r] <= int(scaled_caps[r]) for r in range(2))
                 else:
-                    heap = [(j, 0)]
-                    heapq.heappush(heap, (weight, 1))
-                    heapq.heappop(heap)
+                    heapq.heappush(heap, (weight, population + j))
             elapsed = (time.process_time_ns() - start) / 3e12
             if repetition:
                 samples.append(elapsed)
         dispatch[kind] = statistics.median(samples)
 
     return {
+        "population": population,
         "full_dpdrf_seconds": statistics.median(full),
         "drf_step_seconds": statistics.median(step),
         "drf_reset_seconds": statistics.median(reset),
@@ -108,11 +112,33 @@ def measure_population(engine, ratio, caps, demands, population):
     }
 
 
-def interpolate(lower, upper, fraction):
-    return {
-        key: lower[key] + fraction * (upper[key] - lower[key])
-        for key in KEYS
-    }
+def complexity(key, population):
+    log_population = math.log2(population + 1)
+
+    if key == "full_dpdrf_seconds":
+        return population * log_population
+    if key in ("drf_step_seconds", "drf_dispatch_seconds"):
+        return log_population
+    if key == "drf_reset_seconds":
+        return population
+    return 0
+
+
+def interpolate(lower, upper, population):
+    prediction = {}
+
+    for key in KEYS:
+        if key == "dpdrf_dispatch_seconds":
+            prediction[key] = (lower[key] + upper[key]) / 2
+            continue
+
+        x = complexity(key, population)
+        x0 = complexity(key, lower["population"])
+        x1 = complexity(key, upper["population"])
+        fraction = (x - x0) / (x1 - x0)
+        prediction[key] = lower[key] + fraction * (upper[key] - lower[key])
+
+    return prediction
 
 
 def calibrate(engine, ratio, caps, demands, lower=100, upper=400,
@@ -128,8 +154,11 @@ def calibrate(engine, ratio, caps, demands, lower=100, upper=400,
             return
 
         midpoint = (left + right) // 2
-        fraction = (midpoint - left) / (right - left)
-        predicted = interpolate(knots[str(left)], knots[str(right)], fraction)
+        predicted = interpolate(
+            {**knots[str(left)], "population": left},
+            {**knots[str(right)], "population": right},
+            midpoint,
+        )
         measured = measure_population(
             engine, ratio, caps, demands, midpoint
         )
@@ -143,7 +172,8 @@ def calibrate(engine, ratio, caps, demands, lower=100, upper=400,
             "relative_error": errors,
         }
 
-        if max(errors.values()) > tolerance:
+        scalable_keys = [key for key in KEYS if key != "dpdrf_dispatch_seconds"]
+        if max(errors[key] for key in scalable_keys) > tolerance:
             knots[str(midpoint)] = measured
             check_interval(left, midpoint)
             check_interval(midpoint, right)
@@ -158,6 +188,13 @@ def calibrate(engine, ratio, caps, demands, lower=100, upper=400,
         "repetitions": 30,
         "warmup_repetitions": 1,
         "interpolation_tolerance": tolerance,
+        "interpolation_models": {
+            "full_dpdrf_seconds": "n log2(n + 1)",
+            "drf_step_seconds": "log2(n + 1)",
+            "drf_reset_seconds": "n",
+            "dpdrf_dispatch_seconds": "constant; mean of measured knots",
+            "drf_dispatch_seconds": "log2(n + 1)",
+        },
         "by_population": {
             key: knots[key] for key in sorted(knots, key=int)
         },
