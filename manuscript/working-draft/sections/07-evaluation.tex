@@ -290,11 +290,11 @@ where $f_k$ is the operation's complexity coordinate. Outside
 the measured range, the same transformed-coordinate line is
 extrapolated from the nearest two knots and negative
 predictions are set to zero. The DPDRF admission-check cost
-is the mean of its measured knot times. The DPDRF admission-check cost is treated as constant
-with respect to population size. Calibration measurements
-are taken at populations 100, 200, and 400. The logarithmic term uses
-$n+1$ so the coordinate remains defined at a one-user
-population.
+is held constant across population sizes and estimated as
+the mean of its measured knot times. Calibration
+measurements are taken at populations 100, 200, and 400.
+The logarithmic term uses $n+1$ so the coordinate remains
+defined at a one-user population.
 
 For a new calibration, we measure the endpoint populations,
 predict the integer midpoint in the operation's complexity
