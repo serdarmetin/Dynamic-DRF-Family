@@ -20,9 +20,6 @@ def read_jsonl(path):
 
 
 def write_csv(path, rows):
-    if not rows:
-        path.write_text("")
-        return
     with path.open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()
