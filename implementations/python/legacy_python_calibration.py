@@ -30,8 +30,10 @@ KEYS = (
 
 
 def measure_population(engine, ratio, caps, demands, population):
-    repeated = (demands * ((population + len(demands) - 1) // len(demands)))
-    users_at_size = repeated[:population]
+    users_at_size = [
+        demands[i * len(demands) // population]
+        for i in range(population)
+    ]
     scaled_caps = tuple(capacity * population / len(demands) for capacity in caps)
     full = []
     step = []
@@ -298,6 +300,7 @@ def main():
         "static_results": input_path,
         "capacity_scale": args.capacity_scale,
         "initial_population": len(demands),
+        "population_sampling": "systematic across the full input demand profile",
         "workload_seed": static["parameters"].get("seed"),
         "sigma": static["parameters"].get("sigma"),
         "population_range": [args.lower, args.upper],
