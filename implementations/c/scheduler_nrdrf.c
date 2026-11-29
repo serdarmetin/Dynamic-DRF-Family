@@ -19,7 +19,7 @@ static void nrdrf_arrival(Engine *s,size_t id) {
 
 static void nrdrf_dispatch_idle(Engine *s) {
     if(s->wake) {
-        for(size_t j=0;j<s->bn;j++)s->heap[s->hn++]=s->blocked[j];
+        for(size_t j=0;j<s->bn;j++)s->heap[s->hn++]=s->scratch[j];
         heapify(s);
         s->bn=0;
         s->wake=false;
@@ -56,7 +56,7 @@ static void nrdrf_step_complete(Engine *s) {
             change(s,s->action_id,u->tasks+1);
             push(s,s->action_id);
         }
-        else s->blocked[s->bn++]=s->action_id;
+        else s->scratch[s->bn++]=s->action_id;
     }
 }
 
