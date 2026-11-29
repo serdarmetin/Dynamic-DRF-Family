@@ -5,10 +5,16 @@ The resulting costs model the Python reference operations. They are not
 measurements of the standalone C executables.
 """
 
+import argparse
 import heapq
+import importlib.util
+import json
 import platform
 import statistics
+import sys
 import time
+from fractions import Fraction
+from pathlib import Path
 
 from scheduling_reference import drain_step, extended
 
@@ -162,3 +168,61 @@ def calibrate(engine, ratio, caps, demands, lower=100, upper=400,
             "microbenchmark approximation, not an instruction-level model."
         ),
     }
+
+
+def main():
+    root = Path(__file__).resolve().parents[2]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--engine",
+        type=Path,
+        default=root / "experiments/failure-time-extension/run_dynamic.py",
+    )
+    parser.add_argument(
+        "--static-results",
+        type=Path,
+        default=root / "pilots/capacity-buffer/results",
+    )
+    parser.add_argument("--capacity-scale", default="1.5")
+    parser.add_argument("--lower", type=int, default=100)
+    parser.add_argument("--upper", type=int, default=400)
+    parser.add_argument("--tolerance", type=float, default=0.05)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+
+    spec = importlib.util.spec_from_file_location("timing_engine", args.engine)
+    engine = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = engine
+    spec.loader.exec_module(engine)
+
+    _, ratio, capacities, demands = engine.load_inputs(
+        args.static_results, Fraction(args.capacity_scale)
+    )
+    result = calibrate(
+        engine,
+        ratio,
+        capacities,
+        demands,
+        args.lower,
+        args.upper,
+        args.tolerance,
+    )
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, indent=2) + "\\n")
+    print(
+        json.dumps(
+            {
+                "output": str(args.output),
+                "knots": len(result["by_population"]),
+                "validation_populations": len(
+                    result["validation_by_population"]
+                ),
+                "tolerance": result["interpolation_tolerance"],
+            }
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
