@@ -1,8 +1,7 @@
 CC ?= cc
-CPPFLAGS += $(shell pkg-config --cflags gmp)
 CFLAGS ?= -O2 -g
 CFLAGS += -std=c11 -Wall -Wextra -Wpedantic -Werror
-LDLIBS += $(shell pkg-config --libs gmp) -lm
+LDLIBS += -lm
 
 ENGINE = scheduler.c
 HEADERS = scheduler_internal.h scheduler_nrdrf.h scheduler_rdrf.h scheduler_dpdrf.h
