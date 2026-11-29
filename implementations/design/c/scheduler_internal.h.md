@@ -2,8 +2,8 @@
 
 [Overall structure](../README.md) · [Source file](../../c/scheduler_internal.h)
 
-Defines shared scheduler state, event/action types, the policy callback interface, and declarations for common engine operations. It is an internal interface for the C implementation.
+Defines the engine state, events, actions, callback table, and generic helper declarations used by the shared event loop and policy implementations.
 
 **Input/output:** No runtime input or output.
 
-**Connections:** Included by `scheduler.c` and the scheduler modules to share the event engine's state and helper functions.
+**Connections:** Included by the shared engine and each policy header. It contains no algorithm-specific allocation code.
