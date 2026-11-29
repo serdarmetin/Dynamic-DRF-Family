@@ -274,8 +274,8 @@ full DPDRF computation, one DRF allocation step, DRF reset
 preparation, DPDRF dispatch, and DRF dispatch. The saved
 calibration measures costs at populations 100, 200, and
 400. Costs are linearly interpolated between adjacent
-measured populations and scaled proportionally outside
-that range.
+measured populations. Outside the measured range,
+costs are scaled proportionally from the nearest endpoint.
 
 We made a preliminary endpoint-only interpolation check
 using 18 archived calibration profiles. For each profile,
