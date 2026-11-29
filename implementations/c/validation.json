@@ -2,8 +2,8 @@
   "new_timing_calibration": false,
   "workload_replays": false,
   "comparative_sweeps": false,
-  "refactor_status": "three_standalone_executables; validation not rerun",
-  "note": "The recorded checks below predate the standalone executable split and do not validate the current source layout.",
+  "refactor_status": "input_validation_removed; validation not rerun",
+  "note": "The recorded checks below predate the standalone executable split and the removal of input validation; they do not validate the current source.",
   "previous_validation": {
     "date": "2026-11-29",
     "scope": "Small deterministic correctness fixtures only",
