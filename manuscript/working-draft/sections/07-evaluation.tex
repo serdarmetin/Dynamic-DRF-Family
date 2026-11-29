@@ -269,34 +269,52 @@ normalised units using the same mapping before they are
 charged to the simulated serial controller clock. Logging
 and external measurement of service are excluded.
 
-The timing costs are calibrated separately for five
-operation classes: full DPDRF computation, one DRF
-allocation step, DRF reset preparation, DPDRF dispatch,
-and DRF dispatch. Calibration begins by measuring the
-costs at populations 100 and 400. For each interval, the
-cost at its integer midpoint is first predicted by linear
-interpolation and then measured. For each operation class,
-we calculate relative prediction error as the absolute
-difference between predicted and measured cost divided by
-the measured cost. If any class exceeds a 5\% error
-tolerance, the midpoint is retained as a calibration knot
-and both resulting intervals are checked in the same way.
-Otherwise, it remains a validation point and is not added
-to the knot table. This continues until every interval
-meets the tolerance or has no interior integer population.
-The resulting knots supply the interpolation table;
-measurements outside the calibrated range are scaled
-proportionally and are treated as extrapolations.
+The timing model represents five operation classes:
+full DPDRF computation, one DRF allocation step, DRF reset
+preparation, DPDRF dispatch, and DRF dispatch. The saved
+calibration measures costs at populations 100, 200, and
+400. Costs are linearly interpolated between adjacent
+measured populations and scaled proportionally outside
+that range.
 
-At each population, costs are summarised from 30
-process-time repetitions using their median. The midpoint
-measurements are retained separately from the knot values
-so that interpolation accuracy can be reported without
-fitting the prediction to the validation observation.
-The timing model represents scheduler computation only.
-Task execution changes are counted separately: context
-switching, checkpointing, restoration, and migration
-introduce no additional simulated delay.
+We made a preliminary endpoint-only interpolation check
+using 18 archived calibration profiles. For each profile,
+the measured cost at population 200 was held out, predicted
+from the measurements at 100 and 400, and compared with
+the observed value. Mean absolute relative prediction
+errors were 4.9\% for full DPDRF computation, 2.8\% for a
+DRF allocation step, 3.4\% for DRF reset preparation,
+9.8\% for DPDRF dispatch, and 3.1\% for DRF dispatch.
+The maximum error for DPDRF dispatch was 30.2\%. This
+checks interpolation across the broad 100--400 interval;
+it does not validate the saved piecewise intervals
+100--200 and 200--400. The calculation is reproducible
+with \texttt{analysis/validate\_timing\_interpolation.py}.
+
+For the next calibration, we will build and validate the
+knots together. We first measure the endpoint populations.
+For each interval, we predict the cost at its integer
+midpoint by linear interpolation and then measure it.
+Relative error is the absolute prediction error divided
+by the measured cost. If any operation class exceeds a
+predefined 5\% tolerance, we retain that midpoint as a
+knot and repeat the check on both resulting intervals.
+Otherwise, the midpoint remains a validation observation,
+not a knot. We continue until every interval meets the
+tolerance or contains no interior integer population.
+This adaptive calibration has not yet replaced the saved
+100, 200, and 400 population table or its simulation
+results.
+
+The event simulator advances a serial controller clock by
+each operation's calibrated duration. Arrivals and
+departures continue to occur while the controller is
+busy; external departures release resources immediately.
+At exact time ties, external events are processed before
+controller completions. Thus changing the physical-time
+mapping changes the duration of scheduler computation
+relative to workload events without changing the
+normalised workload trace.
 
 DRF applies task assignments as their computations
 complete. DPDRF retains incumbent allocations while
@@ -305,13 +323,7 @@ When that computation finishes, departed users are
 omitted, allocation decreases are applied before
 increases, and pending arrivals are processed in
 first-in, first-out order.
-
-External departures release resources immediately.
-Arrivals and departures continue to occur during
-scheduler computation. At exact time ties, external
-events are processed before controller completions.
-Initial filling is included in the measured
-observation period.
+Initial filling is included in the observation period.
 
 The zero-reserve experiments retain the saved DRF
 and event-dispatch calibration. Paired measurements
