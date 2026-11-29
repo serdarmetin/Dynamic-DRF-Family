@@ -16,7 +16,7 @@ Each algorithm source contains its own `main` and policy logic and builds to a s
 
 ## Build and correctness checks
 
-Requires a C11 compiler and Make. Python 3 is needed for the controller, analysis, and checks; Matplotlib is needed to generate plots. Python 3 is needed for the controller, analysis, and checks; Matplotlib is needed to generate plots.
+Requires a C11 compiler and Make. Python 3 is needed for the controller, analysis, and checks; Matplotlib is needed to generate plots.
 
 ```sh
 cd implementations/c
@@ -25,15 +25,13 @@ make check
 make sanitize
 ```
 
-The last recorded set of 140 small deterministic comparisons covered both instantaneous and finite scheduler clocks, both extension reserves, both DPDRF reserve settings and both DRF policies, queued arrivals/departures, arrivals during filling, exact event/completion ties, stale snapshots, service failure, emptying and refilling, zero coordinates, rational capacity boundaries, large exact weights, and unfinished initial allocations. Those comparisons validated the pre-split single-file implementation. The executable split has not yet been compiled or rechecked; the recorded result is historical, not validation of these files.
-
-Before the scheduler split, AddressSanitizer and UndefinedBehaviorSanitizer passed the fixtures. LeakSanitizer could not run under that environment's process tracing; locally the sanitizer suite was run with `ASAN_OPTIONS=detect_leaks=0`. The current executable layout and unchecked input parser have not been rebuilt or checked. `validation.json` preserves the prior result and marks the split as unvalidated.
+The current C sources build with `-Wall -Wextra -Wpedantic -Werror`. `make check` passes 112 deterministic comparisons against the Python reference, including state-by-state allocations, service totals, operation counts, integer-capacity flooring, event/completion ties, and both DPDRF reserve settings. `make sanitize` passes the same fixtures under AddressSanitizer and UndefinedBehaviorSanitizer with leak detection disabled. The separate Python reference checks and bytecode compilation also pass. These checks do not run workload sweeps or timing benchmarks; the earlier 140-comparison result for the pre-split implementation remains historical. See `validation.json` for current source hashes and check details.
 
 ## Arithmetic and data structures
 
-Demand coordinates, task counts and resource totals use `unsigned long`; inputs are assumed to fit those types. Capacities are floored to integer resource units after scaling. Dominant shares, targets, cutoffs and buffer calculations use native `long double`. Event times and observation integrals use `double`, matching the Python event clock. Floating-point rounding can affect decisions at exact boundaries.
+Demand coordinates, task counts and resource totals use `unsigned long`; inputs are assumed to fit those types. Capacities are floored to integer resource units after scaling. Heap and extension-sort order compares allocated dominant shares as exact integer fractions, with user ID as the tie-break. The comparator avoids cross-product overflow. DPDRF targets, weights and buffer cutoffs use native `long double`; event times and observation integrals use `double`, matching the Python event clock. Floating-point rounding can still affect DPDRF target and buffer-boundary decisions.
 
-The per-task weight is the dominant share `max(d_1 / C_1, d_2 / C_2)`. DPDRF computes the target and buffer cutoff in these share units using `long double`.
+The per-task weight is the dominant share `max(d_1 / C_1, d_2 / C_2)`. DPDRF computes its target and buffer cutoff in these share units using `long double`.
 
 DRF uses a binary minimum heap ordered by allocated dominant share and then user ID. Full heap construction and blocked-user reinsertion use bottom-up heapification. Each executable gets its own `work_ids` array: DRF uses it for blocked users, while DPDRF uses it for the active-user list captured at the start of a calculation. The heap is allocated only for DRF runs. A dense active-user index supports constant-time pool insertion/removal. Full PDRF computations iterate the active pool, not the entire historical user list. Extension ordering uses a stable merge sort over base allocated shares and makes exactly one extra-task pass. Direct admission performs no active-pool scan.
 
