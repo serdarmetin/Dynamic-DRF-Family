@@ -18,7 +18,8 @@ def rational_text(value):
 
 def encode(caps, demands, trace, calibration, scale, horizon,
            reserve=Fraction(3, 40)):
-    lines = [' '.join(rational_text(c) for c in caps), rational_text(reserve),
+    capacity_tokens = [str(math.floor(Fraction(c))) for c in caps]
+    lines = [' '.join(capacity_tokens), rational_text(reserve),
              format(horizon, '.17g') + ' ' + str(len(calibration['by_population']))]
     for n, costs in sorted(calibration['by_population'].items(), key=lambda x: int(x[0])):
         lines.append(str(n) + ' ' + ' '.join(format(costs[k] / scale, '.17g') for k in KEYS))
