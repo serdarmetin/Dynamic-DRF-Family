@@ -21,7 +21,6 @@ typedef struct {
     double time;
     char kind;
     size_t id;
-    unsigned long d[2];
 } Event;
 typedef struct {
     size_t n;
@@ -44,9 +43,9 @@ struct SchedulerOps {
 struct Engine {
     const SchedulerOps *ops;
     User *u;
-    size_t n, ninitial, *heap, hn, *blocked, bn, *order, *active, *queue, qhead,qtail, snapshot_n;
+    size_t n, ninitial, *heap, hn, *scratch, bn, *active, snapshot_n;
     Event *events;
-    size_t ne, index, action_id, pooln;
+    size_t ne, index, dispatched, action_id, pooln;
     Cost *cost;
     size_t nc;
     long double reserve, target, candidate_target, candidate_k, cutoff, candidate_cutoff;
