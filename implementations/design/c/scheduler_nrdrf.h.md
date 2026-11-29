@@ -1,9 +1,5 @@
 # scheduler_nrdrf.h
 
-[Overall structure](../README.md) · [Source file](../../c/scheduler_nrdrf.h)
+[Overall structure](../README.md) · [Header](../../c/scheduler_nrdrf.h)
 
-Declares the NRDRF policy table used by its executable entry point.
-
-**Input/output:** No runtime input or output.
-
-**Connections:** Included by `scheduler_nrdrf.c`.
+Defines the NRDRF program's user, event, calibration-cost, action and scheduler-state structures. The scheduler state includes only the heap-fill state and measurement counters needed by this executable.
