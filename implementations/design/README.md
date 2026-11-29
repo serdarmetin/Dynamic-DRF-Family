@@ -4,14 +4,16 @@
 
 The experiment flow is: a Python controller generates one workload, runs the NRDRF and RDRF executables and runs DPDRF with two reserve values, then saves four separate JSONL outputs. A separate Python analysis script reads those files and writes tables and plots.
 
-Each file below has its own description page, including its purpose, input/output filenames and connections to other components. Each algorithm source is a standalone program. Common event-handling and accounting code is repeated to keep each policy self-contained.
+Each file below has its own description page, including its purpose, input/output filenames and connections to other components. Each algorithm source has its own policy and `main`; `scheduler.c` supplies common event simulation and accounting and is compiled into each executable.
 
 <table>
 <thead>
 <tr><th>Component</th><th>File description</th></tr>
 </thead>
 <tbody>
-<tr><td rowspan="10" valign="top">C workflow</td><td><a href="c/scheduler_nrdrf.c.md"><code>scheduler_nrdrf.c</code></a></td></tr>
+<tr><td rowspan="12" valign="top">C workflow</td><td><a href="c/scheduler.c.md"><code>scheduler.c</code></a></td></tr>
+<tr><td><a href="c/scheduler_internal.h.md"><code>scheduler_internal.h</code></a></td></tr>
+<tr><td><a href="c/scheduler_nrdrf.c.md"><code>scheduler_nrdrf.c</code></a></td></tr>
 <tr><td><a href="c/scheduler_nrdrf.h.md"><code>scheduler_nrdrf.h</code></a></td></tr>
 <tr><td><a href="c/scheduler_rdrf.c.md"><code>scheduler_rdrf.c</code></a></td></tr>
 <tr><td><a href="c/scheduler_rdrf.h.md"><code>scheduler_rdrf.h</code></a></td></tr>
