@@ -59,7 +59,7 @@ class Timed:
         self.action=None;self.done=math.inf;self.busy_time=0.;self.failed=False
         self.attempts=0;self.initial=True;self.filling=False;self.resetting=False
         self.starts=self.stops=self.departure_stops=self.initial_starts=0
-        self.steps=0;self.max_queue=0;self.log=[];self.zero_cancelled=0
+        self.steps=0;self.max_queue=0;self.log=[]
         self.reference=[0,0];self.target=None;self.cutoff=None
         self.full()
 
