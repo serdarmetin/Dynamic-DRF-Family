@@ -130,18 +130,40 @@ void sort(Engine *s,size_t *v,size_t *tmp,size_t lo,size_t hi) {
     memcpy(v+lo,tmp+lo,(hi-lo)*sizeof(*v));
 }
 
+static double complexity(size_t n,int key) {
+    double logn=log2((double)n+1);
+
+    if(key==0)return (double)n*logn;
+    if(key==1||key==4)return logn;
+    if(key==2)return (double)n;
+    return 0;
+}
+
+
 static double cost(Engine *s,int key) {
     size_t n=s->pooln?s->pooln:1;
-    Cost *a=&s->cost[0],*b=&s->cost[s->nc-1];
-    if(n<=a->n)return a->value[key]*(double)n/(double)a->n;
-    if(n>=b->n)return b->value[key]*(double)n/(double)b->n;
-    for(size_t j=1;j<s->nc;j++)if(n<=s->cost[j].n) {
-        a=&s->cost[j-1];
-        b=&s->cost[j];
-        double f=(double)(n-a->n)/(double)(b->n-a->n);
-        return (1-f)*a->value[key]+f*b->value[key];
+
+    if(key==3) {
+        double total=0;
+        for(size_t j=0;j<s->nc;j++)total+=s->cost[j].value[key];
+        return total/(double)s->nc;
     }
-    return b->value[key];
+
+    if(s->nc==1)return s->cost[0].value[key];
+
+    size_t right=1;
+    while(right<s->nc&&n>s->cost[right].n)right++;
+    if(right==s->nc)right=s->nc-1;
+
+    Cost *a=&s->cost[right-1];
+    Cost *b=&s->cost[right];
+    double x=complexity(n,key);
+    double x0=complexity(a->n,key);
+    double x1=complexity(b->n,key);
+    double f=(x-x0)/(x1-x0);
+    double value=a->value[key]+f*(b->value[key]-a->value[key]);
+
+    return value>0?value:0;
 }
 
 void schedule(Engine *s,Action action,int key) {
