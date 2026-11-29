@@ -37,11 +37,11 @@ static void dpdrf_start_full(Engine *s, bool departure) {
         unsigned long used[2] = {0, 0};
         for (size_t j = 0; j < n; j++) {
             User *u = &s->u[s->work_ids[j]];
-            u->candidate = proposal(s->candidate_target, u->weight);
+            u->candidate = (unsigned long)floorl(s->candidate_target / u->weight);
             for (int r = 0; r < 2; r++) used[r] += u->candidate * u->d[r];
         }
 
-        size_t *tmp = alloc(n, sizeof(*tmp));
+        size_t *tmp = malloc(n * sizeof(*tmp));
         sort(s, s->work_ids, tmp, 0, n);
         free(tmp);
 
@@ -67,8 +67,8 @@ static void dpdrf_start_full(Engine *s, bool departure) {
 static void dpdrf_arrival(Engine *s, size_t id) {
     User *u = &s->u[id];
     pool_add(s, id);
-    unsigned long g = proposal(s->target, u->weight);
-    if (!g || !fits(s, u, g)) full(s, false);
+    unsigned long g = (unsigned long)floorl(s->target / u->weight);
+    if (!g || !fits(s, u, g)) s->ops->start_full(s, false);
     else {
         if (s->has_cutoff && u->weight * g <= s->cutoff &&
             g < ULONG_MAX && fits(s, u, g + 1)) g++;
@@ -85,7 +85,7 @@ static void dpdrf_departure(Engine *s, size_t id) {
                 (long double)s->used[r] * 10.0L >=
                 (long double)s->reference[r] * 9.0L) dropped = false;
         }
-        if (dropped) full(s, true);
+        if (dropped) s->ops->start_full(s, true);
     }
 }
 
