@@ -35,7 +35,6 @@ typedef struct Engine Engine;
 typedef struct SchedulerOps SchedulerOps;
 struct SchedulerOps {
     bool dpdrf;
-    bool extended_dpdrf;
     void (*start_full)(Engine *, bool departure);
     void (*arrival)(Engine *, size_t id);
     void (*departure)(Engine *, size_t id);
@@ -67,11 +66,6 @@ struct Engine {
 
 #define REQUIRE(c,msg) do { if (!(c)) { fprintf(stderr,"%s\n",msg); exit(2); } } while(0)
 
-extern const SchedulerOps nrdrf_scheduler;
-extern const SchedulerOps rdrf_scheduler;
-extern const SchedulerOps dpdrf_scheduler;
-extern const SchedulerOps plain_dpdrf_scheduler;
-
 void *alloc(size_t n, size_t size);
 bool fits(Engine *s, User *u, unsigned long count);
 void change(Engine *s, size_t id, unsigned long count);
@@ -80,6 +74,8 @@ void push(Engine *s, size_t id);
 size_t pop(Engine *s);
 void heapify(Engine *s);
 void full_record(Engine *s);
+void pool_add(Engine *s, size_t id);
+void full(Engine *s, bool departure);
 void sort(Engine *s, size_t *v, size_t *tmp, size_t lo, size_t hi);
 void schedule(Engine *s, Action action, int key);
 unsigned long proposal(mpq_t target, mpz_t weight);
@@ -87,17 +83,5 @@ void set_weight(Engine *s, User *u);
 void pool_add(Engine *s, size_t id);
 void pool_remove(Engine *s, size_t id);
 void full(Engine *s, bool departure);
-
-void drf_start_full(Engine *s, bool departure);
-void drf_arrival(Engine *s, size_t id);
-void rdrf_arrival(Engine *s, size_t id);
-void drf_dispatch_idle(Engine *s);
-void drf_reset_complete(Engine *s);
-void drf_step_complete(Engine *s);
-
-void dpdrf_start_full(Engine *s, bool departure);
-void dpdrf_arrival(Engine *s, size_t id);
-void dpdrf_departure(Engine *s, size_t id);
-void dpdrf_full_complete(Engine *s);
 
 #endif
