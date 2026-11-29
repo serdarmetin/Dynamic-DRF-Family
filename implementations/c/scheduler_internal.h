@@ -15,7 +15,7 @@ typedef struct {
     long double weight;
     bool live;
     size_t position;
-    double arrival,last,integral,zero,first,end;
+    double arrival,last,integral,zero,first;
 } User;
 typedef struct {
     double time;
