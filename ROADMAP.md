@@ -27,6 +27,7 @@ Carry the manuscript narrative into the problem definition and preliminaries. Se
 The current entry points are:
 
 - [Model and preliminaries](DPDRF-model.md).
+- [Software design](docs/software-design.md).
 - [Plain-policy analysis](docs/plain-policy-analysis.md).
 - [Experiment index](experiments/README.md).
 - [Manuscript review status](manuscript/REVIEW.md).

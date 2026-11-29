@@ -9,6 +9,7 @@ The study examines **resource utilisation, lower-end service, admission response
 - [Problem definition, preliminaries, and mechanisms](DPDRF-model.md).
 - [Plain-policy arrival–departure analysis](docs/plain-policy-analysis.md).
 - [Current roadmap](ROADMAP.md): the sole active work plan.
+- [Software design](docs/software-design.md): components, state, policies, interfaces and pending implementation decisions.
 - [Working manuscript and source organisation](manuscript/README.md).
 - [Experiment archive and correction status](experiments/README.md).
 
