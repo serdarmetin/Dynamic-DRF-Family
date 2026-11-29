@@ -2,7 +2,7 @@
 
 [Overall structure](../README.md) · [Source file](../../c/run_c.py)
 
-Encodes one generated workload, invokes the executable corresponding to its policy, and parses the resulting JSON lines for use by the controller.
+Encodes one generated workload in the C parser's fixed field order, invokes the executable corresponding to its policy, and parses the resulting JSON lines for use by the controller. It assumes the supplied workload is valid.
 
 **Input:** A workload dictionary containing capacities, initial demands, trace, calibration, horizon, reserve, and policy.
 
