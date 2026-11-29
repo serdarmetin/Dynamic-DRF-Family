@@ -12,6 +12,8 @@ The study examines **resource utilisation, lower-end service, admission response
 - [Software design](docs/software-design.md): files and their responsibilities.
 - [Working manuscript and source organisation](manuscript/README.md).
 - [Experiment archive and correction status](experiments/README.md).
+- [Backtracked experimental trajectories](obsoloted-trajectories/README.md).
+- [Literature notes](docs/literature-notes.md).
 
 ## Current checkpoint — 28 November 2026
 

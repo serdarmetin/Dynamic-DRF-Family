@@ -1,6 +1,8 @@
 # Heterogeneous session-duration pilot
 
-> **Historical results — 28 November 2026 review.** These runs used the earlier resetting-DRF implementation, which includes an unwanted departure-induced utilisation-drop reset. Corrected implementation, timing review, calibration, and replacement comparisons are pending. The one-minute common-time-scaling condition is removed from the revised study. This report and its raw data are preserved unchanged below for provenance; see the [current roadmap](../../../ROADMAP.md).
+> **Superseded experimental trajectory.** Retained for the history of a backtracked experimental design, not as current evidence. See the [archive overview](../README.md) and [current roadmap](../../ROADMAP.md). The original report follows; historical conclusions and status statements are dated records.
+
+> **Historical results — 28 November 2026 review.** These runs used the earlier resetting-DRF implementation, which includes an unwanted departure-induced utilisation-drop reset. Corrected implementation, timing review, calibration, and replacement comparisons are pending. The one-minute common-time-scaling condition is removed from the revised study. This report and its raw data are preserved unchanged below for provenance; see the [current roadmap](../../ROADMAP.md).
 
 27 November 2026. Four unchanged allocation policies are compared under an exponential baseline and an 80% short / 20% long arrival mixture. Conditional session durations remain exponential; short mean is 5/14 and long mean is 25/7, giving a 10:1 ratio and overall mean 1. Demand vectors are independent of duration and type. Baseline type labels are assigned identically but have no effect on durations.
 

@@ -23,7 +23,7 @@ COLORS=['#bd3d71','#25974c','#1765ad','#d18414']
 
 def main():
     here=Path(__file__).resolve().parent
-    root=here/'duration-heterogeneity-results'
+    root=here.parents[1]/'obsoloted-trajectories'/'duration-heterogeneity-results'
     protocol=json.loads((root/'protocol.json').read_text())
     assert protocol['status']=='complete'
     results=json.loads((root/'summary.json').read_text())['results']

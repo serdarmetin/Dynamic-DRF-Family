@@ -4,11 +4,12 @@
 
 Existing results below are historical records. They retain their original parameters and source versions; their comparative conclusions must be reassessed after correction. No experiments, workload replays, or timing benchmarks start without explicit confirmation.
 
+Backtracked experimental designs are kept separately in [obsoloted-trajectories](../obsoloted-trajectories/README.md). The duration-heterogeneity results have been moved there. The removed continuous single-resource pilot's paper reference remains in [literature notes](../docs/literature-notes.md).
+
 ## Historical comparison results
 
 | Report | Scope |
 |---|---|
-| [Session-duration pilot](incremental-drf-pilot/duration-heterogeneity-results/README.md) | Exponential baseline versus 80/20 short/long mixture at fixed overall mean; 64 trials, two capacity scales, post-warmup and type-specific service/censoring tables. |
 | [Complete four-policy sweep](incremental-drf-pilot/unreserved-sweep-results/README.md) | All spreads, capacities, repetitions and timing conditions; 216 policy trials, 108 aggregate cells and four-policy service plots. |
 | [First sweep batch](incremental-drf-pilot/sweep-batch-01/README.md) | Three demand spreads × three capacity scales × two replicate blocks; three policies and zero/finite scheduler timing. Main comparison tables and validation. |
 | [Four-policy scatterplots](incremental-drf-pilot/unreserved-sweep-results/SCATTERPLOTS.md) | Session-average and accumulated service; matched completed cohorts, equal user weights and zero service retained. |
@@ -41,7 +42,6 @@ These records are retained for provenance and reproduction, not as current instr
 | [Extended failure-time observation](failure-time-extension/README.md) | A longer observation of the original trajectory. |
 | [Departure-trigger pilot](utilization-trigger-pilot/README.md) | Adding the 10% relative utilization-drop trigger. |
 | [Fresh-PDRF diagnostic](matched-pdrf-pilot/README.md) | Buffered admissions versus full plain PDRF at each event. |
-| [Continuous weighted-fairness screen](continuous-weighted-pilot/README.md) | Separate one-resource continuous comparison. |
 | [Original incremental-DRF pilot](incremental-drf-pilot/README.md) | Plain DPDRF versus non-preemptive incremental DRF. |
 | [Initial extension pilot](incremental-drf-pilot/extended-results/README.md) | Nearest-rounded arrivals and the discarded unreserved variant. |
 | [Early reserve search](incremental-drf-pilot/reserve-search-results/README.md) | Cutoff arrivals at three reserve settings. |
