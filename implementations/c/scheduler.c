@@ -25,12 +25,12 @@ static void touch(User *u,double t) {
 }
 static void advance(Engine *s,double t) {
     double dt=t-s->now;
-    for(int r=0;r<2;r++)s->area[r]+=dt*(double)s->used[r]/(double)s->cap[r];
+    for(int r=0;r<2;r++)s->area[r]+=dt*(double)s->used[r]/s->cap[r];
     if(s->action!=IDLE)s->busy+=dt;
     s->now=t;
 }
 bool fits(Engine *s,User *u,unsigned long count) {
-    for(int r=0;r<2;r++)if(u->d[r]&&count>(s->limit[r]-s->used[r])/u->d[r])return false;
+    for(int r=0;r<2;r++)if(u->d[r]&&count>(s->cap[r]-s->used[r])/u->d[r])return false;
     return true;
 }
 void change(Engine *s,size_t id,unsigned long count) {
@@ -95,7 +95,7 @@ void heapify(Engine *s) {
 void full_record(Engine *s) {
     printf("{\"type\":\"full_completed\",\"time\":%.17g,\"used\":[%lu,%lu],\"area\":[%.17g,%.17g],\"residual_percent\":[%.17g,%.17g]}\n",
     s->now,s->used[0],s->used[1],s->area[0],s->area[1],
-    100*(1-(double)s->used[0]/(double)s->cap[0]),100*(1-(double)s->used[1]/(double)s->cap[1]));
+    100*(1-(double)s->used[0]/s->cap[0]),100*(1-(double)s->used[1]/s->cap[1]));
 }
 /* Stable merge sort avoids a process-global qsort comparator. */
 void sort(Engine *s,size_t *v,size_t *tmp,size_t lo,size_t hi) {
@@ -128,8 +128,8 @@ unsigned long proposal(long double target,long double weight) {
     return (unsigned long)floorl(target/weight);
 }
 void set_weight(Engine *s,User *u) {
-    long double d0=(long double)u->d[0]/s->cap[0];
-    long double d1=(long double)u->d[1]/s->cap[1];
+    long double d0=(long double)u->d[0]/(long double)s->cap[0];
+    long double d1=(long double)u->d[1]/(long double)s->cap[1];
     u->weight=fmaxl(d0,d1);
 }
 void pool_add(Engine *s,size_t id) {
@@ -217,10 +217,7 @@ static void snapshot(Engine *s,const char *type) {
     puts("]}");
 }
 static void read_input(Engine *s) {
-    for(int r=0;r<2;r++) {
-        s->cap[r]=rational();
-        s->limit[r]=(unsigned long)floorl(s->cap[r]);
-    }
+    scanf("%lu %lu",&s->cap[0],&s->cap[1]);
     s->reserve=rational();
     scanf("%lf %zu",&s->horizon,&s->nc);
     s->cost=alloc(s->nc,sizeof(*s->cost));
@@ -279,7 +276,7 @@ static void finish(Engine *s) {
             touch(u,s->now);
             u->end=s->now;
         }
-        double ds=fmax((double)u->d[0]/(double)s->cap[0],(double)u->d[1]/(double)s->cap[1]);
+        double ds=fmax((double)u->d[0]/s->cap[0],(double)u->d[1]/s->cap[1]);
         printf("{\"type\":\"user\",\"user_id\":%zu,\"integrated_tasks\":%.17g,\"integrated_share\":%.17g,\"zero_service_duration\":%.17g,\"terminal_tasks\":%lu,\"completed\":%d,\"arrival\":%.17g,\"end\":%.17g,\"waiting_to_first\":",j,u->integral,u->integral*ds,u->zero,u->tasks,u->completed,u->arrival,u->end);
         if(isnan(u->first))printf("null");
         else printf("%.17g",u->first-u->arrival);
