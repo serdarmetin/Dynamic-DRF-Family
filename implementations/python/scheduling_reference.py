@@ -68,12 +68,21 @@ class Timed:
         n=max(len(self.pool),1)
         if (n,key) in self.cost_cache:return self.cost_cache[(n,key)]
         knots=sorted(map(int,self.costs))
-        # Linear interpolation between measured populations; proportional outside.
-        if n<=knots[0]:v=self.costs[str(knots[0])][key]*n/knots[0]
-        elif n>=knots[-1]:v=self.costs[str(knots[-1])][key]*n/knots[-1]
+        if key == 'dpdrf_dispatch_seconds':
+            v=statistics.fmean(self.costs[str(k)][key] for k in knots)
         else:
-            a,b=next((a,b) for a,b in zip(knots,knots[1:]) if a<=n<=b)
-            f=(n-a)/(b-a);v=(1-f)*self.costs[str(a)][key]+f*self.costs[str(b)][key]
+            if key == 'full_dpdrf_seconds':
+                x=lambda p:p*math.log2(p+1)
+            elif key == 'drf_reset_seconds':
+                x=lambda p:p
+            else:
+                x=lambda p:math.log2(p+1)
+            right=next((j for j,k in enumerate(knots) if k>=n),len(knots)-1)
+            right=max(1,right)
+            a,b=knots[right-1],knots[right]
+            f=(x(n)-x(a))/(x(b)-x(a))
+            v=self.costs[str(a)][key]+f*(self.costs[str(b)][key]-self.costs[str(a)][key])
+            v=max(v,0.)
         value=v/self.scale;self.cost_cache[(n,key)]=value
         return value
 
