@@ -18,15 +18,16 @@ def rational_text(value):
 
 def encode(caps, demands, trace, calibration, scale, horizon,
            reserve=Fraction(3, 40)):
-    capacity_tokens = [str(math.floor(Fraction(c))) for c in caps]
-    lines = [' '.join(capacity_tokens), rational_text(reserve),
+    capacity_line = f'{math.floor(Fraction(caps[0]))} {math.floor(Fraction(caps[1]))}'
+    lines = [capacity_line, rational_text(reserve),
              format(horizon, '.17g') + ' ' + str(len(calibration['by_population']))]
     for n, costs in sorted(calibration['by_population'].items(), key=lambda x: int(x[0])):
         lines.append(str(n) + ' ' + ' '.join(format(costs[k] / scale, '.17g') for k in KEYS))
     lines.append(f'{len(demands)} {len(trace)}')
     lines.extend(f'{d[0]} {d[1]}' for d in demands)
     for t, kind, i, d in trace:
-        lines.append(f'{t:.17g} {dict(arrival="A", departure="D")[kind]} {i} {d[0]} {d[1]}')
+        event_code = "A" if kind == "arrival" else "D"
+        lines.append(f'{t:.17g} {event_code} {i} {d[0]} {d[1]}')
     return '\n'.join(lines) + '\n'
 
 
