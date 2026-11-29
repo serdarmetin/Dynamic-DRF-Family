@@ -53,7 +53,6 @@ static void nrdrf_step_complete(Engine *s) {
     s->steps++;
     if(u->pool) {
         if(fits(s,u,1)) {
-            REQUIRE(u->tasks<ULONG_MAX,"task count overflow");
             change(s,s->action_id,u->tasks+1);
             push(s,s->action_id);
         }
@@ -74,5 +73,6 @@ const SchedulerOps nrdrf_scheduler={
 
 
 int main(int argc,char **argv) {
-    return scheduler_main(&nrdrf_scheduler,argc,argv);
+    (void)argv;
+    return scheduler_main(&nrdrf_scheduler,argc);
 }
