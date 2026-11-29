@@ -102,13 +102,16 @@ def measure_population(engine, ratio, caps, demands, population):
                     demand = users_at_size[j % population]
                     weight = engine.weight(demand, ratio)
                     tasks = target.numerator // (target.denominator * weight)
-                    if cutoff is not None and tasks * weight <= cutoff:
-                        tasks += 1
                     if tasks < 1 or any(
                         used[r] + tasks * demand[r] > limits[r]
                         for r in range(2)
                     ):
-                        continue
+                        pass
+                    elif cutoff is not None and tasks * weight <= cutoff and all(
+                        used[r] + (tasks + 1) * demand[r] <= limits[r]
+                        for r in range(2)
+                    ):
+                        tasks += 1
 
                     departure_used = departure_states[j % population]
                     if population > 1 and any(used) and all(
