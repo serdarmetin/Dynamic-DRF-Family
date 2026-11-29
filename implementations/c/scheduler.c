@@ -151,8 +151,8 @@ void full(Engine *s,bool departure) {
 }
 static void dispatch(Engine *s) {
     if(s->failed||s->action!=IDLE)return;
-    if(s->qhead<s->qtail) {
-        Event *e=&s->events[s->queue[s->qhead++]];
+    if(s->dispatched<s->index) {
+        Event *e=&s->events[s->dispatched++];
         s->action_id=e->id;
         s->event_kind=e->kind;
         schedule(s,DISPATCH,s->ops->dpdrf?3:4);
@@ -180,8 +180,8 @@ static void external(Engine *s) {
         pool_remove(s,e->id);
         s->wake=true;
     }
-    s->queue[s->qtail++]=s->index++;
-    size_t pending=s->qtail-s->qhead;
+    s->index++;
+    size_t pending=s->index-s->dispatched;
     if(pending>s->max_queue)s->max_queue=pending;
 }
 static void complete(Engine *s) {
@@ -230,11 +230,9 @@ static void read_input(Engine *s) {
     s->n=s->ninitial+s->ne;
     s->u=alloc(s->n,sizeof(*s->u));
     s->events=alloc(s->ne,sizeof(*s->events));
-    s->heap=alloc(s->n,sizeof(size_t));
-    s->blocked=alloc(s->n,sizeof(size_t));
-    s->order=alloc(s->n,sizeof(size_t));
+    if(!s->ops->dpdrf)s->heap=alloc(s->n,sizeof(size_t));
+    s->scratch=alloc(s->n,sizeof(size_t));
     s->active=alloc(s->n,sizeof(size_t));
-    s->queue=alloc(s->ne,sizeof(size_t));
     for(size_t j=0;j<s->n;j++) {
         s->u[j].first=NAN;
     }
@@ -245,10 +243,11 @@ static void read_input(Engine *s) {
     }
     for(size_t j=0;j<s->ne;j++) {
         Event *e=&s->events[j];
-        scanf("%lf %c %zu %lu %lu",&e->time,&e->kind,&e->id,&e->d[0],&e->d[1]);
+        unsigned long d[2];
+        scanf("%lf %c %zu %lu %lu",&e->time,&e->kind,&e->id,&d[0],&d[1]);
         if(e->kind=='A') {
-            s->u[e->id].d[0]=e->d[0];
-            s->u[e->id].d[1]=e->d[1];
+            s->u[e->id].d[0]=d[0];
+            s->u[e->id].d[1]=d[1];
         }
     }
     for(size_t j=0;j<s->ninitial;j++) {
@@ -288,10 +287,8 @@ static void finish(Engine *s) {
 static void cleanup(Engine *s) {
     free(s->u);
     free(s->heap);
-    free(s->blocked);
-    free(s->order);
+    free(s->scratch);
     free(s->active);
-    free(s->queue);
     free(s->events);
     free(s->cost);
 }
