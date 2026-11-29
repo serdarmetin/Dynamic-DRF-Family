@@ -13,7 +13,7 @@
 typedef struct {
     unsigned long d[2], tasks, candidate;
     long double weight;
-    bool live, pool, initial, seen, completed;
+    bool live;
     size_t position;
     double arrival,last,integral,zero,first,end;
 } User;
@@ -59,7 +59,6 @@ struct Engine {
     size_t max_queue;
 };
 
-void *alloc(size_t n, size_t size);
 bool fits(Engine *s, User *u, unsigned long count);
 void change(Engine *s, size_t id, unsigned long count);
 int compare(Engine *s, size_t a, size_t b, bool candidate);
@@ -69,10 +68,8 @@ void heapify(Engine *s);
 void full_record(Engine *s);
 void pool_add(Engine *s, size_t id);
 void pool_remove(Engine *s, size_t id);
-void full(Engine *s, bool departure);
 void sort(Engine *s, size_t *v, size_t *tmp, size_t lo, size_t hi);
 void schedule(Engine *s, Action action, int key);
-unsigned long proposal(long double target, long double weight);
 void set_weight(Engine *s, User *u);
 int scheduler_main(const SchedulerOps *ops, int argc);
 
