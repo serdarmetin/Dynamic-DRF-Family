@@ -1,6 +1,6 @@
 # C scheduling implementation
 
-Added 29 November 2026. This is a C11 implementation of three standalone scheduling programs. Each program contains its own policy, event loop, accounting and `main`; common mechanics are repeated so each algorithm can be reviewed in one source file. The Python controller reuses the repository's matched workload generator and saves one JSONL file per algorithm configuration. A separate Python analysis script reads those files and produces summary tables and plots. No new timing calibration or comparative experiments accompany this refactor.
+Added 29 November 2026. This is a C11 implementation of three separate scheduling executables. Each algorithm source has its own policy and `main`; the shared event simulation, input/output and measurement code is compiled into each executable from `scheduler.c`. The Python controller reuses the repository's matched workload generator and saves one JSONL file per algorithm configuration. A separate Python analysis script reads those files and produces summary tables and plots. No new timing calibration or comparative experiments accompany this refactor.
 
 The [software design document](../design/README.md) introduces the files and their responsibilities.
 
@@ -10,7 +10,7 @@ The [software design document](../design/README.md) introduces the files and the
 - `rdrf`: the same heap, with release-all reset when an arrival's first task cannot fit outside an ongoing fill.
 - `dpdrf`: extended DPDRF, run with either 0% or 7.5% reserve.
 
-Each algorithm has one source file, one algorithm-specific header and one executable. There is no shared scheduler source or callback interface. The source files repeat event handling and measurement code so each policy can be followed independently. The controller invokes NRDRF once, RDRF once, and DPDRF twice with the two reserve settings. Each run shares one generated workload and records it with the output files.
+Each algorithm has its own source file and header, and builds as a separate executable. The common `scheduler.c` contains no allocation policy; each algorithm's source provides only its own policy callbacks and `main`. This avoids copying the same event and reporting code into all three policies. The controller invokes NRDRF once, RDRF once, and DPDRF twice with the two reserve settings. Each run shares one generated workload and records it with the output files.
 
 **DPDRF uses the 10% relative departure-drop trigger in both reserve runs.** The corresponding unwanted check was also removed from the Python reference `implementations/python/scheduling_reference.py`. Historical results are unchanged.
 
