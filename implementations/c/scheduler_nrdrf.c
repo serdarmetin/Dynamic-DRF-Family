@@ -19,9 +19,9 @@ static void nrdrf_arrival(Engine *s,size_t id) {
 
 static void nrdrf_dispatch_idle(Engine *s) {
     if(s->wake) {
-        for(size_t j=0;j<s->bn;j++)s->heap[s->hn++]=s->work_ids[j];
+        for(size_t j=0;j<s->work_count;j++)s->heap[s->hn++]=s->work_ids[j];
         heapify(s);
-        s->bn=0;
+        s->work_count=0;
         s->wake=false;
         if(s->hn)s->filling=true;
     }
@@ -42,7 +42,7 @@ static void nrdrf_dispatch_idle(Engine *s) {
 }
 
 static void nrdrf_reset_complete(Engine *s) {
-    s->hn=s->bn=0;
+    s->hn=s->work_count=0;
     for(size_t j=0;j<s->pooln;j++)s->heap[s->hn++]=s->active[j];
     heapify(s);
     s->wake=false;
@@ -56,7 +56,7 @@ static void nrdrf_step_complete(Engine *s) {
             change(s,s->action_id,u->tasks+1);
             push(s,s->action_id);
         }
-        else s->work_ids[s->bn++]=s->action_id;
+        else s->work_ids[s->work_count++]=s->action_id;
     }
 }
 
