@@ -19,7 +19,6 @@ KEYS = (
     "drf_step_seconds",
     "drf_reset_seconds",
     "dpdrf_dispatch_seconds",
-    "drf_dispatch_seconds",
 )
 LOWER, HOLDOUT, UPPER = 100, 200, 400
 
@@ -62,7 +61,12 @@ def main():
             "drf_step_seconds": "log2(n + 1)",
             "drf_reset_seconds": "n",
             "dpdrf_dispatch_seconds": "constant (mean of endpoint times)",
-            "drf_dispatch_seconds": "log2(n + 1)",
+        },
+        "excluded": {
+            "drf_dispatch_seconds": (
+                "Archived benchmark used a two-entry heap and did not measure "
+                "population-dependent insertion cost."
+            )
         },
     }
     for key, values in errors.items():
