@@ -5,6 +5,8 @@ This folder contains the pilot studies that helped shape the experimental parame
 | Pilot | What it informed |
 |---|---|
 | [Capacity buffer](capacity-buffer/README.md) | How capacity and rounding residues determine the initial buffer; examination of the lower and upper boundaries of the one-pivot-task interval. |
+| [Low-buffer recomputation](low-buffer-recomputation/README.md) | Initial arrival-triggered DPDRF operation; helped identify the need to restore allocations after departures. |
+| [Matched PDRF](matched-pdrf/README.md) | Compared retained-level admissions and departure-trigger variants against fresh PDRF on identical workloads. |
 | [Departure trigger](departure-trigger/README.md) | Introduction of the 10% relative utilisation-drop trigger to replenish allocations after departures. This tested the mechanism, not the optimality of 10%. |
 | [Buffer estimation](buffer-estimation/README.md) | Estimation of buffer requirements from fluctuations in arrivals' allocations and departures' releases. |
 | [Reserve search](reserve-search/README.md) | Initial comparison of extension reserve levels using cutoff-based newcomer allocations. |

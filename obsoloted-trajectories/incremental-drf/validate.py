@@ -51,8 +51,8 @@ def main():
     result=dict(independent_oracle_events=2000,independent_integrals=len(records),
                 oracle_status='passed')
     summary=json.loads((here/'results/summary.json').read_text())
-    historical=json.loads((Path(__file__).resolve().parents[2]/'experiments/matched-pdrf-pilot/results/summary.json').read_text())
-    old=list(csv.DictReader((Path(__file__).resolve().parents[2]/'experiments/matched-pdrf-pilot/results/runs.csv').open()))
+    historical=json.loads((Path(__file__).resolve().parents[2]/'pilots/matched-pdrf/results/summary.json').read_text())
+    old=list(csv.DictReader((Path(__file__).resolve().parents[2]/'pilots/matched-pdrf/results/runs.csv').open()))
     for r in summary['runs']:
         trace=next(x for x in historical['exogenous_trace_sha256'] if x['run']==r['run'])
         assert trace['sha256']==r['trace_sha256'] and trace['events']==r['events']

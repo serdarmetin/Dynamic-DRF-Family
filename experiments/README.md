@@ -7,6 +7,6 @@ This directory is reserved for the study's redesigned comparative experiments. N
 - [C implementation](../implementations/c/README.md) contains the current schedulers and event engine.
 - [Python reference and shared utilities](../implementations/python/README.md) support correctness checks and saved-data handling.
 
-The older `low-buffer-recomputation-pilot`, `failure-time-extension` and `matched-pdrf-pilot` directories remain here for now. They contain earlier model-development work and helper code still used by the reference and historical runners. They are not new corrected comparison results.
+The earlier `failure-time-extension` directory remains here for now. Its allocation engine is still used by the reference and historical runners. The low-buffer recomputation and matched-PDRF studies are now under `pilots/`. None of these earlier studies is a new corrected C comparison result.
 
 Experiments, workload replays and timing measurements require explicit confirmation. Reading, reorganising or documenting saved files does not authorise rerunning them.

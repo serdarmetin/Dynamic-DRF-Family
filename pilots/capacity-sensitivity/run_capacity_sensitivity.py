@@ -45,7 +45,7 @@ def main():
     out.mkdir()
     root=Path(__file__).resolve().parents[2]/'experiments'
     engine=module(root/'failure-time-extension/run_dynamic.py','capacity_engine')
-    matched=module(root/'matched-pdrf-pilot/run_matched.py','capacity_matched')
+    matched=module(Path(__file__).resolve().parents[2]/'pilots/matched-pdrf/run_matched.py','capacity_matched')
     settings=['1.001','1.5','1.999']
     inputs={k:engine.load_inputs(Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results',F(k)) for k in settings}
     static,ratio,_,demands=inputs[settings[0]]

@@ -32,7 +32,7 @@ def main():
     out.mkdir(parents=True,exist_ok=True)
     root=Path(__file__).resolve().parents[2]/'experiments'
     engine=module(root/'failure-time-extension/run_dynamic.py','reserve_engine')
-    matched=module(root/'matched-pdrf-pilot/run_matched.py','reserve_matched')
+    matched=module(Path(__file__).resolve().parents[2]/'pilots/matched-pdrf/run_matched.py','reserve_matched')
     static,ratio,caps,demands=engine.load_inputs(Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results',F('1.999'))
     results=[];allrows=[];fullrows=[];started=time.perf_counter()
     with gzip.open(out/'events.csv.gz','wt',newline='') as f:

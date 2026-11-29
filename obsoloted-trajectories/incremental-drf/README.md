@@ -91,7 +91,7 @@ python obsoloted-trajectories/incremental-drf/plot_results.py
 - `results/service_and_utilization.png`: duration-weighted service quantiles (axes exchanged at the user's request) and individual-event utilisation for the first 5,000 run-0 events.
 - `results/raw_outputs.zip`: compressed copy of raw CSVs and event log.
 
-The unchanged helper files in matched-pdrf-pilot and failure-time-extension, and the saved `pilots/capacity-buffer` inputs, are dependencies.
+The unchanged helper files in `pilots/matched-pdrf` and `experiments/failure-time-extension`, and the saved `pilots/capacity-buffer` inputs, are dependencies.
 
 ## Residual-capacity audit of existing traces
 

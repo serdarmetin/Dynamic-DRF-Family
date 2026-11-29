@@ -103,7 +103,7 @@ def main():
     ap.add_argument('--output',type=Path,default=Path(__file__).resolve().parents[2]/'obsoloted-trajectories/incremental-drf/extended-results')
     args=ap.parse_args();args.output.mkdir(parents=True,exist_ok=True)
     engine=module(root/'failure-time-extension/run_dynamic.py','extended_engine')
-    matched=module(root/'matched-pdrf-pilot/run_matched.py','extended_matched')
+    matched=module(Path(__file__).resolve().parents[2]/'pilots/matched-pdrf/run_matched.py','extended_matched')
     static,ratio,caps,demands=engine.load_inputs(Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results',F('1.999'))
     allrows=[];summaries=[];fullrows=[];began=time.perf_counter()
     with gzip.open(args.output/'events.csv.gz','wt',newline='') as f:

@@ -293,7 +293,7 @@ def aggregate(rows):
 
 
 def main():
-    root = Path(__file__).resolve().parent.parent
+    root = Path(__file__).resolve().parents[2] / 'experiments'
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--engine', type=Path, default=root / 'failure-time-extension/run_dynamic.py')
     parser.add_argument('--static-results', type=Path, default=Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results')

@@ -7,7 +7,7 @@ from fractions import Fraction as F
 from pathlib import Path
 
 p=Path(__file__).resolve().parent
-root=Path(__file__).resolve().parents[2]/'experiments'; old=root/'matched-pdrf-pilot/results'; static=Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results'
+root=Path(__file__).resolve().parents[2]/'experiments'; old=Path(__file__).resolve().parents[2]/'pilots/matched-pdrf/results'; static=Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results'
 meta=json.loads((old/'summary.json').read_text())
 caps=tuple(F(x) for x in meta['capacity_exact']); capfloat=tuple(map(float,caps)); ratio=caps[0]/caps[1]
 initial=[(int(r['d_1']),int(r['d_2'])) for r in csv.DictReader((static/'demands_and_ratios.csv').open())]

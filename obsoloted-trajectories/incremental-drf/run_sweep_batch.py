@@ -45,7 +45,7 @@ def main():
     out.mkdir(parents=True)
     here=Path(__file__).resolve().parent;root=Path(__file__).resolve().parents[2]/'experiments'
     engine=module(root/'failure-time-extension/run_dynamic.py','sweep_engine')
-    matched=module(root/'matched-pdrf-pilot/run_matched.py','sweep_matched')
+    matched=module(Path(__file__).resolve().parents[2]/'pilots/matched-pdrf/run_matched.py','sweep_matched')
     static=module(Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/run_pilot.py','sweep_static')
     config=dict(spreads=['0.05','0.15','0.25'],capacity_multipliers=[1,2,4],
         independent_workloads=2,initial_users=200,generation_center=.5,reference_grid=10000,

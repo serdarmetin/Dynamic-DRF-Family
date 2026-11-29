@@ -8,7 +8,7 @@ import run_matched as matched
 
 
 def main():
-    root = Path(__file__).resolve().parent.parent
+    root = Path(__file__).resolve().parents[2] / 'experiments'
     engine = matched.load_engine(root / 'failure-time-extension/run_dynamic.py')
     # A departure is released before recomputation; its task stops are direct,
     # while only surviving users contribute to recomputation changes.

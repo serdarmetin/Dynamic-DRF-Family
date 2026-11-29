@@ -8,7 +8,7 @@ from pathlib import Path
 
 p=Path(__file__).resolve().parent
 root=Path(__file__).resolve().parents[2]/'experiments'
-old=root/'matched-pdrf-pilot/results'
+old=Path(__file__).resolve().parents[2]/'pilots/matched-pdrf/results'
 static=Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results'
 meta=json.loads((old/'summary.json').read_text())
 capacities=tuple(F(x) for x in meta['capacity_exact'])

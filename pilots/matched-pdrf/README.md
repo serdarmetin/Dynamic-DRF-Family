@@ -1,6 +1,6 @@
-# Matched comparison with fresh PDRF
+# Matched PDRF
 
-[Experiment overview](../README.md) · [Model and research roadmap](../../DPDRF-model.md)
+[Experiment overview](../../experiments/README.md) · [Model and research roadmap](../../DPDRF-model.md)
 
 This first matched baseline experiment holds the existing synthetic workload fixed. It compares current DPDRF, the earlier arrival-only policy, and fresh PDRF at every event. Plain PDRF is used throughout, with no heuristic extension or anticipatory trigger.
 
@@ -112,16 +112,16 @@ These are single-execution measurements from the same Python exact-arithmetic ke
 From the repository root:
 
 ```sh
-python experiments/matched-pdrf-pilot/validate.py
-python experiments/matched-pdrf-pilot/assemble_raw.py
-python experiments/matched-pdrf-pilot/plot_results.py
+python pilots/matched-pdrf/validate.py
+python pilots/matched-pdrf/assemble_raw.py
+python pilots/matched-pdrf/plot_results.py
 ```
 
 To rerun into a separate directory:
 
 ```sh
-python experiments/matched-pdrf-pilot/run_matched.py --output /tmp/dpdrf-matched-rerun --runs 4 --horizon 100
-python experiments/matched-pdrf-pilot/plot_results.py --results /tmp/dpdrf-matched-rerun
+python pilots/matched-pdrf/run_matched.py --output /tmp/dpdrf-matched-rerun --runs 4 --horizon 100
+python pilots/matched-pdrf/plot_results.py --results /tmp/dpdrf-matched-rerun
 ```
 
 The rerun writes a complete ZIP directly. Numerical allocations, events, and integrals are reproducible; CPU measurements, wall time, ZIP container timestamps, and thus timing-bearing file checksums can vary. This pilot fixes one initial demand set and spread. Broader independent workload replication remains necessary before a general performance claim.

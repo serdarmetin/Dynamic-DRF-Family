@@ -1,6 +1,6 @@
-# Initial low-buffer recomputation pilot
+# Low-buffer recomputation
 
-[Experiment overview](../README.md) · [Model and research roadmap](../../DPDRF-model.md)
+[Experiment overview](../../experiments/README.md) · [Model and research roadmap](../../DPDRF-model.md)
 
 This pilot tests the previously calibrated k_0 = 1.999 configuration. Its initial residual fractions are 13.93% and 13.47% on the two resources. It is a low-initial-buffer scenario from the first static experiment, not an established worst case over all workloads or capacity settings.
 
@@ -82,13 +82,13 @@ This pilot neither measures actual hardware consumption nor compares runtime wit
 - `results/attempts.csv`: every recomputation attempt, its exact k, incoming demand, success indicator, and applied task changes.
 - `results/summary.json`: parameters, aggregates, uncertainty summary, source-data hashes, and output checksums.
 
-Individual ordinary events are regenerated from the stored seeds and code; the raw interval and attempt outcomes are retained. The fixed input demands and exact capacities are in the [static capacity-to-buffer pilot](../../pilots/capacity-buffer/README.md). The summary records their SHA-256 hashes.
+Individual ordinary events are regenerated from the stored seeds and code; the raw interval and attempt outcomes are retained. The fixed input demands and exact capacities are in the [static capacity-to-buffer pilot](../capacity-buffer/README.md). The summary records their SHA-256 hashes.
 
 From the repository root:
 
 ```sh
-python experiments/low-buffer-recomputation-pilot/validate.py
-python experiments/low-buffer-recomputation-pilot/run_dynamic.py --output /tmp/dpdrf-low-buffer-recomputation-pilot-rerun
+python pilots/low-buffer-recomputation/validate.py
+python pilots/low-buffer-recomputation/run_dynamic.py --output /tmp/dpdrf-low-buffer-recomputation-pilot-rerun
 ```
 
 The simulator uses Python's standard library. The default source-data location is the `pilots/capacity-buffer/results` directory. No further simulations or parameter changes are implied by this report.
