@@ -14,12 +14,12 @@ static void dpdrf_start_full(Engine *s, bool departure) {
     for (size_t j = 0; j < s->pooln; j++) {
         size_t id = s->active[j];
         User *u = &s->u[id];
-        s->scratch[n++] = id;
+        s->work_ids[n++] = id;
         if (u->weight > max_weight) max_weight = u->weight;
         for (int r = 0; r < 2; r++) totals[r] += u->d[r] / u->weight;
     }
 
-    s->snapshot_n = n;
+    s->pool_snapshot_n = n;
     s->candidate_target = 0.0L;
     if (n) {
         s->candidate_target = INFINITY;
@@ -36,17 +36,17 @@ static void dpdrf_start_full(Engine *s, bool departure) {
     if (s->candidate_k >= 1.0L) {
         unsigned long used[2] = {0, 0};
         for (size_t j = 0; j < n; j++) {
-            User *u = &s->u[s->scratch[j]];
+            User *u = &s->u[s->work_ids[j]];
             u->candidate = proposal(s->candidate_target, u->weight);
             for (int r = 0; r < 2; r++) used[r] += u->candidate * u->d[r];
         }
 
         size_t *tmp = alloc(n, sizeof(*tmp));
-        sort(s, s->scratch, tmp, 0, n);
+        sort(s, s->work_ids, tmp, 0, n);
         free(tmp);
 
         for (size_t j = 0; j < n; j++) {
-            User *u = &s->u[s->scratch[j]];
+            User *u = &s->u[s->work_ids[j]];
             bool fits_buffer = true;
             for (int r = 0; r < 2; r++) {
                 long double ceiling = (1.0L - s->reserve) * s->cap[r];
@@ -95,13 +95,13 @@ static void dpdrf_full_complete(Engine *s) {
         return;
     }
 
-    for (size_t j = 0; j < s->snapshot_n; j++) {
-        size_t id = s->scratch[j];
+    for (size_t j = 0; j < s->pool_snapshot_n; j++) {
+        size_t id = s->work_ids[j];
         User *u = &s->u[id];
         if (u->live && u->candidate < u->tasks) change(s, id, u->candidate);
     }
-    for (size_t j = 0; j < s->snapshot_n; j++) {
-        size_t id = s->scratch[j];
+    for (size_t j = 0; j < s->pool_snapshot_n; j++) {
+        size_t id = s->work_ids[j];
         User *u = &s->u[id];
         if (u->live && u->candidate >= u->tasks) change(s, id, u->candidate);
     }
