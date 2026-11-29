@@ -193,7 +193,6 @@ static void external(Engine *s) {
     else {
         touch(u,s->now);
         u->live=false;
-        u->end=s->now;
         for(int r=0;r<2;r++) {
             s->used[r]-=u->tasks*u->d[r];
         }
@@ -303,14 +302,13 @@ static void finish(Engine *s) {
         if(isnan(u->arrival))continue;
         if(u->live) {
             touch(u,s->now);
-            u->end=s->now;
         }
         double ds=fmax((double)u->d[0]/s->cap[0],(double)u->d[1]/s->cap[1]);
-        printf("{\"type\":\"user\",\"user_id\":%zu,\"integrated_tasks\":%.17g,\"integrated_share\":%.17g,\"zero_service_duration\":%.17g,\"terminal_tasks\":%lu,\"completed\":%d,\"arrival\":%.17g,\"end\":%.17g,\"waiting_to_first\":",j,u->integral,u->integral*ds,u->zero,u->tasks,!u->live,u->arrival,u->end);
+        printf("{\"type\":\"user\",\"user_id\":%zu,\"integrated_tasks\":%.17g,\"integrated_share\":%.17g,\"zero_service_duration\":%.17g,\"terminal_tasks\":%lu,\"completed\":%d,\"arrival\":%.17g,\"end\":%.17g,\"waiting_to_first\":",j,u->integral,u->integral*ds,u->zero,u->tasks,!u->live,u->arrival,u->last);
         if(isnan(u->first))printf("null");
         else printf("%.17g",u->first-u->arrival);
-        printf(",\"d_1\":%lu,\"d_2\":%lu,\"ds\":%.17g,\"initial\":%d,\"never_served\":%d,\"observed_duration\":%.17g,\"terminal_share\":%.17g,\"average_share\":",u->d[0],u->d[1],ds,j<s->ninitial,isnan(u->first),u->end-u->arrival,u->tasks*ds);
-        if(u->end>u->arrival)printf("%.17g",u->integral*ds/(u->end-u->arrival));
+        printf(",\"d_1\":%lu,\"d_2\":%lu,\"ds\":%.17g,\"initial\":%d,\"never_served\":%d,\"observed_duration\":%.17g,\"terminal_share\":%.17g,\"average_share\":",u->d[0],u->d[1],ds,j<s->ninitial,isnan(u->first),u->last-u->arrival,u->tasks*ds);
+        if(u->last>u->arrival)printf("%.17g",u->integral*ds/(u->end-u->arrival));
         else printf("null");
         puts("}");
     }
