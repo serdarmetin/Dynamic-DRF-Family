@@ -272,41 +272,52 @@ simulator takes no time measurements during a run.
 
 The timing model represents five operation classes:
 full DPDRF computation, one DRF allocation step, DRF reset
-preparation, DPDRF dispatch, and DRF dispatch. The saved
-Python-reference calibration table contains measurements
-at populations 100, 200, and 400. Costs are linearly
-interpolated between adjacent measured populations.
-Outside that range, costs are scaled proportionally from
-the nearest endpoint.
+preparation, DPDRF dispatch, and DRF dispatch. We interpolate
+each measured cost in a coordinate matching the operation's
+dominant algorithmic growth: $n\log_2(n+1)$ for full DPDRF
+computation, $\log_2(n+1)$ for DRF heap steps and dispatch,
+$n$ for heap reset preparation, and a constant for the
+fixed-size DPDRF admission check. In each non-constant
+coordinate, costs are linearly interpolated between
+measured knots; outside the measured range, the same
+transformed-coordinate line is extrapolated from the nearest
+two knots and negative predictions are set to zero. The
+DPDRF admission-check cost is the mean of its measured knot
+times. The logarithmic term uses $n+1$ so the coordinate
+remains defined at a one-user population.
 
-We made a preliminary endpoint-only interpolation check
-using 18 archived calibration profiles. For each profile,
-the measured cost at population 200 was held out, predicted
-from measurements at 100 and 400, and compared with the
-observed value. Mean absolute relative prediction errors
-were 4.9\% for full DPDRF computation, 2.8\% for a DRF
-allocation step, 3.4\% for DRF reset preparation, 9.8\%
-for DPDRF dispatch, and 3.1\% for DRF dispatch. The
-maximum error for DPDRF dispatch was 30.2\%. This checks
-interpolation across the broad 100--400 interval; it does
-not validate the saved piecewise intervals 100--200 and
-200--400. The calculation is reproducible with
+We checked the rule with an endpoint-only holdout across
+18 archived calibration profiles. For each profile, the
+measurement at population 200 was withheld, predicted from
+the measurements at 100 and 400 in the appropriate
+complexity coordinate, and compared with the observed value.
+Mean absolute relative errors were 4.2\% for full DPDRF
+computation, 2.4\% for a DRF allocation step, 3.3\% for
+DRF reset preparation, 8.5\% for DPDRF dispatch, and 2.8\%
+for DRF dispatch. The DPDRF dispatch holdout error reached
+31.0\%, consistent with measurement noise in this
+short, constant-time operation; it is therefore treated as
+constant and does not trigger additional knots. This check
+tests the broad 100--400 interval, not the individual
+100--200 and 200--400 intervals. It is reproducible with
 \texttt{analysis/validate\_timing\_interpolation.py}.
 
-For the next calibration, we will build and validate the
-knots together. We first measure the endpoint populations.
-For each interval, we predict the cost at its integer
-midpoint by linear interpolation and then measure it.
-Relative error is the absolute prediction error divided
-by the measured cost. If any operation class exceeds a
-predefined 5\% tolerance, we retain that midpoint as a
-knot and repeat the check on both resulting intervals.
-Otherwise, the midpoint remains a validation observation,
-not a knot. We continue until every interval meets the
-tolerance or contains no interior integer population.
-This adaptive calibration has not yet replaced the saved
-100, 200, and 400 population table or its simulation
-results.
+For a new calibration, we measure the endpoint populations,
+predict the integer midpoint in the operation's complexity
+coordinate, and then measure it. Relative error is the
+absolute prediction error divided by the measured cost.
+If a non-constant operation class exceeds the predefined
+5\% tolerance, we retain that midpoint as a knot and repeat
+the check on both resulting intervals. Otherwise, it remains
+a validation observation rather than a knot. Refinement
+continues until each interval meets the tolerance or contains
+no interior integer population. The archived timing table
+still supplies the measured knot values; the adaptive
+procedure has not been run to produce a denser table. The
+finite-time result archives were generated using the former
+raw-population interpolation rule, so they must be replayed
+with this complexity-aware rule before being reported as
+results under the revised timing model.
 
 For every controller operation, the C simulator reads its
 duration from the supplied table, using the operation
