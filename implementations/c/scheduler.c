@@ -11,10 +11,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include "scheduler_internal.h"
-#include "scheduler_nrdrf.h"
-#include "scheduler_rdrf.h"
-#include "scheduler_dpdrf.h"
-#include "scheduler_plain_dpdrf.h"
 
 void *alloc(size_t n,size_t size) {
     REQUIRE(!size||n<=SIZE_MAX/size,"allocation overflow");
@@ -249,13 +245,8 @@ static void snapshot(Engine *s,const char *type) {
     puts("]}");
 }
 static void read_input(Engine *s) {
-    char version[40],policy[40];
-    REQUIRE(scanf("%39s %39s",version,policy)==2&&!strcmp(version,"DPDRF_C_V1"),"invalid header");
-    if(!strcmp(policy,"nrdrf"))s->ops=&nrdrf_scheduler;
-    else if(!strcmp(policy,"rdrf"))s->ops=&rdrf_scheduler;
-    else if(!strcmp(policy,"dpdrf"))s->ops=&dpdrf_scheduler;
-    else if(!strcmp(policy,"plain"))s->ops=&plain_dpdrf_scheduler;
-    REQUIRE(s->ops,"invalid policy");
+    char version[40];
+    REQUIRE(scanf("%39s",version)==1&&!strcmp(version,"SCHEDULER_C_V2"),"invalid input version");
     for(int r=0;r<2;r++) {
         mpq_init(s->cap[r]);
         rational(s->cap[r]);
@@ -363,12 +354,14 @@ static void cleanup(Engine *s) {
     free(s->events);
     free(s->cost);
 }
-int main(int argc,char **argv) {
+int scheduler_main(const SchedulerOps *ops,int argc,char **argv) {
     Engine s= {
         0
     }
     ;
-    REQUIRE(argc==1||(argc==2&&!strcmp(argv[1],"--states")),"usage: dpdrf [--states] < workload.txt");
+    REQUIRE(ops,"scheduler policy is not configured");
+    s.ops=ops;
+    REQUIRE(argc==1||(argc==2&&!strcmp(argv[1],"--states")),"usage: scheduler [--states] < workload.txt");
     s.verbose=argc==2;
     mpq_inits(s.reserve,s.target,s.candidate_target,s.candidate_k,s.cutoff,s.candidate_cutoff,NULL);
     mpz_inits(s.ratio_num,s.ratio_den,s.cmpa,s.cmpb,NULL);
