@@ -2,7 +2,7 @@
 
 Added 29 November 2026. This is a C11 port of the allocation policies and the shared finite-computation event engine. Python continues to generate workloads and analyse/plot output. No new timing calibration or comparative experiments accompany this port.
 
-The [software design document](../../docs/software-design.md) describes the current architecture, event semantics, accounting and pending decisions.
+The [software design document](../../docs/software-design.md) introduces the files and their responsibilities.
 
 ## Policies
 
