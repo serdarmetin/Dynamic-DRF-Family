@@ -14,7 +14,7 @@ static void rdrf_start_full(Engine *s,bool departure) {
 static void rdrf_arrival(Engine *s,size_t id) {
     User *u=&s->u[id];
     pool_add(s,id);
-    if(!s->filling&&!fits(s,u,1))full(s,false);
+    if(!s->filling&&!fits(s,u,1))s->ops->start_full(s,false);
     else {
         push(s,id);
         s->filling=true;
@@ -55,7 +55,7 @@ static void rdrf_reset_complete(Engine *s) {
 static void rdrf_step_complete(Engine *s) {
     User *u=&s->u[s->action_id];
     s->steps++;
-    if(u->pool) {
+    if(u->position!=SIZE_MAX) {
         if(fits(s,u,1)) {
             change(s,s->action_id,u->tasks+1);
             push(s,s->action_id);
