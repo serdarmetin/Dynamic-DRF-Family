@@ -2,8 +2,8 @@
 
 [Overall structure](../README.md) · [Source file](../../c/scheduler_rdrf.c) · [Header](../../c/scheduler_rdrf.h)
 
-Implements resetting DRF as a self-contained policy module. It includes its own heap fill and scheduling operations, and triggers a release-all reset when a newcomer cannot receive its first task outside an ongoing fill.
+Implements RDRF, including its minimum-share heap fill, newcomer admission reset rule, step completion, blocked-user reconsideration, policy table, and program `main`.
 
-**Input/output:** No independent input or output; the shared engine selects the policy from the workload header.
+**Input/output:** Reads the common workload format and writes JSON lines. The input contains no algorithm selector; this executable is fixed to RDRF.
 
-**Connections:** Uses only the common event-engine state and generic accounting helpers declared in `scheduler_internal.h`.
+**Connections:** Calls the generic event engine and accounting helpers declared in `scheduler_internal.h`.
