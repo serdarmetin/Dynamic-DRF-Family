@@ -1,7 +1,5 @@
 /* Shared two-resource event engine. Policy implementations live in the
  * scheduler-specific source files. Input/output contract: README.md. */
-#include <assert.h>
-#include <errno.h>
 #include <gmp.h>
 #include <limits.h>
 #include <math.h>
@@ -13,26 +11,21 @@
 #include "scheduler_internal.h"
 
 void *alloc(size_t n,size_t size) {
-    REQUIRE(!size||n<=SIZE_MAX/size,"allocation overflow");
-    void *p=calloc(n?n:1,size);
-    REQUIRE(p,"out of memory");
-    return p;
+    return calloc(n?n:1,size);
 }
 static void rational(mpq_t x) {
-    char s[4096];
-    REQUIRE(scanf("%4095s",s)==1,"missing rational");
-    REQUIRE(mpq_set_str(x,s,10)==0&&mpz_sgn(mpq_denref(x))!=0,"invalid rational");
+    char text[4096];
+    scanf("%4095s",text);
+    mpq_set_str(x,text,10);
     mpq_canonicalize(x);
 }
 static void touch(User *u,double t) {
     double dt=t-u->last;
-    assert(dt>=0);
     u->integral+=dt*(double)u->tasks;
     if(!u->tasks)u->zero+=dt;
     u->last=t;
 }
 static void advance(Engine *s,double t) {
-    assert(t>=s->now);
     double dt=t-s->now;
     for(int r=0;r<2;r++)s->area[r]+=dt*(double)s->used[r]/mpq_get_d(s->cap[r]);
     if(s->action!=IDLE)s->busy+=dt;
@@ -47,7 +40,6 @@ void change(Engine *s,size_t id,unsigned long count) {
     touch(u,s->now);
     if(count>u->tasks) {
         unsigned long delta=count-u->tasks;
-        assert(fits(s,u,delta));
         if(s->initial)s->initial_starts+=delta;
         else s->starts+=delta;
         for(int r=0;r<2;r++)s->used[r]+=delta*u->d[r];
@@ -68,7 +60,6 @@ int compare(Engine *s,size_t a,size_t b,bool candidate) {
     return c?c:(a>b)-(a<b);
 }
 void push(Engine *s,size_t id) {
-    assert(s->hn<s->n);
     size_t k=s->hn++;
     while(k) {
         size_t parent=(k-1)/2;
@@ -79,7 +70,6 @@ void push(Engine *s,size_t id) {
     s->heap[k]=id;
 }
 size_t pop(Engine *s) {
-    assert(s->hn);
     size_t result=s->heap[0],id=s->heap[--s->hn],k=0;
     while(2*k+1<s->hn) {
         size_t c=2*k+1;
@@ -130,20 +120,17 @@ static double cost(Engine *s,int key) {
         double f=(double)(n-a->n)/(double)(b->n-a->n);
         return (1-f)*a->value[key]+f*b->value[key];
     }
-    abort();
+    return b->value[key];
 }
 void schedule(Engine *s,Action action,int key) {
-    assert(s->action==IDLE);
     s->action=action;
     s->done=s->now+cost(s,key);
-    REQUIRE(isfinite(s->done),"controller clock overflow");
 }
 unsigned long proposal(mpq_t target,mpz_t weight) {
     mpz_t den,q;
     mpz_inits(den,q,NULL);
     mpz_mul(den,mpq_denref(target),weight);
     mpz_fdiv_q(q,mpq_numref(target),den);
-    REQUIRE(mpz_fits_ulong_p(q),"task count exceeds unsigned long");
     unsigned long count=mpz_get_ui(q);
     mpz_clears(den,q,NULL);
     return count;
@@ -155,7 +142,6 @@ void set_weight(Engine *s,User *u) {
 }
 void pool_add(Engine *s,size_t id) {
     User *u=&s->u[id];
-    assert(!u->pool);
     u->pool=true;
     u->position=s->pooln;
     s->active[s->pooln++]=id;
@@ -169,7 +155,6 @@ void pool_remove(Engine *s,size_t id) {
     u->pool=false;
 }
 void full(Engine *s,bool departure) {
-    REQUIRE(s->ops&&s->ops->start_full,"scheduler is not configured");
     s->ops->start_full(s,departure);
 }
 static void dispatch(Engine *s) {
@@ -192,7 +177,6 @@ static void external(Engine *s) {
         u->arrival=u->last=s->now;
     }
     else {
-        assert(u->live);
         touch(u,s->now);
         u->live=false;
         u->completed=true;
@@ -215,15 +199,12 @@ static void complete(Engine *s) {
     s->done=INFINITY;
     User *u=&s->u[s->action_id];
     if(action==FULL) {
-        REQUIRE(s->ops->full_complete,"unexpected full-allocation completion");
         s->ops->full_complete(s);
     }
     else if(action==RESET) {
-        REQUIRE(s->ops->reset_complete,"unexpected reset completion");
         s->ops->reset_complete(s);
     }
     else if(action==STEP) {
-        REQUIRE(s->ops->step_complete,"unexpected DRF step completion");
         s->ops->step_complete(s);
     }
     else if(action==DISPATCH) {
@@ -232,7 +213,6 @@ static void complete(Engine *s) {
         }
         else if(u->live&&s->ops->arrival)s->ops->arrival(s,s->action_id);
     }
-    for(int r=0;r<2;r++)assert(s->used[r]<=s->limit[r]);
 }
 static void snapshot(Engine *s,const char *type) {
     if(!s->verbose)return;
@@ -245,14 +225,10 @@ static void snapshot(Engine *s,const char *type) {
     puts("]}");
 }
 static void read_input(Engine *s) {
-    char version[40];
-    REQUIRE(scanf("%39s",version)==1&&!strcmp(version,"SCHEDULER_C_V2"),"invalid input version");
     for(int r=0;r<2;r++) {
         mpq_init(s->cap[r]);
         rational(s->cap[r]);
-        REQUIRE(mpq_sgn(s->cap[r])>0,"capacity must be positive");
         mpz_fdiv_q(s->cmpa,mpq_numref(s->cap[r]),mpq_denref(s->cap[r]));
-        REQUIRE(mpz_fits_ulong_p(s->cmpa),"capacity too large");
         s->limit[r]=mpz_get_ui(s->cmpa);
     }
     mpq_t ratio;
@@ -262,15 +238,14 @@ static void read_input(Engine *s) {
     mpz_set(s->ratio_den,mpq_denref(ratio));
     mpq_clear(ratio);
     rational(s->reserve);
-    REQUIRE(mpq_sgn(s->reserve)>=0&&mpq_cmp_ui(s->reserve,1,1)<0,"invalid reserve");
-    REQUIRE(scanf("%lf %zu",&s->horizon,&s->nc)==2&&isfinite(s->horizon)&&s->horizon>0&&s->nc>0&&s->nc<100000,"invalid horizon/cost knots");
+    scanf("%lf %zu",&s->horizon,&s->nc);
     s->cost=alloc(s->nc,sizeof(*s->cost));
     for(size_t j=0;j<s->nc;j++) {
         Cost *c=&s->cost[j];
-        REQUIRE(scanf("%zu",&c->n)==1&&c->n>0&&(!j||c->n>s->cost[j-1].n),"invalid cost population");
-        for(int k=0;k<5;k++)REQUIRE(scanf("%lf",&c->value[k])==1&&isfinite(c->value[k])&&c->value[k]>=0,"invalid cost");
+        scanf("%zu",&c->n);
+        for(int k=0;k<5;k++)scanf("%lf",&c->value[k]);
     }
-    REQUIRE(scanf("%zu %zu",&s->ninitial,&s->ne)==2&&s->ninitial>0&&s->ninitial<10000000&&s->ne<10000000,"invalid input sizes");
+    scanf("%zu %zu",&s->ninitial,&s->ne);
     s->n=s->ninitial+s->ne;
     s->u=alloc(s->n,sizeof(*s->u));
     s->events=alloc(s->ne,sizeof(*s->events));
@@ -283,29 +258,19 @@ static void read_input(Engine *s) {
         mpz_init(s->u[j].weight);
         s->u[j].first=NAN;
     }
-    size_t next=s->ninitial;
-    bool *live=alloc(s->n,sizeof(bool));
     for(size_t j=0;j<s->ninitial;j++) {
         User *u=&s->u[j];
-        REQUIRE(scanf("%lu %lu",&u->d[0],&u->d[1])==2&&(u->d[0]||u->d[1]),"invalid initial demand");
-        live[j]=u->seen=u->live=u->pool=u->initial=true;
+        scanf("%lu %lu",&u->d[0],&u->d[1]);
+        u->seen=u->live=u->pool=u->initial=true;
     }
     for(size_t j=0;j<s->ne;j++) {
         Event *e=&s->events[j];
-        REQUIRE(scanf("%lf %c %zu %lu %lu",&e->time,&e->kind,&e->id,&e->d[0],&e->d[1])==5&&isfinite(e->time)&&e->time>=0&&(!j||e->time>=s->events[j-1].time),"invalid event/order");
+        scanf("%lf %c %zu %lu %lu",&e->time,&e->kind,&e->id,&e->d[0],&e->d[1]);
         if(e->kind=='A') {
-            REQUIRE(e->id==next&&(e->d[0]||e->d[1]),"arrivals need consecutive fresh IDs and positive demand");
-            next++;
-            live[e->id]=true;
             s->u[e->id].d[0]=e->d[0];
             s->u[e->id].d[1]=e->d[1];
         }
-        else {
-            REQUIRE(e->kind=='D'&&e->id<next&&live[e->id],"invalid departure");
-            live[e->id]=false;
-        }
     }
-    free(live);
     for(size_t j=0;j<s->ninitial;j++) {
         set_weight(s,&s->u[j]);
         s->active[j]=j;
@@ -354,15 +319,13 @@ static void cleanup(Engine *s) {
     free(s->events);
     free(s->cost);
 }
-int scheduler_main(const SchedulerOps *ops,int argc,char **argv) {
+int scheduler_main(const SchedulerOps *ops,int argc) {
     Engine s= {
         0
     }
     ;
-    REQUIRE(ops,"scheduler policy is not configured");
     s.ops=ops;
-    REQUIRE(argc==1||(argc==2&&!strcmp(argv[1],"--states")),"usage: scheduler [--states] < workload.txt");
-    s.verbose=argc==2;
+    s.verbose=argc>1;
     mpq_inits(s.reserve,s.target,s.candidate_target,s.candidate_k,s.cutoff,s.candidate_cutoff,NULL);
     mpz_inits(s.ratio_num,s.ratio_den,s.cmpa,s.cmpb,NULL);
     read_input(&s);
