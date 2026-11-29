@@ -278,8 +278,9 @@ dominant algorithmic growth: $n\log_2(n+1)$ for full DPDRF
 computation, $\log_2(n+1)$ for DRF heap steps and dispatch,
 $n$ for heap reset preparation, and a constant for the
 fixed-size DPDRF admission check. In each non-constant
-coordinate. For adjacent knots $a$ and $b$, the
-estimate is
+coordinate. For each non-constant operation class,
+costs are interpolated between adjacent measured knots. For
+knots $a$ and $b$, the estimate is
 \[
 \hat c_k(n)=c_k(a)+
 \frac{f_k(n)-f_k(a)}{f_k(b)-f_k(a)}
@@ -289,10 +290,14 @@ where $f_k$ is the operation's complexity coordinate. Outside
 the measured range, the same transformed-coordinate line is
 extrapolated from the nearest two knots and negative
 predictions are set to zero. The DPDRF admission-check cost
-is the mean of its measured knot times. The saved
-Python-reference table has measured knots at populations
-100, 200, and 400. The logarithmic term uses $n+1$ so the coordinate
-remains defined at a one-user population.
+is the mean of its measured knot times. The dispatch
+calculation uses a fixed number of arithmetic and
+feasibility operations for two resources, but its execution
+path and Python integer operand sizes can vary with inputs.
+The saved Python-reference table has measured knots at
+populations 100, 200, and 400. The logarithmic term uses
+$n+1$ so the coordinate remains defined at a one-user
+population.
 
 We checked the rule with an endpoint-only holdout across
 18 archived calibration profiles. For each profile, the
@@ -300,17 +305,18 @@ measurement at population 200 was withheld, predicted from
 the measurements at 100 and 400 in the appropriate
 complexity coordinate, and compared with the observed value.
 Mean absolute relative errors were 4.2\% for full DPDRF
-computation, 2.4\% for a DRF allocation step, 3.3\% for
-DRF reset preparation, and 8.5\% for DPDRF dispatch. The
-DPDRF dispatch holdout error reached 31.0\%, consistent
-with measurement noise in this short, constant-time
-operation; it is therefore treated as constant and does not
-trigger additional knots. The archived DRF dispatch
-benchmark used a two-entry heap, so it cannot validate
-population-dependent heap insertion; the revised calibration
-measures insertion into a population-sized heap. This check
-tests the broad 100--400 interval, not the individual
-100--200 and 200--400 intervals. It is reproducible with
+computation, 2.4\% for a DRF allocation step, and 3.3\%
+for DRF reset preparation. We exclude dispatch from this
+legacy holdout audit because its microbenchmarks did not
+match the timed runtime work: the DPDRF benchmark recalculated
+user weight inside the loop, although runtime dispatch reuses
+the weight computed on arrival; the DRF benchmark used a
+two-entry heap rather than a population-sized heap. The
+revised calibration measures the DPDRF admission calculation
+with precomputed weights and DRF insertion into a
+population-sized heap. This check tests the broad 100--400
+interval, not the individual 100--200 and 200--400
+intervals. It is reproducible with
 \texttt{analysis/validate\_timing\_interpolation.py}.
 
 For a new calibration, we measure the endpoint populations,
