@@ -94,6 +94,8 @@ def main():
     checked = 0
     for name, caps, demands, trace, horizon in cases:
         caps = tuple(map(F, caps))
+        # C reads integer capacities, so its oracle uses the same floored values.
+        oracle_caps = tuple(F(math.floor(cap)) for cap in caps)
         for scale in (math.inf, 1.):
             for policy, reserve in [('dpdrf', F(0)), ('dpdrf', F(3, 40)),
                                      ('nrdrf', F(0)), ('rdrf', F(0))]:
@@ -103,7 +105,7 @@ def main():
                     binary = bin_dir / (policy + suffix)
                     records = run(binary, policy, caps, demands, trace, calibration,
                                   scale, horizon, reserve, states=True)
-                    expected, users, states = oracle(policy, caps, demands, trace,
+                    expected, users, states = oracle(policy, oracle_caps, demands, trace,
                                                     calibration, scale, horizon, reserve)
                     actual_states = [r for r in records if r['type'] in ('external', 'completion')]
                     assert len(states) == len(actual_states), (len(states), len(actual_states))
