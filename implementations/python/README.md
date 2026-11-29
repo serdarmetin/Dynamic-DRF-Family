@@ -9,7 +9,7 @@ This directory contains the Python reference code used to check the C implementa
 | `scheduling_reference.py` | Reference scheduling policies and simulated event handling; accepts workloads and action costs from its caller, with no timing measurements or standalone runs. |
 | `run_comparison.py` | Shared user-service accounting, incremental DRF reference and module-loading helpers. Its historical command-line comparison entry point is retained. |
 | `run_extended.py` | Extended DPDRF reference shared by historical pilots and checks; retains its historical command-line entry point. |
-| `legacy_python_calibration.py` | Old Python timing helper for archived runners; not used to measure C scheduling costs. |
+| `legacy_python_calibration.py` | Measures five Python reference operation costs and adaptively validates linear interpolation at population midpoints. It does not measure C scheduling costs. |
 | `check_scheduling.py` | Small reference scheduling checks; does not launch a workload sweep. |
 | `assemble_raw.py` | Joins saved archive parts and verifies their hashes. Specify the archive directory with `--results`. |
 
