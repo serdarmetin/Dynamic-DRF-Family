@@ -278,12 +278,20 @@ dominant algorithmic growth: $n\log_2(n+1)$ for full DPDRF
 computation, $\log_2(n+1)$ for DRF heap steps and dispatch,
 $n$ for heap reset preparation, and a constant for the
 fixed-size DPDRF admission check. In each non-constant
-coordinate, costs are linearly interpolated between
-measured knots; outside the measured range, the same
-transformed-coordinate line is extrapolated from the nearest
-two knots and negative predictions are set to zero. The
-DPDRF admission-check cost is the mean of its measured knot
-times. The logarithmic term uses $n+1$ so the coordinate
+coordinate. For adjacent knots $a$ and $b$, the
+estimate is
+\[
+\hat c_k(n)=c_k(a)+
+\frac{f_k(n)-f_k(a)}{f_k(b)-f_k(a)}
+\left(c_k(b)-c_k(a)\right),
+\]
+where $f_k$ is the operation's complexity coordinate. Outside
+the measured range, the same transformed-coordinate line is
+extrapolated from the nearest two knots and negative
+predictions are set to zero. The DPDRF admission-check cost
+is the mean of its measured knot times. The saved
+Python-reference table has measured knots at populations
+100, 200, and 400. The logarithmic term uses $n+1$ so the coordinate
 remains defined at a one-user population.
 
 We checked the rule with an endpoint-only holdout across
