@@ -11,8 +11,7 @@ Each file below has its own description page, including its purpose, input/outpu
 <tr><th>Component</th><th>File description</th></tr>
 </thead>
 <tbody>
-<tr><td rowspan="10" valign="top">C workflow</td>
-<tr><td><a href="c/scheduler_nrdrf.c.md"><code>scheduler_nrdrf.c</code></a></td></tr>
+<tr><td rowspan="10" valign="top">C workflow</td><td><a href="c/scheduler_nrdrf.c.md"><code>scheduler_nrdrf.c</code></a></td></tr>
 <tr><td><a href="c/scheduler_nrdrf.h.md"><code>scheduler_nrdrf.h</code></a></td></tr>
 <tr><td><a href="c/scheduler_rdrf.c.md"><code>scheduler_rdrf.c</code></a></td></tr>
 <tr><td><a href="c/scheduler_rdrf.h.md"><code>scheduler_rdrf.h</code></a></td></tr>
