@@ -51,7 +51,7 @@ static void nrdrf_reset_complete(Engine *s) {
 static void nrdrf_step_complete(Engine *s) {
     User *u=&s->u[s->action_id];
     s->steps++;
-    if(u->pool) {
+    if(u->position!=SIZE_MAX) {
         if(fits(s,u,1)) {
             change(s,s->action_id,u->tasks+1);
             push(s,s->action_id);
