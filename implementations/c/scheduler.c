@@ -231,7 +231,7 @@ static void read_input(Engine *s) {
     s->u=alloc(s->n,sizeof(*s->u));
     s->events=alloc(s->ne,sizeof(*s->events));
     if(!s->ops->dpdrf)s->heap=alloc(s->n,sizeof(size_t));
-    s->scratch=alloc(s->n,sizeof(size_t));
+    s->work_ids=alloc(s->n,sizeof(size_t));
     s->active=alloc(s->n,sizeof(size_t));
     for(size_t j=0;j<s->n;j++) {
         s->u[j].first=NAN;
@@ -287,7 +287,7 @@ static void finish(Engine *s) {
 static void cleanup(Engine *s) {
     free(s->u);
     free(s->heap);
-    free(s->scratch);
+    free(s->work_ids);
     free(s->active);
     free(s->events);
     free(s->cost);
