@@ -1,9 +1,5 @@
 # scheduler_rdrf.h
 
-[Overall structure](../README.md) · [Source file](../../c/scheduler_rdrf.h)
+[Overall structure](../README.md) · [Header](../../c/scheduler_rdrf.h)
 
-Declares the RDRF policy table used by its executable entry point.
-
-**Input/output:** No runtime input or output.
-
-**Connections:** Included by `scheduler_rdrf.c`.
+Defines the RDRF program's user, event, calibration-cost, action and scheduler-state structures. The scheduler state includes only the heap-fill state and measurement counters needed by this executable.
