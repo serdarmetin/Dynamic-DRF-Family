@@ -6,6 +6,10 @@ Existing results below are historical records. They retain their original parame
 
 Backtracked experimental designs are kept separately in [obsoloted-trajectories](../obsoloted-trajectories/README.md). The duration-heterogeneity results have been moved there. The removed continuous single-resource pilot's paper reference remains in [literature notes](../docs/literature-notes.md).
 
+## Parameter-development pilots
+
+The [pilots index](../pilots/README.md) collects the studies that informed capacity, reserve and departure-trigger choices and documents their role in parameter development.
+
 ## Historical comparison results
 
 | Report | Scope |
@@ -28,8 +32,6 @@ These reports explain design choices and calibration; retain their original work
 | [Three-policy timing pilot](incremental-drf-pilot/timing-nonreset-results/README.md) | Non-resetting DRF added to the fixed-pool timing comparison at 1×/2×/4× capacity. |
 | [Capacity-scaled timing pilot](incremental-drf-pilot/timing-capacity-results/README.md) | Task-assignment cost versus capacity, using fixed demands/traces. |
 | [Initial timing pilot](incremental-drf-pilot/timing-aware-results/README.md) | Events continue while the scheduler computes. |
-| [Capacity selection](incremental-drf-pilot/capacity-sensitivity-results/README.md) | Near-minimum service-guarantee failures and selection of baseline $k_0=1.5$. |
-| [Reserve trade-off regressions](incremental-drf-pilot/reserve-refinement-results/README.md) | Utilization, CPU and separate start/stop curves across six reserve settings. Reserve trade-off evidence under the historical protocol. |
 
 ## Historical development
 
@@ -37,15 +39,11 @@ These records are retained for provenance and reproduction, not as current instr
 
 | Report | Historical question |
 |---|---|
-| [Capacity-to-buffer calibration](capacity-buffer-pilot/README.md) | Rounding residues as capacity varies. |
 | [Original dynamic pilot](low-buffer-recomputation-pilot/README.md) | Arrival-triggered plain DPDRF. |
 | [Extended failure-time observation](failure-time-extension/README.md) | A longer observation of the original trajectory. |
-| [Departure-trigger pilot](utilization-trigger-pilot/README.md) | Adding the 10% relative utilization-drop trigger. |
 | [Fresh-PDRF diagnostic](matched-pdrf-pilot/README.md) | Buffered admissions versus full plain PDRF at each event. |
 | [Original incremental-DRF pilot](incremental-drf-pilot/README.md) | Plain DPDRF versus non-preemptive incremental DRF. |
 | [Initial extension pilot](incremental-drf-pilot/extended-results/README.md) | Nearest-rounded arrivals and the discarded unreserved variant. |
-| [Early reserve search](incremental-drf-pilot/reserve-search-results/README.md) | Cutoff arrivals at three reserve settings. |
-| [Empirical buffer estimate](incremental-drf-pilot/buffer-estimate.md) | Descriptive inflow excursions under saved plain-policy traces. |
 | [25 November checkpoint](../docs/checkpoint-2026-11-25.md) | Dated decisions and interpretation before the present comparison. |
 
 Large event counts from one trajectory are not independent workload repetitions. Historical wall-clock execution caps are distinct from reproducible simulated horizons.

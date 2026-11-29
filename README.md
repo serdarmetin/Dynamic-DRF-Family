@@ -11,6 +11,7 @@ The study examines **resource utilisation, lower-end service, admission response
 - [Current roadmap](ROADMAP.md): the sole active work plan.
 - [Software design](docs/software-design.md): files and their responsibilities.
 - [Working manuscript and source organisation](manuscript/README.md).
+- [Parameter-development pilots](pilots/README.md).
 - [Experiment archive and correction status](experiments/README.md).
 - [Backtracked experimental trajectories](obsoloted-trajectories/README.md).
 - [Literature notes](docs/literature-notes.md).
