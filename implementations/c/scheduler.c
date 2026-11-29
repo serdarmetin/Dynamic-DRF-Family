@@ -46,11 +46,32 @@ void change(Engine *s,size_t id,unsigned long count) {
     if(count&&isnan(u->first))u->first=s->now;
 }
 
+/* Compare non-negative fractions without cross-product overflow. */
+static int fraction_compare(unsigned long an,unsigned long ad,
+                              unsigned long bn,unsigned long bd) {
+    int direction=1;
+    for(;;) {
+        unsigned long aq=an/ad,bq=bn/bd;
+        if(aq!=bq)return direction*((aq>bq)-(aq<bq));
+        unsigned long ar=an%ad,br=bn%bd;
+        if(!ar||!br)return direction*((ar>0)-(br>0));
+        an=ad;
+        ad=ar;
+        bn=bd;
+        bd=br;
+        direction=-direction;
+    }
+}
+
+/* Exact dominant-share ordering keeps equal shares tied by user ID. */
 int compare(Engine *s,size_t a,size_t b,bool candidate) {
     User *x=&s->u[a],*y=&s->u[b];
-    long double xs=x->weight*(candidate?x->candidate:x->tasks);
-    long double ys=y->weight*(candidate?y->candidate:y->tasks);
-    int c=(xs>ys)-(xs<ys);
+    int xr=fraction_compare(x->d[0],s->cap[0],x->d[1],s->cap[1])>=0?0:1;
+    int yr=fraction_compare(y->d[0],s->cap[0],y->d[1],s->cap[1])>=0?0:1;
+    unsigned long xt=candidate?x->candidate:x->tasks;
+    unsigned long yt=candidate?y->candidate:y->tasks;
+    /* Feasible allocations keep each product at or below its capacity. */
+    int c=fraction_compare(xt*x->d[xr],s->cap[xr],yt*y->d[yr],s->cap[yr]);
     return c?c:(a>b)-(a<b);
 }
 
