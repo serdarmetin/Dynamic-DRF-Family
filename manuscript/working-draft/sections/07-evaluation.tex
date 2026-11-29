@@ -259,13 +259,44 @@ events without changing session-duration heterogeneity.
 
 \subsection{Scheduler computation and event handling}
 
-We calibrate scheduling costs from Python process-time
-measurements and insert them into a simulated serial
-controller clock. Logging and external measurement
-of service are excluded from the calibrated operations.
-Costs are interpolated between measurements at
-populations of 100, 200, and 400, and scaled
-proportionally outside that range.
+We distinguish workload time from controller computation
+time. Arrivals, session durations, and the observation
+horizon are expressed in normalised workload units. The
+finite-time conditions map one normalised unit to one
+physical second or 60 physical seconds. Scheduling costs
+are measured as Python process CPU time and converted to
+normalised units using the same mapping before they are
+charged to the simulated serial controller clock. Logging
+and external measurement of service are excluded.
+
+The timing costs are calibrated separately for five
+operation classes: full DPDRF computation, one DRF
+allocation step, DRF reset preparation, DPDRF dispatch,
+and DRF dispatch. Calibration begins by measuring the
+costs at populations 100 and 400. For each interval, the
+cost at its integer midpoint is first predicted by linear
+interpolation and then measured. For each operation class,
+we calculate relative prediction error as the absolute
+difference between predicted and measured cost divided by
+the measured cost. If any class exceeds a 5\% error
+tolerance, the midpoint is retained as a calibration knot
+and both resulting intervals are checked in the same way.
+Otherwise, it remains a validation point and is not added
+to the knot table. This continues until every interval
+meets the tolerance or has no interior integer population.
+The resulting knots supply the interpolation table;
+measurements outside the calibrated range are scaled
+proportionally and are treated as extrapolations.
+
+At each population, costs are summarised from 30
+process-time repetitions using their median. The midpoint
+measurements are retained separately from the knot values
+so that interpolation accuracy can be reported without
+fitting the prediction to the validation observation.
+The timing model represents scheduler computation only.
+Task execution changes are counted separately: context
+switching, checkpointing, restoration, and migration
+introduce no additional simulated delay.
 
 DRF applies task assignments as their computations
 complete. DPDRF retains incumbent allocations while
