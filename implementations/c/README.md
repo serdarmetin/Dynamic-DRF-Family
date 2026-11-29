@@ -1,6 +1,6 @@
 # C scheduling implementation
 
-Added 29 November 2026. This is a C11 port of the allocation policies and the shared finite-computation event engine. Python continues to generate workloads and analyse/plot output. No new timing calibration or comparative experiments accompany this port.
+Added 29 November 2026. This is a C11 port of the allocation policies and three C executables backed by the shared finite-computation event engine. The Python controller reuses the repository's matched workload generator and saves one JSONL file per algorithm configuration. A separate Python analysis script reads those files and produces summary tables and plots. No new timing calibration or comparative experiments accompany this refactor.
 
 The [software design document](../design/README.md) introduces the files and their responsibilities.
 
@@ -8,16 +8,15 @@ The [software design document](../design/README.md) introduces the files and the
 
 - `nrdrf`: heap-based DRF with incumbent allocations retained.
 - `rdrf`: the same heap, with release-all reset when an arrival's first task cannot fit outside an ongoing fill.
-- `dpdrf`: extended DPDRF with configurable reserve, including zero reserve.
-- `plain`: DPDRF without the extra-task pass.
+- `dpdrf`: extended DPDRF, run with either 0% or 7.5% reserve.
 
-The event engine and generic accounting remain in `scheduler.c`. Each algorithm has a self-contained source/header pair: `scheduler_nrdrf.c`/`.h`, `scheduler_rdrf.c`/`.h`, `scheduler_dpdrf.c`/`.h`, and `scheduler_plain_dpdrf.c`/`.h`. The two DRF files intentionally repeat their heap-fill mechanics so each policy can be read independently. `scheduler_internal.h` defines the shared engine state and callback interface.
+Each algorithm source contains its own `main` and policy logic and builds to a separate executable. `scheduler.c` contains the shared event loop and generic accounting. The NRDRF and RDRF files repeat their heap-fill mechanics so each policy can be read independently. `scheduler_internal.h` defines the shared engine state and helper interface. The controller invokes NRDRF once, RDRF once, and DPDRF twice with the two reserve settings. Each run shares one generated workload and records it with the output files.
 
-**Both DPDRF variants use the 10% relative departure-drop trigger.** The corresponding unwanted check was also removed from the Python reference `implementations/python/scheduling_reference.py`. Historical results are unchanged.
+**DPDRF uses the 10% relative departure-drop trigger in both reserve runs.** The corresponding unwanted check was also removed from the Python reference `implementations/python/scheduling_reference.py`. Historical results are unchanged.
 
 ## Build and correctness checks
 
-Requires a C11 compiler, Make, pkg-config and GMP development headers/library. Python 3 is needed for the adapter and checks; no plotting dependencies are required for these checks.
+Requires a C11 compiler, Make, pkg-config and GMP development headers/library. Python 3 is needed for the controller, analysis, and checks; Matplotlib is needed to generate plots.
 
 ```sh
 cd implementations/c
@@ -26,9 +25,9 @@ make check
 make sanitize
 ```
 
-The last recorded set of 140 small deterministic comparisons covered both instantaneous and finite scheduler clocks, both extension reserves, plain DPDRF, both DRF policies, queued arrivals/departures, arrivals during filling, exact event/completion ties, stale snapshots, service failure, emptying and refilling, zero coordinates, rational capacity boundaries, large exact weights, and unfinished initial allocations. Those comparisons validated the pre-split single-file implementation. The scheduler split has not yet been compiled or rechecked; the recorded result is historical, not validation of these files.
+The last recorded set of 140 small deterministic comparisons covered both instantaneous and finite scheduler clocks, both extension reserves, both DPDRF reserve settings and both DRF policies, queued arrivals/departures, arrivals during filling, exact event/completion ties, stale snapshots, service failure, emptying and refilling, zero coordinates, rational capacity boundaries, large exact weights, and unfinished initial allocations. Those comparisons validated the pre-split single-file implementation. The executable split has not yet been compiled or rechecked; the recorded result is historical, not validation of these files.
 
-Before the scheduler split, AddressSanitizer and UndefinedBehaviorSanitizer passed the fixtures. LeakSanitizer could not run under that environment's process tracing; locally the sanitizer suite was run with `ASAN_OPTIONS=detect_leaks=0`. The current split has not been rebuilt or checked. `validation.json` preserves the prior result and marks the split as unvalidated.
+Before the scheduler split, AddressSanitizer and UndefinedBehaviorSanitizer passed the fixtures. LeakSanitizer could not run under that environment's process tracing; locally the sanitizer suite was run with `ASAN_OPTIONS=detect_leaks=0`. The current executable layout has not been rebuilt or checked. `validation.json` preserves the prior result and marks the split as unvalidated.
 
 ## Arithmetic and data structures
 
@@ -50,17 +49,21 @@ Supplied action costs are interpolated by current admitted population exactly as
 
 ## Python handoff
 
-`run_c.py` accepts a supplied JSON workload and writes JSON lines:
+`run_experiment.py` generates a matched workload, calls the three programs four times, and saves four JSONL files. It reuses `pilots/matched-pdrf/run_matched.py` and `experiments/failure-time-extension/run_dynamic.py` for the trace, capacities, and initial demands:
 
 ```sh
-python run_c.py workload.json --states > observations.jsonl
+make
+python run_experiment.py
+python analyse_results.py ../../experiments/native-c/results
 ```
+
+Each `run_XXXX` directory contains the shared `workload.json` and `nrdrf.jsonl`, `rdrf.jsonl`, `dpdrf_reserve_0.jsonl`, and `dpdrf_reserve_7p5.jsonl`. The controller defaults to instantaneous simulated controller costs. Pass `--calibration path.json` when a measured calibration table is available. `analyse_results.py` writes `summary.csv`, `users.csv`, utilisation-over-time plots, and a per-user average-share plot under `analysis/`.
 
 A minimal workload is included as `example-workload.json`. Its artificial costs demonstrate the interface only. Input keys are `policy`, exact rational-string `capacities`, `initial_demands`, a sorted `trace` of `[time, "arrival"|"departure", user_id, [d_1,d_2]]`, `calibration.by_population`, `seconds_per_unit`, `horizon`, and optional rational-string `reserve`.
 
 Output contains `full_completed` records with time, totals, cumulative utilisation areas and residual percentages; a `summary` with utilisation, failure/censoring endpoint, task operations, attempts, completions, controller occupancy, pending-event peak, and arrival/departure reset counts; and per-user accumulated service, session-average share, absolute waiting and completion status. An initially failed instantaneous allocation has zero observation time; utilisation and controller occupancy are `null` in that case. Optional `--states` adds detailed state records for validation; omit it for future measurements.
 
-The C executable also accepts the adapter's text format directly on stdin: magic/version and policy, two capacities, reserve, horizon and number of cost knots, each population knot and its five costs, initial-user count and event count, initial demands, then event rows `time A|D id d_1 d_2`. See `encode()` for the exact serializer.
+Each C executable accepts the adapter's text format directly on stdin: magic/version, two capacities, reserve, horizon and number of cost knots, each population knot and its five costs, initial-user count and event count, initial demands, then event rows `time A|D id d_1 d_2`. The executable fixes the policy; the input contains no algorithm selector. See `encode()` for the exact serializer.
 
 ## Remaining work
 
