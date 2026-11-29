@@ -1,6 +1,5 @@
 /* Shared two-resource event engine. Policy implementations live in the
  * scheduler-specific source files. Input/output contract: README.md. */
-#include <gmp.h>
 #include <limits.h>
 #include <math.h>
 #include <stdbool.h>
@@ -13,11 +12,10 @@
 void *alloc(size_t n,size_t size) {
     return calloc(n?n:1,size);
 }
-static void rational(mpq_t x) {
-    char text[4096];
-    scanf("%4095s",text);
-    mpq_set_str(x,text,10);
-    mpq_canonicalize(x);
+static long double rational(void) {
+    long double numerator,denominator;
+    scanf("%Lf/%Lf",&numerator,&denominator);
+    return numerator/denominator;
 }
 static void touch(User *u,double t) {
     double dt=t-u->last;
@@ -27,7 +25,7 @@ static void touch(User *u,double t) {
 }
 static void advance(Engine *s,double t) {
     double dt=t-s->now;
-    for(int r=0;r<2;r++)s->area[r]+=dt*(double)s->used[r]/mpq_get_d(s->cap[r]);
+    for(int r=0;r<2;r++)s->area[r]+=dt*(double)s->used[r]/(double)s->cap[r];
     if(s->action!=IDLE)s->busy+=dt;
     s->now=t;
 }
@@ -54,9 +52,9 @@ void change(Engine *s,size_t id,unsigned long count) {
 }
 int compare(Engine *s,size_t a,size_t b,bool candidate) {
     User *x=&s->u[a],*y=&s->u[b];
-    mpz_mul_ui(s->cmpa,x->weight,candidate?x->candidate:x->tasks);
-    mpz_mul_ui(s->cmpb,y->weight,candidate?y->candidate:y->tasks);
-    int c=mpz_cmp(s->cmpa,s->cmpb);
+    long double xs=x->weight*(candidate?x->candidate:x->tasks);
+    long double ys=y->weight*(candidate?y->candidate:y->tasks);
+    int c=(xs>ys)-(xs<ys);
     return c?c:(a>b)-(a<b);
 }
 void push(Engine *s,size_t id) {
@@ -97,7 +95,7 @@ void heapify(Engine *s) {
 void full_record(Engine *s) {
     printf("{\"type\":\"full_completed\",\"time\":%.17g,\"used\":[%lu,%lu],\"area\":[%.17g,%.17g],\"residual_percent\":[%.17g,%.17g]}\n",
     s->now,s->used[0],s->used[1],s->area[0],s->area[1],
-    100*(1-(double)s->used[0]/mpq_get_d(s->cap[0])),100*(1-(double)s->used[1]/mpq_get_d(s->cap[1])));
+    100*(1-(double)s->used[0]/(double)s->cap[0]),100*(1-(double)s->used[1]/(double)s->cap[1]));
 }
 /* Stable merge sort avoids a process-global qsort comparator. */
 void sort(Engine *s,size_t *v,size_t *tmp,size_t lo,size_t hi) {
@@ -126,19 +124,13 @@ void schedule(Engine *s,Action action,int key) {
     s->action=action;
     s->done=s->now+cost(s,key);
 }
-unsigned long proposal(mpq_t target,mpz_t weight) {
-    mpz_t den,q;
-    mpz_inits(den,q,NULL);
-    mpz_mul(den,mpq_denref(target),weight);
-    mpz_fdiv_q(q,mpq_numref(target),den);
-    unsigned long count=mpz_get_ui(q);
-    mpz_clears(den,q,NULL);
-    return count;
+unsigned long proposal(long double target,long double weight) {
+    return (unsigned long)floorl(target/weight);
 }
 void set_weight(Engine *s,User *u) {
-    mpz_mul_ui(u->weight,s->ratio_den,u->d[0]);
-    mpz_mul_ui(s->cmpa,s->ratio_num,u->d[1]);
-    if(mpz_cmp(s->cmpa,u->weight)>0)mpz_set(u->weight,s->cmpa);
+    long double d0=(long double)u->d[0]/s->cap[0];
+    long double d1=(long double)u->d[1]/s->cap[1];
+    u->weight=fmaxl(d0,d1);
 }
 void pool_add(Engine *s,size_t id) {
     User *u=&s->u[id];
@@ -226,18 +218,10 @@ static void snapshot(Engine *s,const char *type) {
 }
 static void read_input(Engine *s) {
     for(int r=0;r<2;r++) {
-        mpq_init(s->cap[r]);
-        rational(s->cap[r]);
-        mpz_fdiv_q(s->cmpa,mpq_numref(s->cap[r]),mpq_denref(s->cap[r]));
-        s->limit[r]=mpz_get_ui(s->cmpa);
+        s->cap[r]=rational();
+        s->limit[r]=(unsigned long)floorl(s->cap[r]);
     }
-    mpq_t ratio;
-    mpq_init(ratio);
-    mpq_div(ratio,s->cap[0],s->cap[1]);
-    mpz_set(s->ratio_num,mpq_numref(ratio));
-    mpz_set(s->ratio_den,mpq_denref(ratio));
-    mpq_clear(ratio);
-    rational(s->reserve);
+    s->reserve=rational();
     scanf("%lf %zu",&s->horizon,&s->nc);
     s->cost=alloc(s->nc,sizeof(*s->cost));
     for(size_t j=0;j<s->nc;j++) {
@@ -255,7 +239,6 @@ static void read_input(Engine *s) {
     s->active=alloc(s->n,sizeof(size_t));
     s->queue=alloc(s->ne,sizeof(size_t));
     for(size_t j=0;j<s->n;j++) {
-        mpz_init(s->u[j].weight);
         s->u[j].first=NAN;
     }
     for(size_t j=0;j<s->ninitial;j++) {
@@ -296,7 +279,7 @@ static void finish(Engine *s) {
             touch(u,s->now);
             u->end=s->now;
         }
-        double ds=fmax((double)u->d[0]/mpq_get_d(s->cap[0]),(double)u->d[1]/mpq_get_d(s->cap[1]));
+        double ds=fmax((double)u->d[0]/(double)s->cap[0],(double)u->d[1]/(double)s->cap[1]);
         printf("{\"type\":\"user\",\"user_id\":%zu,\"integrated_tasks\":%.17g,\"integrated_share\":%.17g,\"zero_service_duration\":%.17g,\"terminal_tasks\":%lu,\"completed\":%d,\"arrival\":%.17g,\"end\":%.17g,\"waiting_to_first\":",j,u->integral,u->integral*ds,u->zero,u->tasks,u->completed,u->arrival,u->end);
         if(isnan(u->first))printf("null");
         else printf("%.17g",u->first-u->arrival);
@@ -306,10 +289,6 @@ static void finish(Engine *s) {
     }
 }
 static void cleanup(Engine *s) {
-    for(size_t j=0;j<s->n;j++)mpz_clear(s->u[j].weight);
-    for(int r=0;r<2;r++)mpq_clear(s->cap[r]);
-    mpq_clears(s->reserve,s->target,s->candidate_target,s->candidate_k,s->cutoff,s->candidate_cutoff,NULL);
-    mpz_clears(s->ratio_num,s->ratio_den,s->cmpa,s->cmpb,NULL);
     free(s->u);
     free(s->heap);
     free(s->blocked);
@@ -326,8 +305,6 @@ int scheduler_main(const SchedulerOps *ops,int argc) {
     ;
     s.ops=ops;
     s.verbose=argc>1;
-    mpq_inits(s.reserve,s.target,s.candidate_target,s.candidate_k,s.cutoff,s.candidate_cutoff,NULL);
-    mpz_inits(s.ratio_num,s.ratio_den,s.cmpa,s.cmpb,NULL);
     read_input(&s);
     full(&s,false);
     for(;;) {
