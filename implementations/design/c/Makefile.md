@@ -2,10 +2,10 @@
 
 [Overall structure](../README.md) · [Source file](../../c/Makefile)
 
-Builds the C executable and provides commands for checking it.
+Builds three executables by linking the shared event engine with exactly one algorithm source at a time.
 
-**Input:** The shared engine, all four standalone scheduler modules and headers, the C compiler, and GMP. Check targets also use `check.py` and the Python reference.
+**Input:** `scheduler.c`, one of the three scheduler sources and its header, the C compiler, and GMP. Check targets also use `check.py` and the Python reference.
 
-**Output:** `dpdrf`, or `dpdrf-sanitize` for the sanitizer build. Check results are printed.
+**Output:** `nrdrf`, `rdrf`, and `dpdrf`, plus matching sanitizer builds.
 
-**Connections:** Builds the executable used by `run_c.py` and invokes the C/Python comparison checks.
+**Connections:** `run_experiment.py` invokes the three programs; the check target compares them with the Python reference.
