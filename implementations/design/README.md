@@ -11,13 +11,16 @@ Each file below has its own description page, including its purpose, input/outpu
 <tr><th>Component</th><th>File description</th></tr>
 </thead>
 <tbody>
-<tr><td rowspan="9" valign="top">C workflow</td><td><a href="c/scheduler.c.md"><code>scheduler.c</code></a></td></tr>
+<tr><td rowspan="12" valign="top">C workflow</td><td><a href="c/scheduler.c.md"><code>scheduler.c</code></a></td></tr>
 <tr><td><a href="c/scheduler_internal.h.md"><code>scheduler_internal.h</code></a></td></tr>
-<tr><td><a href="c/scheduler_drf.c.md"><code>scheduler_drf.c</code></a></td></tr>
 <tr><td><a href="c/scheduler_nrdrf.c.md"><code>scheduler_nrdrf.c</code></a></td></tr>
+<tr><td><a href="c/scheduler_nrdrf.h.md"><code>scheduler_nrdrf.h</code></a></td></tr>
 <tr><td><a href="c/scheduler_rdrf.c.md"><code>scheduler_rdrf.c</code></a></td></tr>
+<tr><td><a href="c/scheduler_rdrf.h.md"><code>scheduler_rdrf.h</code></a></td></tr>
 <tr><td><a href="c/scheduler_dpdrf.c.md"><code>scheduler_dpdrf.c</code></a></td></tr>
+<tr><td><a href="c/scheduler_dpdrf.h.md"><code>scheduler_dpdrf.h</code></a></td></tr>
 <tr><td><a href="c/scheduler_plain_dpdrf.c.md"><code>scheduler_plain_dpdrf.c</code></a></td></tr>
+<tr><td><a href="c/scheduler_plain_dpdrf.h.md"><code>scheduler_plain_dpdrf.h</code></a></td></tr>
 <tr><td><a href="c/run_c.py.md"><code>run_c.py</code></a></td></tr>
 <tr><td><a href="c/example-workload.json.md"><code>example-workload.json</code></a></td></tr>
 <tr><td rowspan="3" valign="top">Build and checks</td><td><a href="c/Makefile.md"><code>Makefile</code></a></td></tr>
