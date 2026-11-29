@@ -2,8 +2,6 @@
 
 [Overall structure](../README.md) · [Source file](../../c/scheduler_rdrf.c) · [Header](../../c/scheduler_rdrf.h)
 
-A complete RDRF program. It owns the event loop, measurement accounting, minimum-share heap, blocked-user handling and the newcomer admission reset rule.
+Implements RDRF policy callbacks: the minimum-share heap fill, newcomer admission reset rule, and blocked-user reconsideration. It also defines the RDRF callback table and the program's `main`.
 
-**Input/output:** Reads the fixed workload format and writes JSON lines. The policy is fixed to RDRF; normal controller runs omit optional state snapshots.
-
-**Connections:** Uses only `scheduler_rdrf.h` and the C standard library plus `libm`. Its shared mechanics are intentionally repeated in the other scheduler programs.
+**Connections:** Compiled with `scheduler.c`, which provides shared event simulation, input/output and accounting.
