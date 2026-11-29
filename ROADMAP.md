@@ -27,10 +27,10 @@ Carry the manuscript narrative into the problem definition and preliminaries. Se
 The current entry points are:
 
 - [Model and preliminaries](DPDRF-model.md).
-- [Software design](docs/software-design.md).
+- [Software design](implementations/design/README.md).
 - [Plain-policy analysis](docs/plain-policy-analysis.md).
 - [Experiment index](experiments/README.md).
-- [Manuscript review status](manuscript/REVIEW.md).
+- [Manuscript review status](manuscript/working-draft/REVIEW.md).
 
 The previous model document is retained as a [dated archive](docs/archive/model-checkpoint-2026-11-27.md). Do not treat its experiment plan or publication targets as current instructions.
 

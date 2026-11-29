@@ -9,8 +9,8 @@ The study examines **resource utilisation, lower-end service, admission response
 - [Problem definition, preliminaries, and mechanisms](DPDRF-model.md).
 - [Plain-policy arrival–departure analysis](docs/plain-policy-analysis.md).
 - [Current roadmap](ROADMAP.md): the sole active work plan.
-- [Software design](docs/software-design.md): files and their responsibilities.
-- [Working manuscript and source organisation](manuscript/README.md).
+- [Software design](implementations/design/README.md): files and their responsibilities.
+- [Working manuscript and source organisation](manuscript/working-draft/README.md).
 - [Parameter-development pilots](pilots/README.md).
 - [Experiment archive and correction status](experiments/README.md).
 - [Backtracked experimental trajectories](obsoloted-trajectories/README.md).
@@ -24,7 +24,7 @@ The unwanted departure-induced reset has been removed from the Python DRF compar
 
 The one-minute/common-time-scaling condition has been removed from the revised study. New experiments will vary arrival rate and mean session duration separately, with ranges chosen in relation to measured algorithm execution times. Capacity treatment and the complete protocol remain to be agreed.
 
-The author's uploaded draft is now the [working manuscript](manuscript/README.md), with separate related-work and conclusion files and consolidated back matter. The [AI-generated initial draft](manuscript/ai-generated-initial-draft/README.md) is archived separately. Existing numerical results, tables, plots, and calibrations remain dated development records, not replacement evidence for the corrected comparator and revised design.
+The author's uploaded draft is now the [working manuscript](manuscript/working-draft/README.md), with separate related-work and conclusion files and consolidated back matter. The [AI-generated initial draft](manuscript/ai-generated-initial-draft/README.md) is archived separately. Existing numerical results, tables, plots, and calibrations remain dated development records, not replacement evidence for the corrected comparator and revised design.
 
 ## Working conventions
 

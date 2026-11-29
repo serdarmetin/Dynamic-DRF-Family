@@ -1,5 +1,7 @@
 # Python reference and shared utilities
 
+[Software design: overall structure and file descriptions](../design/README.md).
+
 This directory contains the Python reference code used to check the C implementation, plus a utility for assembling saved raw-data archives.
 
 | File | Purpose |
