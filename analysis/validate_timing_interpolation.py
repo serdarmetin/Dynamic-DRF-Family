@@ -18,7 +18,6 @@ KEYS = (
     "full_dpdrf_seconds",
     "drf_step_seconds",
     "drf_reset_seconds",
-    "dpdrf_dispatch_seconds",
 )
 LOWER, HOLDOUT, UPPER = 100, 200, 400
 
@@ -60,13 +59,16 @@ def main():
             "full_dpdrf_seconds": "n log2(n + 1)",
             "drf_step_seconds": "log2(n + 1)",
             "drf_reset_seconds": "n",
-            "dpdrf_dispatch_seconds": "constant (mean of endpoint times)",
         },
         "excluded": {
+            "dpdrf_dispatch_seconds": (
+                "Archived benchmark recalculated the user's weight inside the "
+                "timed loop instead of reusing the precomputed runtime value."
+            ),
             "drf_dispatch_seconds": (
                 "Archived benchmark used a two-entry heap and did not measure "
                 "population-dependent insertion cost."
-            )
+            ),
         },
     }
     for key, values in errors.items():
