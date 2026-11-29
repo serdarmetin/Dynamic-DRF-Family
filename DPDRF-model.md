@@ -335,8 +335,6 @@ Saved pilots, sweeps, tables, and plots remain available through the [experiment
 
 Potential multi-agent AI applications belong in the discussion: resource-distribution effects may matter where poorly served components limit a joint result. The study does not measure agent reliability or output quality.
 
-Industry utilisation reports use different assumptions and remain [commercial context](docs/utilization-context.md), rather than matched scientific benchmarks.
-
 ## 8. Work status and source integration
 
 The model foundations are recorded here and in the detailed analysis. [ROADMAP.md](ROADMAP.md) governs the remaining work.
