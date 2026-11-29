@@ -1,7 +1,6 @@
 #ifndef DPDRF_SCHEDULER_INTERNAL_H
 #define DPDRF_SCHEDULER_INTERNAL_H
 
-#include <errno.h>
 #include <limits.h>
 #include <math.h>
 #include <stdbool.h>
