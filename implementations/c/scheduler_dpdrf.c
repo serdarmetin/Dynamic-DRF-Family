@@ -14,7 +14,7 @@ static void dpdrf_start_full(Engine *s, bool departure) {
     for (size_t j = 0; j < s->pooln; j++) {
         size_t id = s->active[j];
         User *u = &s->u[id];
-        s->order[n++] = id;
+        s->scratch[n++] = id;
         if (u->weight > max_weight) max_weight = u->weight;
         for (int r = 0; r < 2; r++) totals[r] += u->d[r] / u->weight;
     }
@@ -36,17 +36,17 @@ static void dpdrf_start_full(Engine *s, bool departure) {
     if (s->candidate_k >= 1.0L) {
         unsigned long used[2] = {0, 0};
         for (size_t j = 0; j < n; j++) {
-            User *u = &s->u[s->order[j]];
+            User *u = &s->u[s->scratch[j]];
             u->candidate = proposal(s->candidate_target, u->weight);
             for (int r = 0; r < 2; r++) used[r] += u->candidate * u->d[r];
         }
 
         size_t *tmp = alloc(n, sizeof(*tmp));
-        sort(s, s->order, tmp, 0, n);
+        sort(s, s->scratch, tmp, 0, n);
         free(tmp);
 
         for (size_t j = 0; j < n; j++) {
-            User *u = &s->u[s->order[j]];
+            User *u = &s->u[s->scratch[j]];
             bool fits_buffer = true;
             for (int r = 0; r < 2; r++) {
                 long double ceiling = (1.0L - s->reserve) * s->cap[r];
@@ -96,12 +96,12 @@ static void dpdrf_full_complete(Engine *s) {
     }
 
     for (size_t j = 0; j < s->snapshot_n; j++) {
-        size_t id = s->order[j];
+        size_t id = s->scratch[j];
         User *u = &s->u[id];
         if (u->live && u->candidate < u->tasks) change(s, id, u->candidate);
     }
     for (size_t j = 0; j < s->snapshot_n; j++) {
-        size_t id = s->order[j];
+        size_t id = s->scratch[j];
         User *u = &s->u[id];
         if (u->live && u->candidate >= u->tasks) change(s, id, u->candidate);
     }
