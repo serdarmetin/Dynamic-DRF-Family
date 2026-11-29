@@ -10,7 +10,8 @@ import statistics
 import time
 from fractions import Fraction as F
 from pathlib import Path
-from run_timed import calibrate,trial
+from scheduling_reference import trial
+from legacy_python_calibration import calibrate
 from run_comparison import module,Incremental
 from run_extended import Policy
 
@@ -149,3 +150,4 @@ def main():
 
 
 if __name__=='__main__':main()
+

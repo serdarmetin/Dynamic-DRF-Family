@@ -277,7 +277,7 @@ Use the same heap procedure. Outside an ongoing fill, a newcomer whose first tas
 
 ### 6.4 Implementation and validation status
 
-The [Python timing engine](experiments/incremental-drf-pilot/run_timed.py) no longer applies the relative departure-drop test to DRF. The trigger remains exclusive to DPDRF. An instantaneous initial failure now reports undefined zero-duration utilisation as null rather than dividing by zero.
+The [Python scheduling reference](experiments/incremental-drf-pilot/scheduling_reference.py) no longer applies the relative departure-drop test to DRF. The trigger remains exclusive to DPDRF. An instantaneous initial failure now reports undefined zero-duration utilisation as null rather than dividing by zero.
 
 The [C implementation](implementations/c/README.md) ports both DRF policies, plain and extended DPDRF, and the shared event engine. It retains exact rational allocation arithmetic and integer heap ordering. Across 140 small deterministic comparisons, event/completion allocations, full-allocation records, resource integrals, per-user service, and operation counts match corrected Python.
 
@@ -344,5 +344,6 @@ The model foundations are recorded here and in the detailed analysis. [ROADMAP.m
 The manuscript directory now contains the author's uploaded working copy, with separate related-work, discussion and conclusion files, renumbered main inputs, consolidated back matter, and adjusted DRF pseudocode placement. The earlier repository draft is archived as the AI-generated initial draft. Appendix notation alignment and the experimental corrections remain pending; the structural import preserves the author's text and existing numerical assets.
 
 No workload execution, replay, calibration, public release, or manuscript submission is authorised by this documentation update.
+
 
 

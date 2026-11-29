@@ -11,7 +11,7 @@ The [software design document](../../docs/software-design.md) introduces the fil
 - `dpdrf`: extended DPDRF with configurable reserve, including zero reserve.
 - `plain`: DPDRF without the extra-task pass.
 
-**Only DPDRF uses the 10% relative departure-drop trigger.** The corresponding unwanted check was also removed from the Python reference `experiments/incremental-drf-pilot/run_timed.py`. Historical results are unchanged.
+**Only DPDRF uses the 10% relative departure-drop trigger.** The corresponding unwanted check was also removed from the Python reference `experiments/incremental-drf-pilot/scheduling_reference.py`. Historical results are unchanged.
 
 ## Build and correctness checks
 
@@ -63,3 +63,4 @@ The C executable also accepts the adapter's text format directly on stdin: magic
 ## Remaining work
 
 Review and measure native C operation costs with a common timing scope, decide workload ranges and capacity treatment, and explicitly approve the redesigned experiments. Build/validation does not establish a speedup or validate previous numerical conclusions. The manuscript's experimental text and bundled historical assets have not been regenerated.
+

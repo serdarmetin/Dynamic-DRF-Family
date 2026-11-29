@@ -8,7 +8,7 @@ import json
 import math
 from pathlib import Path
 from fractions import Fraction as F
-from run_timed import trial
+from scheduling_reference import trial
 from run_comparison import module, Incremental
 
 
@@ -73,3 +73,4 @@ def main():
 
 
 if __name__=='__main__':main()
+

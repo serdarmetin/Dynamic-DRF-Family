@@ -11,7 +11,7 @@ from run_c import run, KEYS
 ROOT = Path(__file__).resolve().parents[2]
 PILOT = ROOT / 'experiments/incremental-drf-pilot'
 sys.path.insert(0, str(PILOT))
-import run_timed as timed
+import scheduling_reference as timed
 from run_comparison import module
 engine = module(ROOT / 'experiments/failure-time-extension/run_dynamic.py', 'c_check_engine')
 ORIGINAL_EXTENDED = timed.extended
@@ -148,3 +148,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

@@ -15,7 +15,9 @@
   "source_sha256": {
     "scheduler.c": "98a4e590e0b226343f420bdf944c4a8100bd184dca7d0effd3cac5f2ce97a692",
     "run_c.py": "bbddcd530d41712dab00cc53024fa9db564bff2dc61717ea73f3ea7b5cc4edaf",
-    "check.py": "521b23c65c16a184a283ce28dca4426b20cb589a5a2d713b53e8f237d7e17a8b",
+    "check.py": "8a7c2918ab899aa17c1625148d8a10ccc255fbd0dcc0ca855373ec7595cbd3d6",
     "Makefile": "0951b365abff303680782d88fa9d80c290c49058af1057de7f35a7ec5105efb2"
-  }
+  },
+  "python_reference": "experiments/incremental-drf-pilot/scheduling_reference.py",
+  "reference_cleanup_check": "140 deterministic comparisons passed after renaming; no calibration or experiment runs"
 }

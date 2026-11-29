@@ -3,12 +3,13 @@
 import math
 from fractions import Fraction as F
 from pathlib import Path
-import run_timed as t
+from run_comparison import module
+import scheduling_reference as t
 
 
 def main():
     here=Path(__file__).resolve().parent
-    engine=t.module(here.parent/'failure-time-extension/run_dynamic.py','timed_validation_engine')
+    engine=module(here.parent/'failure-time-extension/run_dynamic.py','timed_validation_engine')
     caps=(F(30),F(30));ratio=F(1);demands=[(3,1),(1,3),(2,2)]
     keys=('full_dpdrf_seconds','drf_step_seconds','drf_reset_seconds',
           'dpdrf_dispatch_seconds','drf_dispatch_seconds')
@@ -47,3 +48,4 @@ def main():
 
 
 if __name__=='__main__':main()
+

@@ -1,19 +1,15 @@
 #!/usr/bin/env python3
-"""Timing-aware pilot; calibrated Python operation costs, not a hardware scheduler."""
-import argparse
-import csv
-import gzip
-import hashlib
+"""Python scheduling reference for correctness checks.
+
+Consumes supplied workloads and action costs; performs no timing measurements,
+workload generation, result-file writing or standalone experiment runs.
+"""
 import heapq
-import json
 import math
-import platform
 import statistics
-import time
 from collections import deque
 from fractions import Fraction as F
-from pathlib import Path
-from run_comparison import module, Service
+from run_comparison import Service
 
 
 def extended(engine, users, caps, reserve=F(3,40)):
@@ -32,7 +28,7 @@ def extended(engine, users, caps, reserve=F(3,40)):
 
 
 def drain_step(heap, users, used, caps):
-    """One heap pop, feasibility check and possible push; shared with calibration."""
+    """One heap pop, feasibility check and possible push for reference checks."""
     share,i=heapq.heappop(heap)
     if i not in users:
         return i,False,False
@@ -44,58 +40,6 @@ def drain_step(heap, users, used, caps):
         for r in range(2):used[r]+=u.d[r]
         heapq.heappush(heap,(u.tasks*u.weight,i))
     return i,True,fits
-
-
-def calibrate(engine,ratio,caps,demands):
-    data={}
-    for n in (100,200,400):
-        ds=(demands*((n+len(demands)-1)//len(demands)))[:n]
-        cs=tuple(c*n/len(demands) for c in caps)
-        full=[];step=[];reset=[];counts=[]
-        for rep in range(31):
-            users={i:engine.User(d,engine.weight(d,ratio)) for i,d in enumerate(ds)}
-            start=time.process_time_ns();extended(engine,users,cs)
-            elapsed=(time.process_time_ns()-start)/1e9
-            if rep:full.append(elapsed)
-            start=time.process_time_ns()
-            heap=[(0,i) for i in users];heapq.heapify(heap)
-            if rep:reset.append((time.process_time_ns()-start)/1e9)
-            used=[0,0];steps=0
-            start=time.process_time_ns()
-            while heap:
-                drain_step(heap,users,used,cs);steps+=1
-            elapsed=(time.process_time_ns()-start)/1e9
-            if rep:step.append(elapsed/steps);counts.append(steps)
-        # Dispatch, exact newcomer arithmetic, resource checks, and heap insertion.
-        target,_,_,cutoff=extended(engine,{i:engine.User(d,engine.weight(d,ratio))
-                                         for i,d in enumerate(ds)},cs)
-        dispatch={}
-        for kind in ('dpdrf','drf'):
-            samples=[]
-            for rep in range(6):
-                start=time.process_time_ns()
-                for j in range(3000):
-                    d=ds[j%n];w=engine.weight(d,ratio)
-                    if kind=='dpdrf':
-                        g=target.numerator//(target.denominator*w)
-                        if cutoff is not None and g*w<=cutoff:g+=1
-                        all(g*d[r]<=int(cs[r]) for r in range(2))
-                    else:
-                        h=[(j,0)];heapq.heappush(h,(w,1));heapq.heappop(h)
-                if rep:samples.append((time.process_time_ns()-start)/3e12)
-            dispatch[kind]=statistics.median(samples)
-        data[str(n)]=dict(full_dpdrf_seconds=statistics.median(full),
-                         drf_step_seconds=statistics.median(step),
-                         drf_reset_seconds=statistics.median(reset),
-                         dpdrf_dispatch_seconds=dispatch['dpdrf'],
-                         drf_dispatch_seconds=dispatch['drf'],
-                         drf_full_steps=statistics.median(counts),
-                         full_dpdrf_range=[min(full),max(full)])
-    return dict(python=platform.python_version(),platform=platform.platform(),
-                repetitions=30,by_population=data,
-                scope='Process CPU, observer/logging excluded; Python implementation calibration. '
-                      'Per-step mean charges failed-fit checks as well as grants. '
-                      'Dispatch is a microbenchmark approximation, not an instruction-level model.')
 
 
 class Timed:
@@ -293,68 +237,3 @@ def trial(trace,kind,engine,ratio,caps,demands,calibration,scale,horizon,reset_e
     result,records=p.finish(p.now)
     result['horizon']=p.now
     return result,records,events,p
-
-
-def main():
-    ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--output',type=Path,required=True)
-    ap.add_argument('--capacity-multiplier',default='1')
-    args=ap.parse_args();out=args.output
-    if out.exists():raise SystemExit('Choose a fresh output directory')
-    out.mkdir(parents=True)
-    here=Path(__file__).resolve().parent;root=here.parent
-    engine=module(root/'failure-time-extension/run_dynamic.py','timed_engine')
-    matched=module(root/'matched-pdrf-pilot/run_matched.py','timed_matched')
-    multiplier=F(args.capacity_multiplier)
-    if multiplier<=0:ap.error('Capacity multiplier must be positive')
-    initial_k=F('1.5')*multiplier
-    static,ratio,caps,demands=engine.load_inputs(root/'capacity-buffer-pilot/results',initial_k)
-    calibration=calibrate(engine,ratio,caps,demands)
-    (out/'calibration.json').write_text(json.dumps(calibration,indent=2)+'\n')
-    print('Calibration: '+json.dumps(calibration['by_population']['200']),flush=True)
-    results=[];users=[];events=[];validation=[];fullrows=[]
-    from run_extended import Policy
-    for run in range(2):
-        trace=list(matched.event_stream(engine,static,demands,run,20261123,200.,1.,10.))
-        digest=hashlib.sha256(''.join(f'{t.hex()}|{kind}|{i}|{d[0]}|{d[1]}\n'
-                                    for t,kind,i,d in trace).encode()).hexdigest()
-        for label,scale in [('zero',math.inf),('1_second',1.),('60_seconds',60.)]:
-            for kind in ('dpdrf','drf'):
-                result,rows,ev,p=trial(trace,kind,engine,ratio,caps,demands,calibration,scale,10.)
-                for row in result.pop('full_records'):
-                    fullrows.append(dict(run=run,timing=label,policy=kind,time=row['time'],
-                        kind=row['kind'],k=row.get('k',''),
-                        residual_1=row['residual_percent'][0],residual_2=row['residual_percent'][1]))
-                result.update(run=run,timing=label,policy=kind,trace_sha256=digest)
-                results.append(result)
-                for row in rows:row.update(run=run,timing=label,policy=kind)
-                users.extend(rows)
-                for row in ev:row.update(run=run,timing=label,policy=kind)
-                events.extend(ev)
-                if label=='zero' and kind=='dpdrf':
-                    oracle=Policy('oracle',engine,ratio,caps,demands,F('0.075'),arrival_rule='cutoff')
-                    for event in trace:oracle.step(event)
-                    oracle.advance(10.)
-                    assert p.used==oracle.used
-                    assert p.attempts==oracle.attempts
-                    assert all(math.isclose(a,b,abs_tol=1e-10) for a,b in zip(p.area,oracle.area))
-                    validation.append(dict(run=run,zero_dpdrf_matches_existing_kernel=True))
-                print(json.dumps({k:v for k,v in result.items() if k!='full_records'}),flush=True)
-        with gzip.open(out/f'trace_{run}.json.gz','wt') as f:json.dump(trace,f)
-    keys=list(dict.fromkeys(k for r in users for k in r))
-    with gzip.open(out/'users.csv.gz','wt',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=keys);w.writeheader();w.writerows(users)
-    with gzip.open(out/'events.csv.gz','wt',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=list(events[0]));w.writeheader();w.writerows(events)
-    with gzip.open(out/'full_allocations.csv.gz','wt',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=list(fullrows[0]));w.writeheader();w.writerows(fullrows)
-    (out/'summary.json').write_text(json.dumps(dict(results=results,
-        parameters=dict(k0=str(initial_k),capacity_multiplier=str(multiplier),
-                        reserve='0.075',departure_drop='0.10',runs=2,horizon=10,
-                        arrival_rate=200,departure_hazard=1,seconds_per_unit=[None,1,60]),
-        capacities=list(map(str,caps)),initial_demands=demands),indent=2)+'\n')
-    (out/'validation.json').write_text(json.dumps(validation,indent=2)+'\n')
-
-
-if __name__=='__main__':main()
-

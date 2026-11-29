@@ -10,7 +10,8 @@ import random
 import time
 from fractions import Fraction as F
 from pathlib import Path
-import run_timed as timed
+from run_comparison import module
+import scheduling_reference as timed
 from run_extended import Policy
 from run_comparison import Incremental
 from run_sweep_batch import write_json
@@ -114,7 +115,7 @@ def main():
                 demand_duration_independence=True,matched_arrivals_and_demands=True,
                 calibration='Reuse original reserved/DRF and saved unreserved catch-up costs unchanged')
     write_json(out/'protocol.json',config)
-    engine=timed.module(here.parent/'failure-time-extension/run_dynamic.py','duration_engine')
+    engine=module(here.parent/'failure-time-extension/run_dynamic.py','duration_engine')
     started=time.perf_counter();summaries=[];checks=[];prefix_checks=[]
     for rep in (0,1):
         original=here/'sweep-batch-01'/f'workload-s0.15-r{rep}'
@@ -194,3 +195,4 @@ def main():
 
 
 if __name__=='__main__':main()
+
