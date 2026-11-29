@@ -23,7 +23,7 @@ static void rdrf_arrival(Engine *s,size_t id) {
 
 static void rdrf_dispatch_idle(Engine *s) {
     if(s->wake) {
-        for(size_t j=0;j<s->bn;j++)s->heap[s->hn++]=s->scratch[j];
+        for(size_t j=0;j<s->bn;j++)s->heap[s->hn++]=s->work_ids[j];
         heapify(s);
         s->bn=0;
         s->wake=false;
@@ -60,7 +60,7 @@ static void rdrf_step_complete(Engine *s) {
             change(s,s->action_id,u->tasks+1);
             push(s,s->action_id);
         }
-        else s->scratch[s->bn++]=s->action_id;
+        else s->work_ids[s->bn++]=s->action_id;
     }
 }
 
