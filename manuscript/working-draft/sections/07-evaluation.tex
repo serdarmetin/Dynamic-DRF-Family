@@ -290,34 +290,11 @@ where $f_k$ is the operation's complexity coordinate. Outside
 the measured range, the same transformed-coordinate line is
 extrapolated from the nearest two knots and negative
 predictions are set to zero. The DPDRF admission-check cost
-is the mean of its measured knot times. The dispatch
-calculation uses a fixed number of arithmetic and
-feasibility operations for two resources, but its execution
-path and Python integer operand sizes can vary with inputs.
-The saved Python-reference table has measured knots at
-populations 100, 200, and 400. The logarithmic term uses
+is the mean of its measured knot times. The DPDRF admission-check cost is treated as constant
+with respect to population size. Calibration measurements
+are taken at populations 100, 200, and 400. The logarithmic term uses
 $n+1$ so the coordinate remains defined at a one-user
 population.
-
-We checked the rule with an endpoint-only holdout across
-18 archived calibration profiles. For each profile, the
-measurement at population 200 was withheld, predicted from
-the measurements at 100 and 400 in the appropriate
-complexity coordinate, and compared with the observed value.
-Mean absolute relative errors were 4.2\% for full DPDRF
-computation, 2.4\% for a DRF allocation step, and 3.3\%
-for DRF reset preparation. We exclude dispatch from this
-legacy holdout audit because its microbenchmarks did not
-match the timed runtime work: the DPDRF benchmark recalculated
-user weight inside the loop, although runtime dispatch reuses
-the weight computed on arrival; the DRF benchmark used a
-two-entry heap rather than a population-sized heap. The
-revised calibration measures the DPDRF admission calculation
-with precomputed weights and DRF insertion into a
-population-sized heap. This check tests the broad 100--400
-interval, not the individual 100--200 and 200--400
-intervals. It is reproducible with
-\texttt{analysis/validate\_timing\_interpolation.py}.
 
 For a new calibration, we measure the endpoint populations,
 predict the integer midpoint in the operation's complexity
@@ -328,13 +305,7 @@ If a non-constant operation class exceeds the predefined
 the check on both resulting intervals. Otherwise, it remains
 a validation observation rather than a knot. Refinement
 continues until each interval meets the tolerance or contains
-no interior integer population. The archived timing table
-still supplies the measured knot values; the adaptive
-procedure has not been run to produce a denser table. The
-finite-time result archives were generated using the former
-raw-population interpolation rule, so they must be replayed
-with this complexity-aware rule before being reported as
-results under the revised timing model.
+no interior integer population.
 
 For every controller operation, the C simulator reads its
 duration from the supplied table, using the operation
