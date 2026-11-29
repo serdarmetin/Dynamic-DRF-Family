@@ -1,0 +1,77 @@
+#ifndef DPDRF_SCHEDULER_INTERNAL_H
+#define DPDRF_SCHEDULER_INTERNAL_H
+
+#include <errno.h>
+#include <limits.h>
+#include <math.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+    unsigned long d[2], tasks, candidate;
+    long double weight;
+    bool live;
+    size_t position;
+    double arrival,last,integral,zero,first,end;
+} User;
+typedef struct {
+    double time;
+    char kind;
+    size_t id;
+} Event;
+typedef struct {
+    size_t n;
+    double value[5];
+} Cost;
+typedef enum { IDLE, FULL, RESET, STEP, DISPATCH } Action;
+
+typedef struct Engine Engine;
+typedef struct SchedulerOps SchedulerOps;
+struct SchedulerOps {
+    bool dpdrf;
+    void (*start_full)(Engine *, bool departure);
+    void (*arrival)(Engine *, size_t id);
+    void (*departure)(Engine *, size_t id);
+    void (*dispatch_idle)(Engine *);
+    void (*full_complete)(Engine *);
+    void (*reset_complete)(Engine *);
+    void (*step_complete)(Engine *);
+};
+struct Engine {
+    const SchedulerOps *ops;
+    User *u;
+    size_t n, ninitial, *heap, hn, *work_ids, bn, *active, pool_snapshot_n;
+    Event *events;
+    size_t ne, index, dispatched, action_id, pooln;
+    Cost *cost;
+    size_t nc;
+    long double reserve, target, candidate_target, candidate_k, cutoff, candidate_cutoff;
+    unsigned long cap[2],used[2],reference[2];
+    bool initial, filling, resetting, wake, failed, has_cutoff, candidate_has_cutoff, verbose;
+    Action action;
+    char event_kind;
+    double now,done,horizon,busy,area[2];
+    unsigned long attempts,completions,steps,starts,stops,initial_starts,departure_stops;
+    unsigned long arrival_resets,departure_resets;
+    size_t max_queue;
+};
+
+bool fits(Engine *s, User *u, unsigned long count);
+void change(Engine *s, size_t id, unsigned long count);
+int compare(Engine *s, size_t a, size_t b, bool candidate);
+void push(Engine *s, size_t id);
+size_t pop(Engine *s);
+void heapify(Engine *s);
+void full_record(Engine *s);
+void pool_add(Engine *s, size_t id);
+void pool_remove(Engine *s, size_t id);
+void sort(Engine *s, size_t *v, size_t *tmp, size_t lo, size_t hi);
+void schedule(Engine *s, Action action, int key);
+void set_weight(Engine *s, User *u);
+int scheduler_main(const SchedulerOps *ops, int argc);
+
+#endif
+
