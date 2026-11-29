@@ -153,6 +153,8 @@ def calibrate(engine, ratio, caps, demands, lower=100, upper=400,
     return {
         "python": platform.python_version(),
         "platform": platform.platform(),
+        "implementation": "Python reference scheduler",
+        "measurement_clock": "process CPU time via time.process_time_ns",
         "repetitions": 30,
         "warmup_repetitions": 1,
         "interpolation_tolerance": tolerance,
