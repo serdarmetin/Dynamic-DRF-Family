@@ -308,7 +308,7 @@ static void finish(Engine *s) {
         if(isnan(u->first))printf("null");
         else printf("%.17g",u->first-u->arrival);
         printf(",\"d_1\":%lu,\"d_2\":%lu,\"ds\":%.17g,\"initial\":%d,\"never_served\":%d,\"observed_duration\":%.17g,\"terminal_share\":%.17g,\"average_share\":",u->d[0],u->d[1],ds,j<s->ninitial,isnan(u->first),u->last-u->arrival,u->tasks*ds);
-        if(u->last>u->arrival)printf("%.17g",u->integral*ds/(u->end-u->arrival));
+        if(u->last>u->arrival)printf("%.17g",u->integral*ds/(u->last-u->arrival));
         else printf("null");
         puts("}");
     }
