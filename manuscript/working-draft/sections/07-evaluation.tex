@@ -272,24 +272,26 @@ simulator takes no time measurements during a run.
 
 The timing model represents five operation classes:
 full DPDRF computation, one DRF allocation step, DRF reset
-preparation, DPDRF dispatch, and DRF dispatch. The saved Python-reference calibration table contains
-costs measured at populations 100, 200, and 400. Costs are linearly interpolated between adjacent
-measured populations. Outside the measured range,
-costs are scaled proportionally from the nearest endpoint.
+preparation, DPDRF dispatch, and DRF dispatch. The saved
+Python-reference calibration table contains measurements
+at populations 100, 200, and 400. Costs are linearly
+interpolated between adjacent measured populations.
+Outside that range, costs are scaled proportionally from
+the nearest endpoint.
 
 We made a preliminary endpoint-only interpolation check
 using 18 archived calibration profiles. For each profile,
 the measured cost at population 200 was held out, predicted
-from the measurements at 100 and 400, and compared with
-the observed value. Mean absolute relative prediction
-errors were 4.9\% for full DPDRF computation, 2.8\% for a
-DRF allocation step, 3.4\% for DRF reset preparation,
-9.8\% for DPDRF dispatch, and 3.1\% for DRF dispatch.
-The maximum error for DPDRF dispatch was 30.2\%. This
-checks interpolation across the broad 100--400 interval;
-it does not validate the saved piecewise intervals
-100--200 and 200--400. The calculation is reproducible
-with \texttt{analysis/validate\_timing\_interpolation.py}.
+from measurements at 100 and 400, and compared with the
+observed value. Mean absolute relative prediction errors
+were 4.9\% for full DPDRF computation, 2.8\% for a DRF
+allocation step, 3.4\% for DRF reset preparation, 9.8\%
+for DPDRF dispatch, and 3.1\% for DRF dispatch. The
+maximum error for DPDRF dispatch was 30.2\%. This checks
+interpolation across the broad 100--400 interval; it does
+not validate the saved piecewise intervals 100--200 and
+200--400. The calculation is reproducible with
+\texttt{analysis/validate\_timing\_interpolation.py}.
 
 For the next calibration, we will build and validate the
 knots together. We first measure the endpoint populations.
@@ -307,47 +309,39 @@ This adaptive calibration has not yet replaced the saved
 results.
 
 For every controller operation, the C simulator reads its
-duration from the supplied table, selecting the operation
-class and interpolating by the current admitted population.
-It adds that duration to the simulated controller clock.
-The workload trace supplies event times; overlap with a
-busy controller follows from comparing those event times
-with operation completion times, not from a separate
-concurrency estimate.
-
-The event simulator advances a serial controller clock by
-each operation's calibrated duration. Arrivals and
-departures continue to occur while the controller is
-busy; external departures release resources immediately.
-At exact time ties, external events are processed before
-controller completions. Thus changing the physical-time
-mapping changes the duration of scheduler computation
-relative to workload events without changing the
-normalised workload trace.
+duration from the supplied table, using the operation
+class and current admitted population. It adds the
+duration to the simulated controller clock. The workload
+trace provides event times; overlap with a busy controller
+follows from comparing those times with operation
+completion times, not from a separate concurrency
+estimate. External departures release resources
+immediately. At exact time ties, external events precede
+controller completions. Initial filling is included in the
+observation period.
 
 DRF applies task assignments as their computations
 complete. DPDRF retains incumbent allocations while
-computing a snapshot of the processed user pool.
-When that computation finishes, departed users are
-omitted, allocation decreases are applied before
-increases, and pending arrivals are processed in
-first-in, first-out order.
-Initial filling is included in the observation period.
+computing a snapshot of the processed user pool. When
+that computation finishes, departed users are omitted,
+allocation decreases are applied before increases, and
+pending arrivals are processed in first-in, first-out
+order.
 
-The zero-reserve experiments retain the saved DRF
-and event-dispatch calibration. Paired measurements
-of the full DPDRF computations at zero and positive
-reserve adjust the full-computation cost through
-their measured ratio. This preserves the calibration
-basis across execution environments.
+The zero-reserve experiments retain the saved DRF and
+event-dispatch calibration. Paired measurements of full
+DPDRF computations at zero and positive reserve adjust
+the full-computation cost through their measured ratio.
+This preserves the calibration basis across execution
+environments.
 
 The timing model accounts for scheduler computation.
 Task execution changes are counted separately:
 context switching, checkpointing, restoration, and
-migration introduce no additional simulated delay.
-A sufficiently short session can end before its
-arrival is processed, so unserved users remain
-possible under finite computation times.
+migration introduce no additional simulated delay. A
+sufficiently short session can end before its arrival is
+processed, so unserved users remain possible under finite
+computation times.
 
 \subsection{Measurements}
 
