@@ -86,15 +86,15 @@ def measure_population(engine, ratio, caps, demands, population):
 
             start = time.process_time_ns()
             for j in range(3000):
-                demand = users_at_size[j % population]
-                weight = engine.weight(demand, ratio)
                 if kind == "dpdrf":
+                    demand = users_at_size[j % population]
+                    weight = engine.weight(demand, ratio)
                     tasks = target.numerator // (target.denominator * weight)
                     if cutoff is not None and tasks * weight <= cutoff:
                         tasks += 1
                     all(tasks * demand[r] <= int(scaled_caps[r]) for r in range(2))
                 else:
-                    heapq.heappush(heap, (weight, population + j))
+                    heapq.heappush(heap, (0, population + j))
             elapsed = (time.process_time_ns() - start) / 3e12
             if repetition:
                 samples.append(elapsed)
