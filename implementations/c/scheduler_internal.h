@@ -48,9 +48,9 @@ struct Engine {
     size_t ne, index, dispatched, action_id, pooln;
     Cost *cost;
     size_t nc;
-    long double reserve, target, candidate_target, candidate_k, cutoff, candidate_cutoff;
+    long double reserve, target, candidate_target, cutoff, candidate_cutoff;
     unsigned long cap[2],used[2],reference[2];
-    bool initial, filling, resetting, wake, failed, has_cutoff, candidate_has_cutoff, verbose;
+    bool initial, filling, resetting, wake, failed, has_cutoff, candidate_has_cutoff, candidate_valid, verbose;
     Action action;
     char event_kind;
     double now,done,horizon,busy,area[2];
