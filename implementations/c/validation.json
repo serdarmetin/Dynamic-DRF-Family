@@ -26,7 +26,7 @@
   },
   "current_validation": {
     "date": "2026-11-29",
-    "scope": "Strict C build, deterministic C-to-Python checks, sanitizer checks, Python reference checks, and bytecode compilation",
+    "scope": "Strict standalone C builds, deterministic C-to-Python checks, sanitizer checks, Python reference checks, and bytecode compilation",
     "compiler": "GCC 14.2.0",
     "python": "3.12.14",
     "deterministic_comparisons": 112,
@@ -37,15 +37,16 @@
     "python_reference_checks": "passed",
     "python_compileall": "passed",
     "source_sha256": {
-      "scheduler.c": "df6e10754abbf3b4955db9ff40e74c4b32014b38af63933558866c2fa1963a85",
-      "scheduler_internal.h": "4b1524b7cc550e1636a7988a9743323de4254f7959dacf4f05ef03bbb5b5dcaa",
-      "scheduler_nrdrf.c": "a0c99e4e277d035f3d0192681b2264e846c1377257d6414f6471c68efd03c7e5",
-      "scheduler_rdrf.c": "24c45d4989f23e68b6a6457954f6a3b9d631d62216224ca8ca3f188275229ac7",
-      "scheduler_dpdrf.c": "6d7c32d4dd2136288862702ed594f8e54555c8465350b1e7fe29231d6904fb9d",
-      "check.py": "82392cddaaf4b8c996909fa289a254e0ecca58b5874f24544e412fdb99e5e075",
+      "scheduler_nrdrf.c": "a768a8098ff4b2ec6e6127f2485ce486a2d4b9e1e977e374bd393b06c64f88b0",
+      "scheduler_nrdrf.h": "8109a8c8686ad97ab2fb71b6e1fc71ebd2356dd6d5ac5cbb3291342e3165f0b4",
+      "scheduler_rdrf.c": "72cef24d114625d0773b1d6ac9d36ca4bf69a56aaa640ff48ba2fea3c0cdc5de",
+      "scheduler_rdrf.h": "3b4df48f6cb7acaf27c4b9f091fbc9991e430e131edfc9a233ccca82673e7ffe",
+      "scheduler_dpdrf.c": "97c85619aacf2cca633bc4585b9205e09a252e8aabebfa86349404648cfe76fa",
+      "scheduler_dpdrf.h": "d8746d9dbecad98a177b3c0a6e7b3bdc364b3241da05c3567bc85a17eaa4e901",
+      "run_experiment.py": "964a1a3731c410d9cb3829f7c4872f9a308ec0e81947a396083d3be152c64e68",
       "run_c.py": "3906cf29d71bf58e18462e7976e6e72039c8f8602db300a9bf02f12b7e0c55b2",
       "analyse_results.py": "49714f0c13bce944f80f1730e38b0bd68597130cac0beb16f93b338f23399b31",
-      "Makefile": "5341bd70310edb186b7fec8508cffc0d9069113b0878c28d2dd52322e465811b",
+      "Makefile": "59c471df02897973bcfaab14a5ccb800d4c22367ada32e5222eba5d2b15782d9",
       "python/scheduling_reference.py": "768268b50e8756f4c94a3cb4141416b4373e903c745c2d46f9f737f11f4b7a1e",
       "python/check_scheduling.py": "4866511a57aa6bab5d4283d664c40612173a2dda5ea3adb0975933e7ed34e5d0"
     }
