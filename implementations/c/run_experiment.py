@@ -108,7 +108,7 @@ def main():
                 Path(__file__).resolve().parent, policy,
                 capacities, initial_demands, trace, calibration,
                 math.inf if seconds_per_unit is None else seconds_per_unit,
-                args.horizon, reserve, states=True)
+                args.horizon, reserve)
             output_path = run_dir / filename
             write_jsonl(output_path, records)
             outputs.append({"policy": policy, "reserve": str(reserve),
