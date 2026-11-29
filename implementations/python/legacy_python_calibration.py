@@ -71,9 +71,11 @@ def measure_population(engine, ratio, caps, demands, population):
         i: engine.User(demand, engine.weight(demand, ratio))
         for i, demand in enumerate(users_at_size)
     }
-    target, _, counts, cutoff = extended(engine, dispatch_pool, scaled_caps)
+    target, _, dpdrf_counts, cutoff = extended(
+        engine, dispatch_pool, scaled_caps
+    )
     used = [
-        sum(counts[i] * user.demand[r]
+        sum(dpdrf_counts[i] * user.d[r]
             for i, user in dispatch_pool.items())
         for r in range(2)
     ]
