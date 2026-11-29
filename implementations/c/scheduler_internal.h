@@ -43,7 +43,7 @@ struct SchedulerOps {
 struct Engine {
     const SchedulerOps *ops;
     User *u;
-    size_t n, ninitial, *heap, hn, *work_ids, bn, *active, pool_snapshot_n;
+    size_t n, ninitial, *heap, hn, *work_ids, *active, work_count;
     Event *events;
     size_t ne, index, dispatched, action_id, pooln;
     Cost *cost;
