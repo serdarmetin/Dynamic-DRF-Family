@@ -276,7 +276,7 @@ def main():
     sys.modules[spec.name] = engine
     spec.loader.exec_module(engine)
 
-    _, ratio, capacities, demands = engine.load_inputs(
+    static, ratio, capacities, demands = engine.load_inputs(
         args.static_results, Fraction(args.capacity_scale)
     )
     result = calibrate(
@@ -288,6 +288,20 @@ def main():
         args.upper,
         args.tolerance,
     )
+
+    try:
+        input_path = args.static_results.resolve().relative_to(root).as_posix()
+    except ValueError:
+        input_path = str(args.static_results)
+
+    result["input_configuration"] = {
+        "static_results": input_path,
+        "capacity_scale": args.capacity_scale,
+        "initial_population": len(demands),
+        "workload_seed": static["parameters"].get("seed"),
+        "sigma": static["parameters"].get("sigma"),
+        "population_range": [args.lower, args.upper],
+    }
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n")
