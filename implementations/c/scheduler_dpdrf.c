@@ -1,6 +1,6 @@
-#include "scheduler_internal.h"
+#include "scheduler_dpdrf.h"
 
-void dpdrf_start_full(Engine *s,bool departure) {
+static void dpdrf_start_full(Engine *s,bool departure) {
     if(!s->initial) {
         s->attempts++;
         if(departure)s->departure_resets++;
@@ -48,7 +48,7 @@ void dpdrf_start_full(Engine *s,bool departure) {
                 used[r]+=u->candidate*u->d[r];
             }
         }
-        if(s->ops->extended_dpdrf) {
+        
             size_t *tmp=alloc(n,sizeof(*tmp));
             sort(s,s->order,tmp,0,n);
             free(tmp);
@@ -73,14 +73,14 @@ void dpdrf_start_full(Engine *s,bool departure) {
                     for(int r=0;r<2;r++)used[r]+=u->d[r];
                 }
             }
-        }
+        
     }
     mpq_clears(totals[0],totals[1],q,t,ceiling,NULL);
     mpz_clear(pivot);
     schedule(s,FULL,0);
 }
 
-void dpdrf_arrival(Engine *s,size_t id) {
+static void dpdrf_arrival(Engine *s,size_t id) {
     User *u=&s->u[id];
     pool_add(s,id);
     unsigned long g=proposal(s->target,u->weight);
@@ -96,7 +96,7 @@ void dpdrf_arrival(Engine *s,size_t id) {
     }
 }
 
-void dpdrf_departure(Engine *s,size_t id) {
+static void dpdrf_departure(Engine *s,size_t id) {
     (void)id;
     if(s->pooln&&!s->filling&&(s->reference[0]||s->reference[1])) {
         bool dropped=true;
@@ -111,7 +111,7 @@ void dpdrf_departure(Engine *s,size_t id) {
     }
 }
 
-void dpdrf_full_complete(Engine *s) {
+static void dpdrf_full_complete(Engine *s) {
 
         if(mpq_cmp_ui(s->candidate_k,1,1)<0) {
             s->failed=true;
@@ -142,7 +142,6 @@ void dpdrf_full_complete(Engine *s) {
 
 const SchedulerOps dpdrf_scheduler={
     .dpdrf=true,
-    .extended_dpdrf=true,
     .start_full=dpdrf_start_full,
     .arrival=dpdrf_arrival,
     .departure=dpdrf_departure,
