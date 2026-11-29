@@ -67,6 +67,7 @@ def main():
     engine = load_module(args.engine, "native_c_engine")
     generator = load_module(args.matched_generator, "matched_workload_generator")
     static, ratio, capacities, initial_demands = engine.load_inputs(args.static_results, F(args.k))
+    capacities = tuple(math.floor(capacity) for capacity in capacities)
     calibration, seconds_per_unit = calibration_from(args.calibration)
     manifest_runs = []
 
@@ -88,7 +89,7 @@ def main():
             "demand_seed": args.seed + 4 * run_index + 1,
             "duration_seed": args.seed + 4 * run_index + 2,
             "capacity_scale": args.k,
-            "capacities": [str(value) for value in capacities],
+            "capacities": list(capacities),
             "initial_demands": [list(demand) for demand in initial_demands],
             "trace": trace_json,
             "trace_sha256": trace_digest,
