@@ -42,7 +42,7 @@ def main():
     p = matched.Policy('fresh_pdrf', 0, engine, F(1), (F('4.5'),) * 2, [(1, 1)] * 2)
     assert p.target == F('2.25') and all(u.tasks == 2 for u in p.users.values())
 
-    static, ratio, caps, demands = engine.load_inputs(root / 'capacity-buffer-pilot/results', F('1.999'))
+    static, ratio, caps, demands = engine.load_inputs(Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results', F('1.999'))
     args = SimpleNamespace(seed=20261123, arrival_rate=200., departure_rate=1., horizon=5., k='1.999')
     policies = [matched.Policy(name, 0, engine, ratio, caps, demands) for name in matched.POLICIES]
     events = list(matched.event_stream(engine, static, demands, 0, args.seed, 200., 1., 5.))
@@ -58,11 +58,11 @@ def main():
                             original[f'integrated_utilization_{r+1}'], rel_tol=1e-12)
     assert results[0]['recomputation_starts'] == original['applied_recomputation_starts']
     assert results[0]['recomputation_stops'] == original['applied_recomputation_stops']
-    spec = importlib.util.spec_from_file_location('historical_policy', root / 'utilization-trigger-pilot/run_policy.py')
+    spec = importlib.util.spec_from_file_location('historical_policy', Path(__file__).resolve().parents[2]/'pilots'/'departure-trigger/run_policy.py')
     previous = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(previous)
     old, _, _, _, trace, _ = previous.simulate(
-        SimpleNamespace(static_results=root / 'capacity-buffer-pilot/results',
+        SimpleNamespace(static_results=Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results',
                         wall_seconds=20., max_events=len(events)), engine)
     assert old['events'] == len(events)
     assert old['total_attempts'] == results[1]['full_attempts']

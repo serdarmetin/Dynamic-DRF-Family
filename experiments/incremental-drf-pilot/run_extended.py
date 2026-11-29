@@ -104,7 +104,7 @@ def main():
     args=ap.parse_args();args.output.mkdir(parents=True,exist_ok=True)
     engine=module(root/'failure-time-extension/run_dynamic.py','extended_engine')
     matched=module(root/'matched-pdrf-pilot/run_matched.py','extended_matched')
-    static,ratio,caps,demands=engine.load_inputs(root/'capacity-buffer-pilot/results',F('1.999'))
+    static,ratio,caps,demands=engine.load_inputs(Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results',F('1.999'))
     allrows=[];summaries=[];fullrows=[];began=time.perf_counter()
     with gzip.open(args.output/'events.csv.gz','wt',newline='') as f:
         writer=None

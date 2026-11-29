@@ -82,7 +82,7 @@ This pilot neither measures actual hardware consumption nor compares runtime wit
 - `results/attempts.csv`: every recomputation attempt, its exact k, incoming demand, success indicator, and applied task changes.
 - `results/summary.json`: parameters, aggregates, uncertainty summary, source-data hashes, and output checksums.
 
-Individual ordinary events are regenerated from the stored seeds and code; the raw interval and attempt outcomes are retained. The fixed input demands and exact capacities are in the [static capacity-to-buffer pilot](../capacity-buffer-pilot/README.md). The summary records their SHA-256 hashes.
+Individual ordinary events are regenerated from the stored seeds and code; the raw interval and attempt outcomes are retained. The fixed input demands and exact capacities are in the [static capacity-to-buffer pilot](../../pilots/capacity-buffer/README.md). The summary records their SHA-256 hashes.
 
 From the repository root:
 
@@ -91,4 +91,4 @@ python experiments/low-buffer-recomputation-pilot/validate.py
 python experiments/low-buffer-recomputation-pilot/run_dynamic.py --output /tmp/dpdrf-low-buffer-recomputation-pilot-rerun
 ```
 
-The simulator uses Python's standard library. The default source-data location is the sibling `capacity-buffer-pilot/results` directory. No further simulations or parameter changes are implied by this report.
+The simulator uses Python's standard library. The default source-data location is the `pilots/capacity-buffer/results` directory. No further simulations or parameter changes are implied by this report.

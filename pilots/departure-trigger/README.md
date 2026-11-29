@@ -1,6 +1,6 @@
-# DPDRF with a 10% utilization-drop trigger
+# Departure trigger
 
-[Experiment overview](../README.md) · [Model and research roadmap](../../DPDRF-model.md)
+[Experiment overview](../../experiments/README.md) · [Model and research roadmap](../../DPDRF-model.md)
 
 This pilot records the departure-triggered DPDRF policy added to the original arrival-only mechanism. The original demand set, k_0 = 1.999 capacities, arrival rate 200, per-user departure rate 1, and random streams 20261123/20261124/20261125 are unchanged.
 
@@ -58,9 +58,9 @@ Only the first 10,000 event rows are retained as a CSV for direct inspection. Ev
 From the repository root:
 
 ```sh
-python experiments/utilization-trigger-pilot/validate.py
-python experiments/utilization-trigger-pilot/compare_prefix.py --output /tmp/dpdrf-paired-first-100.json
-python experiments/utilization-trigger-pilot/run_policy.py --output /tmp/dpdrf-utilization-trigger-pilot-rerun --wall-seconds 140
+python pilots/departure-trigger/validate.py
+python pilots/departure-trigger/compare_prefix.py --output /tmp/dpdrf-paired-first-100.json
+python pilots/departure-trigger/run_policy.py --output /tmp/dpdrf-utilization-trigger-pilot-rerun --wall-seconds 140
 ```
 
 For the same event prefix independent of machine speed, use `--max-events 46307328` with a sufficiently generous wall budget. This is a reproducibility instruction, not an additional run performed here. The numerical core uses the standard library; plotting uses numpy and matplotlib.

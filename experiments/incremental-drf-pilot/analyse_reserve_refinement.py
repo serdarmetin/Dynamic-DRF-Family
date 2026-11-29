@@ -9,7 +9,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 p=Path(__file__).resolve().parent
-out=p/'reserve-refinement-results'
+out=Path(__file__).resolve().parents[2]/'pilots'/'reserve-refinement'
 s=json.loads((out/'summary.json').read_text())
 x=np.array([100*float(b) for b in s['parameters']['reserves']])
 names=['cutoff_reserve_'+format(b,'g').replace('.','p') for b in x]
@@ -146,7 +146,7 @@ The independent Fraction reference passes 10,500 transitions, including 126 exac
 
 `summary.json` contains original per-run/pooled measurements; `validation.json` contains the checks. `tradeoff.csv` adds the dynamic decomposition; `decision.json` records the deployment-dependent interpretation and regression coefficients. The postprocessing script verifies its regression slope against an explicit trace-intercept least-squares design. No new workload was generated to create the plots or decomposition.
 
-Raw users, events, and full-allocation logs are retained in verified split ZIP archives. Follow [assembly instructions](../README.md#raw-archives), substituting `reserve-refinement-results`. Postprocessing does not rewrite raw archives. Reproduction commands:
+Raw users, events, and full-allocation logs are retained in verified split ZIP archives. Follow [assembly instructions](../../experiments/incremental-drf-pilot/README.md#raw-archives), using `--results pilots/reserve-refinement`. Postprocessing does not rewrite raw archives. Reproduction commands:
 
 ```bash
 # Starting another workload simulation requires user confirmation.
@@ -156,7 +156,7 @@ python experiments/incremental-drf-pilot/validate_reserve_refinement.py
 python experiments/incremental-drf-pilot/analyse_reserve_refinement.py
 ```
 
-Analysis and validation read the retained `reserve-refinement-results` directory. Core scripts use the standard library; plotting uses NumPy and Matplotlib. The recorded workload run, including final CSV writing, took approximately 46 seconds. The next stage is use-case selection, rather than continued reserve optimization.
+Analysis and validation read the retained `pilots/reserve-refinement` directory. Core scripts use the standard library; plotting uses NumPy and Matplotlib. The recorded workload run, including final CSV writing, took approximately 46 seconds. The next stage is use-case selection, rather than continued reserve optimization.
 '''
 (out/'README.md').write_text(text)
 print(json.dumps(dict(status='postprocessing complete',selection=report['selection_status'],regressions=fits),indent=2))

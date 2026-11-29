@@ -66,7 +66,7 @@ def main():
             if b is not None:
                 assert (None if policy.cutoff is None else F(policy.cutoff,1)/(ratio.numerator*caps[1]))==c
             checks+=1
-    out=p/'reserve-search-results'
+    out=Path(__file__).resolve().parents[2]/'pilots'/'reserve-search'
     s=json.loads((out/'summary.json').read_text());old=json.loads((p/'results/summary.json').read_text())
     for r in s['runs']:
         prev=next(x for x in old['runs'] if x['run']==r['run'])

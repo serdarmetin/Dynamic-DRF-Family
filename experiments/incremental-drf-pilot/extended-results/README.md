@@ -1,6 +1,6 @@
 # Initial extended-PDRF dynamic comparison
 
-25 November 2026. **Historical pilot:** nearest-rounded arrivals are superseded by the [pre-extra cutoff rule](../reserve-search-results/README.md); the unreserved variant is no longer a candidate. Explicitly authorized initial experiments. Four matched 100-unit trajectories, 200 initial users, arrival rate 200, departure hazard one, original calibrated two-resource capacities at k_0 = 1.999. All four policies receive the identical 160,359 external events; all initial allocations are computed independently by their own rules. No service-guarantee failure occurred. Lifetime observations remain censored.
+25 November 2026. **Historical pilot:** nearest-rounded arrivals are superseded by the [pre-extra cutoff rule](../../../pilots/reserve-search/README.md); the unreserved variant is no longer a candidate. Explicitly authorized initial experiments. Four matched 100-unit trajectories, 200 initial users, arrival rate 200, departure hazard one, original calibrated two-resource capacities at k_0 = 1.999. All four policies receive the identical 160,359 external events; all initial allocations are computed independently by their own rules. No service-guarantee failure occurred. Lifetime observations remain censored.
 
 ## Policies
 

@@ -66,7 +66,7 @@ def main():
             if b is not None:
                 assert (None if policy.cutoff is None else F(policy.cutoff,1)/(ratio.numerator*caps[1]))==c
             checks+=1
-    out=p/'reserve-refinement-results'
+    out=Path(__file__).resolve().parents[2]/'pilots'/'reserve-refinement'
     s=json.loads((out/'summary.json').read_text());old=json.loads((p/'results/summary.json').read_text())
     for r in s['runs']:
         prev=next(x for x in old['runs'] if x['run']==r['run'])
@@ -76,7 +76,7 @@ def main():
         for j in range(2):assert math.isclose(a['utilization'][j],z['utilization'][j],rel_tol=1e-12)
         for key in ('minimum_average_share','integrated_share'):
             assert math.isclose(a['completed_sessions'][key],z['completed_sessions'][key],rel_tol=1e-10)
-    prior=json.loads((p/'reserve-search-results/summary.json').read_text())
+    prior=json.loads((Path(__file__).resolve().parents[2]/'pilots'/'reserve-search/summary.json').read_text())
     matched=0
     for run in s['runs']:
         oldrun=next(r for r in prior['runs'] if r['run']==run['run'])

@@ -9,7 +9,7 @@ from pathlib import Path
 p=Path(__file__).resolve().parent
 root=p.parent
 old=root/'matched-pdrf-pilot/results'
-static=root/'capacity-buffer-pilot/results'
+static=Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results'
 meta=json.loads((old/'summary.json').read_text())
 capacities=tuple(F(x) for x in meta['capacity_exact'])
 ratio=capacities[0]/capacities[1]
@@ -97,6 +97,6 @@ result=dict(scope='Saved four-run 10% DPDRF traces only; no new simulation or tr
             structural_definition='unused capacity at the unrounded PDRF target, due to the current resource-demand mix',
             rounding_definition='unrounded aggregate allocation minus measured integer allocation at a saved full distribution',
             warning='Last-full-allocation residual is held only as an accounting reference over its observed interval. This decomposition does not predict utilisation under a different trigger.')
-(p/'results/buffer_audit.json').write_text(json.dumps(result,indent=2)+'\n')
-(p/'results/buffer_snapshots.json').write_text(json.dumps(snapshots,indent=2)+'\n')
+(Path(__file__).resolve().parents[2]/'pilots'/'buffer-estimation/results/buffer_audit.json').write_text(json.dumps(result,indent=2)+'\n')
+(Path(__file__).resolve().parents[2]/'pilots'/'buffer-estimation/results/buffer_snapshots.json').write_text(json.dumps(snapshots,indent=2)+'\n')
 print(json.dumps(result,indent=2))

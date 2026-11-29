@@ -5,7 +5,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-p=Path(__file__).resolve().parent/'reserve-search-results'
+p=Path(__file__).resolve().parents[2]/'pilots'/'reserve-search'
 s=json.loads((p/'summary.json').read_text());v=s['pooled'];base=v['dpdrf']['policy_cpu_seconds']
 styles=[('dpdrf','Ordinary DPDRF','#1765ad'),('cutoff_reserve_10','10%','#7544a5'),
         ('cutoff_reserve_7p5','7.5%','#bd3d71'),('cutoff_reserve_5','5%','#25974c')]

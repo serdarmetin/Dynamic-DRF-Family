@@ -1,4 +1,4 @@
-# Initial capacity sensitivity pilot
+# Capacity sensitivity
 
 26 November 2026. Four matched workload traces at initial k = 1.001, 1.5, and 1.999. This pilot selects a capacity setting for broader sweeps; it does not optimize capacity or reserve.
 
@@ -52,4 +52,4 @@ Exact initial k checks, positive live allocations, resource feasibility, and ind
 
 Run `python experiments/incremental-drf-pilot/run_capacity_sensitivity.py` from the repository root to reproduce into a fresh results directory. The script refuses to overwrite existing results.
 
-Raw event logs are archived in verified parts. Reassemble with `python experiments/incremental-drf-pilot/assemble_raw.py --results experiments/incremental-drf-pilot/capacity-sensitivity-results`, then extract `raw_outputs.zip`. The ZIP contains events.csv.gz; full_allocations.csv, summary.json, and validation.json are stored directly. No further workload experiments were run.
+Raw event logs are archived in verified parts. Reassemble with `python experiments/incremental-drf-pilot/assemble_raw.py --results pilots/capacity-sensitivity`, then extract `raw_outputs.zip`. The ZIP contains events.csv.gz; full_allocations.csv, summary.json, and validation.json are stored directly. No further workload experiments were run.

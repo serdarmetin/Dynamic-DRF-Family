@@ -256,7 +256,7 @@ def describe(values):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--static-results', type=Path,
-                   default=Path(__file__).resolve().parent.parent/'capacity-buffer-pilot'/'results')
+                   default=Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer'/'results')
     p.add_argument('--output', type=Path, default=Path('results'))
     p.add_argument('--k', default='1.999')
     p.add_argument('--arrival-rate', type=float, default=200.)

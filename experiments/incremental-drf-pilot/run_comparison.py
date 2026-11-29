@@ -204,7 +204,7 @@ def main():
     args.output.mkdir(parents=True,exist_ok=True)
     matched=module(root/'matched-pdrf-pilot/run_matched.py','incremental_matched')
     engine=module(root/'failure-time-extension/run_dynamic.py','incremental_engine')
-    static,ratio,capacities,demands=engine.load_inputs(root/'capacity-buffer-pilot/results',F(args.k))
+    static,ratio,capacities,demands=engine.load_inputs(Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results',F(args.k))
     summaries=[]; all_rows=[]; pairs=[]
     start=time.perf_counter()
     with gzip.open(args.output/'events.csv.gz','wt',newline='') as ef:

@@ -25,7 +25,7 @@ def main():
         saved=here/'timing-aware-results' if capacity==1 else here/'timing-capacity-results'/f'scale-{capacity}'
         spec=json.loads((saved/'summary.json').read_text())
         calibration=json.loads((saved/'calibration.json').read_text())
-        _,ratio,caps,demands=engine.load_inputs(root/'capacity-buffer-pilot/results',F('1.5')*capacity)
+        _,ratio,caps,demands=engine.load_inputs(Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results',F('1.5')*capacity)
         assert list(map(str,caps))==spec['capacities']
         for run in range(2):
             with gzip.open(saved/f'trace_{run}.json.gz','rt') as f:

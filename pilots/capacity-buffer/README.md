@@ -1,6 +1,6 @@
-# Static capacity-to-buffer pilot
+# Capacity buffer
 
-[Experiment overview](../README.md) · [Model and research roadmap](../../DPDRF-model.md)
+[Experiment overview](../../experiments/README.md) · [Model and research roadmap](../../DPDRF-model.md)
 
 This is the first synthetic calibration experiment for DPDRF. It examines the map from capacity to residual buffer with one fixed demand set. It does not simulate arrivals, departures, recomputation frequency, or lifetime, and it makes no empirical server-workload claim.
 
@@ -113,8 +113,8 @@ For follow-up capacity comparisons, select configurations using their actual two
 From the repository root:
 
 ```sh
-python experiments/capacity-buffer-pilot/validate.py
-python experiments/capacity-buffer-pilot/run_pilot.py --output /tmp/dpdrf-capacity-buffer-pilot-rerun
+python pilots/capacity-buffer/validate.py
+python pilots/capacity-buffer/run_pilot.py --output /tmp/dpdrf-capacity-buffer-pilot-rerun
 ```
 
 The numerical core uses Python's standard library (Python 3.12.14 used here). Plotting used matplotlib 3.10.8. Add `--no-plots` to run without matplotlib. The raw inputs and exact capacity ratio are retained to make allocation reconstruction independent of random-number-generation details.

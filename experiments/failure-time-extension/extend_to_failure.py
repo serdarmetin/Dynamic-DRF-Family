@@ -11,7 +11,7 @@ from types import SimpleNamespace
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--engine',type=Path,default=Path(__file__).resolve().parent/'run_dynamic.py')
-    p.add_argument('--static-results',type=Path,default=Path(__file__).resolve().parent.parent/'capacity-buffer-pilot'/'results')
+    p.add_argument('--static-results',type=Path,default=Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer'/'results')
     p.add_argument('--output',type=Path,default=Path('results'))
     p.add_argument('--wall-seconds',type=float,default=155.)
     options=p.parse_args()

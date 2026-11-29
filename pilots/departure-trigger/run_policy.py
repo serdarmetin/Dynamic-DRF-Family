@@ -243,8 +243,8 @@ def plot(output,summary,trace,codes):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--engine',type=Path,default=Path(__file__).resolve().parent.parent/'failure-time-extension'/'run_dynamic.py')
-    p.add_argument('--static-results',type=Path,default=Path(__file__).resolve().parent.parent/'capacity-buffer-pilot'/'results')
+    p.add_argument('--engine',type=Path,default=Path(__file__).resolve().parents[2]/'experiments'/'failure-time-extension'/'run_dynamic.py')
+    p.add_argument('--static-results',type=Path,default=Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer'/'results')
     p.add_argument('--output',type=Path,default=Path('results'))
     p.add_argument('--wall-seconds',type=float,default=150.)
     p.add_argument('--max-events',type=int,default=0)

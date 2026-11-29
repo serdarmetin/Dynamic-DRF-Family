@@ -9,10 +9,10 @@ import run_policy as policy
 
 
 def main():
-    root=Path(__file__).resolve().parent.parent
+    root=Path(__file__).resolve().parents[2]/'experiments'
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--engine',type=Path,default=root/'failure-time-extension'/'run_dynamic.py')
-    p.add_argument('--static-results',type=Path,default=root/'capacity-buffer-pilot'/'results')
+    p.add_argument('--static-results',type=Path,default=Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer'/'results')
     p.add_argument('--baseline-runs',type=Path,default=root/'low-buffer-recomputation-pilot'/'results'/'runs.csv')
     p.add_argument('--output',type=Path,default=Path('paired_first_100.json'))
     options=p.parse_args()

@@ -1,6 +1,6 @@
-# Reserve tradeoff: regressions and deployment-dependent choice
+# Reserve refinement
 
-25 November 2026. The authorized six-level reserve study is complete. **Present reserve as a parameter to choose according to the use case; no universal value is selected.** The previously suggested 4% is an illustrative compromise, not an agreed deployment default. Further buffer optimization is paused. **The user selected 7.5% reserve for all remaining experiments on 25 November 2026.** This fixes the experimental configuration while retaining use-case-dependent deployment choice. See the [model](../../../DPDRF-model.md) for current evaluation and manuscript priorities.
+25 November 2026. The authorized six-level reserve study is complete. **Present reserve as a parameter to choose according to the use case; no universal value is selected.** The previously suggested 4% is an illustrative compromise, not an agreed deployment default. Further buffer optimization is paused. **The user selected 7.5% reserve for all remaining experiments on 25 November 2026.** This fixes the experimental configuration while retaining use-case-dependent deployment choice. See the [model](../../DPDRF-model.md) for current evaluation and manuscript priorities.
 
 ## Fixed setting
 
@@ -69,7 +69,7 @@ The independent Fraction reference passes 10,500 transitions, including 126 exac
 
 `summary.json` contains original per-run/pooled measurements; `validation.json` contains the checks. `tradeoff.csv` adds the dynamic decomposition; `decision.json` records the deployment-dependent interpretation and regression coefficients. The postprocessing script verifies its regression slope against an explicit trace-intercept least-squares design. No new workload was generated to create the plots or decomposition.
 
-Raw users, events, and full-allocation logs are retained in verified split ZIP archives. Follow [assembly instructions](../README.md#raw-archives), substituting `reserve-refinement-results`. Postprocessing does not rewrite raw archives. Reproduction commands:
+Raw users, events, and full-allocation logs are retained in verified split ZIP archives. Follow [assembly instructions](../../experiments/incremental-drf-pilot/README.md#raw-archives), using `--results pilots/reserve-refinement`. Postprocessing does not rewrite raw archives. Reproduction commands:
 
 ```bash
 # Starting another workload simulation requires user confirmation.
@@ -79,4 +79,4 @@ python experiments/incremental-drf-pilot/validate_reserve_refinement.py
 python experiments/incremental-drf-pilot/analyse_reserve_refinement.py
 ```
 
-Analysis and validation read the retained `reserve-refinement-results` directory. Core scripts use the standard library; plotting uses NumPy and Matplotlib. The recorded workload run, including final CSV writing, took approximately 46 seconds. The next stage is use-case selection, rather than continued reserve optimization.
+Analysis and validation read the retained `pilots/reserve-refinement` directory. Core scripts use the standard library; plotting uses NumPy and Matplotlib. The recorded workload run, including final CSV writing, took approximately 46 seconds. The next stage is use-case selection, rather than continued reserve optimization.

@@ -15,7 +15,7 @@ from run_extended import Policy
 def main():
     p=Path(__file__).resolve().parent
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output',type=Path,default=p/'reserve-search-results')
+    parser.add_argument('--output',type=Path,default=Path(__file__).resolve().parents[2]/'pilots'/'reserve-search')
     parser.add_argument('--reserves',nargs='+',default=['0.05','0.075','0.10'])
     args=parser.parse_args()
     reserves=[F(value) for value in args.reserves]
@@ -29,7 +29,7 @@ def main():
     root=p.parent
     engine=module(root/'failure-time-extension/run_dynamic.py','reserve_engine')
     matched=module(root/'matched-pdrf-pilot/run_matched.py','reserve_matched')
-    static,ratio,caps,demands=engine.load_inputs(root/'capacity-buffer-pilot/results',F('1.999'))
+    static,ratio,caps,demands=engine.load_inputs(Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results',F('1.999'))
     results=[];allrows=[];fullrows=[];started=time.perf_counter()
     with gzip.open(out/'events.csv.gz','wt',newline='') as f:
         writer=None

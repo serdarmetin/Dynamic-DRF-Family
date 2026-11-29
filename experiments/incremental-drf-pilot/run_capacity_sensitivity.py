@@ -35,7 +35,7 @@ def pool(rows):
 
 def main():
     here=Path(__file__).resolve().parent
-    out=here/'capacity-sensitivity-results'
+    out=Path(__file__).resolve().parents[2]/'pilots'/'capacity-sensitivity'
     if out.exists():
         raise SystemExit('Refusing to overwrite results')
     out.mkdir()
@@ -43,7 +43,7 @@ def main():
     engine=module(root/'failure-time-extension/run_dynamic.py','capacity_engine')
     matched=module(root/'matched-pdrf-pilot/run_matched.py','capacity_matched')
     settings=['1.001','1.5','1.999']
-    inputs={k:engine.load_inputs(root/'capacity-buffer-pilot/results',F(k)) for k in settings}
+    inputs={k:engine.load_inputs(Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results',F(k)) for k in settings}
     static,ratio,_,demands=inputs[settings[0]]
     runs=[]; fullrows=[]; started=time.perf_counter()
     with gzip.open(out/'events.csv.gz','wt',newline='') as f:

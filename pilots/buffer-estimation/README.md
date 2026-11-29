@@ -1,6 +1,6 @@
-# Empirical reserve estimation from existing traces
+# Buffer estimation
 
-25 November 2026. **Historical estimate from plain-policy traces**, not a current reserve-selection instruction. The [reserve regressions](reserve-refinement-results/README.md) record the later trade-off study; the [model](../../DPDRF-model.md) gives current settings. This estimate used saved data only.
+25 November 2026. **Historical estimate from plain-policy traces**, not a current reserve-selection instruction. The [reserve regressions](../reserve-refinement/README.md) record the later trade-off study; the [model](../../DPDRF-model.md) gives current settings. This estimate used saved data only.
 
 ## Quantity estimated
 

@@ -1,6 +1,6 @@
-# Initial buffer search using cutoff-based arrivals
+# Reserve search
 
-25 November 2026. **Historical three-level search.** The [six-level refinement](../reserve-refinement-results/README.md) supersedes its reserve-selection discussion. The current experiments use 7.5%; the [model](../../../DPDRF-model.md) holds the roadmap. Numerical results below retain the original comparison against ordinary DPDRF.
+25 November 2026. **Historical three-level search.** The [six-level refinement](../reserve-refinement/README.md) supersedes its reserve-selection discussion. The current experiments use 7.5%; the [model](../../DPDRF-model.md) holds the roadmap. Numerical results below retain the original comparison against ordinary DPDRF.
 
 ## Mechanism
 
@@ -77,4 +77,4 @@ python experiments/incremental-drf-pilot/plot_reserve_search.py
 
 The simulation and controller portion completed in approximately 18 seconds before final output writing and postprocessing. This is an exploratory four-trace pilot at one demand-spread/capacity setting, not a completed buffer optimization or general fairness result.
 
-Raw files are retained in verified split ZIP parts. Follow [assembly and extraction instructions](../README.md#raw-archives) before postprocessing. Simulation commands are reproduction instructions; starting new experiments requires explicit user confirmation.
+Raw files are retained in verified split ZIP parts. Follow [assembly and extraction instructions](../../experiments/incremental-drf-pilot/README.md#raw-archives) before postprocessing. Simulation commands are reproduction instructions; starting new experiments requires explicit user confirmation.

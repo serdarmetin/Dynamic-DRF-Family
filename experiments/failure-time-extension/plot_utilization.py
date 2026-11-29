@@ -45,7 +45,7 @@ class Windows:
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--static-results',type=Path,default=Path(__file__).resolve().parent.parent/'capacity-buffer-pilot'/'results')
+    p.add_argument('--static-results',type=Path,default=Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer'/'results')
     p.add_argument('--results',type=Path,default=Path(__file__).resolve().parent/'results')
     args=p.parse_args()
     summary=json.loads((args.results/'summary.json').read_text())

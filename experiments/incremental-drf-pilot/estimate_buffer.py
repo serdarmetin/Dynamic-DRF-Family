@@ -7,7 +7,7 @@ from fractions import Fraction as F
 from pathlib import Path
 
 p=Path(__file__).resolve().parent
-root=p.parent; old=root/'matched-pdrf-pilot/results'; static=root/'capacity-buffer-pilot/results'
+root=p.parent; old=root/'matched-pdrf-pilot/results'; static=Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results'
 meta=json.loads((old/'summary.json').read_text())
 caps=tuple(F(x) for x in meta['capacity_exact']); capfloat=tuple(map(float,caps)); ratio=caps[0]/caps[1]
 initial=[(int(r['d_1']),int(r['d_2'])) for r in csv.DictReader((static/'demands_and_ratios.csv').open())]
@@ -121,8 +121,8 @@ result['limitations']=[
     'A reserve must be linked to a desired absorption horizon/recomputation budget. A universal optimal buffer is not identified.',
     'This sizes extra residual headroom for net flows; it does not remove demand-mix slack. If a base allocation already leaves more than a proposed reserve, extension must consume some of that residual before the reserve becomes active.'
 ]
-(p/'results/buffer_estimate.json').write_text(json.dumps(result,indent=2)+'\n')
-(p/'results/buffer_interval_requirements.json').write_text(json.dumps(intervals,indent=2)+'\n')
+(Path(__file__).resolve().parents[2]/'pilots'/'buffer-estimation/results/buffer_estimate.json').write_text(json.dumps(result,indent=2)+'\n')
+(Path(__file__).resolve().parents[2]/'pilots'/'buffer-estimation/results/buffer_interval_requirements.json').write_text(json.dumps(intervals,indent=2)+'\n')
 print(json.dumps(dict(events=audited,zero_proposals=zero_proposals,
     interval_mean=result['completed_intervals_duration_weighted']['mean'],
     interval_sd=result['completed_intervals_duration_weighted']['population_sd'],

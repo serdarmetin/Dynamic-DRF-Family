@@ -8,8 +8,8 @@ import run_policy as policy
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--engine',type=Path,default=Path(__file__).resolve().parent.parent/'failure-time-extension'/'run_dynamic.py')
-    p.add_argument('--static-results',type=Path,default=Path(__file__).resolve().parent.parent/'capacity-buffer-pilot'/'results')
+    p.add_argument('--engine',type=Path,default=Path(__file__).resolve().parents[2]/'experiments'/'failure-time-extension'/'run_dynamic.py')
+    p.add_argument('--static-results',type=Path,default=Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer'/'results')
     options=p.parse_args()
     engine=policy.load_engine(options.engine)
     args=SimpleNamespace(static_results=options.static_results,

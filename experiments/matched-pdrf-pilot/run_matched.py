@@ -296,7 +296,7 @@ def main():
     root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--engine', type=Path, default=root / 'failure-time-extension/run_dynamic.py')
-    parser.add_argument('--static-results', type=Path, default=root / 'capacity-buffer-pilot/results')
+    parser.add_argument('--static-results', type=Path, default=Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--runs', type=int, default=4)
     parser.add_argument('--horizon', type=float, default=100.)
