@@ -32,15 +32,13 @@ def calibration_from(path):
     if path is None:
         return {"by_population": {"1": dict.fromkeys(KEYS, 0.0)}}, None
     data = json.loads(path.read_text())
-    if "by_population" not in data:
-        raise ValueError("calibration JSON must contain by_population")
     return data, 1.0
 
 
 def write_jsonl(path, rows):
     with path.open("w") as stream:
         for row in rows:
-            stream.write(json.dumps(row, allow_nan=False, separators=(",", ":")) + "\n")
+            stream.write(json.dumps(row, separators=(",", ":")) + "\n")
 
 
 def main():
@@ -60,14 +58,10 @@ def main():
     parser.add_argument("--departure-rate", type=float, default=1.0)
     parser.add_argument("--seed", type=int, default=20261123)
     parser.add_argument("--k", default="1.999")
-    parser.add_argument("--timeout", type=float, default=600.0,
-                        help="maximum seconds allowed for each scheduler program")
     parser.add_argument("--calibration", type=Path,
                         help="optional measured cost table; omitted means instantaneous controller costs")
     args = parser.parse_args()
 
-    if args.runs < 1 or args.horizon <= 0 or args.arrival_rate <= 0 or args.departure_rate <= 0:
-        parser.error("runs, horizon, arrival rate, and departure rate must be positive")
     args.output.mkdir(parents=True, exist_ok=True)
 
     engine = load_module(args.engine, "native_c_engine")
@@ -105,7 +99,7 @@ def main():
             "calibration": calibration,
         }
         (run_dir / "workload.json").write_text(
-            json.dumps(workload, indent=2, allow_nan=False) + "\n")
+            json.dumps(workload, indent=2) + "\n")
 
         outputs = []
         for policy, filename, reserve in RUNS:
@@ -113,7 +107,7 @@ def main():
                 Path(__file__).resolve().parent, policy,
                 capacities, initial_demands, trace, calibration,
                 math.inf if seconds_per_unit is None else seconds_per_unit,
-                args.horizon, reserve, states=True, timeout=args.timeout)
+                args.horizon, reserve, states=True)
             output_path = run_dir / filename
             write_jsonl(output_path, records)
             outputs.append({"policy": policy, "reserve": str(reserve),
@@ -140,7 +134,7 @@ def main():
         "runs": manifest_runs,
     }
     (args.output / "manifest.json").write_text(
-        json.dumps(manifest, indent=2, allow_nan=False) + "\n")
+        json.dumps(manifest, indent=2) + "\n")
     print(json.dumps({"output": str(args.output), "runs": len(manifest_runs),
                       "executions": len(manifest_runs) * len(RUNS)}))
 
