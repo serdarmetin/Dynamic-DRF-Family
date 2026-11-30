@@ -409,16 +409,19 @@ static void external(Engine *s) {
     if (event->kind == 'A') {
         set_weight(s, u);
         u->live = true;
-        u->arrival = s->now;
-        u->last = s->now;
+        u->arrival = event->time;
+        u->last = event->time;
         if (s->ops->arrival) {
             s->ops->arrival(s, event->id);
         }
     }
     else {
-        touch(u, s->now);
+        touch(u, event->time);
         u->live = false;
         for (int resource = 0; resource < 2; resource++) {
+            s->area[resource] -= delay * (double)u->tasks *
+                                 (double)u->d[resource] /
+                                 (double)s->cap[resource];
             s->used[resource] -= u->tasks * u->d[resource];
         }
         s->departure_stops += u->tasks;
