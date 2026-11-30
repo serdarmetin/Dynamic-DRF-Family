@@ -83,7 +83,7 @@ static void calculate_target(Engine *s) {
     }
 }
 
-static void apply_decreases(Engine *s) {
+static bool apply_decreases(Engine *s) {
     for (size_t index = 0; index < s->work_count; index++) {
         size_t id = s->work_ids[index];
         User *u = &s->u[id];
@@ -92,8 +92,12 @@ static void apply_decreases(Engine *s) {
             change(s, id, u->candidate);
             operation_end(s, DPDRF_APPLY);
             safe_boundary(s);
+            if (s->now >= s->horizon || s->failed) {
+                return false;
+            }
         }
     }
+    return true;
 }
 
 static void prepare_commitments(Engine *s) {
@@ -111,7 +115,7 @@ static void prepare_commitments(Engine *s) {
     }
 }
 
-static void apply_increases(Engine *s) {
+static bool apply_increases(Engine *s) {
     for (size_t index = 0; index < s->work_count; index++) {
         size_t id = s->work_ids[index];
         User *u = &s->u[id];
@@ -120,8 +124,12 @@ static void apply_increases(Engine *s) {
             change(s, id, u->candidate);
             operation_end(s, DPDRF_APPLY);
             safe_boundary(s);
+            if (s->now >= s->horizon || s->failed) {
+                return false;
+            }
         }
     }
+    return true;
 }
 
 static void dpdrf_start_full(Engine *s, bool departure) {
@@ -136,14 +144,21 @@ static void dpdrf_start_full(Engine *s, bool departure) {
         calculate_target(s);
         operation_end(s, DPDRF_FULL);
         safe_boundary(s);
+        if (s->now >= s->horizon || s->failed) {
+            return;
+        }
         if (!s->candidate_valid) {
             s->failed = true;
             return;
         }
-        apply_decreases(s);
+        if (!apply_decreases(s)) {
+            return;
+        }
         prepare_commitments(s);
         s->dpdrf_phase = DPDRF_APPLYING;
-        apply_increases(s);
+        if (!apply_increases(s)) {
+            return;
+        }
         s->target = s->candidate_target;
         s->cutoff = s->candidate_cutoff;
         s->has_cutoff = s->candidate_has_cutoff;
