@@ -3,7 +3,7 @@ CFLAGS ?= -O2 -g
 CFLAGS += -std=c11 -Wall -Wextra -Wpedantic -Werror -pthread
 LDLIBS += -lm -pthread
 
-ENGINE = scheduler.c
+ENGINE = controller.c
 HEADERS = scheduler_internal.h scheduler_nrdrf.h scheduler_rdrf.h scheduler_dpdrf.h
 
 all: nrdrf rdrf dpdrf
