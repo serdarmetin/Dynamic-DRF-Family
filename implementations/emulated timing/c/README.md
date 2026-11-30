@@ -6,7 +6,7 @@ This directory contains three standalone C schedulers and the Python controller 
 - `rdrf`: release-all resetting DRF;
 - `dpdrf`: DPDRF, run with 0% and 7.5% reserve.
 
-The controller and scheduler are separate threads pinned to distinct physical CPU cores. The controller uses an absolute monotonic timer while a scheduler operation is running. It signals an event deadline without polling. The scheduler completes its current atomic operation, handles every due event at that safe boundary, and then continues with the updated user pool.
+The controller and scheduler are separate threads pinned to distinct physical CPU cores. The controller uses an absolute monotonic deadline across consecutive scheduler operations. It signals an event deadline without polling. The scheduler completes its current atomic operation, handles every due event at that safe boundary, and then continues with the updated user pool.
 
 When the scheduler has no work before the next event, the timer is disarmed and workload time advances directly to that event. Idle wall-clock time is therefore not introduced into the experiment.
 
@@ -23,7 +23,7 @@ The engine records monotonic wall-clock duration and count for:
 
 DPDRF target calculation is atomic. Its allocation changes are applied user by user. Arrivals during target calculation enter the pool and cause a following recomputation. During allocation, committed but not yet applied assignments are included in feasibility checks.
 
-NRDRF retains users whose next task does not fit and reconsiders them after resources are released. RDRF and DPDRF handle an event after the current atomic operation. The output reports event-to-boundary delay separately from scheduler-operation time.
+NRDRF retains users whose next task does not fit and reconsiders them after resources are released. RDRF and DPDRF handle an event after the current atomic operation. Allocations take effect at operation completion within the observation window. Departures release resources and end service at the boundary where they are handled. The output reports event-to-boundary delay in workload units and operation time in seconds.
 
 ## Build and run
 

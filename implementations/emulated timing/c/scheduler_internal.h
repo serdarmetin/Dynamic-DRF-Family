@@ -33,6 +33,11 @@ typedef struct {
     size_t id;
 } Event;
 
+typedef struct {
+    size_t id;
+    unsigned long previous;
+} AllocationChange;
+
 typedef enum {
     DPDRF_FULL,
     DRF_STEP,
@@ -63,6 +68,8 @@ struct SchedulerOps {
 struct Engine {
     const SchedulerOps *ops;
     User *u;
+    AllocationChange *changes;
+    size_t change_count;
     Event *events;
     size_t n;
     size_t ninitial;
@@ -117,6 +124,8 @@ struct Engine {
     pthread_mutex_t timer_mutex;
     pthread_cond_t timer_condition;
     struct timespec timer_deadline;
+    struct timespec epoch;
+    double epoch_time;
     struct timespec operation_started;
     unsigned long timer_generation;
     bool timer_armed;

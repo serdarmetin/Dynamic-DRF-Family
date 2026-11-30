@@ -133,6 +133,7 @@ static bool apply_increases(Engine *s) {
 }
 
 static void dpdrf_start_full(Engine *s, bool departure) {
+    if (s->now >= s->horizon || s->failed) return;
     bool cause = departure;
     do {
         count_full(s, cause);
@@ -154,8 +155,12 @@ static void dpdrf_start_full(Engine *s, bool departure) {
         if (!apply_decreases(s)) {
             return;
         }
+        operation_begin(s, DPDRF_APPLY);
         prepare_commitments(s);
+        operation_end(s, DPDRF_APPLY);
         s->dpdrf_phase = DPDRF_APPLYING;
+        safe_boundary(s);
+        if (s->now >= s->horizon || s->failed) return;
         if (!apply_increases(s)) {
             return;
         }
@@ -171,12 +176,13 @@ static void dpdrf_start_full(Engine *s, bool departure) {
         s->initial = false;
         s->completions++;
         full_record(s);
-    } while (s->recompute && !s->failed);
+    } while (s->recompute && !s->failed && s->now < s->horizon);
 }
 
 static void dpdrf_arrival(Engine *s, size_t id) {
     User *u = &s->u[id];
     operation_begin(s, DPDRF_DECISION);
+    set_weight(s, u);
     pool_add(s, id);
     if (s->dpdrf_phase == DPDRF_CALCULATING) {
         s->recompute = true;

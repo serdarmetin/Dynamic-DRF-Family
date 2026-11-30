@@ -20,11 +20,15 @@ static double seconds_between(struct timespec start, struct timespec end) {
 }
 
 static struct timespec add_seconds(struct timespec time, double seconds) {
-    time.tv_sec += (time_t)seconds;
+    time.tv_sec += (time_t)floor(seconds);
     time.tv_nsec += (long)((seconds - floor(seconds)) * 1000000000.0);
     if (time.tv_nsec >= 1000000000L) {
         time.tv_sec++;
         time.tv_nsec -= 1000000000L;
+    }
+    if (time.tv_nsec < 0) {
+        time.tv_sec--;
+        time.tv_nsec += 1000000000L;
     }
     return time;
 }
@@ -72,6 +76,12 @@ bool fits_pending(Engine *s, User *u, unsigned long count) {
 
 void change(Engine *s, size_t id, unsigned long count) {
     User *u = &s->u[id];
+    if (u->tasks == count) return;
+    s->changes[s->change_count++] = (AllocationChange){id, u->tasks};
+    u->tasks = count;
+}
+
+static void commit_change(Engine *s, User *u, unsigned long count) {
     touch(u, s->now);
     if (count > u->tasks) {
         unsigned long difference = count - u->tasks;
@@ -346,17 +356,10 @@ static void timer_arm(Engine *s) {
     if (s->index >= s->ne || s->events[s->index].time > s->horizon) {
         return;
     }
-    double delay = (s->events[s->index].time - s->now) *
+    double delay = (s->events[s->index].time - s->epoch_time) *
                    s->seconds_per_unit;
-    if (delay <= 0.0) {
-        atomic_store_explicit(&s->event_due, true,
-                              memory_order_release);
-        return;
-    }
-    struct timespec now;
-    clock_gettime(CLOCK_MONOTONIC, &now);
     pthread_mutex_lock(&s->timer_mutex);
-    s->timer_deadline = add_seconds(now, delay);
+    s->timer_deadline = add_seconds(s->epoch, delay);
     s->timer_generation++;
     s->timer_armed = true;
     pthread_cond_signal(&s->timer_condition);
@@ -373,7 +376,6 @@ static void timer_disarm(Engine *s) {
 
 void operation_begin(Engine *s, Operation operation) {
     (void)operation;
-    timer_arm(s);
     clock_gettime(CLOCK_MONOTONIC, &s->operation_started);
 }
 
@@ -383,24 +385,25 @@ void operation_end(Engine *s, Operation operation) {
     double duration = seconds_between(s->operation_started, finished);
     s->operation_seconds[operation] += duration;
     s->operation_count[operation]++;
-    timer_disarm(s);
-    double observed = (s->horizon - s->now) * s->seconds_per_unit;
+    double start = seconds_between(s->epoch, s->operation_started);
+    double observed = (s->horizon - s->epoch_time) * s->seconds_per_unit - start;
     if (observed > duration) {
         observed = duration;
     }
     if (observed > 0.0) {
         s->busy_observed_seconds += observed;
     }
-    double completion = s->now + duration / s->seconds_per_unit;
-    if (completion > s->horizon) {
-        completion = s->horizon;
+    double completion = s->epoch_time +
+                        seconds_between(s->epoch, finished) / s->seconds_per_unit;
+    advance(s, fmin(s->horizon, completion));
+    for (size_t i = 0; i < s->change_count; i++) {
+        AllocationChange change = s->changes[i];
+        User *u = &s->u[change.id];
+        unsigned long count = u->tasks;
+        u->tasks = change.previous;
+        if (completion <= s->horizon) commit_change(s, u, count);
     }
-    advance(s, completion);
-    if (s->index < s->ne &&
-        s->events[s->index].time <= s->now) {
-        atomic_store_explicit(&s->event_due, true,
-                              memory_order_release);
-    }
+    s->change_count = 0;
 }
 
 static void external(Engine *s) {
@@ -413,8 +416,9 @@ static void external(Engine *s) {
             s->event_delay_max = delay;
         }
     }
+    timer_disarm(s);
+    timer_arm(s);
     if (event->kind == 'A') {
-        set_weight(s, u);
         u->live = true;
         u->arrival = event->time;
         u->last = event->time;
@@ -423,12 +427,9 @@ static void external(Engine *s) {
         }
     }
     else {
-        touch(u, event->time);
+        touch(u, s->now);
         u->live = false;
         for (int resource = 0; resource < 2; resource++) {
-            s->area[resource] -= delay * (double)u->tasks *
-                                 (double)u->d[resource] /
-                                 (double)s->cap[resource];
             s->used[resource] -= u->tasks * u->d[resource];
         }
         s->departure_stops += u->tasks;
@@ -441,17 +442,29 @@ static void external(Engine *s) {
 }
 
 void safe_boundary(Engine *s) {
-    bool signalled = atomic_exchange_explicit(&s->event_due, false,
-                                               memory_order_acquire);
-    if (!signalled &&
-        (s->index >= s->ne || s->events[s->index].time > s->now)) {
-        return;
+    if (s->failed || s->now >= s->horizon || s->index >= s->ne ||
+        s->events[s->index].time >= s->horizon) return;
+
+    bool signalled = atomic_load_explicit(&s->event_due, memory_order_acquire);
+    struct timespec boundary;
+    clock_gettime(CLOCK_MONOTONIC, &boundary);
+    double time = s->epoch_time +
+                  seconds_between(s->epoch, boundary) / s->seconds_per_unit;
+    advance(s, fmin(s->horizon, fmax(s->now, time)));
+    // A boundary can beat the controller's wake-up after the deadline.
+    if (s->now < s->horizon &&
+        (signalled || s->events[s->index].time <= s->now)) {
+        do {
+            external(s);
+        } while (!s->failed && s->now < s->horizon && s->index < s->ne &&
+                 s->events[s->index].time <= s->now);
     }
-    while (s->index < s->ne &&
-           s->events[s->index].time <= s->now &&
-           s->events[s->index].time <= s->horizon) {
-        external(s);
-    }
+}
+
+static void resume_clock(Engine *s) {
+    s->epoch_time = s->now;
+    clock_gettime(CLOCK_MONOTONIC, &s->epoch);
+    timer_arm(s);
 }
 
 static void snapshot(Engine *s, const char *type) {
@@ -485,6 +498,7 @@ static void read_input(Engine *s) {
     s->n = s->ninitial + s->ne;
     size_t allocation = s->n ? s->n : 1;
     s->u = calloc(allocation, sizeof(*s->u));
+    s->changes = calloc(allocation, sizeof(*s->changes));
     s->events = calloc(s->ne ? s->ne : 1, sizeof(*s->events));
     s->active = calloc(allocation, sizeof(*s->active));
     s->work_ids = calloc(allocation, sizeof(*s->work_ids));
@@ -669,6 +683,7 @@ static void finish(Engine *s) {
 
 static void cleanup(Engine *s) {
     free(s->u);
+    free(s->changes);
     free(s->events);
     free(s->active);
     free(s->heap);
@@ -681,6 +696,7 @@ int scheduler_main(const SchedulerOps *ops, int argc) {
     s.verbose = argc > 1;
     read_input(&s);
     start_controller(&s);
+    resume_clock(&s);
     s.ops->start_full(&s, false);
     while (!s.failed && s.now < s.horizon) {
         safe_boundary(&s);
@@ -695,7 +711,9 @@ int scheduler_main(const SchedulerOps *ops, int argc) {
             advance(&s, s.horizon);
             break;
         }
-        advance(&s, s.events[s.index].time);
+        timer_disarm(&s);
+        advance(&s, fmax(s.now, s.events[s.index].time));
+        resume_clock(&s);
         safe_boundary(&s);
         snapshot(&s, "external");
     }

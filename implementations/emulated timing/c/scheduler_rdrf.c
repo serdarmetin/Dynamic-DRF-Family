@@ -38,7 +38,7 @@ static void rdrf_arrival(Engine *s, size_t id) {
     }
     operation_end(s, DRF_DECISION);
     safe_boundary(s);
-    if (reset && u->live && !s->filling) {
+    if (reset && u->live && !s->filling && s->now < s->horizon) {
         s->ops->start_full(s, false);
     }
 }
