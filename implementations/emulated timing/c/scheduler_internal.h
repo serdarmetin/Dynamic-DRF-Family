@@ -22,6 +22,10 @@ typedef struct {
     double integral;
     double zero;
     double first;
+    double wait_busy;
+    double wait_resources;
+    double blocked_since;
+    bool blocked_for_first;
 } User;
 
 typedef struct {

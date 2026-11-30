@@ -40,15 +40,25 @@ static bool nrdrf_run_step(Engine *s) {
     if (s->wake) {
         operation_begin(s, DRF_DECISION);
         for (size_t index = 0; index < s->work_count; index++) {
-            s->heap[s->hn++] = s->work_ids[index];
+            size_t id = s->work_ids[index];
+            s->heap[s->hn++] = id;
         }
         heapify(s);
+        size_t blocked_count = s->work_count;
         s->work_count = 0;
         s->wake = false;
         if (s->hn) {
             s->filling = true;
         }
         operation_end(s, DRF_DECISION);
+        for (size_t index = 0; index < blocked_count; index++) {
+            User *u = &s->u[s->work_ids[index]];
+            if (u->blocked_for_first) {
+                double end = u->live ? s->now : u->last;
+                u->wait_resources += end - u->blocked_since;
+                u->blocked_for_first = false;
+            }
+        }
         safe_boundary(s);
         return true;
     }
@@ -56,6 +66,7 @@ static bool nrdrf_run_step(Engine *s) {
         operation_begin(s, DRF_STEP);
         size_t id = pop(s);
         User *u = &s->u[id];
+        bool blocked = false;
         s->steps++;
         if (u->position != SIZE_MAX) {
             if (fits(s, u, 1)) {
@@ -64,9 +75,14 @@ static bool nrdrf_run_step(Engine *s) {
             }
             else {
                 s->work_ids[s->work_count++] = id;
+                blocked = isnan(u->first);
             }
         }
         operation_end(s, DRF_STEP);
+        if (blocked) {
+            u->blocked_since = s->now;
+            u->blocked_for_first = true;
+        }
         safe_boundary(s);
         return true;
     }
