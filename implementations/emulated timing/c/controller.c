@@ -290,6 +290,7 @@ static const Event *external(Engine *s) {
     if (event->kind == 'A') {
         u->live = true;
         u->arrival = event->time;
+        u->wait_busy = s->now - event->time;
         u->last = event->time;
     }
     else {
@@ -491,6 +492,16 @@ static void finish(Engine *s) {
         else {
             printf("%.17g", u->first - u->arrival);
         }
+        double wait_end = isnan(u->first) ? u->last : u->first;
+        double observed_wait = wait_end - u->arrival;
+        double resource_wait = u->wait_resources;
+        if (u->blocked_for_first) {
+            resource_wait += fmax(0, wait_end - u->blocked_since);
+        }
+        double scheduling_wait = fmax(0, observed_wait - u->wait_busy - resource_wait);
+        printf(",\"wait_observed\":%.17g,\"wait_scheduler_busy\":%.17g,"
+               "\"wait_scheduling\":%.17g,\"wait_resources\":%.17g",
+               observed_wait, u->wait_busy, scheduling_wait, resource_wait);
         printf(",\"d_1\":%lu,\"d_2\":%lu,\"ds\":%.17g,"
                "\"initial\":%d,\"never_served\":%d,"
                "\"observed_duration\":%.17g,"

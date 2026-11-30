@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Replay a fixed scheduler workload three times and archive the results."""
 import json
+import math
 import os
 import platform
 import subprocess
@@ -75,10 +76,32 @@ def main():
         entry["configurations"] = []
         for configuration in run_data["outputs"]:
             with (run_dir / run_data["directory"] / configuration["file"]).open() as stream:
-                summary, = (row for line in stream if (row := json.loads(line))["type"] == "summary")
+                summary = None
+                users_checked = 0
+                for line in stream:
+                    row = json.loads(line)
+                    if row["type"] == "summary":
+                        summary = row
+                    if row["type"] != "user":
+                        continue
+                    parts = [row[key] for key in (
+                        "wait_scheduler_busy", "wait_scheduling", "wait_resources",
+                    )]
+                    endpoint = row["waiting_to_first"]
+                    if endpoint is None:
+                        endpoint = row["end"] - row["arrival"]
+                    if (any(part < 0 for part in parts)
+                            or not math.isclose(sum(parts), endpoint, abs_tol=1e-10)
+                            or not math.isclose(row["wait_observed"], endpoint, abs_tol=1e-10)
+                            or (configuration["policy"] != "nrdrf" and parts[2] != 0)):
+                        raise ValueError(f"Invalid wait breakdown in {configuration['file']} for user {row['user_id']}")
+                    users_checked += 1
+                if summary is None:
+                    raise ValueError(f"Missing scheduler summary in {configuration['file']}")
             seconds = sum(op["seconds"] for op in summary["operation_timing"].values())
             entry["configurations"].append({
                 **configuration, "scheduler_seconds": seconds, "summary": summary,
+                "wait_breakdowns_checked": users_checked,
             })
         save(output / "summary.json", report)
 
