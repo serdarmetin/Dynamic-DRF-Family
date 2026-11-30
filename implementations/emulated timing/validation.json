@@ -1,0 +1,56 @@
+{
+  "new_timing_calibration": false,
+  "workload_replays": false,
+  "comparative_sweeps": false,
+  "refactor_status": "three policy executables use a shared event/measurement engine; verified against deterministic Python reference checks",
+  "note": "No timing calibration, workload replay, or comparative experiment was run.",
+  "previous_validation": {
+    "date": "2026-11-29",
+    "scope": "Small deterministic correctness fixtures only",
+    "compiler": "GCC 14.2.0",
+    "gmp": "6.3.0",
+    "comparisons": 140,
+    "state_by_state_match": true,
+    "full_allocation_records_match": true,
+    "service_and_operation_counts_match": true,
+    "address_and_undefined_sanitizers": "passed",
+    "leak_sanitizer": "Unavailable under process tracing; disabled for sanitizer fixtures",
+    "source_sha256": {
+      "scheduler.c": "98a4e590e0b226343f420bdf944c4a8100bd184dca7d0effd3cac5f2ce97a692",
+      "run_c.py": "bbddcd530d41712dab00cc53024fa9db564bff2dc61717ea73f3ea7b5cc4edaf",
+      "check.py": "8a7c2918ab899aa17c1625148d8a10ccc255fbd0dcc0ca855373ec7595cbd3d6",
+      "Makefile": "0951b365abff303680782d88fa9d80c290c49058af1057de7f35a7ec5105efb2"
+    },
+    "python_reference": "experiments/incremental-drf-pilot/scheduling_reference.py",
+    "reference_cleanup_check": "140 deterministic comparisons passed after renaming; no calibration or experiment runs"
+  },
+  "current_validation": {
+    "date": "2026-11-29",
+    "scope": "Strict C builds, deterministic C-to-Python checks, sanitizer checks, Python reference checks, and bytecode compilation",
+    "compiler": "GCC 14.2.0",
+    "python": "3.12.14",
+    "deterministic_comparisons": 112,
+    "state_by_state_match": true,
+    "service_and_operation_counts_match": true,
+    "address_sanitizer": "passed; leak detection disabled",
+    "undefined_behavior_sanitizer": "passed",
+    "python_reference_checks": "passed",
+    "python_compileall": "passed",
+    "source_sha256": {
+      "scheduler.c": "11c2625872820b81efdbe0a5fad326d52bce6d22190243ce549034b466af961d",
+      "scheduler_internal.h": "72cc0cbb6bad88cab04449fc2ddfe406008fe3773e112f4b91e8c9bc3bd06639",
+      "scheduler_nrdrf.c": "1c862e1bcda4a7e5be994d96ac7aa8cd6f0270604e729da1d63e30afe2ce2743",
+      "scheduler_nrdrf.h": "6df6994f145f04e97e5822366c752903734133c3945dace25e2ec57e9fd79eca",
+      "scheduler_rdrf.c": "0c20ca280a5c519486fbdbf23ac35bf5c9e36e874f8d9cad4e2797d75fc49b5b",
+      "scheduler_rdrf.h": "1e88d77001acb7382f0dd86dc5c4752002826754b34c06fd63bc0c03f5d07630",
+      "scheduler_dpdrf.c": "d13fed3e124abe6979c1fdb3e985feb660f995286ae998d347c9ab5814b3ece6",
+      "scheduler_dpdrf.h": "36738a2e9c51b8eeb04d5b11e90d79a27a787f00ab0d119dfa797f34b02a8e0f",
+      "run_experiment.py": "964a1a3731c410d9cb3829f7c4872f9a308ec0e81947a396083d3be152c64e68",
+      "run_c.py": "3906cf29d71bf58e18462e7976e6e72039c8f8602db300a9bf02f12b7e0c55b2",
+      "analyse_results.py": "49714f0c13bce944f80f1730e38b0bd68597130cac0beb16f93b338f23399b31",
+      "Makefile": "78ad61da7fec2407bf956b864576ddad037e3662f0c44a47293979228b6d3569",
+      "python/scheduling_reference.py": "768268b50e8756f4c94a3cb4141416b4373e903c745c2d46f9f737f11f4b7a1e",
+      "python/check_scheduling.py": "4866511a57aa6bab5d4283d664c40612173a2dda5ea3adb0975933e7ed34e5d0"
+    }
+  }
+}
