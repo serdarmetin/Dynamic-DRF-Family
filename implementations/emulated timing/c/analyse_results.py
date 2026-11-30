@@ -44,7 +44,7 @@ def main():
             records = read_jsonl(run_dir / filename)
             summary = next(row for row in records if row["type"] == "summary")
             users = [row for row in records if row["type"] == "user"]
-            states = [row for row in records if row["type"] in ("external", "completion")]
+            states = [row for row in records if row["type"] in ("external", "operation")]
             average_shares = [row["average_share"] for row in users
                               if row["average_share"] is not None]
             summaries.append({
@@ -56,7 +56,12 @@ def main():
                 "full_attempts": summary["full_attempts"],
                 "full_completions": summary["full_completions"],
                 "drf_steps": summary["drf_steps"],
-                "controller_busy_percent": summary["controller_busy_percent"],
+                "scheduler_busy_percent": summary["scheduler_busy_percent"],
+                "event_delay_mean": summary["event_delay_mean"],
+                "event_delay_max": summary["event_delay_max"],
+                "scheduler_cpu": summary["scheduler_cpu"],
+                "controller_cpu": summary["controller_cpu"],
+                "operation_timing": json.dumps(summary["operation_timing"], separators=(",", ":")),
                 "arrival_resets": summary["arrival_resets"],
                 "departure_resets": summary["departure_resets"],
                 "users": len(users),
