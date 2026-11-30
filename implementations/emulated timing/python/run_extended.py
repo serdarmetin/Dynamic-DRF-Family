@@ -97,14 +97,14 @@ class Policy:
 
 
 def main():
-    p=Path(__file__).resolve().parent;root=Path(__file__).resolve().parents[2]/'experiments'
+    p=Path(__file__).resolve().parent;root=Path(__file__).resolve().parents[3]/'experiments'
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--runs',type=int,default=4);ap.add_argument('--horizon',type=float,default=100.)
-    ap.add_argument('--output',type=Path,default=Path(__file__).resolve().parents[2]/'obsoloted-trajectories/incremental-drf/extended-results')
+    ap.add_argument('--output',type=Path,default=Path(__file__).resolve().parents[3]/'obsoloted-trajectories/incremental-drf/extended-results')
     args=ap.parse_args();args.output.mkdir(parents=True,exist_ok=True)
     engine=module(root/'failure-time-extension/run_dynamic.py','extended_engine')
-    matched=module(Path(__file__).resolve().parents[2]/'pilots/matched-pdrf/run_matched.py','extended_matched')
-    static,ratio,caps,demands=engine.load_inputs(Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results',F('1.999'))
+    matched=module(Path(__file__).resolve().parents[3]/'pilots/matched-pdrf/run_matched.py','extended_matched')
+    static,ratio,caps,demands=engine.load_inputs(Path(__file__).resolve().parents[3]/'pilots'/'capacity-buffer/results',F('1.999'))
     allrows=[];summaries=[];fullrows=[];began=time.perf_counter()
     with gzip.open(args.output/'events.csv.gz','wt',newline='') as f:
         writer=None

@@ -9,7 +9,7 @@ import scheduling_reference as t
 
 def main():
     here=Path(__file__).resolve().parent
-    engine=module(Path(__file__).resolve().parents[2]/'experiments/failure-time-extension/run_dynamic.py','timed_validation_engine')
+    engine=module(Path(__file__).resolve().parents[3]/'experiments/failure-time-extension/run_dynamic.py','timed_validation_engine')
     caps=(F(30),F(30));ratio=F(1);demands=[(3,1),(1,3),(2,2)]
     keys=('full_dpdrf_seconds','drf_step_seconds','drf_reset_seconds',
           'dpdrf_dispatch_seconds','drf_dispatch_seconds')

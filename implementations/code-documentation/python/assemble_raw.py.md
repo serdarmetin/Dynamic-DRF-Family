@@ -1,6 +1,6 @@
 # assemble_raw.py
 
-[Overall structure](../README.md) · [Source file](../../python/assemble_raw.py)
+[Overall structure](../README.md) · [Source file](../../simulated%20timing/python/assemble_raw.py)
 
 Reassembles a saved raw-output ZIP from its parts and verifies the recorded hashes.
 

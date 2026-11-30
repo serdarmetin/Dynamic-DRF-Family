@@ -1,6 +1,6 @@
 # run_comparison.py
 
-[Overall structure](../README.md) · [Source file](../../python/run_comparison.py)
+[Overall structure](../README.md) · [Source file](../../simulated%20timing/python/run_comparison.py)
 
 Provides shared service accounting, the incremental DRF reference, and helpers used by other Python scripts. It also retains an older command-line comparison runner.
 

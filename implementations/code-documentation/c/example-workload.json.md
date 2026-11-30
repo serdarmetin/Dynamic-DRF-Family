@@ -1,6 +1,6 @@
 # example-workload.json
 
-[Overall structure](../README.md) · [Source file](../../c/example-workload.json)
+[Overall structure](../README.md) · [Source file](../../simulated%20timing/c/example-workload.json)
 
 Provides a small example of the workload accepted by `run_c.py`.
 

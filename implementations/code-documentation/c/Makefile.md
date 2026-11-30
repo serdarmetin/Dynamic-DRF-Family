@@ -1,6 +1,6 @@
 # Makefile
 
-[Overall structure](../README.md) · [Source file](../../c/Makefile)
+[Overall structure](../README.md) · [Source file](../../simulated%20timing/c/Makefile)
 
 Builds three independent executables. Each combines `scheduler.c` with exactly one algorithm source and its header. The common event engine contains no scheduling policy. GMP is not required.
 

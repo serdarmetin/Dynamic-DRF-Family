@@ -9,7 +9,7 @@ The study examines **resource utilisation, lower-end service, admission response
 - [Problem definition, preliminaries, and mechanisms](DPDRF-model.md).
 - [Plain-policy arrival–departure analysis](docs/plain-policy-analysis.md).
 - [Current roadmap](ROADMAP.md): the sole active work plan.
-- [Software design](implementations/design/README.md): files and their responsibilities.
+- [Software design](implementations/code-documentation/README.md): files and their responsibilities.
 - [Working manuscript and source organisation](manuscript/working-draft/README.md).
 - [Parameter-development pilots](pilots/README.md).
 - [Experiment archive and correction status](experiments/README.md).
@@ -20,7 +20,7 @@ The study examines **resource utilisation, lower-end service, admission response
 
 The current manuscript narrative covers the abstract, introduction, system model, plain DPDRF, arrival–departure analysis, extension, discussion, and conclusion. Related work remains to be written, and the numerical evaluation is being redesigned.
 
-The unwanted departure-induced reset has been removed from the Python DRF comparator. A [C implementation](implementations/c/README.md) now provides the policies and shared event engine, with 140 deterministic comparisons against corrected Python. Native C timing calibration, timing-coverage review and replacement comparative measurements remain pending. Historical results have not been rerun.
+The unwanted departure-induced reset has been removed from the Python DRF comparator. A [C implementation](implementations/simulated%20timing/c/README.md) now provides the policies and shared event engine, with 140 deterministic comparisons against corrected Python. Native C timing calibration, timing-coverage review and replacement comparative measurements remain pending. Historical results have not been rerun.
 
 The one-minute/common-time-scaling condition has been removed from the revised study. New experiments will vary arrival rate and mean session duration separately, with ranges chosen in relation to measured algorithm execution times. Capacity treatment and the complete protocol remain to be agreed.
 

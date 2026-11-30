@@ -1,6 +1,6 @@
 # legacy_python_calibration.py
 
-[Overall structure](../README.md) · [Source file](../../python/legacy_python_calibration.py)
+[Overall structure](../README.md) · [Source file](../../simulated%20timing/python/legacy_python_calibration.py)
 
 Retains the old Python timing helper for historical experiment runners.
 

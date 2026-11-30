@@ -1,6 +1,6 @@
 # analyse_results.py
 
-[Overall structure](../README.md) · [Source file](../../c/analyse_results.py)
+[Overall structure](../README.md) · [Source file](../../simulated%20timing/c/analyse_results.py)
 
 Reads the four JSONL outputs for each run and writes comparison tables plus plots of resource utilisation over time and user average shares.
 

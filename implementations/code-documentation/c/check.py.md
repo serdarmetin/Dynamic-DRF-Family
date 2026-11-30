@@ -1,6 +1,6 @@
 # check.py
 
-[Overall structure](../README.md) · [Source file](../../c/check.py)
+[Overall structure](../README.md) · [Source file](../../simulated%20timing/c/check.py)
 
 Checks whether C and Python produce the same results on small predefined cases.
 

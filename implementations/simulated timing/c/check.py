@@ -8,8 +8,8 @@ from fractions import Fraction as F
 from pathlib import Path
 from run_c import run, KEYS
 
-ROOT = Path(__file__).resolve().parents[2]
-REFERENCE = ROOT / 'implementations/python'
+ROOT = Path(__file__).resolve().parents[3]
+REFERENCE = Path(__file__).resolve().parents[1] / 'python'
 sys.path.insert(0, str(REFERENCE))
 import scheduling_reference as timed
 from run_comparison import module

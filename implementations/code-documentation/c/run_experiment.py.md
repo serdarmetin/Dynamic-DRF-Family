@@ -1,6 +1,6 @@
 # run_experiment.py
 
-[Overall structure](../README.md) · [Source file](../../c/run_experiment.py)
+[Overall structure](../README.md) · [Source file](../../simulated%20timing/c/run_experiment.py)
 
 Builds one matched workload from the repository's existing static demand/capacity inputs and event generator, then invokes NRDRF, RDRF, and DPDRF with 0% and 7.5% reserve. All four invocations receive the same workload for each run; supplied inputs are assumed valid.
 

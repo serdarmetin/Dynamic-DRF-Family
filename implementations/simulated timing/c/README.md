@@ -2,7 +2,7 @@
 
 Added 29 November 2026. This is a C11 implementation of three separate scheduling executables. Each algorithm source has its own policy and `main`; the shared event simulation, input/output and measurement code is compiled into each executable from `scheduler.c`. The Python controller reuses the repository's matched workload generator and saves one JSONL file per algorithm configuration. A separate Python analysis script reads those files and produces summary tables and plots. No new timing calibration or comparative experiments accompany this refactor.
 
-The [software design document](../design/README.md) introduces the files and their responsibilities.
+The [software design document](../../code-documentation/README.md) introduces the files and their responsibilities.
 
 ## Policies
 
@@ -12,14 +12,14 @@ The [software design document](../design/README.md) introduces the files and the
 
 Each algorithm has its own source file and header, and builds as a separate executable. The common `scheduler.c` contains no allocation policy; each algorithm's source provides only its own policy callbacks and `main`. This avoids copying the same event and reporting code into all three policies. The controller invokes NRDRF once, RDRF once, and DPDRF twice with the two reserve settings. Each run shares one generated workload and records it with the output files.
 
-**DPDRF uses the 10% relative departure-drop trigger in both reserve runs.** The corresponding unwanted check was also removed from the Python reference `implementations/python/scheduling_reference.py`. Historical results are unchanged.
+**DPDRF uses the 10% relative departure-drop trigger in both reserve runs.** The corresponding unwanted check was also removed from the Python reference `../python/scheduling_reference.py`. Historical results are unchanged.
 
 ## Build and correctness checks
 
 Requires a C11 compiler and Make. Python 3 is needed for the controller, analysis, and checks; Matplotlib is needed to generate plots.
 
 ```sh
-cd implementations/c
+cd "implementations/simulated timing/c"
 make
 make check
 make sanitize
@@ -52,7 +52,7 @@ Supplied action costs are interpolated by current admitted population exactly as
 ```sh
 make
 python run_experiment.py
-python analyse_results.py ../../experiments/native-c/results
+python analyse_results.py ../../../experiments/native-c/results
 ```
 
 Each `run_XXXX` directory contains the shared `workload.json` and `nrdrf.jsonl`, `rdrf.jsonl`, `dpdrf_reserve_0.jsonl`, and `dpdrf_reserve_7p5.jsonl`. The controller defaults to instantaneous simulated controller costs. Pass `--calibration path.json` when a measured calibration table is available. `analyse_results.py` writes `summary.csv`, `users.csv`, utilisation-over-time plots, and a per-user average-share plot under `analysis/`.

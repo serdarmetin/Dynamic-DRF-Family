@@ -1,6 +1,6 @@
 # run_extended.py
 
-[Overall structure](../README.md) · [Source file](../../python/run_extended.py)
+[Overall structure](../README.md) · [Source file](../../simulated%20timing/python/run_extended.py)
 
 Provides the extended DPDRF reference used by historical pilots and checks. It also retains an older command-line comparison runner.
 

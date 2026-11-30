@@ -191,7 +191,7 @@ def write_csv(path,rows):
 
 
 def main():
-    root=Path(__file__).resolve().parents[2]/'experiments'
+    root=Path(__file__).resolve().parents[3]/'experiments'
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--output',type=Path,required=True)
     ap.add_argument('--runs',type=int,default=4)
@@ -202,9 +202,9 @@ def main():
     ap.add_argument('--departure-rate',type=float,default=1.)
     args=ap.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
-    matched=module(Path(__file__).resolve().parents[2]/'pilots/matched-pdrf/run_matched.py','incremental_matched')
+    matched=module(Path(__file__).resolve().parents[3]/'pilots/matched-pdrf/run_matched.py','incremental_matched')
     engine=module(root/'failure-time-extension/run_dynamic.py','incremental_engine')
-    static,ratio,capacities,demands=engine.load_inputs(Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results',F(args.k))
+    static,ratio,capacities,demands=engine.load_inputs(Path(__file__).resolve().parents[3]/'pilots'/'capacity-buffer/results',F(args.k))
     summaries=[]; all_rows=[]; pairs=[]
     start=time.perf_counter()
     with gzip.open(args.output/'events.csv.gz','wt',newline='') as ef:

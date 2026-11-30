@@ -1,6 +1,6 @@
 # Scheduler function guide
 
-This document describes the functions in `implementations/c/scheduler.c`. That file handles the common simulation, accounting and output; algorithm-specific decisions are supplied by the policy callbacks.
+This document describes the functions in `implementations/simulated timing/c/scheduler.c`. That file handles the common simulation, accounting and output; algorithm-specific decisions are supplied by the policy callbacks.
 
 ## Functions
 

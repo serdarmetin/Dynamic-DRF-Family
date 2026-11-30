@@ -1,6 +1,6 @@
 # check_scheduling.py
 
-[Overall structure](../README.md) · [Source file](../../python/check_scheduling.py)
+[Overall structure](../README.md) · [Source file](../../simulated%20timing/python/check_scheduling.py)
 
 Checks the Python scheduling reference on small predefined cases.
 
@@ -8,4 +8,4 @@ Checks the Python scheduling reference on small predefined cases.
 
 **Output:** Check results on standard output; no output file is written automatically.
 
-**Connections:** Uses `scheduling_reference.py` and the shared reference helpers. It is separate from the C/Python comparison check in `implementations/c/check.py`.
+**Connections:** Uses `scheduling_reference.py` and the shared reference helpers. It is separate from the C/Python comparison check in `implementations/simulated timing/c/check.py`.

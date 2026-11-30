@@ -7,10 +7,10 @@ on:
       - main
     paths:
       - ".github/workflows/python-timing-calibration.yml"
-      - "implementations/python/legacy_python_calibration.py"
+      - "implementations/simulated timing/python/legacy_python_calibration.py"
       - "analysis/compare_timing_calibrations.py"
-      - "implementations/python/run_comparison.py"
-      - "implementations/python/scheduling_reference.py"
+      - "implementations/simulated timing/python/run_comparison.py"
+      - "implementations/simulated timing/python/scheduling_reference.py"
       - "experiments/failure-time-extension/run_dynamic.py"
       - "pilots/capacity-buffer/run_pilot.py"
       - "pilots/capacity-buffer/results/summary.json"
@@ -35,7 +35,7 @@ jobs:
         run: |
           mkdir -p results
           for replicate in 1 2 3; do
-            python implementations/python/legacy_python_calibration.py \
+            python implementations/simulated timing/python/legacy_python_calibration.py \
               --output "results/calibration-$replicate.json"
           done
 

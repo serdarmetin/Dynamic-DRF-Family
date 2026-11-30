@@ -27,7 +27,7 @@ Carry the manuscript narrative into the problem definition and preliminaries. Se
 The current entry points are:
 
 - [Model and preliminaries](DPDRF-model.md).
-- [Software design](implementations/design/README.md).
+- [Software design](implementations/code-documentation/README.md).
 - [Plain-policy analysis](docs/plain-policy-analysis.md).
 - [Experiment index](experiments/README.md).
 - [Manuscript review status](manuscript/working-draft/REVIEW.md).
@@ -47,7 +47,7 @@ Before new comparative measurements:
 
 Absence of an observed trigger would not alone certify a fair runtime comparison. The previous replay audit was interrupted and is not a completed audit of the whole study. It is not a substitute for corrected measurements.
 
-The [C implementation](implementations/c/README.md) and the Python DRF correction are complete, with strict compilation and deterministic correctness checks. AddressSanitizer and UndefinedBehaviorSanitizer passed; LeakSanitizer could not run under this environment's process tracing. No workload replay, timing benchmark or new comparative experiment has been run.
+The [C implementation](implementations/simulated%20timing/c/README.md) and the Python DRF correction are complete, with strict compilation and deterministic correctness checks. AddressSanitizer and UndefinedBehaviorSanitizer passed; LeakSanitizer could not run under this environment's process tracing. No workload replay, timing benchmark or new comparative experiment has been run.
 
 Keep Python workload generation, analysis and plotting. Use the C policies and shared event engine for the revised measurements after agreeing native C calibration scope. Historical Python calibration values must not be labelled C measurements. Timing benchmarks and experiments still require explicit confirmation.
 

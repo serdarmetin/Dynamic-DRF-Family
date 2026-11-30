@@ -1,6 +1,6 @@
 # Python reference and shared utilities
 
-[Software design: overall structure and file descriptions](../design/README.md).
+[Software design: overall structure and file descriptions](../../code-documentation/README.md).
 
 This directory contains the Python reference code used to check the C implementation, plus a utility for assembling saved raw-data archives.
 
@@ -16,11 +16,12 @@ This directory contains the Python reference code used to check the C implementa
 The adaptive timing calibration can be run with:
 
 \`\`\`sh
-python3 implementations/python/legacy_python_calibration.py --output calibration.json
+cd "implementations/emulated timing/python"
+python3 legacy_python_calibration.py --output calibration.json
 \`\`\`
 
 It measures endpoint costs, tests interpolated population midpoints, and adds a midpoint as a knot when any operation exceeds the configured relative-error tolerance. The default tolerance is 5\%; use \`--tolerance\` to change it. Output contains both the knot table and the separate validation measurements.
 
-The C comparison check remains at [`implementations/c/check.py`](../c/check.py) and imports the reference from this directory. Pilot-specific scripts are beside their reports under [`pilots/`](../../pilots/README.md). Earlier comparison runners and result sets are retained under [`obsoloted-trajectories/incremental-drf/`](../../obsoloted-trajectories/incremental-drf/README.md).
+The C comparison check remains at [C comparison check](../c/check.py) and imports the reference from this directory. Pilot-specific scripts are beside their reports under [`pilots/`](../../../pilots/README.md). Earlier comparison runners and result sets are retained under [`obsoloted-trajectories/incremental-drf/`](../../../obsoloted-trajectories/incremental-drf/README.md).
 
 The existing C validation record describes the checks performed before this layout change; its source hashes remain historical provenance. This reorganisation does not claim new test, benchmark or experiment results.

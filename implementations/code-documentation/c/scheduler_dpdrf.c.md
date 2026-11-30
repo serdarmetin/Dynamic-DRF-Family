@@ -1,6 +1,6 @@
 # scheduler_dpdrf.c
 
-[Overall structure](../README.md) · [Source file](../../c/scheduler_dpdrf.c) · [Header](../../c/scheduler_dpdrf.h)
+[Overall structure](../README.md) · [Source file](../../simulated%20timing/c/scheduler_dpdrf.c) · [Header](../../simulated%20timing/c/scheduler_dpdrf.h)
 
 Implements DPDRF policy callbacks: full allocation, direct newcomer admission, departure-drop trigger, and reserve-controlled extra-task allocation. It also defines the DPDRF callback table and the program's `main`.
 

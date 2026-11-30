@@ -1,6 +1,6 @@
 # scheduling_reference.py
 
-[Overall structure](../README.md) · [Source file](../../python/scheduling_reference.py)
+[Overall structure](../README.md) · [Source file](../../simulated%20timing/python/scheduling_reference.py)
 
 Provides the Python scheduling simulation used to check the C implementation.
 
