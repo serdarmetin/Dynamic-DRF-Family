@@ -11,6 +11,7 @@ import importlib.util
 import json
 import math
 import platform
+import random
 import statistics
 import sys
 import time
@@ -29,12 +30,13 @@ KEYS = (
 )
 
 
-def measure_population(engine, ratio, caps, demands, population):
-    users_at_size = [
-        demands[i * len(demands) // population]
-        for i in range(population)
-    ]
-    scaled_caps = tuple(capacity * population / len(demands) for capacity in caps)
+def measure_population(engine, ratio, caps, demands, population, seed):
+    users_at_size = (
+        demands
+        if population == len(demands)
+        else random.Random(seed + population).sample(demands, population)
+    )
+    scaled_caps = caps
     full = []
     step = []
     reset = []
@@ -170,11 +172,11 @@ def interpolate(lower, upper, left, right, population):
     return prediction
 
 
-def calibrate(engine, ratio, caps, demands, lower=100, upper=400,
+def calibrate(engine, ratio, caps, demands, seed, lower=100, upper=400,
               tolerance=0.05):
     knots = {
-        str(lower): measure_population(engine, ratio, caps, demands, lower),
-        str(upper): measure_population(engine, ratio, caps, demands, upper),
+        str(lower): measure_population(engine, ratio, caps, demands, lower, seed),
+        str(upper): measure_population(engine, ratio, caps, demands, upper, seed),
     }
     validation = {}
 
@@ -191,7 +193,7 @@ def calibrate(engine, ratio, caps, demands, lower=100, upper=400,
             midpoint,
         )
         measured = measure_population(
-            engine, ratio, caps, demands, midpoint
+            engine, ratio, caps, demands, midpoint, seed
         )
         errors = {
             key: abs(predicted[key] - measured[key]) / measured[key]
@@ -267,6 +269,8 @@ def main():
         default=root / "pilots/capacity-buffer/results",
     )
     parser.add_argument("--capacity-scale", default="1.5")
+    parser.add_argument("--max-population", type=int, default=400)
+    parser.add_argument("--seed", type=int)
     parser.add_argument("--lower", type=int, default=100)
     parser.add_argument("--upper", type=int, default=400)
     parser.add_argument("--tolerance", type=float, default=0.05)
@@ -278,14 +282,39 @@ def main():
     sys.modules[spec.name] = engine
     spec.loader.exec_module(engine)
 
-    static, ratio, capacities, demands = engine.load_inputs(
-        args.static_results, Fraction(args.capacity_scale)
+    static = json.loads((args.static_results / "summary.json").read_text())
+    parameters = static["parameters"]
+    seed = args.seed if args.seed is not None else parameters["seed"]
+
+    if args.upper > args.max_population:
+        parser.error("--upper cannot exceed --max-population")
+
+    pilot_spec = importlib.util.spec_from_file_location(
+        "capacity_pilot",
+        root / "pilots/capacity-buffer/run_pilot.py",
+    )
+    pilot = importlib.util.module_from_spec(pilot_spec)
+    sys.modules[pilot_spec.name] = pilot
+    pilot_spec.loader.exec_module(pilot)
+
+    demands = pilot.generate(
+        args.max_population,
+        seed,
+        parameters["reference_grid"],
+        parameters["mu"],
+        parameters["sigma"],
+    )
+    base, _, _, capacity_calibration = pilot.balance(demands, seed + 1)
+    ratio = Fraction(capacity_calibration["balanced_ratio_exact"])
+    capacities = tuple(
+        capacity * Fraction(args.capacity_scale) for capacity in base
     )
     result = calibrate(
         engine,
         ratio,
         capacities,
         demands,
+        seed,
         args.lower,
         args.upper,
         args.tolerance,
@@ -299,10 +328,12 @@ def main():
     result["input_configuration"] = {
         "static_results": input_path,
         "capacity_scale": args.capacity_scale,
+        "capacity_basis_population": len(demands),
+        "capacity_fixed_across_population": True,
         "initial_population": len(demands),
-        "population_sampling": "systematic across the full input demand profile",
-        "workload_seed": static["parameters"].get("seed"),
-        "sigma": static["parameters"].get("sigma"),
+        "population_sampling": "seeded random subsets without replacement",
+        "workload_seed": seed,
+        "sigma": parameters.get("sigma"),
         "population_range": [args.lower, args.upper],
     }
 
