@@ -228,62 +228,35 @@ The main design therefore contains 144 trials.
 
 \subsection{Scheduler computation and event handling}
 
-The controller and the active scheduler run on separate
-physical cores. The controller maintains the workload event
-timeline and supplies arrivals and departures at their
-scheduled times. Each policy is run separately, in serial
-order, on the same scheduler core. The controller is common
-to all policies and is not included in scheduler-operation
-timings.
+The controller and scheduler run on one thread. A monotonic
+wall clock measures each scheduler operation. On completion,
+the controller advances workload time by the measured duration
+converted to workload units. It then processes events due at
+or before the new time in trace order. An event that becomes
+due during an operation is processed at the operation boundary.
+The difference between its scheduled and processing times is
+recorded as event delay. When scheduling work runs out, the
+controller advances workload time directly to the next event.
 
-The scheduler executes the algorithm directly. A monotonic
-wall clock measures the elapsed time of each scheduler
-operation; no timing calibration table or interpolation is used. The controller's simulated workload time determines
-event order and service intervals, not scheduler
-performance. When an event becomes due during an operation,
-the controller signals it and the scheduler yields at the
-next safe boundary, after completing the current atomic
-operation. The controller applies the event and returns
-control to the scheduler with the updated active-user set.
-Event-to-boundary delay is recorded separately from
-scheduler-operation time.
+A DRF step consists of heap selection, a feasibility check,
+and a possible one-task assignment. A newcomer processed
+during filling can participate in the next heap selection.
+For DPDRF, target calculation runs to completion and the
+resulting allocation changes are applied one user at a time.
+Arrivals processed during application are checked against
+residual capacity with planned assignments taken into account.
+Allocation changes take effect at operation completion.
 
-A DRF allocation step—heap selection, feasibility check,
-and possible one-task assignment—is atomic. An arrival
-during filling is inserted after the current step and can
-participate in the next heap selection. Reset preparation
-and each ensuing assignment are measured separately.
-For DPDRF, target calculation is atomic, while applying the
-resulting per-user allocations is incremental. Arrivals are
-processed between allocation steps against the current
-allocation state and residual capacities.
-
-The policies differ in how they wait for resources.
-NRDRF places a user whose next task does not fit in its
-waiting set and reconsiders that user when a departure
-releases resources. Under RDRF and DPDRF, an arrival may
-wait for the current atomic scheduler operation to finish;
-it is then processed at the next safe boundary. This
-scheduler-busy delay is distinct from waiting for a task
-to become resource-feasible under the policy.
-
-If the scheduler completes all available work before the
-next event, the controller disarms the event timer and
-advances workload time directly to that event. It does not
-keep the scheduler busy or charge idle time as scheduler
-computation. Timer delivery is subject to operating-system
-jitter; event-to-boundary delay is therefore measured
-rather than assumed to be zero.
-
-Operation timings are recorded separately for DRF heap
-steps, reset preparation, DPDRF target calculation, and
-DPDRF per-user allocation steps. Arrival-triggered DPDRF
-decisions and any resulting full calculation are recorded
-as their own operation categories. Controller event
-processing and output logging are excluded from these
-measurements. Their cost is kept separate. Fine-grained
-timing overhead is assessed by comparing otherwise matched
-runs with and without operation-level instrumentation.
+We record counts and elapsed times separately for DRF reset
+preparation, DRF heap steps, DPDRF target calculation,
+DPDRF allocation work, and the decisions of each policy.
+The DPDRF allocation category includes preparation of
+capacity commitments and per-user allocation changes.
+Trace checks, controller bookkeeping, and output logging take
+place outside the measured intervals and do not advance the
+workload clock. We characterise the timing overhead on the
+benchmark machine using repeated empty measurement intervals
+and report their mean, median, and standard deviation.
 
 Task execution changes are counted separately from
 scheduler computation. Context switching, checkpointing,
@@ -298,11 +271,10 @@ Equation~\eqref{eq:average-util}. The denominator is total
 capacity, including capacity available as an admission
 buffer.
 
-Scheduler busy time is the sum of measured scheduler
-operation durations divided by the observed physical
-duration. It includes initialisation. Controller work,
-event-to-boundary delay, and idle gaps are reported
-separately and are not counted as scheduler computation.
+The scheduler busy fraction is the measured scheduler time
+inside the observation window divided by the window duration
+under the chosen physical-time mapping. It includes
+initialisation. Event delay is reported separately.
 
 We record full-computation attempts after initialisation,
 task-unit starts, scheduler-induced task-unit stops, and
@@ -316,11 +288,26 @@ defined in Section~\ref{sec:model}. Completed users receive
 equal weight, including users with zero service. Initial
 users and subsequent arrivals are also examined separately.
 
-First-service waiting is measured in absolute physical time.
-Mean waiting includes zero waits among served, completed
-users. Users departing without service are counted
-separately. We also report p95 and p99 first-service waiting
-using the nearest-rank convention.
+For each user, observed waiting starts at the scheduled
+arrival time and ends at the first task allocation. For users
+who receive no task, observation ends at the processed
+departure or the end of the observation window, whichever
+comes first. We record three components in workload units:
+\begin{itemize}
+\item \emph{Scheduler busy delay}, from scheduled arrival
+to the start of arrival processing.
+\item \emph{Resource wait}, charged only to NRDRF, from each
+failed fit before first service until the user is reconsidered,
+departs, or reaches the observation endpoint.
+\item \emph{Scheduling wait}, the remaining time after
+arrival processing begins and before first service or the
+observation endpoint.
+\end{itemize}
+We check that the components sum to each user's observed
+wait. We convert waiting times to physical units using the
+workload mapping. First-service means and nearest-rank p95
+and p99 include zero waits among served, completed users.
+Users without service are counted separately.
 
 The comparisons use matched workload traces. User-level
 observations are summarised within each run; they are not
