@@ -83,7 +83,7 @@ struct Engine {
     unsigned long cap[2];
     unsigned long used[2];
     unsigned long reference[2];
-    unsigned long pending[2];
+    unsigned long committed[2];
     bool initial;
     bool filling;
     bool resetting;
