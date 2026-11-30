@@ -59,11 +59,10 @@ bool fits(Engine *s, User *u, unsigned long count) {
 
 bool fits_pending(Engine *s, User *u, unsigned long count) {
     for (int resource = 0; resource < 2; resource++) {
-        unsigned long free = s->cap[resource] - s->used[resource];
-        if (s->pending[resource] > free) {
+        if (s->committed[resource] > s->cap[resource]) {
             return false;
         }
-        free -= s->pending[resource];
+        unsigned long free = s->cap[resource] - s->committed[resource];
         if (u->d[resource] && count > free / u->d[resource]) {
             return false;
         }
