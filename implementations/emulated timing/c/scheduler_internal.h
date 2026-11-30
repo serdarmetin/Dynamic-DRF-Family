@@ -101,6 +101,7 @@ struct Engine {
     double area[2];
     double event_delay_total;
     double event_delay_max;
+    double busy_observed_seconds;
     double operation_seconds[OPERATION_COUNT];
     unsigned long operation_count[OPERATION_COUNT];
     unsigned long attempts;
