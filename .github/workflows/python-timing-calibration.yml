@@ -35,7 +35,7 @@ jobs:
         run: |
           mkdir -p results
           for replicate in 1 2 3; do
-            python implementations/simulated timing/python/legacy_python_calibration.py \
+            python "implementations/simulated timing/python/legacy_python_calibration.py" \
               --output "results/calibration-$replicate.json"
           done
 
