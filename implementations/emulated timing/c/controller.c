@@ -1,8 +1,6 @@
 #define _GNU_SOURCE
-#include <errno.h>
 #include <limits.h>
 #include <string.h>
-#include <unistd.h>
 #include "scheduler_internal.h"
 
 static const char *operation_name[OPERATION_COUNT] = {
@@ -17,20 +15,6 @@ static const char *operation_name[OPERATION_COUNT] = {
 static double seconds_between(struct timespec start, struct timespec end) {
     return (double)(end.tv_sec - start.tv_sec) +
            (double)(end.tv_nsec - start.tv_nsec) / 1000000000.0;
-}
-
-static struct timespec add_seconds(struct timespec time, double seconds) {
-    time.tv_sec += (time_t)floor(seconds);
-    time.tv_nsec += (long)((seconds - floor(seconds)) * 1000000000.0);
-    if (time.tv_nsec >= 1000000000L) {
-        time.tv_sec++;
-        time.tv_nsec -= 1000000000L;
-    }
-    if (time.tv_nsec < 0) {
-        time.tv_sec--;
-        time.tv_nsec += 1000000000L;
-    }
-    return time;
 }
 
 static void touch(User *u, double time) {
@@ -263,137 +247,6 @@ void full_record(Engine *s) {
            100.0 * (1.0 - (double)s->used[1] / s->cap[1]));
 }
 
-static int read_topology(int cpu, const char *field) {
-    char path[128];
-    snprintf(path, sizeof(path),
-             "/sys/devices/system/cpu/cpu%d/topology/%s",
-             cpu, field);
-    FILE *stream = fopen(path, "r");
-    int value = -1;
-    if (stream) {
-        if (fscanf(stream, "%d", &value) != 1) value = -1;
-        fclose(stream);
-    }
-    return value;
-}
-
-static void choose_cores(Engine *s) {
-    cpu_set_t allowed;
-    CPU_ZERO(&allowed);
-    sched_getaffinity(0, sizeof(allowed), &allowed);
-    s->scheduler_cpu = -1;
-    s->controller_cpu = -1;
-    for (int cpu = 0; cpu < CPU_SETSIZE; cpu++) {
-        if (!CPU_ISSET(cpu, &allowed)) {
-            continue;
-        }
-        if (s->scheduler_cpu < 0) {
-            s->scheduler_cpu = cpu;
-            continue;
-        }
-        int first_core = read_topology(s->scheduler_cpu, "core_id");
-        int first_package = read_topology(s->scheduler_cpu, "physical_package_id");
-        int core = read_topology(cpu, "core_id");
-        int package = read_topology(cpu, "physical_package_id");
-        if (core != first_core || package != first_package) {
-            s->controller_cpu = cpu;
-            break;
-        }
-    }
-    if (s->controller_cpu < 0) {
-        fputs("emulated timing requires two available physical CPU cores\n",
-              stderr);
-        exit(2);
-    }
-}
-
-static void pin_thread(int cpu) {
-    cpu_set_t set;
-    CPU_ZERO(&set);
-    CPU_SET(cpu, &set);
-    if (pthread_setaffinity_np(pthread_self(), sizeof(set), &set)) {
-        fputs("could not pin timing thread to its CPU core\n", stderr);
-        exit(2);
-    }
-}
-
-static void arm_next_event(Engine *s) {
-    atomic_store_explicit(&s->event_due, false, memory_order_release);
-    s->timer_armed = s->index < s->ne &&
-                     s->events[s->index].time < s->horizon;
-    if (s->timer_armed) {
-        double delay = (s->events[s->index].time - s->epoch_time) *
-                       s->seconds_per_unit;
-        s->timer_deadline = add_seconds(s->epoch, delay);
-    }
-}
-
-static void resume_clock(Engine *s) {
-    s->epoch_time = s->now;
-    clock_gettime(CLOCK_MONOTONIC, &s->epoch);
-    arm_next_event(s);
-}
-
-static const Event *external(Engine *s);
-
-static void *controller_main(void *argument) {
-    Engine *s = argument;
-    pin_thread(s->controller_cpu);
-    pthread_mutex_lock(&s->timer_mutex);
-    while (!s->timer_stop) {
-        if (s->handoff != HANDOFF_NONE) {
-            s->delivered = NULL;
-            if (s->handoff == HANDOFF_START) {
-                resume_clock(s);
-            }
-            else if (s->index < s->ne && s->events[s->index].time < s->horizon) {
-                advance(s, fmax(s->now, s->events[s->index].time));
-                s->delivered = external(s);
-                if (s->handoff == HANDOFF_IDLE) resume_clock(s);
-                else arm_next_event(s);
-            }
-            else {
-                advance(s, s->horizon);
-                s->timer_armed = false;
-            }
-            s->handoff = HANDOFF_NONE;
-            pthread_cond_broadcast(&s->timer_condition);
-        }
-        else if (s->timer_armed) {
-            int result = pthread_cond_timedwait(&s->timer_condition,
-                                                &s->timer_mutex,
-                                                &s->timer_deadline);
-            if (result == ETIMEDOUT) {
-                atomic_store_explicit(&s->event_due, true, memory_order_release);
-                s->timer_armed = false;
-            }
-        }
-        else {
-            pthread_cond_wait(&s->timer_condition, &s->timer_mutex);
-        }
-    }
-    pthread_mutex_unlock(&s->timer_mutex);
-    return NULL;
-}
-
-static void hand_off(Engine *s, Handoff reason) {
-    pthread_mutex_lock(&s->timer_mutex);
-    s->handoff = reason;
-    pthread_cond_broadcast(&s->timer_condition);
-    while (s->handoff != HANDOFF_NONE) {
-        pthread_cond_wait(&s->timer_condition, &s->timer_mutex);
-    }
-    const Event *event = s->delivered;
-    pthread_mutex_unlock(&s->timer_mutex);
-    if (!event) return;
-    if (event->kind == 'A' && s->ops->arrival) {
-        s->ops->arrival(s, event->id);
-    }
-    else if (event->kind == 'D' && s->ops->departure) {
-        s->ops->departure(s, event->id);
-    }
-}
-
 void operation_begin(Engine *s, Operation operation) {
     (void)operation;
     clock_gettime(CLOCK_MONOTONIC, &s->operation_started);
@@ -405,16 +258,14 @@ void operation_end(Engine *s, Operation operation) {
     double duration = seconds_between(s->operation_started, finished);
     s->operation_seconds[operation] += duration;
     s->operation_count[operation]++;
-    double start = seconds_between(s->epoch, s->operation_started);
-    double observed = (s->horizon - s->epoch_time) * s->seconds_per_unit - start;
+    double observed = (s->horizon - s->now) * s->seconds_per_unit;
     if (observed > duration) {
         observed = duration;
     }
     if (observed > 0.0) {
         s->busy_observed_seconds += observed;
     }
-    double completion = s->epoch_time +
-                        seconds_between(s->epoch, finished) / s->seconds_per_unit;
+    double completion = s->now + duration / s->seconds_per_unit;
     advance(s, fmin(s->horizon, completion));
     for (size_t i = 0; i < s->change_count; i++) {
         AllocationChange change = s->changes[i];
@@ -456,10 +307,14 @@ static const Event *external(Engine *s) {
 
 void safe_boundary(Engine *s) {
     while (!s->failed && s->now < s->horizon && s->index < s->ne &&
-           s->events[s->index].time < s->horizon &&
-           (atomic_load_explicit(&s->event_due, memory_order_acquire) ||
-            s->events[s->index].time <= s->now)) {
-        hand_off(s, HANDOFF_EVENT);
+           s->events[s->index].time <= s->now) {
+        const Event *event = external(s);
+        if (event->kind == 'A' && s->ops->arrival) {
+            s->ops->arrival(s, event->id);
+        }
+        else if (event->kind == 'D' && s->ops->departure) {
+            s->ops->departure(s, event->id);
+        }
     }
 }
 
@@ -542,30 +397,6 @@ static void read_input(Engine *s) {
     }
     s->pooln = s->ninitial;
     s->initial = true;
-    atomic_init(&s->event_due, false);
-}
-
-static void start_controller(Engine *s) {
-    choose_cores(s);
-    pin_thread(s->scheduler_cpu);
-    pthread_mutex_init(&s->timer_mutex, NULL);
-    pthread_condattr_t attributes;
-    pthread_condattr_init(&attributes);
-    pthread_condattr_setclock(&attributes, CLOCK_MONOTONIC);
-    pthread_cond_init(&s->timer_condition, &attributes);
-    pthread_condattr_destroy(&attributes);
-    pthread_create(&s->controller, NULL, controller_main, s);
-}
-
-static void stop_controller(Engine *s) {
-    pthread_mutex_lock(&s->timer_mutex);
-    s->timer_stop = true;
-    s->timer_armed = false;
-    pthread_cond_signal(&s->timer_condition);
-    pthread_mutex_unlock(&s->timer_mutex);
-    pthread_join(s->controller, NULL);
-    pthread_cond_destroy(&s->timer_condition);
-    pthread_mutex_destroy(&s->timer_mutex);
 }
 
 static void finish(Engine *s) {
@@ -600,7 +431,7 @@ static void finish(Engine *s) {
            "\"event_delay_mean\":%.17g,"
            "\"event_delay_max\":%.17g,"
            "\"arrival_resets\":%lu,\"departure_resets\":%lu,"
-           "\"scheduler_cpu\":%d,\"controller_cpu\":%d,"
+
            "\"operation_timing\":{",
            s->now,
            s->failed,
@@ -620,9 +451,7 @@ static void finish(Engine *s) {
            s->index ? s->event_delay_total / (double)s->index : 0.0,
            s->event_delay_max,
            s->arrival_resets,
-           s->departure_resets,
-           s->scheduler_cpu,
-           s->controller_cpu);
+           s->departure_resets);
     for (int operation = 0; operation < OPERATION_COUNT; operation++) {
         printf("%s\"%s\":{\"count\":%lu,\"seconds\":%.17g}",
                operation ? "," : "",
@@ -698,8 +527,6 @@ int scheduler_main(const SchedulerOps *ops, int argc) {
     s.ops = ops;
     s.verbose = argc > 1;
     read_input(&s);
-    start_controller(&s);
-    hand_off(&s, HANDOFF_START);
     s.ops->start_full(&s, false);
     while (!s.failed && s.now < s.horizon) {
         safe_boundary(&s);
@@ -710,11 +537,14 @@ int scheduler_main(const SchedulerOps *ops, int argc) {
             snapshot(&s, "operation");
             continue;
         }
-        hand_off(&s, HANDOFF_IDLE);
+        if (s.index >= s.ne || s.events[s.index].time >= s.horizon) {
+            advance(&s, s.horizon);
+            break;
+        }
+        advance(&s, fmax(s.now, s.events[s.index].time));
         safe_boundary(&s);
         snapshot(&s, "external");
     }
-    stop_controller(&s);
     finish(&s);
     cleanup(&s);
     return 0;

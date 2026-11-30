@@ -3,9 +3,6 @@
 
 #define _GNU_SOURCE
 #include <math.h>
-#include <pthread.h>
-#include <sched.h>
-#include <stdatomic.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -53,8 +50,6 @@ typedef enum {
     DPDRF_CALCULATING,
     DPDRF_APPLYING
 } DpdrfPhase;
-
-typedef enum { HANDOFF_NONE, HANDOFF_START, HANDOFF_EVENT, HANDOFF_IDLE } Handoff;
 
 typedef struct Engine Engine;
 typedef struct SchedulerOps SchedulerOps;
@@ -122,20 +117,7 @@ struct Engine {
     unsigned long departure_stops;
     unsigned long arrival_resets;
     unsigned long departure_resets;
-    pthread_t controller;
-    pthread_mutex_t timer_mutex;
-    pthread_cond_t timer_condition;
-    struct timespec timer_deadline;
-    struct timespec epoch;
-    double epoch_time;
     struct timespec operation_started;
-    Handoff handoff;
-    const Event *delivered;
-    bool timer_armed;
-    bool timer_stop;
-    atomic_bool event_due;
-    int scheduler_cpu;
-    int controller_cpu;
 };
 
 bool fits(Engine *s, User *u, unsigned long count);

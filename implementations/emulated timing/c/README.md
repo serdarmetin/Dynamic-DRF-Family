@@ -1,14 +1,12 @@
 # Emulated timing implementation
 
-This directory contains three standalone C schedulers and the Python controller for wall-clock emulation:
+This directory contains three standalone C schedulers and the Python controller for emulation with measured operation times:
 
 - `nrdrf`: non-resetting heap-based DRF;
 - `rdrf`: release-all resetting DRF;
 - `dpdrf`: DPDRF, run with 0% and 7.5% reserve.
 
-The controller and scheduler are separate threads pinned to distinct physical CPU cores. The controller uses an absolute monotonic deadline across consecutive scheduler operations. It signals an event deadline without polling. The scheduler completes its current atomic operation and waits at a safe boundary. The controller thread applies the event to the user pool, then wakes the scheduler. Any policy response runs on the scheduler thread.
-
-When the scheduler has no work before the next event, the timer is disarmed and workload time advances directly to that event. Idle wall-clock time is therefore not introduced into the experiment.
+The controller and scheduler run on one thread. Each scheduler operation is measured with a monotonic clock. At completion, the controller advances workload time by the measured duration and handles due events before the scheduler continues. When the scheduler has no work, the controller advances directly to the next event.
 
 ## Atomic operations and measurements
 
@@ -27,7 +25,7 @@ NRDRF retains users whose next task does not fit and reconsiders them after reso
 
 ## Build and run
 
-The Linux implementation requires two available physical CPU cores, a C11 compiler, POSIX threads, Make, and Python 3.
+The Linux implementation requires a C11 compiler, Make, and Python 3.
 
 ```sh
 cd "implementations/emulated timing/c"
@@ -42,13 +40,13 @@ python3 run_experiment.py --seconds-per-unit 1
 python3 analyse_results.py ../../../experiments/emulated-timing/results
 ```
 
-The four scheduler executions are serial. Every execution uses the same scheduler core, controller core, and workload trace.
+The four scheduler executions are serial. The four executions use the same workload trace.
 
 ## Input and output
 
 Each executable reads fixed-order whitespace-delimited input produced by `run_c.py`: two integer capacities, the rational reserve, horizon and physical seconds per workload unit, initial-user and event counts, initial demands, and ordered event rows.
 
-The ordinary output is JSONL. It contains full-computation records, one summary, and per-user service records. The summary includes utilisation, task changes, event delay, core assignments, scheduler busy percentage, and counts and elapsed seconds for every scheduler-operation category. `--states` adds state snapshots.
+The ordinary output is JSONL. It contains full-computation records, one summary, and per-user service records. The summary includes utilisation, task changes, event delay, scheduler busy percentage, and counts and elapsed seconds for every scheduler-operation category. `--states` adds state snapshots.
 
 The parser assumes structured input. Capacity and demand quantities use native unsigned integers. DPDRF share calculations use `long double`; workload time and service integrals use `double`.
 

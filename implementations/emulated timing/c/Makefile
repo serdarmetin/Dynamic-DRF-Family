@@ -1,7 +1,7 @@
 CC ?= cc
 CFLAGS ?= -O2 -g
-CFLAGS += -std=c11 -Wall -Wextra -Wpedantic -Werror -pthread
-LDLIBS += -lm -pthread
+CFLAGS += -std=c11 -Wall -Wextra -Wpedantic -Werror
+LDLIBS += -lm
 
 ENGINE = controller.c
 HEADERS = scheduler_internal.h scheduler_nrdrf.h scheduler_rdrf.h scheduler_dpdrf.h

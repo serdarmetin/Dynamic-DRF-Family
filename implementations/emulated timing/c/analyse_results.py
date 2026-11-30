@@ -59,8 +59,6 @@ def main():
                 "scheduler_busy_percent": summary["scheduler_busy_percent"],
                 "event_delay_mean": summary["event_delay_mean"],
                 "event_delay_max": summary["event_delay_max"],
-                "scheduler_cpu": summary["scheduler_cpu"],
-                "controller_cpu": summary["controller_cpu"],
                 "operation_timing": json.dumps(summary["operation_timing"], separators=(",", ":")),
                 "arrival_resets": summary["arrival_resets"],
                 "departure_resets": summary["departure_resets"],
