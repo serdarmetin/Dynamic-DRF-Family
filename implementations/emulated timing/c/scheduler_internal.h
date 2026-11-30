@@ -116,6 +116,7 @@ struct Engine {
     pthread_mutex_t timer_mutex;
     pthread_cond_t timer_condition;
     struct timespec timer_deadline;
+    struct timespec operation_started;
     unsigned long timer_generation;
     bool timer_armed;
     bool timer_stop;
