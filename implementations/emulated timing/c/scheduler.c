@@ -384,6 +384,13 @@ void operation_end(Engine *s, Operation operation) {
     s->operation_seconds[operation] += duration;
     s->operation_count[operation]++;
     timer_disarm(s);
+    double observed = (s->horizon - s->now) * s->seconds_per_unit;
+    if (observed > duration) {
+        observed = duration;
+    }
+    if (observed > 0.0) {
+        s->busy_observed_seconds += observed;
+    }
     double completion = s->now + duration / s->seconds_per_unit;
     if (completion > s->horizon) {
         completion = s->horizon;
@@ -557,13 +564,9 @@ static void finish(Engine *s) {
         }
     }
     double observed_seconds = s->now * s->seconds_per_unit;
-    double scheduler_seconds = 0.0;
-    for (int operation = 0; operation < OPERATION_COUNT; operation++) {
-        scheduler_seconds += s->operation_seconds[operation];
-    }
     if (observed_seconds) {
         snprintf(busy, 64, "%.17g",
-                 100.0 * scheduler_seconds / observed_seconds);
+                 100.0 * s->busy_observed_seconds / observed_seconds);
     }
     else {
         strcpy(busy, "null");
