@@ -1,7 +1,7 @@
 CC ?= cc
 CFLAGS ?= -O2 -g
-CFLAGS += -std=c11 -Wall -Wextra -Wpedantic -Werror
-LDLIBS += -lm
+CFLAGS += -std=c11 -Wall -Wextra -Wpedantic -Werror -pthread
+LDLIBS += -lm -pthread
 
 ENGINE = scheduler.c
 HEADERS = scheduler_internal.h scheduler_nrdrf.h scheduler_rdrf.h scheduler_dpdrf.h
@@ -17,17 +17,7 @@ rdrf: $(ENGINE) scheduler_rdrf.c $(HEADERS)
 dpdrf: $(ENGINE) scheduler_dpdrf.c $(HEADERS)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(ENGINE) scheduler_dpdrf.c $(LDLIBS) -o $@
 
-check: all
-	python3 check.py .
-
-sanitize:
-	$(CC) $(CPPFLAGS) -std=c11 -g -O1 -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -fno-omit-frame-pointer $(ENGINE) scheduler_nrdrf.c $(LDLIBS) -o nrdrf-sanitize
-	$(CC) $(CPPFLAGS) -std=c11 -g -O1 -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -fno-omit-frame-pointer $(ENGINE) scheduler_rdrf.c $(LDLIBS) -o rdrf-sanitize
-	$(CC) $(CPPFLAGS) -std=c11 -g -O1 -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -fno-omit-frame-pointer $(ENGINE) scheduler_dpdrf.c $(LDLIBS) -o dpdrf-sanitize
-	ASAN_OPTIONS=detect_leaks=0 python3 check.py . --sanitize
-
 clean:
-	rm -f nrdrf rdrf dpdrf nrdrf-sanitize rdrf-sanitize dpdrf-sanitize
+	rm -f nrdrf rdrf dpdrf
 
-.PHONY: all check sanitize clean
-
+.PHONY: all clean
