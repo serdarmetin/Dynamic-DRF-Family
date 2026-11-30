@@ -1,379 +1,701 @@
-/* Shared two-resource event engine. Policy implementations live in the
- * scheduler-specific source files. Input/output contract: README.md. */
+#define _GNU_SOURCE
+#include <errno.h>
 #include <limits.h>
-#include <math.h>
-#include <stdbool.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 #include "scheduler_internal.h"
 
-static void touch(User *u,double t) {
-    double dt=t-u->last;
-    u->integral+=dt*(double)u->tasks;
-    if(!u->tasks)u->zero+=dt;
-    u->last=t;
+static const char *operation_name[OPERATION_COUNT] = {
+    "dpdrf_full",
+    "drf_step",
+    "drf_reset",
+    "dpdrf_decision",
+    "drf_decision",
+    "dpdrf_apply"
+};
+
+static double seconds_between(struct timespec start, struct timespec end) {
+    return (double)(end.tv_sec - start.tv_sec) +
+           (double)(end.tv_nsec - start.tv_nsec) / 1000000000.0;
 }
 
-static void advance(Engine *s,double t) {
-    double dt=t-s->now;
-    for(int r=0;r<2;r++)s->area[r]+=dt*(double)s->used[r]/s->cap[r];
-    if(s->action!=IDLE)s->busy+=dt;
-    s->now=t;
+static struct timespec add_seconds(struct timespec time, double seconds) {
+    time.tv_sec += (time_t)seconds;
+    time.tv_nsec += (long)((seconds - floor(seconds)) * 1000000000.0);
+    if (time.tv_nsec >= 1000000000L) {
+        time.tv_sec++;
+        time.tv_nsec -= 1000000000L;
+    }
+    return time;
 }
 
-bool fits(Engine *s,User *u,unsigned long count) {
-    for(int r=0;r<2;r++)if(u->d[r]&&count>(s->cap[r]-s->used[r])/u->d[r])return false;
+static void touch(User *u, double time) {
+    double duration = time - u->last;
+    u->integral += duration * (double)u->tasks;
+    if (!u->tasks) {
+        u->zero += duration;
+    }
+    u->last = time;
+}
+
+static void advance(Engine *s, double time) {
+    double duration = time - s->now;
+    for (int resource = 0; resource < 2; resource++) {
+        s->area[resource] += duration * (double)s->used[resource] /
+                             (double)s->cap[resource];
+    }
+    s->now = time;
+}
+
+bool fits(Engine *s, User *u, unsigned long count) {
+    for (int resource = 0; resource < 2; resource++) {
+        if (u->d[resource] &&
+            count > (s->cap[resource] - s->used[resource]) / u->d[resource]) {
+            return false;
+        }
+    }
     return true;
 }
 
-void change(Engine *s,size_t id,unsigned long count) {
-    User *u=&s->u[id];
-    touch(u,s->now);
-    if(count>u->tasks) {
-        unsigned long delta=count-u->tasks;
-        if(s->initial)s->initial_starts+=delta;
-        else s->starts+=delta;
-        for(int r=0;r<2;r++)s->used[r]+=delta*u->d[r];
+bool fits_pending(Engine *s, User *u, unsigned long count) {
+    for (int resource = 0; resource < 2; resource++) {
+        unsigned long free = s->cap[resource] - s->used[resource];
+        if (s->pending[resource] > free) {
+            return false;
+        }
+        free -= s->pending[resource];
+        if (u->d[resource] && count > free / u->d[resource]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+void change(Engine *s, size_t id, unsigned long count) {
+    User *u = &s->u[id];
+    touch(u, s->now);
+    if (count > u->tasks) {
+        unsigned long difference = count - u->tasks;
+        if (s->initial) {
+            s->initial_starts += difference;
+        }
+        else {
+            s->starts += difference;
+        }
+        for (int resource = 0; resource < 2; resource++) {
+            s->used[resource] += difference * u->d[resource];
+        }
     }
     else {
-        unsigned long delta=u->tasks-count;
-        s->stops+=delta;
-        for(int r=0;r<2;r++)s->used[r]-=delta*u->d[r];
+        unsigned long difference = u->tasks - count;
+        s->stops += difference;
+        for (int resource = 0; resource < 2; resource++) {
+            s->used[resource] -= difference * u->d[resource];
+        }
     }
-    u->tasks=count;
-    if(count&&isnan(u->first))u->first=s->now;
-}
-
-/* Compare non-negative fractions without cross-product overflow. */
-static int fraction_compare(unsigned long an,unsigned long ad,
-                              unsigned long bn,unsigned long bd) {
-    int direction=1;
-    for(;;) {
-        unsigned long aq=an/ad,bq=bn/bd;
-        if(aq!=bq)return direction*((aq>bq)-(aq<bq));
-        unsigned long ar=an%ad,br=bn%bd;
-        if(!ar||!br)return direction*((ar>0)-(br>0));
-        an=ad;
-        ad=ar;
-        bn=bd;
-        bd=br;
-        direction=-direction;
+    u->tasks = count;
+    if (count && isnan(u->first)) {
+        u->first = s->now;
     }
 }
 
-/* Exact dominant-share ordering keeps equal shares tied by user ID. */
-int compare(Engine *s,size_t a,size_t b,bool candidate) {
-    User *x=&s->u[a],*y=&s->u[b];
-    int xr=fraction_compare(x->d[0],s->cap[0],x->d[1],s->cap[1])>=0?0:1;
-    int yr=fraction_compare(y->d[0],s->cap[0],y->d[1],s->cap[1])>=0?0:1;
-    unsigned long xt=candidate?x->candidate:x->tasks;
-    unsigned long yt=candidate?y->candidate:y->tasks;
-    /* Feasible allocations keep each product at or below its capacity. */
-    int c=fraction_compare(xt*x->d[xr],s->cap[xr],yt*y->d[yr],s->cap[yr]);
-    return c?c:(a>b)-(a<b);
+static int fraction_compare(unsigned long an, unsigned long ad,
+                            unsigned long bn, unsigned long bd) {
+    int direction = 1;
+    for (;;) {
+        unsigned long aq = an / ad;
+        unsigned long bq = bn / bd;
+        if (aq != bq) {
+            return direction * ((aq > bq) - (aq < bq));
+        }
+        unsigned long ar = an % ad;
+        unsigned long br = bn % bd;
+        if (!ar || !br) {
+            return direction * ((ar > 0) - (br > 0));
+        }
+        an = ad;
+        ad = ar;
+        bn = bd;
+        bd = br;
+        direction = -direction;
+    }
 }
 
-void push(Engine *s,size_t id) {
-    size_t k=s->hn++;
-    while(k) {
-        size_t parent=(k-1)/2;
-        if(compare(s,s->heap[parent],id,false)<=0)break;
-        s->heap[k]=s->heap[parent];
-        k=parent;
+int compare(Engine *s, size_t a, size_t b, bool candidate) {
+    User *x = &s->u[a];
+    User *y = &s->u[b];
+    int xr = fraction_compare(x->d[0], s->cap[0],
+                              x->d[1], s->cap[1]) >= 0 ? 0 : 1;
+    int yr = fraction_compare(y->d[0], s->cap[0],
+                              y->d[1], s->cap[1]) >= 0 ? 0 : 1;
+    unsigned long xt = candidate ? x->candidate : x->tasks;
+    unsigned long yt = candidate ? y->candidate : y->tasks;
+    int result = fraction_compare(xt * x->d[xr], s->cap[xr],
+                                  yt * y->d[yr], s->cap[yr]);
+    if (result) {
+        return result;
     }
-    s->heap[k]=id;
+    return (a > b) - (a < b);
+}
+
+void push(Engine *s, size_t id) {
+    size_t position = s->hn++;
+    while (position) {
+        size_t parent = (position - 1) / 2;
+        if (compare(s, s->heap[parent], id, false) <= 0) {
+            break;
+        }
+        s->heap[position] = s->heap[parent];
+        position = parent;
+    }
+    s->heap[position] = id;
 }
 
 size_t pop(Engine *s) {
-    size_t result=s->heap[0],id=s->heap[--s->hn],k=0;
-    while(2*k+1<s->hn) {
-        size_t c=2*k+1;
-        if(c+1<s->hn&&compare(s,s->heap[c+1],s->heap[c],false)<0)c++;
-        if(compare(s,id,s->heap[c],false)<=0)break;
-        s->heap[k]=s->heap[c];
-        k=c;
+    size_t result = s->heap[0];
+    size_t id = s->heap[--s->hn];
+    size_t position = 0;
+    while (2 * position + 1 < s->hn) {
+        size_t child = 2 * position + 1;
+        if (child + 1 < s->hn &&
+            compare(s, s->heap[child + 1], s->heap[child], false) < 0) {
+            child++;
+        }
+        if (compare(s, id, s->heap[child], false) <= 0) {
+            break;
+        }
+        s->heap[position] = s->heap[child];
+        position = child;
     }
-    if(s->hn)s->heap[k]=id;
+    if (s->hn) {
+        s->heap[position] = id;
+    }
     return result;
 }
 
 void heapify(Engine *s) {
-    for(size_t start=s->hn/2;start>0;start--) {
-        size_t k=start-1,id=s->heap[k];
-        while(2*k+1<s->hn) {
-            size_t child=2*k+1;
-            if(child+1<s->hn&&compare(s,s->heap[child+1],s->heap[child],false)<0)child++;
-            if(compare(s,id,s->heap[child],false)<=0)break;
-            s->heap[k]=s->heap[child];
-            k=child;
+    for (size_t start = s->hn / 2; start > 0; start--) {
+        size_t position = start - 1;
+        size_t id = s->heap[position];
+        while (2 * position + 1 < s->hn) {
+            size_t child = 2 * position + 1;
+            if (child + 1 < s->hn &&
+                compare(s, s->heap[child + 1], s->heap[child], false) < 0) {
+                child++;
+            }
+            if (compare(s, id, s->heap[child], false) <= 0) {
+                break;
+            }
+            s->heap[position] = s->heap[child];
+            position = child;
         }
-        s->heap[k]=id;
+        s->heap[position] = id;
     }
+}
+
+void sort(Engine *s, size_t *values, size_t *temporary,
+          size_t low, size_t high) {
+    if (high - low < 2) {
+        return;
+    }
+    size_t middle = low + (high - low) / 2;
+    sort(s, values, temporary, low, middle);
+    sort(s, values, temporary, middle, high);
+    size_t left = low;
+    size_t right = middle;
+    size_t output = low;
+    while (left < middle || right < high) {
+        if (right == high ||
+            (left < middle &&
+             compare(s, values[left], values[right], true) <= 0)) {
+            temporary[output++] = values[left++];
+        }
+        else {
+            temporary[output++] = values[right++];
+        }
+    }
+    memcpy(values + low, temporary + low,
+           (high - low) * sizeof(*values));
+}
+
+void set_weight(Engine *s, User *u) {
+    long double first = (long double)u->d[0] / (long double)s->cap[0];
+    long double second = (long double)u->d[1] / (long double)s->cap[1];
+    u->weight = fmaxl(first, second);
+}
+
+void pool_add(Engine *s, size_t id) {
+    User *u = &s->u[id];
+    u->position = s->pooln;
+    s->active[s->pooln++] = id;
+}
+
+void pool_remove(Engine *s, size_t id) {
+    User *u = &s->u[id];
+    if (u->position == SIZE_MAX) {
+        return;
+    }
+    size_t moved = s->active[--s->pooln];
+    s->active[u->position] = moved;
+    s->u[moved].position = u->position;
+    u->position = SIZE_MAX;
 }
 
 void full_record(Engine *s) {
-    printf("{\"type\":\"full_completed\",\"time\":%.17g,\"used\":[%lu,%lu],\"area\":[%.17g,%.17g],\"residual_percent\":[%.17g,%.17g]}\n",
-    s->now,s->used[0],s->used[1],s->area[0],s->area[1],
-    100*(1-(double)s->used[0]/s->cap[0]),100*(1-(double)s->used[1]/s->cap[1]));
-}
-/* Stable merge sort avoids a process-global qsort comparator. */
-
-void sort(Engine *s,size_t *v,size_t *tmp,size_t lo,size_t hi) {
-    if(hi-lo<2)return;
-    size_t mid=lo+(hi-lo)/2;
-    sort(s,v,tmp,lo,mid);
-    sort(s,v,tmp,mid,hi);
-    size_t a=lo,b=mid,k=lo;
-    while(a<mid||b<hi)tmp[k++]=(b==hi||(a<mid&&compare(s,v[a],v[b],true)<=0))?v[a++]:v[b++];
-    memcpy(v+lo,tmp+lo,(hi-lo)*sizeof(*v));
+    printf("{\"type\":\"full_completed\",\"time\":%.17g,"
+           "\"used\":[%lu,%lu],\"area\":[%.17g,%.17g],"
+           "\"residual_percent\":[%.17g,%.17g]}\n",
+           s->now,
+           s->used[0],
+           s->used[1],
+           s->area[0],
+           s->area[1],
+           100.0 * (1.0 - (double)s->used[0] / s->cap[0]),
+           100.0 * (1.0 - (double)s->used[1] / s->cap[1]));
 }
 
-static double complexity(size_t n,int key) {
-    double logn=log2((double)n+1);
-
-    if(key==0)return (double)n*logn;
-    if(key==1||key==4)return logn;
-    if(key==2)return (double)n;
-    return 0;
-}
-
-
-static double cost(Engine *s,int key) {
-    size_t n=s->pooln?s->pooln:1;
-
-    if(key==3) {
-        double total=0;
-        for(size_t j=0;j<s->nc;j++)total+=s->cost[j].value[key];
-        return total/(double)s->nc;
+static int read_topology(int cpu, const char *field) {
+    char path[128];
+    snprintf(path, sizeof(path),
+             "/sys/devices/system/cpu/cpu%d/topology/%s",
+             cpu, field);
+    FILE *stream = fopen(path, "r");
+    int value = -1;
+    if (stream) {
+        fscanf(stream, "%d", &value);
+        fclose(stream);
     }
-
-    if(s->nc==1)return s->cost[0].value[key];
-
-    size_t right=1;
-    while(right<s->nc&&n>s->cost[right].n)right++;
-    if(right==s->nc)right=s->nc-1;
-
-    Cost *a=&s->cost[right-1];
-    Cost *b=&s->cost[right];
-    double x=complexity(n,key);
-    double x0=complexity(a->n,key);
-    double x1=complexity(b->n,key);
-    double f=(x-x0)/(x1-x0);
-    double value=a->value[key]+f*(b->value[key]-a->value[key]);
-
-    return value>0?value:0;
+    return value;
 }
 
-void schedule(Engine *s,Action action,int key) {
-    s->action=action;
-    s->done=s->now+cost(s,key);
-}
-
-void set_weight(Engine *s,User *u) {
-    long double d0=(long double)u->d[0]/(long double)s->cap[0];
-    long double d1=(long double)u->d[1]/(long double)s->cap[1];
-    u->weight=fmaxl(d0,d1);
-}
-
-void pool_add(Engine *s,size_t id) {
-    User *u=&s->u[id];
-    u->position=s->pooln;
-    s->active[s->pooln++]=id;
-}
-
-void pool_remove(Engine *s,size_t id) {
-    User *u=&s->u[id];
-    if(u->position==SIZE_MAX)return;
-    size_t moved=s->active[--s->pooln];
-    s->active[u->position]=moved;
-    s->u[moved].position=u->position;
-    u->position=SIZE_MAX;
-}
-
-static void dispatch(Engine *s) {
-    if(s->failed||s->action!=IDLE)return;
-    if(s->dispatched<s->index) {
-        Event *e=&s->events[s->dispatched++];
-        s->action_id=e->id;
-        s->event_kind=e->kind;
-        schedule(s,DISPATCH,s->ops->dpdrf?3:4);
+static void choose_cores(Engine *s) {
+    cpu_set_t allowed;
+    CPU_ZERO(&allowed);
+    sched_getaffinity(0, sizeof(allowed), &allowed);
+    s->scheduler_cpu = -1;
+    s->controller_cpu = -1;
+    for (int cpu = 0; cpu < CPU_SETSIZE; cpu++) {
+        if (!CPU_ISSET(cpu, &allowed)) {
+            continue;
+        }
+        if (s->scheduler_cpu < 0) {
+            s->scheduler_cpu = cpu;
+            continue;
+        }
+        int first_core = read_topology(s->scheduler_cpu, "core_id");
+        int first_package = read_topology(s->scheduler_cpu, "physical_package_id");
+        int core = read_topology(cpu, "core_id");
+        int package = read_topology(cpu, "physical_package_id");
+        if (core != first_core || package != first_package) {
+            s->controller_cpu = cpu;
+            break;
+        }
     }
-    else if(s->ops->dispatch_idle) s->ops->dispatch_idle(s);
+    if (s->controller_cpu < 0) {
+        fputs("emulated timing requires two available physical CPU cores\n",
+              stderr);
+        exit(2);
+    }
+}
+
+static void pin_thread(int cpu) {
+    cpu_set_t set;
+    CPU_ZERO(&set);
+    CPU_SET(cpu, &set);
+    if (pthread_setaffinity_np(pthread_self(), sizeof(set), &set)) {
+        fputs("could not pin timing thread to its CPU core\n", stderr);
+        exit(2);
+    }
+}
+
+static void *controller_main(void *argument) {
+    Engine *s = argument;
+    pin_thread(s->controller_cpu);
+    pthread_mutex_lock(&s->timer_mutex);
+    while (!s->timer_stop) {
+        while (!s->timer_armed && !s->timer_stop) {
+            pthread_cond_wait(&s->timer_condition, &s->timer_mutex);
+        }
+        if (s->timer_stop) {
+            break;
+        }
+        unsigned long generation = s->timer_generation;
+        struct timespec deadline = s->timer_deadline;
+        int result = 0;
+        while (s->timer_armed &&
+               generation == s->timer_generation &&
+               !s->timer_stop &&
+               result != ETIMEDOUT) {
+            result = pthread_cond_timedwait(&s->timer_condition,
+                                            &s->timer_mutex,
+                                            &deadline);
+        }
+        if (result == ETIMEDOUT &&
+            s->timer_armed &&
+            generation == s->timer_generation) {
+            atomic_store_explicit(&s->event_due, true,
+                                  memory_order_release);
+            s->timer_armed = false;
+        }
+    }
+    pthread_mutex_unlock(&s->timer_mutex);
+    return NULL;
+}
+
+static void timer_arm(Engine *s) {
+    atomic_store_explicit(&s->event_due, false, memory_order_release);
+    if (s->index >= s->ne || s->events[s->index].time > s->horizon) {
+        return;
+    }
+    double delay = (s->events[s->index].time - s->now) *
+                   s->seconds_per_unit;
+    if (delay <= 0.0) {
+        atomic_store_explicit(&s->event_due, true,
+                              memory_order_release);
+        return;
+    }
+    struct timespec now;
+    clock_gettime(CLOCK_MONOTONIC, &now);
+    pthread_mutex_lock(&s->timer_mutex);
+    s->timer_deadline = add_seconds(now, delay);
+    s->timer_generation++;
+    s->timer_armed = true;
+    pthread_cond_signal(&s->timer_condition);
+    pthread_mutex_unlock(&s->timer_mutex);
+}
+
+static void timer_disarm(Engine *s) {
+    pthread_mutex_lock(&s->timer_mutex);
+    s->timer_armed = false;
+    s->timer_generation++;
+    pthread_cond_signal(&s->timer_condition);
+    pthread_mutex_unlock(&s->timer_mutex);
+}
+
+void operation_begin(Engine *s, Operation operation) {
+    (void)operation;
+    timer_arm(s);
+    clock_gettime(CLOCK_MONOTONIC, &s->operation_started);
+}
+
+void operation_end(Engine *s, Operation operation) {
+    struct timespec finished;
+    clock_gettime(CLOCK_MONOTONIC, &finished);
+    double duration = seconds_between(s->operation_started, finished);
+    s->operation_seconds[operation] += duration;
+    s->operation_count[operation]++;
+    timer_disarm(s);
+    double completion = s->now + duration / s->seconds_per_unit;
+    if (completion > s->horizon) {
+        completion = s->horizon;
+    }
+    advance(s, completion);
+    if (s->index < s->ne &&
+        s->events[s->index].time <= s->now) {
+        atomic_store_explicit(&s->event_due, true,
+                              memory_order_release);
+    }
 }
 
 static void external(Engine *s) {
-    Event *e=&s->events[s->index];
-    User *u=&s->u[e->id];
-    advance(s,e->time);
-    if(e->kind=='A') {
-        set_weight(s,u);
-        u->live=true;
-        u->arrival=u->last=s->now;
+    Event *event = &s->events[s->index++];
+    User *u = &s->u[event->id];
+    double delay = s->now - event->time;
+    if (delay > 0.0) {
+        s->event_delay_total += delay;
+        if (delay > s->event_delay_max) {
+            s->event_delay_max = delay;
+        }
+    }
+    if (event->kind == 'A') {
+        set_weight(s, u);
+        u->live = true;
+        u->arrival = s->now;
+        u->last = s->now;
+        if (s->ops->arrival) {
+            s->ops->arrival(s, event->id);
+        }
     }
     else {
-        touch(u,s->now);
-        u->live=false;
-        for(int r=0;r<2;r++) {
-            s->used[r]-=u->tasks*u->d[r];
+        touch(u, s->now);
+        u->live = false;
+        for (int resource = 0; resource < 2; resource++) {
+            s->used[resource] -= u->tasks * u->d[resource];
         }
-        s->departure_stops+=u->tasks;
-        pool_remove(s,e->id);
-        s->wake=true;
-    }
-    s->index++;
-    size_t pending=s->index-s->dispatched;
-    if(pending>s->max_queue)s->max_queue=pending;
-}
-
-static void complete(Engine *s) {
-    advance(s,s->done);
-    Action action=s->action;
-    s->action=IDLE;
-    s->done=INFINITY;
-    User *u=&s->u[s->action_id];
-    if(action==FULL) {
-        s->ops->full_complete(s);
-    }
-    else if(action==RESET) {
-        s->ops->reset_complete(s);
-    }
-    else if(action==STEP) {
-        s->ops->step_complete(s);
-    }
-    else if(action==DISPATCH) {
-        if(s->event_kind=='D') {
-            if(s->ops->departure)s->ops->departure(s,s->action_id);
+        s->departure_stops += u->tasks;
+        pool_remove(s, event->id);
+        s->wake = true;
+        if (s->ops->departure) {
+            s->ops->departure(s, event->id);
         }
-        else if(u->live&&s->ops->arrival)s->ops->arrival(s,s->action_id);
     }
 }
 
-static void snapshot(Engine *s,const char *type) {
-    if(!s->verbose)return;
-    printf("{\"type\":\"%s\",\"time\":%.17g,\"used\":[%lu,%lu],\"counts\":[",type,s->now,s->used[0],s->used[1]);
-    bool comma=false;
-    for(size_t j=0;j<s->n;j++)if(s->u[j].live) {
-        printf("%s[%zu,%lu]",comma?",":"",j,s->u[j].tasks);
-        comma=true;
+void safe_boundary(Engine *s) {
+    bool signalled = atomic_exchange_explicit(&s->event_due, false,
+                                               memory_order_acquire);
+    if (!signalled &&
+        (s->index >= s->ne || s->events[s->index].time > s->now)) {
+        return;
+    }
+    while (s->index < s->ne &&
+           s->events[s->index].time <= s->now &&
+           s->events[s->index].time <= s->horizon) {
+        external(s);
+    }
+}
+
+static void snapshot(Engine *s, const char *type) {
+    if (!s->verbose) {
+        return;
+    }
+    printf("{\"type\":\"%s\",\"time\":%.17g,"
+           "\"used\":[%lu,%lu],\"counts\":[",
+           type, s->now, s->used[0], s->used[1]);
+    bool comma = false;
+    for (size_t id = 0; id < s->n; id++) {
+        if (s->u[id].live) {
+            printf("%s[%zu,%lu]",
+                   comma ? "," : "",
+                   id,
+                   s->u[id].tasks);
+            comma = true;
+        }
     }
     puts("]}");
 }
 
 static void read_input(Engine *s) {
-    scanf("%lu %lu",&s->cap[0],&s->cap[1]);
-    long double numerator,denominator;
-    scanf("%Lf/%Lf",&numerator,&denominator);
-    s->reserve=numerator/denominator;
-    scanf("%lf %zu",&s->horizon,&s->nc);
-    s->cost=calloc(s->nc?s->nc:1,sizeof(*s->cost));
-    for(size_t j=0;j<s->nc;j++) {
-        Cost *c=&s->cost[j];
-        scanf("%zu",&c->n);
-        for(int k=0;k<5;k++)scanf("%lf",&c->value[k]);
+    scanf("%lu %lu", &s->cap[0], &s->cap[1]);
+    long double numerator;
+    long double denominator;
+    scanf("%Lf/%Lf", &numerator, &denominator);
+    s->reserve = numerator / denominator;
+    scanf("%lf %lf", &s->horizon, &s->seconds_per_unit);
+    scanf("%zu %zu", &s->ninitial, &s->ne);
+    s->n = s->ninitial + s->ne;
+    size_t allocation = s->n ? s->n : 1;
+    s->u = calloc(allocation, sizeof(*s->u));
+    s->events = calloc(s->ne ? s->ne : 1, sizeof(*s->events));
+    s->active = calloc(allocation, sizeof(*s->active));
+    s->work_ids = calloc(allocation, sizeof(*s->work_ids));
+    if (!s->ops->dpdrf) {
+        s->heap = calloc(allocation, sizeof(*s->heap));
     }
-    scanf("%zu %zu",&s->ninitial,&s->ne);
-    s->n=s->ninitial+s->ne;
-    s->u=calloc(s->n?s->n:1,sizeof(*s->u));
-    s->events=calloc(s->ne?s->ne:1,sizeof(*s->events));
-    if(!s->ops->dpdrf)s->heap=calloc(s->n?s->n:1,sizeof(size_t));
-    s->work_ids=calloc(s->n?s->n:1,sizeof(size_t));
-    s->active=calloc(s->n?s->n:1,sizeof(size_t));
-    for(size_t j=0;j<s->n;j++) {
-        s->u[j].first=NAN;
-        s->u[j].arrival=NAN;
-        s->u[j].position=SIZE_MAX;
+    for (size_t id = 0; id < s->n; id++) {
+        s->u[id].first = NAN;
+        s->u[id].arrival = NAN;
+        s->u[id].position = SIZE_MAX;
     }
-    for(size_t j=0;j<s->ninitial;j++) {
-        User *u=&s->u[j];
-        scanf("%lu %lu",&u->d[0],&u->d[1]);
-        u->live=true;
-        u->arrival=u->last=0.0;
+    for (size_t id = 0; id < s->ninitial; id++) {
+        User *u = &s->u[id];
+        scanf("%lu %lu", &u->d[0], &u->d[1]);
+        u->live = true;
+        u->arrival = 0.0;
+        u->last = 0.0;
     }
-    for(size_t j=0;j<s->ne;j++) {
-        Event *e=&s->events[j];
-        unsigned long d[2];
-        scanf("%lf %c %zu %lu %lu",&e->time,&e->kind,&e->id,&d[0],&d[1]);
-        if(e->kind=='A') {
-            s->u[e->id].d[0]=d[0];
-            s->u[e->id].d[1]=d[1];
+    for (size_t index = 0; index < s->ne; index++) {
+        Event *event = &s->events[index];
+        unsigned long first;
+        unsigned long second;
+        scanf("%lf %c %zu %lu %lu",
+              &event->time,
+              &event->kind,
+              &event->id,
+              &first,
+              &second);
+        if (event->kind == 'A') {
+            s->u[event->id].d[0] = first;
+            s->u[event->id].d[1] = second;
         }
     }
-    for(size_t j=0;j<s->ninitial;j++) {
-        set_weight(s,&s->u[j]);
-        s->active[j]=j;
-        s->u[j].position=j;
+    for (size_t id = 0; id < s->ninitial; id++) {
+        set_weight(s, &s->u[id]);
+        s->active[id] = id;
+        s->u[id].position = id;
     }
-    s->pooln=s->ninitial;
-    s->initial=true;
-    s->done=INFINITY;
+    s->pooln = s->ninitial;
+    s->initial = true;
+    atomic_init(&s->event_due, false);
+}
+
+static void start_controller(Engine *s) {
+    choose_cores(s);
+    pin_thread(s->scheduler_cpu);
+    pthread_mutex_init(&s->timer_mutex, NULL);
+    pthread_condattr_t attributes;
+    pthread_condattr_init(&attributes);
+    pthread_condattr_setclock(&attributes, CLOCK_MONOTONIC);
+    pthread_cond_init(&s->timer_condition, &attributes);
+    pthread_condattr_destroy(&attributes);
+    pthread_create(&s->controller, NULL, controller_main, s);
+}
+
+static void stop_controller(Engine *s) {
+    pthread_mutex_lock(&s->timer_mutex);
+    s->timer_stop = true;
+    s->timer_armed = false;
+    pthread_cond_signal(&s->timer_condition);
+    pthread_mutex_unlock(&s->timer_mutex);
+    pthread_join(s->controller, NULL);
+    pthread_cond_destroy(&s->timer_condition);
+    pthread_mutex_destroy(&s->timer_mutex);
 }
 
 static void finish(Engine *s) {
-    char utilization[2][64],busy[64];
-    for(int r=0;r<2;r++) {
-        if(s->now)snprintf(utilization[r],64,"%.17g",100*s->area[r]/s->now);
-        else strcpy(utilization[r],"null");
-    }
-    if(s->now)snprintf(busy,64,"%.17g",100*s->busy/s->now);
-    else strcpy(busy,"null");
-    printf("{\"type\":\"summary\",\"horizon\":%.17g,\"failed\":%d,\"initial_completed\":%d,\"used\":[%lu,%lu],\"utilization_percent\":[%s,%s],\"full_attempts\":%lu,\"full_completions\":%lu,\"drf_steps\":%lu,\"starts_excluding_initial\":%lu,\"initial_starts\":%lu,\"scheduler_stops\":%lu,\"departure_stops\":%lu,\"controller_busy_percent\":%s,\"max_pending_events\":%zu,\"arrival_resets\":%lu,\"departure_resets\":%lu}\n",s->now,s->failed,!s->initial,s->used[0],s->used[1],utilization[0],utilization[1],s->attempts,s->completions,s->steps,s->starts,s->initial_starts,s->stops,s->departure_stops,busy,s->max_queue,s->arrival_resets,s->departure_resets);
-    for(size_t j=0;j<s->n;j++) {
-        User *u=&s->u[j];
-        if(isnan(u->arrival))continue;
-        if(u->live) {
-            touch(u,s->now);
+    char utilization[2][64];
+    char busy[64];
+    for (int resource = 0; resource < 2; resource++) {
+        if (s->now) {
+            snprintf(utilization[resource], 64, "%.17g",
+                     100.0 * s->area[resource] / s->now);
         }
-        double ds=fmax((double)u->d[0]/s->cap[0],(double)u->d[1]/s->cap[1]);
-        printf("{\"type\":\"user\",\"user_id\":%zu,\"integrated_tasks\":%.17g,\"integrated_share\":%.17g,\"zero_service_duration\":%.17g,\"terminal_tasks\":%lu,\"completed\":%d,\"arrival\":%.17g,\"end\":%.17g,\"waiting_to_first\":",j,u->integral,u->integral*ds,u->zero,u->tasks,!u->live,u->arrival,u->last);
-        if(isnan(u->first))printf("null");
-        else printf("%.17g",u->first-u->arrival);
-        printf(",\"d_1\":%lu,\"d_2\":%lu,\"ds\":%.17g,\"initial\":%d,\"never_served\":%d,\"observed_duration\":%.17g,\"terminal_share\":%.17g,\"average_share\":",u->d[0],u->d[1],ds,j<s->ninitial,isnan(u->first),u->last-u->arrival,u->tasks*ds);
-        if(u->last>u->arrival)printf("%.17g",u->integral*ds/(u->last-u->arrival));
-        else printf("null");
+        else {
+            strcpy(utilization[resource], "null");
+        }
+    }
+    double observed_seconds = s->now * s->seconds_per_unit;
+    double scheduler_seconds = 0.0;
+    for (int operation = 0; operation < OPERATION_COUNT; operation++) {
+        scheduler_seconds += s->operation_seconds[operation];
+    }
+    if (observed_seconds) {
+        snprintf(busy, 64, "%.17g",
+                 100.0 * scheduler_seconds / observed_seconds);
+    }
+    else {
+        strcpy(busy, "null");
+    }
+    printf("{\"type\":\"summary\",\"horizon\":%.17g,"
+           "\"failed\":%d,\"initial_completed\":%d,"
+           "\"used\":[%lu,%lu],"
+           "\"utilization_percent\":[%s,%s],"
+           "\"full_attempts\":%lu,\"full_completions\":%lu,"
+           "\"drf_steps\":%lu,\"starts_excluding_initial\":%lu,"
+           "\"initial_starts\":%lu,\"scheduler_stops\":%lu,"
+           "\"departure_stops\":%lu,"
+           "\"scheduler_busy_percent\":%s,"
+           "\"event_delay_mean\":%.17g,"
+           "\"event_delay_max\":%.17g,"
+           "\"arrival_resets\":%lu,\"departure_resets\":%lu,"
+           "\"scheduler_cpu\":%d,\"controller_cpu\":%d,"
+           "\"operation_timing\":{",
+           s->now,
+           s->failed,
+           !s->initial,
+           s->used[0],
+           s->used[1],
+           utilization[0],
+           utilization[1],
+           s->attempts,
+           s->completions,
+           s->steps,
+           s->starts,
+           s->initial_starts,
+           s->stops,
+           s->departure_stops,
+           busy,
+           s->index ? s->event_delay_total / (double)s->index : 0.0,
+           s->event_delay_max,
+           s->arrival_resets,
+           s->departure_resets,
+           s->scheduler_cpu,
+           s->controller_cpu);
+    for (int operation = 0; operation < OPERATION_COUNT; operation++) {
+        printf("%s\"%s\":{\"count\":%lu,\"seconds\":%.17g}",
+               operation ? "," : "",
+               operation_name[operation],
+               s->operation_count[operation],
+               s->operation_seconds[operation]);
+    }
+    puts("}}");
+    for (size_t id = 0; id < s->n; id++) {
+        User *u = &s->u[id];
+        if (isnan(u->arrival)) {
+            continue;
+        }
+        if (u->live) {
+            touch(u, s->now);
+        }
+        double share = fmax((double)u->d[0] / s->cap[0],
+                            (double)u->d[1] / s->cap[1]);
+        printf("{\"type\":\"user\",\"user_id\":%zu,"
+               "\"integrated_tasks\":%.17g,"
+               "\"integrated_share\":%.17g,"
+               "\"zero_service_duration\":%.17g,"
+               "\"terminal_tasks\":%lu,\"completed\":%d,"
+               "\"arrival\":%.17g,\"end\":%.17g,"
+               "\"waiting_to_first\":",
+               id,
+               u->integral,
+               u->integral * share,
+               u->zero,
+               u->tasks,
+               !u->live,
+               u->arrival,
+               u->last);
+        if (isnan(u->first)) {
+            printf("null");
+        }
+        else {
+            printf("%.17g", u->first - u->arrival);
+        }
+        printf(",\"d_1\":%lu,\"d_2\":%lu,\"ds\":%.17g,"
+               "\"initial\":%d,\"never_served\":%d,"
+               "\"observed_duration\":%.17g,"
+               "\"terminal_share\":%.17g,\"average_share\":",
+               u->d[0],
+               u->d[1],
+               share,
+               id < s->ninitial,
+               isnan(u->first),
+               u->last - u->arrival,
+               u->tasks * share);
+        if (u->last > u->arrival) {
+            printf("%.17g",
+                   u->integral * share / (u->last - u->arrival));
+        }
+        else {
+            printf("null");
+        }
         puts("}");
     }
 }
 
 static void cleanup(Engine *s) {
     free(s->u);
+    free(s->events);
+    free(s->active);
     free(s->heap);
     free(s->work_ids);
-    free(s->active);
-    free(s->events);
-    free(s->cost);
 }
 
-int scheduler_main(const SchedulerOps *ops,int argc) {
-    Engine s= {
-        0
-    }
-    ;
-    s.ops=ops;
-    s.verbose=argc>1;
+int scheduler_main(const SchedulerOps *ops, int argc) {
+    Engine s = {0};
+    s.ops = ops;
+    s.verbose = argc > 1;
     read_input(&s);
-    s.ops->start_full(&s,false);
-    for(;;) {
-        dispatch(&s);
-        double ext=s.index<s.ne?s.events[s.index].time:INFINITY;
-        double t=fmin(ext,fmin(s.done,s.horizon));
-        if(t==s.horizon) {
-            advance(&s,t);
+    start_controller(&s);
+    s.ops->start_full(&s, false);
+    while (!s.failed && s.now < s.horizon) {
+        safe_boundary(&s);
+        if (s.failed || s.now >= s.horizon) {
             break;
         }
-        if(ext<=s.done) {
-            external(&s);
-            snapshot(&s,"external");
+        if (s.ops->run_step && s.ops->run_step(&s)) {
+            snapshot(&s, "operation");
+            continue;
         }
-        else {
-            complete(&s);
-            snapshot(&s,"completion");
+        if (s.index >= s.ne || s.events[s.index].time > s.horizon) {
+            advance(&s, s.horizon);
+            break;
         }
-        if(s.failed)break;
+        advance(&s, s.events[s.index].time);
+        safe_boundary(&s);
+        snapshot(&s, "external");
     }
+    stop_controller(&s);
     finish(&s);
     cleanup(&s);
     return 0;
 }
-
