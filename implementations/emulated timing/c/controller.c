@@ -317,61 +317,81 @@ static void pin_thread(int cpu) {
     }
 }
 
+static void arm_next_event(Engine *s) {
+    atomic_store_explicit(&s->event_due, false, memory_order_release);
+    s->timer_armed = s->index < s->ne &&
+                     s->events[s->index].time < s->horizon;
+    if (s->timer_armed) {
+        double delay = (s->events[s->index].time - s->epoch_time) *
+                       s->seconds_per_unit;
+        s->timer_deadline = add_seconds(s->epoch, delay);
+    }
+}
+
+static void resume_clock(Engine *s) {
+    s->epoch_time = s->now;
+    clock_gettime(CLOCK_MONOTONIC, &s->epoch);
+    arm_next_event(s);
+}
+
+static const Event *external(Engine *s);
+
 static void *controller_main(void *argument) {
     Engine *s = argument;
     pin_thread(s->controller_cpu);
     pthread_mutex_lock(&s->timer_mutex);
     while (!s->timer_stop) {
-        while (!s->timer_armed && !s->timer_stop) {
+        if (s->handoff != HANDOFF_NONE) {
+            s->delivered = NULL;
+            if (s->handoff == HANDOFF_START) {
+                resume_clock(s);
+            }
+            else if (s->index < s->ne && s->events[s->index].time < s->horizon) {
+                advance(s, fmax(s->now, s->events[s->index].time));
+                s->delivered = external(s);
+                if (s->handoff == HANDOFF_IDLE) resume_clock(s);
+                else arm_next_event(s);
+            }
+            else {
+                advance(s, s->horizon);
+                s->timer_armed = false;
+            }
+            s->handoff = HANDOFF_NONE;
+            pthread_cond_broadcast(&s->timer_condition);
+        }
+        else if (s->timer_armed) {
+            int result = pthread_cond_timedwait(&s->timer_condition,
+                                                &s->timer_mutex,
+                                                &s->timer_deadline);
+            if (result == ETIMEDOUT) {
+                atomic_store_explicit(&s->event_due, true, memory_order_release);
+                s->timer_armed = false;
+            }
+        }
+        else {
             pthread_cond_wait(&s->timer_condition, &s->timer_mutex);
-        }
-        if (s->timer_stop) {
-            break;
-        }
-        unsigned long generation = s->timer_generation;
-        struct timespec deadline = s->timer_deadline;
-        int result = 0;
-        while (s->timer_armed &&
-               generation == s->timer_generation &&
-               !s->timer_stop &&
-               result != ETIMEDOUT) {
-            result = pthread_cond_timedwait(&s->timer_condition,
-                                            &s->timer_mutex,
-                                            &deadline);
-        }
-        if (result == ETIMEDOUT &&
-            s->timer_armed &&
-            generation == s->timer_generation) {
-            atomic_store_explicit(&s->event_due, true,
-                                  memory_order_release);
-            s->timer_armed = false;
         }
     }
     pthread_mutex_unlock(&s->timer_mutex);
     return NULL;
 }
 
-static void timer_arm(Engine *s) {
-    atomic_store_explicit(&s->event_due, false, memory_order_release);
-    if (s->index >= s->ne || s->events[s->index].time > s->horizon) {
-        return;
+static void hand_off(Engine *s, Handoff reason) {
+    pthread_mutex_lock(&s->timer_mutex);
+    s->handoff = reason;
+    pthread_cond_broadcast(&s->timer_condition);
+    while (s->handoff != HANDOFF_NONE) {
+        pthread_cond_wait(&s->timer_condition, &s->timer_mutex);
     }
-    double delay = (s->events[s->index].time - s->epoch_time) *
-                   s->seconds_per_unit;
-    pthread_mutex_lock(&s->timer_mutex);
-    s->timer_deadline = add_seconds(s->epoch, delay);
-    s->timer_generation++;
-    s->timer_armed = true;
-    pthread_cond_signal(&s->timer_condition);
+    const Event *event = s->delivered;
     pthread_mutex_unlock(&s->timer_mutex);
-}
-
-static void timer_disarm(Engine *s) {
-    pthread_mutex_lock(&s->timer_mutex);
-    s->timer_armed = false;
-    s->timer_generation++;
-    pthread_cond_signal(&s->timer_condition);
-    pthread_mutex_unlock(&s->timer_mutex);
+    if (!event) return;
+    if (event->kind == 'A' && s->ops->arrival) {
+        s->ops->arrival(s, event->id);
+    }
+    else if (event->kind == 'D' && s->ops->departure) {
+        s->ops->departure(s, event->id);
+    }
 }
 
 void operation_begin(Engine *s, Operation operation) {
@@ -406,7 +426,7 @@ void operation_end(Engine *s, Operation operation) {
     s->change_count = 0;
 }
 
-static void external(Engine *s) {
+static const Event *external(Engine *s) {
     Event *event = &s->events[s->index++];
     User *u = &s->u[event->id];
     double delay = s->now - event->time;
@@ -416,15 +436,10 @@ static void external(Engine *s) {
             s->event_delay_max = delay;
         }
     }
-    timer_disarm(s);
-    timer_arm(s);
     if (event->kind == 'A') {
         u->live = true;
         u->arrival = event->time;
         u->last = event->time;
-        if (s->ops->arrival) {
-            s->ops->arrival(s, event->id);
-        }
     }
     else {
         touch(u, s->now);
@@ -435,36 +450,17 @@ static void external(Engine *s) {
         s->departure_stops += u->tasks;
         pool_remove(s, event->id);
         s->wake = true;
-        if (s->ops->departure) {
-            s->ops->departure(s, event->id);
-        }
     }
+    return event;
 }
 
 void safe_boundary(Engine *s) {
-    if (s->failed || s->now >= s->horizon || s->index >= s->ne ||
-        s->events[s->index].time >= s->horizon) return;
-
-    bool signalled = atomic_load_explicit(&s->event_due, memory_order_acquire);
-    struct timespec boundary;
-    clock_gettime(CLOCK_MONOTONIC, &boundary);
-    double time = s->epoch_time +
-                  seconds_between(s->epoch, boundary) / s->seconds_per_unit;
-    advance(s, fmin(s->horizon, fmax(s->now, time)));
-    // A boundary can beat the controller's wake-up after the deadline.
-    if (s->now < s->horizon &&
-        (signalled || s->events[s->index].time <= s->now)) {
-        do {
-            external(s);
-        } while (!s->failed && s->now < s->horizon && s->index < s->ne &&
-                 s->events[s->index].time <= s->now);
+    while (!s->failed && s->now < s->horizon && s->index < s->ne &&
+           s->events[s->index].time < s->horizon &&
+           (atomic_load_explicit(&s->event_due, memory_order_acquire) ||
+            s->events[s->index].time <= s->now)) {
+        hand_off(s, HANDOFF_EVENT);
     }
-}
-
-static void resume_clock(Engine *s) {
-    s->epoch_time = s->now;
-    clock_gettime(CLOCK_MONOTONIC, &s->epoch);
-    timer_arm(s);
 }
 
 static void snapshot(Engine *s, const char *type) {
@@ -696,7 +692,7 @@ int scheduler_main(const SchedulerOps *ops, int argc) {
     s.verbose = argc > 1;
     read_input(&s);
     start_controller(&s);
-    resume_clock(&s);
+    hand_off(&s, HANDOFF_START);
     s.ops->start_full(&s, false);
     while (!s.failed && s.now < s.horizon) {
         safe_boundary(&s);
@@ -707,13 +703,7 @@ int scheduler_main(const SchedulerOps *ops, int argc) {
             snapshot(&s, "operation");
             continue;
         }
-        if (s.index >= s.ne || s.events[s.index].time > s.horizon) {
-            advance(&s, s.horizon);
-            break;
-        }
-        timer_disarm(&s);
-        advance(&s, fmax(s.now, s.events[s.index].time));
-        resume_clock(&s);
+        hand_off(&s, HANDOFF_IDLE);
         safe_boundary(&s);
         snapshot(&s, "external");
     }

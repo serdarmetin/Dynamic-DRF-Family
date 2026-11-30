@@ -6,7 +6,7 @@ This directory contains three standalone C schedulers and the Python controller 
 - `rdrf`: release-all resetting DRF;
 - `dpdrf`: DPDRF, run with 0% and 7.5% reserve.
 
-The controller and scheduler are separate threads pinned to distinct physical CPU cores. The controller uses an absolute monotonic deadline across consecutive scheduler operations. It signals an event deadline without polling. The scheduler completes its current atomic operation, handles every due event at that safe boundary, and then continues with the updated user pool.
+The controller and scheduler are separate threads pinned to distinct physical CPU cores. The controller uses an absolute monotonic deadline across consecutive scheduler operations. It signals an event deadline without polling. The scheduler completes its current atomic operation and waits at a safe boundary. The controller thread applies the event to the user pool, then wakes the scheduler. Any policy response runs on the scheduler thread.
 
 When the scheduler has no work before the next event, the timer is disarmed and workload time advances directly to that event. Idle wall-clock time is therefore not introduced into the experiment.
 

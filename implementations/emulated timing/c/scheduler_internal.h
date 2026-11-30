@@ -54,6 +54,8 @@ typedef enum {
     DPDRF_APPLYING
 } DpdrfPhase;
 
+typedef enum { HANDOFF_NONE, HANDOFF_START, HANDOFF_EVENT, HANDOFF_IDLE } Handoff;
+
 typedef struct Engine Engine;
 typedef struct SchedulerOps SchedulerOps;
 
@@ -127,7 +129,8 @@ struct Engine {
     struct timespec epoch;
     double epoch_time;
     struct timespec operation_started;
-    unsigned long timer_generation;
+    Handoff handoff;
+    const Event *delivered;
     bool timer_armed;
     bool timer_stop;
     atomic_bool event_due;
