@@ -271,7 +271,7 @@ static int read_topology(int cpu, const char *field) {
     FILE *stream = fopen(path, "r");
     int value = -1;
     if (stream) {
-        fscanf(stream, "%d", &value);
+        if (fscanf(stream, "%d", &value) != 1) value = -1;
         fclose(stream);
     }
     return value;
@@ -483,14 +483,21 @@ static void snapshot(Engine *s, const char *type) {
     puts("]}");
 }
 
+static void require_fields(int read, int expected) {
+    if (read != expected) {
+        fputs("Incomplete or invalid workload input\n", stderr);
+        exit(EXIT_FAILURE);
+    }
+}
+
 static void read_input(Engine *s) {
-    scanf("%lu %lu", &s->cap[0], &s->cap[1]);
+    require_fields(scanf("%lu %lu", &s->cap[0], &s->cap[1]), 2);
     long double numerator;
     long double denominator;
-    scanf("%Lf/%Lf", &numerator, &denominator);
+    require_fields(scanf("%Lf/%Lf", &numerator, &denominator), 2);
     s->reserve = numerator / denominator;
-    scanf("%lf %lf", &s->horizon, &s->seconds_per_unit);
-    scanf("%zu %zu", &s->ninitial, &s->ne);
+    require_fields(scanf("%lf %lf", &s->horizon, &s->seconds_per_unit), 2);
+    require_fields(scanf("%zu %zu", &s->ninitial, &s->ne), 2);
     s->n = s->ninitial + s->ne;
     size_t allocation = s->n ? s->n : 1;
     s->u = calloc(allocation, sizeof(*s->u));
@@ -508,7 +515,7 @@ static void read_input(Engine *s) {
     }
     for (size_t id = 0; id < s->ninitial; id++) {
         User *u = &s->u[id];
-        scanf("%lu %lu", &u->d[0], &u->d[1]);
+        require_fields(scanf("%lu %lu", &u->d[0], &u->d[1]), 2);
         u->live = true;
         u->arrival = 0.0;
         u->last = 0.0;
@@ -517,12 +524,12 @@ static void read_input(Engine *s) {
         Event *event = &s->events[index];
         unsigned long first;
         unsigned long second;
-        scanf("%lf %c %zu %lu %lu",
+        require_fields(scanf("%lf %c %zu %lu %lu",
               &event->time,
               &event->kind,
               &event->id,
               &first,
-              &second);
+              &second), 5);
         if (event->kind == 'A') {
             s->u[event->id].d[0] = first;
             s->u[event->id].d[1] = second;
