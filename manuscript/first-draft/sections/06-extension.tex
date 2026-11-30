@@ -1,0 +1,250 @@
+\section{Controlling the Buffer with the PDRF Extension}
+\label{sec:extension}
+
+Plain DPDRF uses the residual capacity left by PDRF as
+an admission buffer. Its size depends on the demand pool,
+resource capacities, and rounding of task counts.
+The plain mechanism does not independently control how
+much of this residual capacity is allocated immediately
+and how much remains available for subsequent arrivals.
+
+We adapt the heuristic PDRF extension to provide this
+control. Following a base PDRF calculation, the extension
+attempts one additional task per user in ascending order
+of allocated dominant shares. A reserve parameter limits
+these additional assignments. Between full computations,
+a retained share threshold determines which newcomers
+are also eligible for an additional task.
+
+\subsection{Full allocation with a reserve parameter}
+
+Let $\beta\in[0,1)$ be the reserve parameter. First compute
+the base PDRF task counts
+\[
+p_i=\left\lfloor\frac{h}{ds_i}\right\rfloor
+\]
+and their allocated resource totals
+\[
+C_r=\sum_{i\in I}p_i d_{ir}.
+\]
+The base allocation and its unrounded level $h$ are
+calculated exactly as in Section~\ref{sec:plain}.
+
+Sort users in ascending order of their base allocated
+dominant shares $p_i ds_i$, breaking ties by user ID.
+The ordering is fixed before additional assignments
+begin. Visit each user once and grant one additional
+task if
+\begin{equation}
+	C_r+d_{ir}\le(1-\beta)R_r
+	\qquad\text{for every resource }r.
+	\label{eq:reserve}
+\end{equation}
+After a successful assignment, update the resource
+totals before considering the next user. If an
+additional task does not fit within this budget,
+skip that assignment and continue through the list.
+
+Each user is considered only once and receives at most
+one additional task. The procedure does not repeat
+until the remaining capacity is exhausted.
+
+The reserve parameter constrains the additional
+assignments, rather than the base PDRF allocation.
+If the base allocation already exceeds
+$(1-\beta)R_r$ on some resource, its task counts are
+retained. Consequently, $\beta$ is a control parameter
+for the extension, not a guarantee that exactly a
+fraction $\beta$ of every resource remains unused.
+
+\subsection{Retaining the additional-task threshold}
+
+To extend the admission rule to newcomers, retain the
+base allocated dominant share of the last user granted
+an additional task:
+\begin{equation}
+	c=p_j ds_j,
+	\label{eq:cutoff}
+\end{equation}
+where $p_j$ is user $j$'s count \emph{before} that
+additional assignment.
+
+Because the list is ordered by base allocated dominant
+share, $c$ is the largest such share among users granted
+an extra task during the pass. It is used as an
+eligibility threshold for subsequent arrivals.
+It does not imply that every user below the threshold
+received an extra task: some assignments may have
+been skipped because their resource vectors did not fit.
+
+If no additional task is assigned, the threshold is
+left undefined and additional-task admission is
+disabled until the next successful full computation.
+
+After applying the extended allocation, store $h$,
+$c$, and the actual post-extension resource totals
+$C_r^{\mathrm{ref}}$. These totals become the references
+for the departure-trigger rule. The retained $h$
+remains the base PDRF level; it is not replaced by
+a post-extension allocated share.
+
+\subsection{Serving newcomers}
+
+For a newcomer $i$, first calculate the base proposal
+\[
+p_i=\left\lfloor\frac{h}{ds_i}\right\rfloor.
+\]
+If $p_i<1$, or if this proposal exceeds the residual
+capacity of any resource, trigger a full computation
+using the extended mechanism.
+
+Otherwise, the base proposal can be served directly.
+The newcomer is eligible for one additional task if
+the retained threshold exists and
+\begin{equation}
+	p_i ds_i\le c.
+	\label{eq:extra-eligible}
+\end{equation}
+The comparison uses the newcomer's allocated dominant
+share \emph{before} receiving the additional task.
+
+For an eligible newcomer, grant the additional task
+only if
+\begin{equation}
+	(p_i+1)d_{ir}\le L_r
+	\qquad\text{for every resource }r.
+	\label{eq:extra-fit}
+\end{equation}
+This check uses the physical residual capacity.
+The reserve is available for arrivals and is not
+protected from their allocations.
+
+If the additional task does not fit, assign the
+feasible base proposal. Failure to fit the extra
+task alone does not trigger recomputation.
+Direct admissions leave incumbent allocations,
+$h$, $c$, and the reference totals unchanged.
+
+Departures and the relative utilisation-drop trigger
+operate as in plain DPDRF. Every triggered full
+computation now includes the extension and establishes
+new reference totals and a new threshold.
+
+\begin{algorithm}[t]
+	\caption{PDRF extension with reserve and threshold admission}
+	\label{alg:extension}
+	\begin{lstlisting}
+		ExtendedFull($I,\beta$):
+		Compute base $p,k,h$.
+		If $k<1$: record service-guarantee failure and stop.
+		Set $C_r\gets\sum_i p_i d_{ir}$.
+		Set $c$ undefined.
+		Fix order $O$ by ascending $(p_i ds_i,i)$.
+		For each $i$ in $O$:
+		If $C_r+d_{ir}\le(1-\beta)R_r$ for every $r$:
+		Set $c\gets p_i ds_i$.
+		Set $p_i\gets p_i+1$.
+		Set $C\gets C+d_i$.
+		Apply task-count decreases before increases.
+		Set $g\gets p$.
+		Store $h,c,C^{\mathrm{ref}}\gets C$, and residuals.
+		
+		ExtendedArrival($i$):
+		Add $i$ with allocation zero.
+		If no allocation level has been established:
+		ExtendedFull($I,\beta$).
+		Otherwise:
+		Set $p_i\gets\lfloor h/ds_i\rfloor$.
+		If $p_i<1$ or $p_i d_{ir}>L_r$ for some $r$:
+		ExtendedFull($I,\beta$).
+		Otherwise:
+		If $c$ exists and $p_i ds_i\le c$:
+		If $(p_i+1)d_{ir}\le L_r$ for every $r$:
+		Set $p_i\gets p_i+1$.
+		Assign $p_i$ tasks and update residuals.
+	\end{lstlisting}
+\end{algorithm}
+
+\subsection{Zero reserve and the buffering trade-off}
+
+At $\beta=0$, the extension attempts additional tasks
+against the full physical capacities. This is the
+zero-reserve boundary of the same mechanism.
+Residual capacity may nevertheless remain because
+of task indivisibility, demand proportions, and
+the single-pass limit.
+
+A positive reserve limits additional assignments
+after a full computation, leaving capacity available
+for later arrivals. This can reduce reallocation
+frequency at the cost of lower immediate utilisation.
+The resulting buffer size and its operational effects
+are measured in the evaluation.
+
+Plain DPDRF is distinct from zero-reserve extended
+DPDRF. The plain mechanism performs no additional-task
+pass and retains no threshold $c$. It remains an
+option when avoiding the extension's sorting and
+additional assignments is preferable.
+
+The minimum-service check remains $k\ge1$, as defined
+for the base PDRF allocation. The extension is applied
+only after that check succeeds.
+
+\subsection{Bounds on allocated dominant shares}
+
+The extension changes the plain-policy share bounds
+by allowing at most one task above each user's base
+allocation.
+
+\begin{proposition}[Extended allocated dominant shares]
+	Under instantaneous event handling, every active user
+	between successful full reallocations has either
+	\[
+	g_i=\left\lfloor\frac{h}{ds_i}\right\rfloor
+	\quad\text{or}\quad
+	g_i=\left\lfloor\frac{h}{ds_i}\right\rfloor+1.
+	\]
+	Consequently,
+	\begin{equation}
+		h-ds_i<q_i\le h+ds_i.
+		\label{eq:extended-envelope}
+	\end{equation}
+\end{proposition}
+
+\begin{proof}
+	A full extended allocation adds at most one task to
+	each base PDRF count. Direct admissions follow the
+	same rule, while departures leave surviving counts
+	unchanged. The lower bound follows from the base
+	rounding inequality. Adding at most one task raises
+	the allocated dominant share by at most $ds_i$,
+	giving the upper bound.
+\end{proof}
+
+These bounds describe the extended allocation relative
+to the retained level $h$. The arrival--departure
+calculations in Section~\ref{sec:analysis} concern the
+plain policy; the extended mechanism is evaluated
+numerically below.
+
+\subsection{Computational cost}
+
+For $n$ users and $m$ resource types, the base PDRF
+calculation requires $\mathcal{O}(nm)$ arithmetic
+operations. Sorting requires $\mathcal{O}(n\log n)$
+comparisons, and the additional-task pass requires
+$\mathcal{O}(nm)$ feasibility and update operations.
+The full extended computation therefore costs
+\[
+\mathcal{O}(nm+n\log n).
+\]
+For a fixed number of resource types, this becomes
+$\mathcal{O}(n\log n)$.
+
+The retained threshold adds only a share comparison
+and a possible extra feasibility check to direct
+admission. Arrival handling therefore remains
+$\mathcal{O}(m)$, or constant time for a fixed number
+of resource types. Ordinary departure handling has
+the same cost as in plain DPDRF.

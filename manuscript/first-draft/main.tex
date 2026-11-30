@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[pdftex]{graphicx}
+\usepackage{booktabs,multirow,array,longtable}
+\usepackage{float,listings}
+\floatstyle{ruled}
+\newfloat{algorithm}{tbp}{loa}
+\floatname{algorithm}{Algorithm}
+\lstset{basicstyle=\ttfamily\small,numbers=left,numberstyle=\tiny,
+        numbersep=7pt,mathescape=true,breaklines=true,columns=fullflexible,
+        keepspaces=true,xleftmargin=1.5em}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[pdftex,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{enumitem}
+\usepackage{placeins}
+\setlist{nosep}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ds}{ds}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\DP}{DPDRF}
+\newcommand{\NR}{NR-DRF}
+\newcommand{\RD}{R-DRF}
+\newcommand{\repo}{\url{https://github.com/serdarmetin/Dynamic-Precomputed-Dominant-Resource-Fairness}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Dynamic Precomputed Dominant Resource Fairness},
+            pdfauthor={Serdar Metin},pdfsubject={Working research manuscript}}
+\title{Dynamic Precomputed Dominant Resource Fairness}
+\author{Serdar Metin}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+	Fair allocation of multiple resources among users with heterogeneous demands has been extensively studied. Dominant Resource Fairness (DRF) extends the max-min fairness principle to multiple resources by comparing users’ dominant shares. A user’s dominant resource is the resource for which its per-task demand constitutes the largest fraction of total capacity; its allocated dominant share is the fraction of that resource assigned to it. Although DRF provides a fairness criterion for a fixed demand pool, its implementation under arrivals and departures introduces trade-offs among resource utilisation, computational cost, and service distribution. We investigate two dynamic adaptations. Non-resetting DRF retains incumbent allocations and incrementally assigns available resources, allowing users to wait when no further assignment fits. Resetting DRF releases existing allocations and restarts allocation when a newcomer cannot be served. Precomputed Dominant Resource Fairness (PDRF) approximates discrete DRF allocations within established discrepancy bounds while replacing iterative task assignment with direct computation. We introduce Dynamic PDRF (DPDRF), which uses residual capacity to serve newcomers between full reallocations. A one-pass extension with a configurable reserve controls the trade-off between utilisation and reallocation frequency. We compare DPDRF at two reserve settings with both DRF adaptations under matched synthetic workloads. The results show that non-resetting DRF achieves the highest aggregate utilisation but exhibits weaker lower-end service and a seniority effect under heterogeneous session durations. Resetting DRF improves service distribution at greater computational and allocation-change costs. DPDRF provides an adjustable compromise, combining comparable utilisation with stronger lower-end service than non-resetting DRF and lower scheduling and reallocation costs than resetting DRF in the tested conditions.
+\end{abstract}
+\input{sections/01-introduction}
+\input{sections/02-related-work}
+\input{sections/03-model}
+\input{sections/04-plain}
+\input{sections/05-analysis}
+\input{sections/06-extension}
+\input{sections/07-evaluation}
+\input{sections/08-discussion}
+\input{sections/09-conclusion}
+\input{sections/10-back-matter}
+\end{document}

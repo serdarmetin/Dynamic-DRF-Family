@@ -1,0 +1,60 @@
+{
+  "source": "Saved repository evidence; no new workload runs",
+  "representative_condition": {
+    "spread": 0.15,
+    "capacity": 4,
+    "timing": "one_second",
+    "completed_only": true
+  },
+  "input_sha256": {
+    "data/durations.csv": "51086e75cbfbd514776f2ab2fd9e7812d69d760e9c6b2b566e7fd8015fde2c35",
+    "data/model-source.md": "c2445d90c579fe85f1d4c7efad0c975d3dbeb7300b643590abd15786644bf4db",
+    "data/representative-service.csv": "cc19f2c694bc525dfd316d2f3d2b4ede7b0e5340ca1ab653bcf53eaf9e2f401a",
+    "data/reserve-summary.json": "9fdfaf68fd5dbd388be0d3e879a4eeabcf1661c97dc69ff33705026e27c23614",
+    "data/sweep.csv": "40664a778ce013a0c8ab6fe19f0b884ec7d435c4909bdeb6bd8cc61f7fdd2efa"
+  },
+  "duration_contrasts": {
+    "nonreset_drf": {
+      "exponential": [
+        1.0018816131730643,
+        1.0116180772406036
+      ],
+      "mixture": [
+        1.6715949129616203,
+        2.163650431232577
+      ]
+    },
+    "reset_drf": {
+      "exponential": [
+        0.9954839548402182,
+        0.9964968966463621
+      ],
+      "mixture": [
+        0.9968361691538491,
+        1.01316109323175
+      ]
+    },
+    "unreserved_dpdrf": {
+      "exponential": [
+        0.9986571230336528,
+        0.9999592253749119
+      ],
+      "mixture": [
+        0.974992840165393,
+        0.9892926816216787
+      ]
+    },
+    "dpdrf": {
+      "exponential": [
+        0.9967018810687669,
+        1.0039622600267597
+      ],
+      "mixture": [
+        0.9399613520992063,
+        0.9965613545726412
+      ]
+    }
+  },
+  "sweep_cells": 108,
+  "duration_service_cells": 96
+}

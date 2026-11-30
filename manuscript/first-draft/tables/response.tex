@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering\footnotesize
+\caption{Same representative cells as Table~\ref{tab:system}. Absolute mean first-service waiting includes zero waits among served completed users. Unserved counts pool both repetitions. $J_i$ p05 uses percent dominant share times normalized time; multiply by 1 or 60 for seconds. Starts are mean non-initial task-unit counts, including direct admissions.}
+\label{tab:response}
+\begin{tabular}{llllrrr}
+\toprule
+Mean & Cap. & Configuration & Wait (ms) & Unserved & $J_i$ p05 & Starts \\
+\midrule
+\multirow{8}{*}{1 s} & \multirow{4}{*}{$\times 1$} & NR-DRF & 12.3005 & 44/4003 & 0.01257 & 7,836 \\
+ &  & R-DRF & 0.3528 & 1/4003 & 0.02770 & 983,809 \\
+ &  & DPDRF ($\beta=0$) & 0.2735 & 2/4003 & 0.02974 & 7,084 \\
+ &  & DPDRF ($\beta=.075$) & 0.1282 & 1/4003 & 0.02911 & 6,082 \\
+ & \multirow{4}{*}{$\times 4$} & NR-DRF & 4.9330 & 24/4003 & 0.01544 & 26,862 \\
+ &  & R-DRF & 0.2691 & 1/4003 & 0.02415 & 2,974,208 \\
+ &  & DPDRF ($\beta=0$) & 0.2696 & 2/4003 & 0.02864 & 26,174 \\
+ &  & DPDRF ($\beta=.075$) & 0.1075 & 1/4003 & 0.02672 & 24,292 \\
+\multirow{8}{*}{60 s} & \multirow{4}{*}{$\times 1$} & NR-DRF & 722.9293 & 45/4003 & 0.01340 & 7,844 \\
+ &  & R-DRF & 0.3787 & 0/4003 & 0.02973 & 1,195,301 \\
+ &  & DPDRF ($\beta=0$) & 0.2528 & 0/4003 & 0.02997 & 7,086 \\
+ &  & DPDRF ($\beta=.075$) & 0.1277 & 0/4003 & 0.02911 & 6,082 \\
+ & \multirow{4}{*}{$\times 4$} & NR-DRF & 296.8939 & 24/4003 & 0.01548 & 26,969 \\
+ &  & R-DRF & 0.4276 & 0/4003 & 0.02969 & 4,804,578 \\
+ &  & DPDRF ($\beta=0$) & 0.2701 & 0/4003 & 0.02899 & 26,677 \\
+ &  & DPDRF ($\beta=.075$) & 0.1070 & 0/4003 & 0.02672 & 24,293 \\
+\bottomrule
+\end{tabular}
+\end{table}

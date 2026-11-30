@@ -1,0 +1,307 @@
+\section{Plain DPDRF: Residual Capacity as an Admission Buffer}
+\label{sec:plain}
+
+DPDRF uses full PDRF allocations to establish an allocation level
+for the active user pool. Between full computations, it retains
+this level and uses residual capacity to admit newcomers.
+Departures replenish the residual capacity. A full recomputation
+is triggered when a newcomer cannot be served at the retained
+level or when departures cause a sufficiently large utilisation
+drop.
+
+We first describe plain DPDRF, which uses PDRF without the
+heuristic extension. The extension and its reserve parameter
+are introduced separately.
+
+\subsection{Full PDRF allocation}
+
+Consider a full computation at time $t$ and write
+$I=\mathcal{I}(t)$ for the nonempty active user set.
+Define the largest per-task dominant share as
+\[
+ds^{\ast}=\max_{i\in I}ds_i.
+\]
+A user attaining this value is called a \emph{pivot}.
+
+Scaling user $i$'s demand vector by $ds^{\ast}/ds_i$ gives
+a resource bundle whose dominant share is $ds^{\ast}$.
+In the PDRF terminology, the collection of these scaled bundles, one for
+each active user, is called a \emph{subcycle}. Its total requirement
+for resource $r$ is
+\begin{equation}
+	S_r=\sum_{i\in I}\frac{ds^{\ast}}{ds_i}d_{ir}.
+	\label{eq:subcycle}
+\end{equation}
+These subcycles may contain fractional task equivalents;
+integer task counts are obtained after calculating how many
+subcycles the capacities can accommodate.
+
+Let
+\begin{equation}
+	k=\min_{r:S_r>0}\frac{R_r}{S_r}.
+	\label{eq:pdrf}
+\end{equation}
+Thus, $k$ is the number of subcycles that fit within
+the resource pool before task counts are rounded.
+The corresponding dominant-share level is
+\[
+h=kds^{\ast}.
+\]
+PDRF assigns
+\begin{equation}
+	p_i=\left\lfloor
+	k\frac{ds^{\ast}}{ds_i}
+	\right\rfloor
+	=\left\lfloor\frac{h}{ds_i}\right\rfloor
+	\qquad (i\in I).
+	\label{eq:base}
+\end{equation}
+Rounding is applied to each user's final task count;
+$h$ itself is retained without rounding.
+
+\begin{proposition}[Feasibility and minimum service]
+	The PDRF allocation is feasible. It assigns at least one
+	task to every active user if and only if $k\ge1$.
+	\label{prop:service}
+\end{proposition}
+
+\begin{proof}
+	For every resource $r$,
+	\[
+	\sum_{i\in I}p_i d_{ir}
+	\le
+	k\sum_{i\in I}\frac{ds^{\ast}}{ds_i}d_{ir}
+	=kS_r
+	\le R_r.
+	\]
+	If $k\ge1$, then $ds^{\ast}/ds_i\ge1$ gives $p_i\ge1$
+	for every user. Conversely, a pivot receives
+	$\lfloor k\rfloor$ tasks, which is zero when $k<1$.
+\end{proof}
+
+We use $k\ge1$ as the minimum-service condition for a full
+PDRF allocation. In terms of scaled demands, it requires
+enough capacity for at least one complete subcycle.
+Failure of this condition means that PDRF cannot provide
+the stated guarantee; it does not establish that every
+possible allocation serving all users is infeasible.
+
+\subsection{Retained allocation level and arrival handling}
+
+Following a successful full allocation, DPDRF stores $h$
+and the actual allocated resource totals
+\[
+C_r^{\mathrm{ref}}=\sum_{i\in I}p_i d_{ir}.
+\]
+The superscript $\mathrm{ref}$ identifies these totals as
+the reference values established by the last full allocation.
+
+Suppose a new user $i$ arrives. Using the retained level,
+DPDRF calculates
+\[
+p_i=\left\lfloor\frac{h}{ds_i}\right\rfloor.
+\]
+The newcomer is admitted directly if
+\begin{equation}
+	p_i\ge1,
+	\qquad
+	p_i d_{ir}\le L_r
+	\quad\text{for every resource }r,
+	\label{eq:arrival-fit}
+\end{equation}
+where $L_r$ is the residual capacity immediately before
+the assignment. Its allocation is then set to $g_i=p_i$,
+and the residual capacities are updated accordingly.
+
+A direct admission leaves incumbent allocations, the
+retained level $h$, and the reference totals unchanged.
+If the proposed allocation is zero or does not fit,
+DPDRF recomputes PDRF over the current pool, including
+the newcomer.
+
+\subsection{Departures and the utilisation-drop trigger}
+
+When a user departs, its entire allocation is released.
+For each resource,
+\[
+L_r\gets L_r+g_i d_{ir}.
+\]
+The allocations of surviving users initially remain
+unchanged.
+
+Repeated departures can leave substantial residual
+capacity while surviving users retain allocations
+determined under greater competition. To readjust these
+allocations, introduce a relative-drop parameter
+$\varepsilon\in(0,1)$. After a departure, a full
+recomputation is triggered if users remain and
+\begin{equation}
+	C_r<(1-\varepsilon)C_r^{\mathrm{ref}}
+	\quad
+	\text{for every }r\text{ with }C_r^{\mathrm{ref}}>0,
+	\label{eq:departure-trigger}
+\end{equation}
+where $C_r=R_r-L_r$ is the current allocated quantity.
+
+The experiments use $\varepsilon=0.10$. Thus, the trigger
+requires a drop exceeding ten per cent of each positive
+reference total. It is a relative decrease from the last
+full allocation, rather than a ten-percentage-point
+decrease in utilisation.
+
+Every successful full recomputation replaces both $h$
+and the reference totals. Direct admissions and ordinary
+departures do not change these references. If the pool
+becomes empty, no departure-triggered computation is
+performed; the last level and references are retained.
+A system that starts empty performs its first full
+computation upon its first arrival.
+
+\subsection{Service-guarantee failure}
+
+Initialisation is required to satisfy $k\ge1$. If a later
+triggered computation yields $k<1$, the system has reached
+its first \emph{service-guarantee failure}. Observation
+stops at this point without applying the candidate
+allocation.
+
+Until this stopping point, every active user has a
+positive allocation under instantaneous event handling.
+A newcomer either receives a positive allocation directly
+or is included in a successful full recomputation.
+The subsequent analysis examines the system up to this
+first failure.
+
+\subsection{Applying a full reallocation}
+
+A full computation determines new task counts $p_i$.
+Let $g_i$ denote the existing counts, taking $g_i=0$
+for a newly arriving user. The required change is
+\[
+\Delta g_i=p_i-g_i.
+\]
+Define $[x]_+=\max\{x,0\}$. The numbers of task-unit
+starts and stops needed to apply the new allocation are
+\begin{equation}
+	N_{\mathrm{start}}
+	=\sum_{i\in I}[\Delta g_i]_+,
+	\qquad
+	N_{\mathrm{stop}}
+	=\sum_{i\in I}[-\Delta g_i]_+.
+	\label{eq:net-changes}
+\end{equation}
+A departing user's ordinary resource release is
+accounted for separately.
+
+Allocation decreases are applied before increases.
+After all decreases, each user's retained task count
+is at most its new count. Subsequent increases therefore
+keep resource use bounded by the feasible final
+allocation. Tasks retained in both allocations need
+not be interrupted.
+
+Algorithm~\ref{alg:plain} summarises the event rules.
+It treats event handling and allocation changes as
+instantaneous; the numerical evaluation separately
+accounts for scheduler computation time.
+
+\begin{algorithm}[t]
+	\caption{Plain DPDRF}
+	\label{alg:plain}
+	\begin{lstlisting}
+		Recompute($I$):
+		Compute candidate $S,k,h,p$.
+		If $k<1$: record service-guarantee failure and stop.
+		Apply task-count decreases before increases.
+		Set $g\gets p$.
+		Store $h$, residual capacities, and $C^{\mathrm{ref}}$.
+		
+		Arrival($i$):
+		Add $i$ to $I$ with allocation zero.
+		If no allocation level has been established:
+		Recompute($I$).
+		Otherwise:
+		Set $p_i\gets\lfloor h/ds_i\rfloor$.
+		If $p_i\ge1$ and $p_i d_{ir}\le L_r$ for every $r$:
+		Assign $p_i$ tasks to $i$.
+		Update residual capacities.
+		Otherwise:
+		Recompute($I$).
+		
+		Departure($i$):
+		Release user $i$'s allocation and remove $i$.
+		If users remain and the departure trigger holds:
+		Recompute($I$).
+	\end{lstlisting}
+\end{algorithm}
+
+\subsection{Dominant-share bounds between reallocations}
+
+For a fixed demand pool, let $g_i^{\mathrm{DRF}}$ denote
+the task count assigned to user $i$ by DRF. The PDRF
+allocation $p_i$ satisfies
+\[
+-1\le p_i-g_i^{\mathrm{DRF}}
+<\frac{ds^{\ast}}{ds_i},
+\]
+as established in \cite{metin2025precomputed}.
+
+The rounding formula also gives
+\[
+h-ds_i<p_i ds_i\le h.
+\]
+The following proposition shows that plain DPDRF preserves
+this latter bound between full reallocations.
+
+\begin{proposition}[Allocated dominant shares] 
+	Under instantaneous event handling, every active user
+	between successful full reallocations satisfies
+	\begin{equation}
+		g_i=\left\lfloor\frac{h}{ds_i}\right\rfloor,
+		\qquad
+		h-ds_i<q_i\le h.
+		\label{eq:envelope}
+	\end{equation}
+	Consequently,
+	\[
+	\max_{j\in\mathcal{I}(t)}q_j-q_i<ds_i.
+	\]
+\end{proposition}
+
+\begin{proof}
+	A full allocation establishes the task-count formula.
+	Direct admissions use the same retained level, and
+	departures leave surviving task counts unchanged.
+	The floor inequality gives
+	\[
+	\frac{h}{ds_i}-1<g_i\le\frac{h}{ds_i},
+	\]
+	and multiplication by $ds_i>0$ gives the stated bounds.
+	Since every allocated dominant share is at most $h$,
+	the final inequality follows.
+\end{proof}
+
+Thus, each user's allocated dominant share is less than
+one of its own tasks' dominant share below the largest
+current allocated dominant share. The level $h$ can
+change at a full recomputation. The mechanism does not
+store accumulated service as an offset against future
+allocations.
+
+\subsection{Computational cost}
+
+For $n$ active users and $m$ resource types, a full
+PDRF computation requires $\mathcal{O}(nm)$ arithmetic
+operations. A direct admission requires
+$\mathcal{O}(m)$ operations to calculate the newcomer's
+dominant share, check feasibility, and update residual
+capacities. A departure likewise requires
+$\mathcal{O}(m)$ operations unless it triggers a full
+recomputation.
+
+For a fixed number of resource types, full computation
+is linear in the user count, while direct admission
+and ordinary departure handling take constant time.
+The residual buffer allows these inexpensive event
+updates to replace full computations until one of the
+reallocation conditions is met.

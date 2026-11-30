@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-28",
+  "scope": "Structural import and compile only",
+  "pdf_pages": 36,
+  "compile_success": true,
+  "undefined_references_or_citations": false,
+  "latex_warnings": false,
+  "overfull_boxes": false,
+  "content_preserved_except_whitespace_and_float_controls": true,
+  "saved_assets_regenerated": false,
+  "workload_experiments_run": false,
+  "timing_benchmarks_run": false,
+  "pdf_sha256": "e01e8fcdb0bb3d3bf21ecf23c2ede963f5ee42bcb5bb5a39ae5d4f938ddeadc8"
+}

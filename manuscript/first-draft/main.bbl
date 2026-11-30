@@ -1,0 +1,17 @@
+\begin{thebibliography}{1}
+
+\bibitem{ghodsi2011drf}
+Ali Ghodsi, Matei Zaharia, Benjamin Hindman, Andy Konwinski, Scott Shenker, and
+  Ion Stoica.
+\newblock Dominant resource fairness: Fair allocation of multiple resource
+  types.
+\newblock In {\em 8th USENIX Symposium on Networked Systems Design and
+  Implementation}. USENIX Association, 2011.
+
+\bibitem{metin2025precomputed}
+Serdar Metin.
+\newblock Precomputed dominant resource fairness.
+\newblock arXiv:2507.08846v5, 2025.
+\newblock Revised 2 November 2026. \url{https://arxiv.org/abs/2507.08846v5}.
+
+\end{thebibliography}
