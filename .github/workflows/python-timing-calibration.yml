@@ -8,6 +8,7 @@ on:
     paths:
       - ".github/workflows/python-timing-calibration.yml"
       - "implementations/python/legacy_python_calibration.py"
+      - "analysis/compare_timing_calibrations.py"
       - "implementations/python/run_comparison.py"
       - "implementations/python/scheduling_reference.py"
       - "experiments/failure-time-extension/run_dynamic.py"
@@ -30,15 +31,29 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run calibration
+      - name: Run three independent calibrations
         run: |
-          python implementations/python/legacy_python_calibration.py \
-            --output results/python_timing_calibration.json
+          mkdir -p results
+          for replicate in 1 2 3; do
+            python implementations/python/legacy_python_calibration.py \
+              --output "results/calibration-$replicate.json"
+          done
 
-      - name: Upload calibration
+      - name: Compare calibration stability
+        run: |
+          python analysis/compare_timing_calibrations.py \
+            results/calibration-1.json \
+            results/calibration-2.json \
+            results/calibration-3.json \
+            > results/calibration-stability.json
+          cat results/calibration-stability.json
+
+      - name: Upload calibrations and comparison
         uses: actions/upload-artifact@v4
         with:
-          name: python-timing-calibration
-          path: results/python_timing_calibration.json
+          name: python-timing-calibration-stability
+          path: |
+            results/calibration-*.json
+            results/calibration-stability.json
           if-no-files-found: error
           retention-days: 30
