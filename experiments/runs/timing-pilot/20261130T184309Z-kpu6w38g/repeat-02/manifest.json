@@ -1,0 +1,49 @@
+{
+  "generator": "/home/serdar/current_work/DPDRF/Dynamic-Precomputed-Dominant-Resource-Fairness/pilots/matched-pdrf/run_matched.py",
+  "capacity_and_initial_demands_source": "/home/serdar/current_work/DPDRF/Dynamic-Precomputed-Dominant-Resource-Fairness/pilots/capacity-buffer/results",
+  "parameters": {
+    "runs": 1,
+    "horizon": 10.0,
+    "arrival_rate": 200.0,
+    "departure_rate_per_user": 1.0,
+    "capacity_scale": "1.999",
+    "seconds_per_unit": 1.0,
+    "seed": 20261123,
+    "initial_users": 200,
+    "timing_mode": "emulated_wall_clock"
+  },
+  "capacities": [
+    2646421,
+    3050949
+  ],
+  "runs": [
+    {
+      "run": 0,
+      "directory": "run_0000",
+      "events": 4014,
+      "trace_sha256": "e7f19532e232a9b28cdf3f3774ea87004482a6be0ab9d9e6e8fe2b0ab9472dd5",
+      "outputs": [
+        {
+          "policy": "nrdrf",
+          "reserve": "0",
+          "file": "nrdrf.jsonl"
+        },
+        {
+          "policy": "rdrf",
+          "reserve": "0",
+          "file": "rdrf.jsonl"
+        },
+        {
+          "policy": "dpdrf",
+          "reserve": "0",
+          "file": "dpdrf_reserve_0.jsonl"
+        },
+        {
+          "policy": "dpdrf",
+          "reserve": "3/40",
+          "file": "dpdrf_reserve_7p5.jsonl"
+        }
+      ]
+    }
+  ]
+}

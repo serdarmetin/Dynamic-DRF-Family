@@ -1,0 +1,36 @@
+cc  -O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -pthread controller.c scheduler_nrdrf.c -lm -pthread -o nrdrf
+controller.c: In function ‘read_input’:
+controller.c:487:5: error: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  487 |     scanf("%lu %lu", &s->cap[0], &s->cap[1]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+controller.c:490:5: error: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  490 |     scanf("%Lf/%Lf", &numerator, &denominator);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+controller.c:492:5: error: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  492 |     scanf("%lf %lf", &s->horizon, &s->seconds_per_unit);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+controller.c:493:5: error: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  493 |     scanf("%zu %zu", &s->ninitial, &s->ne);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+controller.c:511:9: error: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  511 |         scanf("%lu %lu", &u->d[0], &u->d[1]);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+controller.c:520:9: error: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  520 |         scanf("%lf %c %zu %lu %lu",
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  521 |               &event->time,
+      |               ~~~~~~~~~~~~~
+  522 |               &event->kind,
+      |               ~~~~~~~~~~~~~
+  523 |               &event->id,
+      |               ~~~~~~~~~~~
+  524 |               &first,
+      |               ~~~~~~~
+  525 |               &second);
+      |               ~~~~~~~~
+controller.c: In function ‘read_topology’:
+controller.c:274:9: error: ignoring return value of ‘fscanf’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  274 |         fscanf(stream, "%d", &value);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make: *** [Makefile:12: nrdrf] Error 1
