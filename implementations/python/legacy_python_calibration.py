@@ -97,8 +97,9 @@ def measure_population(engine, ratio, caps, demands, population, seed):
         samples = []
         for repetition in range(31):
             if kind == "drf":
-                heap = [(i / population, i) for i in range(population)]
-                heapq.heapify(heap)
+                initial_heap = [(i / population, i) for i in range(population)]
+                heapq.heapify(initial_heap)
+                heaps = [initial_heap.copy() for _ in range(3000)]
 
             start = time.process_time_ns()
             for j in range(3000):
@@ -125,7 +126,7 @@ def measure_population(engine, ratio, caps, demands, population, seed):
                     ):
                         pass
                 else:
-                    heapq.heappush(heap, (0, population + j))
+                    heapq.heappush(heaps[j], (0, population + j))
             divisor = 6e12 if kind == "dpdrf" else 3e12
             elapsed = (time.process_time_ns() - start) / divisor
             if repetition:
