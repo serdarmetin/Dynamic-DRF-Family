@@ -1,54 +1,55 @@
 \begin{table}[H]
 \centering\footnotesize
-\caption{One-second duration mixture: completed arrivals at or after time 10, pooled over two blocks. Censored arrivals are excluded from service percentiles. Average-share p05 is a percentage; $J_i$ p05 is percent share times normalized time.}
+\caption{Execution environment, duration mixture with a 1-second overall mean. Cohort counts are summed across blocks. Percentiles among completed newcomers are computed within blocks and then averaged. $J_i$ uses percent share times normalised time.}
 \label{tab:duration-one_second}
 \begin{tabular}{lllrrrr}
 \toprule
-Cap. & Configuration & Type & Complete & Censored & $\bar q_i$ p05 & $J_i$ p05 \\
+Cap. & Policy & Type & Complete & Censored & $\bar q_i$ p05 (\%) & $J_i$ p05 \\
 \midrule
-\multirow{8}{*}{$\times 1$} & \multirow{2}{*}{NR-DRF} & short & 12,792 & 136 & 0.0000 & 0.00000 \\
- &  & long & 2,907 & 296 & 0.1592 & 0.02432 \\
- & \multirow{2}{*}{R-DRF} & short & 12,792 & 136 & 0.4722 & 0.00973 \\
- &  & long & 2,907 & 296 & 0.5030 & 0.09010 \\
- & \multirow{2}{*}{DPDRF ($\beta=0$)} & short & 12,792 & 136 & 0.4979 & 0.01103 \\
- &  & long & 2,907 & 296 & 0.5103 & 0.09828 \\
- & \multirow{2}{*}{DPDRF ($\beta=.075$)} & short & 12,792 & 136 & 0.4817 & 0.01080 \\
- &  & long & 2,907 & 296 & 0.4727 & 0.09418 \\
-\multirow{8}{*}{$\times 4$} & \multirow{2}{*}{NR-DRF} & short & 12,792 & 136 & 0.0741 & 0.00172 \\
- &  & long & 2,907 & 296 & 0.1807 & 0.04146 \\
- & \multirow{2}{*}{R-DRF} & short & 12,792 & 136 & 0.4402 & 0.00853 \\
- &  & long & 2,907 & 296 & 0.4694 & 0.08084 \\
- & \multirow{2}{*}{DPDRF ($\beta=0$)} & short & 12,792 & 136 & 0.5233 & 0.01061 \\
- &  & long & 2,907 & 296 & 0.5390 & 0.09154 \\
- & \multirow{2}{*}{DPDRF ($\beta=.075$)} & short & 12,792 & 136 & 0.5004 & 0.00990 \\
- &  & long & 2,907 & 296 & 0.5123 & 0.08774 \\
+1 & NRDRF & short & 12792 & 136 & 0.0000 & 0.00000 \\
+1 & NRDRF & long & 2907 & 296 & 0.2004 & 0.03519 \\
+1 & RDRF & short & 12792 & 136 & 0.4846 & 0.01004 \\
+1 & RDRF & long & 2907 & 296 & 0.5149 & 0.09334 \\
+1 & DPDRF ($\beta=0$) & short & 12792 & 136 & 0.4875 & 0.01084 \\
+1 & DPDRF ($\beta=0$) & long & 2907 & 296 & 0.5048 & 0.09552 \\
+1 & DPDRF ($\beta=0.075$) & short & 12792 & 136 & 0.4749 & 0.01067 \\
+1 & DPDRF ($\beta=0.075$) & long & 2907 & 296 & 0.4679 & 0.09189 \\
+4 & NRDRF & short & 12792 & 136 & 0.1026 & 0.00241 \\
+4 & NRDRF & long & 2907 & 296 & 0.2650 & 0.04955 \\
+4 & RDRF & short & 12792 & 136 & 0.4805 & 0.00934 \\
+4 & RDRF & long & 2907 & 296 & 0.5029 & 0.08734 \\
+4 & DPDRF ($\beta=0$) & short & 12792 & 136 & 0.5261 & 0.01060 \\
+4 & DPDRF ($\beta=0$) & long & 2907 & 296 & 0.5375 & 0.09342 \\
+4 & DPDRF ($\beta=0.075$) & short & 12792 & 136 & 0.4994 & 0.00992 \\
+4 & DPDRF ($\beta=0.075$) & long & 2907 & 296 & 0.5098 & 0.08878 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
 \begin{table}[H]
 \centering\footnotesize
-\caption{One-minute duration mixture: completed arrivals at or after time 10, pooled over two blocks. Censored arrivals are excluded from service percentiles. Average-share p05 is a percentage; $J_i$ p05 is percent share times normalized time.}
+\caption{Execution environment, duration mixture with a 60-second overall mean. Cohort counts are summed across blocks. Percentiles among completed newcomers are computed within blocks and then averaged. $J_i$ uses percent share times normalised time.}
 \label{tab:duration-one_minute}
 \begin{tabular}{lllrrrr}
 \toprule
-Cap. & Configuration & Type & Complete & Censored & $\bar q_i$ p05 & $J_i$ p05 \\
+Cap. & Policy & Type & Complete & Censored & $\bar q_i$ p05 (\%) & $J_i$ p05 \\
 \midrule
-\multirow{8}{*}{$\times 1$} & \multirow{2}{*}{NR-DRF} & short & 12,792 & 136 & 0.0000 & 0.00000 \\
- &  & long & 2,907 & 296 & 0.1588 & 0.02468 \\
- & \multirow{2}{*}{R-DRF} & short & 12,792 & 136 & 0.5103 & 0.01086 \\
- &  & long & 2,907 & 296 & 0.5323 & 0.09682 \\
- & \multirow{2}{*}{DPDRF ($\beta=0$)} & short & 12,792 & 136 & 0.5009 & 0.01103 \\
- &  & long & 2,907 & 296 & 0.5102 & 0.09574 \\
- & \multirow{2}{*}{DPDRF ($\beta=.075$)} & short & 12,792 & 136 & 0.4825 & 0.01091 \\
- &  & long & 2,907 & 296 & 0.4730 & 0.09446 \\
-\multirow{8}{*}{$\times 4$} & \multirow{2}{*}{NR-DRF} & short & 12,792 & 136 & 0.0743 & 0.00167 \\
- &  & long & 2,907 & 296 & 0.1763 & 0.03995 \\
- & \multirow{2}{*}{R-DRF} & short & 12,792 & 136 & 0.5476 & 0.01083 \\
- &  & long & 2,907 & 296 & 0.5641 & 0.09553 \\
- & \multirow{2}{*}{DPDRF ($\beta=0$)} & short & 12,792 & 136 & 0.5262 & 0.01066 \\
- &  & long & 2,907 & 296 & 0.5406 & 0.09381 \\
- & \multirow{2}{*}{DPDRF ($\beta=.075$)} & short & 12,792 & 136 & 0.4999 & 0.00993 \\
- &  & long & 2,907 & 296 & 0.5114 & 0.08774 \\
+1 & NRDRF & short & 12792 & 136 & 0.0000 & 0.00000 \\
+1 & NRDRF & long & 2907 & 296 & 0.1957 & 0.03607 \\
+1 & RDRF & short & 12792 & 136 & 0.5053 & 0.01068 \\
+1 & RDRF & long & 2907 & 296 & 0.5310 & 0.09631 \\
+1 & DPDRF ($\beta=0$) & short & 12792 & 136 & 0.4877 & 0.01084 \\
+1 & DPDRF ($\beta=0$) & long & 2907 & 296 & 0.5048 & 0.09552 \\
+1 & DPDRF ($\beta=0.075$) & short & 12792 & 136 & 0.4749 & 0.01070 \\
+1 & DPDRF ($\beta=0.075$) & long & 2907 & 296 & 0.4679 & 0.09189 \\
+4 & NRDRF & short & 12792 & 136 & 0.1051 & 0.00240 \\
+4 & NRDRF & long & 2907 & 296 & 0.2698 & 0.05039 \\
+4 & RDRF & short & 12792 & 136 & 0.5478 & 0.01080 \\
+4 & RDRF & long & 2907 & 296 & 0.5626 & 0.09650 \\
+4 & DPDRF ($\beta=0$) & short & 12792 & 136 & 0.5262 & 0.01060 \\
+4 & DPDRF ($\beta=0$) & long & 2907 & 296 & 0.5376 & 0.09342 \\
+4 & DPDRF ($\beta=0.075$) & short & 12792 & 136 & 0.4994 & 0.00994 \\
+4 & DPDRF ($\beta=0.075$) & long & 2907 & 296 & 0.5098 & 0.08878 \\
 \bottomrule
 \end{tabular}
 \end{table}

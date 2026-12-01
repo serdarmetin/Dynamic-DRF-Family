@@ -1,27 +1,39 @@
 \begin{table}[H]
 \centering\footnotesize
-\caption{Same representative cells as Table~\ref{tab:system}. Absolute mean first-service waiting includes zero waits among served completed users. Unserved counts pool both repetitions. $J_i$ p05 uses percent dominant share times normalized time; multiply by 1 or 60 for seconds. Starts are mean non-initial task-unit counts, including direct admissions.}
-\label{tab:response}
-\begin{tabular}{llllrrr}
+\caption{Execution environment, 1-second mean sessions and demand spread 0.15. Wait is the mean first-service wait among served, completed newcomers. $\bar q_i$ p05 includes all completed newcomers. Wait, p05, starts and stops are averaged over blocks. Unserved counts are summed.}
+\label{tab:response-one_second}
+\begin{tabular}{llrrrrr}
 \toprule
-Mean & Cap. & Configuration & Wait (ms) & Unserved & $J_i$ p05 & Starts \\
+Cap. & Policy & Wait (ms) & Unserved & $\bar q_i$ p05 (\%) & Starts & Stops \\
 \midrule
-\multirow{8}{*}{1 s} & \multirow{4}{*}{$\times 1$} & NR-DRF & 12.3005 & 44/4003 & 0.01257 & 7,836 \\
- &  & R-DRF & 0.3528 & 1/4003 & 0.02770 & 983,809 \\
- &  & DPDRF ($\beta=0$) & 0.2735 & 2/4003 & 0.02974 & 7,084 \\
- &  & DPDRF ($\beta=.075$) & 0.1282 & 1/4003 & 0.02911 & 6,082 \\
- & \multirow{4}{*}{$\times 4$} & NR-DRF & 4.9330 & 24/4003 & 0.01544 & 26,862 \\
- &  & R-DRF & 0.2691 & 1/4003 & 0.02415 & 2,974,208 \\
- &  & DPDRF ($\beta=0$) & 0.2696 & 2/4003 & 0.02864 & 26,174 \\
- &  & DPDRF ($\beta=.075$) & 0.1075 & 1/4003 & 0.02672 & 24,292 \\
-\multirow{8}{*}{60 s} & \multirow{4}{*}{$\times 1$} & NR-DRF & 722.9293 & 45/4003 & 0.01340 & 7,844 \\
- &  & R-DRF & 0.3787 & 0/4003 & 0.02973 & 1,195,301 \\
- &  & DPDRF ($\beta=0$) & 0.2528 & 0/4003 & 0.02997 & 7,086 \\
- &  & DPDRF ($\beta=.075$) & 0.1277 & 0/4003 & 0.02911 & 6,082 \\
- & \multirow{4}{*}{$\times 4$} & NR-DRF & 296.8939 & 24/4003 & 0.01548 & 26,969 \\
- &  & R-DRF & 0.4276 & 0/4003 & 0.02969 & 4,804,578 \\
- &  & DPDRF ($\beta=0$) & 0.2701 & 0/4003 & 0.02899 & 26,677 \\
- &  & DPDRF ($\beta=.075$) & 0.1070 & 0/4003 & 0.02672 & 24,293 \\
+1 & NRDRF & 13.31 & 48/3603 & 0.2031 & 7,852 & 0 \\
+1 & RDRF & 0.194 & 2/3603 & 0.5029 & 1,086,566 & 1,080,667 \\
+1 & DPDRF ($\beta=0$) & 0.008458 & 0/3603 & 0.5073 & 7,150 & 1,308 \\
+1 & DPDRF ($\beta=0.075$) & 0.0003761 & 0/3603 & 0.4922 & 6,126 & 517 \\
+4 & NRDRF & 5.475 & 23/3603 & 0.2896 & 27,036 & 0 \\
+4 & RDRF & 0.1653 & 1/3603 & 0.4984 & 3,601,186 & 3,579,257 \\
+4 & DPDRF ($\beta=0$) & 0.01192 & 0/3603 & 0.5459 & 26,460 & 3,000 \\
+4 & DPDRF ($\beta=0.075$) & 0.0004889 & 0/3603 & 0.5176 & 24,422 & 1,696 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Execution environment, 60-second mean sessions and demand spread 0.15. Wait is the mean first-service wait among served, completed newcomers. $\bar q_i$ p05 includes all completed newcomers. Wait, p05, starts and stops are averaged over blocks. Unserved counts are summed.}
+\label{tab:response-one_minute}
+\begin{tabular}{llrrrrr}
+\toprule
+Cap. & Policy & Wait (ms) & Unserved & $\bar q_i$ p05 (\%) & Starts & Stops \\
+\midrule
+1 & NRDRF & 801.3 & 44/3603 & 0.2084 & 7,883 & 0 \\
+1 & RDRF & 0.2665 & 0/3603 & 0.5195 & 1,205,608 & 1,199,546 \\
+1 & DPDRF ($\beta=0$) & 0.008817 & 0/3603 & 0.5074 & 7,150 & 1,308 \\
+1 & DPDRF ($\beta=0.075$) & 0.0003665 & 0/3603 & 0.4922 & 6,126 & 517 \\
+4 & NRDRF & 328.2 & 24/3603 & 0.2893 & 27,084 & 0 \\
+4 & RDRF & 0.5221 & 0/3603 & 0.5680 & 4,854,514 & 4,830,074 \\
+4 & DPDRF ($\beta=0$) & 0.01191 & 0/3603 & 0.5464 & 26,624 & 3,142 \\
+4 & DPDRF ($\beta=0.075$) & 0.0004545 & 0/3603 & 0.5185 & 24,468 & 1,699 \\
 \bottomrule
 \end{tabular}
 \end{table}
