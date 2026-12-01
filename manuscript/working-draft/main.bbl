@@ -1,4 +1,18 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
+
+\bibitem{fikioris2024dynamic}
+Giannis Fikioris, Rachit Agarwal, and {\'E}va Tardos.
+\newblock Incentives in dominant resource fair allocation under dynamic
+  demands.
+\newblock In {\em Algorithmic Game Theory}, pages 108--125. Springer, 2024.
+\newblock \url{https://doi.org/10.1007/978-3-031-71033-9_7}.
+
+\bibitem{friedman2017controlled}
+Eric~J. Friedman, Christos-Alexandros Psomas, and Shai Vardi.
+\newblock Controlled dynamic fair division.
+\newblock In {\em Proceedings of the 2017 ACM Conference on Economics and
+  Computation}, 2017.
+\newblock \url{https://www.cs.cmu.edu/~cpsomas/EC17_CDFD.pdf}.
 
 \bibitem{ghodsi2011drf}
 Ali Ghodsi, Matei Zaharia, Benjamin Hindman, Andy Konwinski, Scott Shenker, and
@@ -8,10 +22,80 @@ Ali Ghodsi, Matei Zaharia, Benjamin Hindman, Andy Konwinski, Scott Shenker, and
 \newblock In {\em 8th USENIX Symposium on Networked Systems Design and
   Implementation}. USENIX Association, 2011.
 
+\bibitem{im2020disruptions}
+Sungjin Im, Benjamin Moseley, Kamesh Munagala, and Kirk Pruhs.
+\newblock Dynamic weighted fairness with minimal disruptions.
+\newblock arXiv:2001.06841, 2020.
+\newblock \url{https://arxiv.org/abs/2001.06841}.
+
+\bibitem{kash2014dynamic}
+Ian Kash, Ariel~D. Procaccia, and Nisarg Shah.
+\newblock No agent left behind: Dynamic fair division of multiple resources.
+\newblock {\em Journal of Artificial Intelligence Research}, 51:579--603, 2014.
+\newblock \url{https://doi.org/10.1613/jair.4405}.
+
+\bibitem{li2015bounded}
+Weidong Li, Xi~Liu, Xiaolu Zhang, and Xuejie Zhang.
+\newblock Dynamic fair allocation of multiple resources with bounded number of
+  tasks in cloud computing systems.
+\newblock {\em Multiagent and Grid Systems}, 11(4), 2015.
+\newblock \url{https://doi.org/10.3233/MGS-150238}.
+
+\bibitem{li2015note}
+Weidong Li, Xi~Liu, Xiaolu Zhang, and Xuejie Zhang.
+\newblock A note on the dynamic dominant resource fairness mechanism.
+\newblock arXiv:1509.07935, 2015.
+\newblock \url{https://arxiv.org/abs/1509.07935}.
+
 \bibitem{metin2025precomputed}
 Serdar Metin.
 \newblock Precomputed dominant resource fairness.
 \newblock arXiv:2507.08846v5, 2025.
 \newblock Revised 2 November 2026. \url{https://arxiv.org/abs/2507.08846v5}.
+
+\bibitem{ousterhout2013sparrow}
+Kay Ousterhout, Patrick Wendell, Matei Zaharia, and Ion Stoica.
+\newblock Sparrow: Distributed, low latency scheduling.
+\newblock In {\em Proceedings of the Twenty-Fourth ACM Symposium on Operating
+  Systems Principles}, 2013.
+\newblock
+  \url{https://people.csail.mit.edu/matei/papers/2013/sosp_sparrow.pdf}.
+
+\bibitem{parkes2015beyond}
+David~C. Parkes, Ariel~D. Procaccia, and Nisarg Shah.
+\newblock Beyond dominant resource fairness: Extensions, limitations, and
+  indivisibilities.
+\newblock {\em ACM Transactions on Economics and Computation}, 3(1):1--22,
+  2015.
+\newblock \url{https://doi.org/10.1145/2739040}.
+
+\bibitem{psomas2017dynamic}
+Christos~Alexandros Psomas.
+\newblock {\em Algorithmic Mechanism Design in Dynamic Environments}.
+\newblock PhD thesis, University of California, Berkeley, 2017.
+\newblock
+  \url{https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-89.html}.
+
+\bibitem{vardi2022dynamic}
+Shai Vardi, Alexandros Psomas, and Eric Friedman.
+\newblock Dynamic fair resource division.
+\newblock {\em Mathematics of Operations Research}, 47(2):945--968, 2022.
+\newblock \url{https://doi.org/10.1287/moor.2021.1155}.
+
+\bibitem{vuppalapati2023karma}
+Midhul Vuppalapati, Giannis Fikioris, Rachit Agarwal, Asaf Cidon, Anurag
+  Khandelwal, and {\'E}va Tardos.
+\newblock Karma: Resource allocation for dynamic demands.
+\newblock In {\em 17th USENIX Symposium on Operating Systems Design and
+  Implementation}, 2023.
+\newblock
+  \url{https://www.usenix.org/conference/osdi23/presentation/vuppalapati}.
+
+\bibitem{wang2013drfh}
+Wei Wang, Baochun Li, and Ben Liang.
+\newblock Dominant resource fairness in cloud computing systems with
+  heterogeneous servers.
+\newblock arXiv:1308.0083, 2013.
+\newblock \url{https://arxiv.org/abs/1308.0083}.
 
 \end{thebibliography}
