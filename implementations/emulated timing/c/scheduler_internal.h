@@ -112,7 +112,10 @@ struct Engine {
     double event_delay_total;
     double event_delay_max;
     double busy_observed_seconds;
+    double clock_baseline_seconds;
     double operation_seconds[OPERATION_COUNT];
+    double raw_operation_seconds[OPERATION_COUNT];
+    unsigned long clock_zeroed_count[OPERATION_COUNT];
     unsigned long operation_count[OPERATION_COUNT];
     unsigned long attempts;
     unsigned long completions;

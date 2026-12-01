@@ -254,10 +254,49 @@ void operation_begin(Engine *s, Operation operation) {
     clock_gettime(CLOCK_MONOTONIC, &s->operation_started);
 }
 
-void operation_end(Engine *s, Operation operation) {
+static double elapsed_operation(const Engine *s) {
     struct timespec finished;
     clock_gettime(CLOCK_MONOTONIC, &finished);
-    double duration = seconds_between(s->operation_started, finished);
+    return seconds_between(s->operation_started, finished);
+}
+
+enum { CLOCK_SAMPLES = 200000, CLOCK_WARMUP = 1000, CLOCK_TRIM = CLOCK_SAMPLES / 100 };
+
+static int compare_durations(const void *left, const void *right) {
+    double a = *(const double *)left;
+    double b = *(const double *)right;
+    return (a > b) - (a < b);
+}
+
+static void calibrate_clock(Engine *s) {
+    double *samples = malloc(CLOCK_SAMPLES * sizeof(*samples));
+    if (!samples) {
+        fputs("Unable to allocate clock calibration samples\n", stderr);
+        exit(EXIT_FAILURE);
+    }
+
+    for (int i = -CLOCK_WARMUP; i < CLOCK_SAMPLES; i++) {
+        operation_begin(s, DRF_STEP);
+        double elapsed = elapsed_operation(s);
+        if (i >= 0) samples[i] = elapsed;
+    }
+
+    qsort(samples, CLOCK_SAMPLES, sizeof(*samples), compare_durations);
+    double total = 0;
+    for (int i = CLOCK_TRIM; i < CLOCK_SAMPLES - CLOCK_TRIM; i++) {
+        total += samples[i];
+    }
+    s->clock_baseline_seconds = total / (CLOCK_SAMPLES - 2 * CLOCK_TRIM);
+    free(samples);
+}
+
+void operation_end(Engine *s, Operation operation) {
+    double raw_duration = elapsed_operation(s);
+    double duration = fmax(0, raw_duration - s->clock_baseline_seconds);
+    s->raw_operation_seconds[operation] += raw_duration;
+    if (raw_duration <= s->clock_baseline_seconds) {
+        s->clock_zeroed_count[operation]++;
+    }
     s->operation_seconds[operation] += duration;
     s->operation_count[operation]++;
     double observed = (s->horizon - s->now) * s->seconds_per_unit;
@@ -437,7 +476,8 @@ static void finish(Engine *s) {
            "\"event_delay_max\":%.17g,"
            "\"arrival_resets\":%lu,\"departure_resets\":%lu,"
 
-           "\"operation_timing\":{",
+           "\"clock_calibration\":{\"baseline_seconds\":%.17g,"
+           "\"samples\":%d,\"trim_each_tail\":%d},\"operation_timing\":{",
            s->now,
            s->failed,
            !s->initial,
@@ -456,13 +496,19 @@ static void finish(Engine *s) {
            s->index ? s->event_delay_total / (double)s->index : 0.0,
            s->event_delay_max,
            s->arrival_resets,
-           s->departure_resets);
+           s->departure_resets,
+           s->clock_baseline_seconds,
+           CLOCK_SAMPLES,
+           CLOCK_TRIM);
     for (int operation = 0; operation < OPERATION_COUNT; operation++) {
-        printf("%s\"%s\":{\"count\":%lu,\"seconds\":%.17g}",
+        printf("%s\"%s\":{\"count\":%lu,\"seconds\":%.17g,"
+               "\"raw_seconds\":%.17g,\"zeroed_count\":%lu}",
                operation ? "," : "",
                operation_name[operation],
                s->operation_count[operation],
-               s->operation_seconds[operation]);
+               s->operation_seconds[operation],
+               s->raw_operation_seconds[operation],
+               s->clock_zeroed_count[operation]);
     }
     putchar('}');
     if (s->now > 10) {
@@ -551,6 +597,7 @@ int scheduler_main(const SchedulerOps *ops, int argc) {
     s.ops = ops;
     s.verbose = argc > 1;
     read_input(&s);
+    calibrate_clock(&s);
     s.ops->start_full(&s, false);
     while (!s.failed && s.now < s.horizon) {
         safe_boundary(&s);

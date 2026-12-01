@@ -21,7 +21,7 @@ Each timed operation starts immediately before the corresponding scheduler work 
 | DPDRF allocation work | One pass preparing capacity commitments, or one application of an allocation change to an individual user. |
 | DPDRF decisions | One arrival or departure decision. Any full target calculation it triggers is timed separately. |
 
-The controller checks for due events after the closing timestamp. This puts event polling, workload-clock bookkeeping and output outside the timed operation. Their wall-clock cost does not advance workload time. The two timestamp reads still introduce a measurement cost. We characterise it by timing an empty interval with the same wrapper. This is the only quantity measured in advance for the timing methodology. It is a diagnostic in the current runner: no baseline is subtracted from the recorded operation durations, which are measured live.
+The controller checks for due events after the closing timestamp. This puts event polling, workload-clock bookkeeping and output outside the timed operation. Their wall-clock cost does not advance workload time. The two timestamp reads still introduce a measurement cost. We characterise it by timing an empty interval with the same wrapper. This is the only quantity measured in advance for the timing methodology. The archived pilots used raw durations. The updated runner measures the baseline at the start of each scheduler process and subtracts it from each live duration, with a floor of zero, before advancing workload time.
 
 ## Moving timing runs to the laptop
 
