@@ -40,12 +40,14 @@ First, the minimum share is maximised over all feasible allocations.
 Subject to preserving that value, the next-smallest share is
 maximised, and the procedure continues through the remaining
 shares. Equivalently, the shares sorted in ascending order are
-lexicographically maximised. DRF applies this criterion to users'
+lexicographically maximised. DRF applies this objective to users'
 dominant shares.
 
-In the discrete setting, the iterative allocation procedure gives
-priority to a user with the smallest current dominant share.
-When allocation terminates upon encountering an infeasible
+With indivisible tasks, the discrete greedy procedure pursues this
+objective by giving priority to a user with the smallest current
+dominant share. Task indivisibility and tie-breaking can lead to a
+result that differs from the lexicographic optimum. When the
+procedure terminates upon encountering an infeasible
 assignment, the resulting shares satisfy
 \[
 q_i-ds_i\le \min_j q_j
