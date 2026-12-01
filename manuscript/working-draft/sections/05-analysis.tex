@@ -1,11 +1,14 @@
 \section{Arrival--Departure Analysis}
 \label{sec:analysis}
 
-We analyse plain DPDRF under a probabilistic workload model.
-The aim is to characterise how long an allocation remains
-in effect, how residual capacity is used between full
-computations, and how the system operates up to its first
-service-guarantee failure.
+Plain DPDRF uses residual capacity to admit newcomers
+between full allocations. To assess what this buffer
+contributes under a stochastic workload, we ask how long
+an allocation level remains in use, how many arrivals it
+serves directly, and what utilisation it sustains before
+the next full computation. We then follow successive
+intervals to determine how these quantities accumulate
+up to the first service-guarantee failure.
 
 Throughout this section, event handling and allocation
 computation are instantaneous. Time passes between events,
@@ -436,3 +439,51 @@ intervals by assigning their respective contributions
 to each event. Appendix~\ref{app:analysis} develops
 these quantities, together with lifetime variation
 and rolling-window utilisation.
+
+\subsection{How the parameters affect performance}
+
+At a given state, residual capacity, the retained level
+$h$, and the demand probabilities $\pi(d)$ determine
+the direct-admission probability $p(S)$. Arrivals
+are admitted directly at rate $\lambda p(S)$ and trigger
+full computations at rate $\lambda[1-p(S)]$. A demand type
+contributes to direct admission if its retained-level
+allocation is positive and fits on every resource.
+Over an allocation interval, the expected count
+$\lambda T(S)-e_A(S)$ combines the time available for
+admissions with the probability that an arrival ends
+the interval by triggering a full computation.
+
+The departure rate $n(S)\delta$ determines how often
+users release resources. The departing user's allocation
+determines how much capacity becomes available, and the
+drop threshold $\varepsilon$ and reference totals determine
+whether the release triggers a full computation. At a
+fixed post-departure state and reference, increasing
+$\varepsilon$ makes this trigger harder to satisfy.
+The resulting utilisation over an interval depends on
+both the resource use in each visited state and the time
+spent there. A threshold change also alters which
+allocations are subsequently retained.
+
+The relative arrival and departure rates determine the
+sequence of events, while their absolute scale determines
+how quickly it unfolds. If $\lambda$ and $\delta$ are both
+multiplied by the same positive factor, the event
+probabilities at each state are unchanged. Expected
+interval duration, lifetime, and accumulated utilisation
+are divided by that factor. Direct-admission counts and
+duration-weighted utilisation over complete intervals or
+lifetimes are unchanged. This scaling concerns the
+instantaneous model. The numerical evaluation measures
+computation delays and their interaction with workload time.
+
+Capacity and demand composition determine which full
+computations meet the minimum-service condition. Failure
+time depends on when the process reaches such a
+computation and whether the event triggers it. Changes
+to an individual rate, the demand distribution, or the
+drop threshold can alter the states visited as well as
+their holding times. The equations account for both
+effects when evaluating admission, utilisation, and
+lifetime for a specified workload.
