@@ -67,23 +67,41 @@ maximum dominant share.
 
 \subsection{Capacity construction}
 
-For the initial user set $I_0$, define the scaled demand
-sum for resource $r$ as
+We first choose the resource-capacity ratio from the
+initial demands, then determine the absolute capacities.
+For a trial ratio $\gamma>0$, use provisional capacities
+$(\gamma,1)$ and define the corresponding per-task dominant
+share $\tilde{ds}_i(\gamma)=\max\{d_{i1}/\gamma,d_{i2}\}$.
+The benchmark generator brackets a root from a seeded random
+starting ratio and uses bisection to balance the normalised
+resource totals:
 \[
-S_r=\sum_{i\in I_0}\frac{d_{ir}}{ds_i}.
+\sum_{i\in I_0}
+\frac{d_{i1}/\gamma-d_{i2}}{\tilde{ds}_i(\gamma)}=0.
 \]
-For nominal initial subcycle count $k_0=1.5$ and capacity
-multiplier $m\in\{1,2,4\}$, the integer capacity is
+
+At the resulting ratio, write $\tilde{ds}^{\ast}
+=\max_{i\in I_0}\tilde{ds}_i(\gamma)$. Following
+Equation~\eqref{eq:subcycle}, form one PDRF subcycle with
+resource requirements
 \[
-R_r=\operatorname{round}(m k_0 S_r).
+S_r=\sum_{i\in I_0}
+\frac{\tilde{ds}^{\ast}}{\tilde{ds}_i(\gamma)}d_{ir}.
 \]
-Thus capacity is derived from the initial pool's scaled
-demand sums, rather than from an independently chosen base
-capacity. Integer rounding can make the realised resource
-ratios and subcycle counts differ slightly from their
-nominal values. Dominant shares are calculated from the
-integer capacities. Capacities remain fixed during a run;
-the changing demand pool need not remain balanced.
+Set $B=\max\{S_1/\gamma,S_2\}$ and define the base capacities
+$(R_1^{(0)},R_2^{(0)})=(\gamma B,B)$. This is the smallest
+pool at the chosen ratio that can hold one subcycle.
+
+In the main and duration-mixture sweeps, we multiply the
+base capacities by the nominal subcycle count $k_0=1.5$
+and the capacity multiplier $\alpha\in\{1,2,4\}$, then round:
+\[
+R_r=\operatorname{round}(\alpha k_0 R_r^{(0)}).
+\]
+Rounding can slightly change the realised capacity ratio
+and subcycle count. The scheduler computes dominant shares
+from the resulting integer capacities, which remain fixed
+throughout each run.
 
 \subsection{Compared scheduling policies}
 \label{sec:comparators}
