@@ -1,0 +1,75 @@
+{
+  "policy": "rdrf",
+  "reserve": "0",
+  "wall_seconds": 4.852943774996675,
+  "users_checked": 2165,
+  "summary": {
+    "type": "summary",
+    "horizon": 10,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      3899669,
+      3883715
+    ],
+    "utilization_percent": [
+      72.60552458008073,
+      83.03917597162737
+    ],
+    "full_attempts": 1110,
+    "full_completions": 1111,
+    "drf_steps": 1832251,
+    "starts_excluding_initial": 1392852,
+    "initial_starts": 1213,
+    "scheduler_stops": 1382047,
+    "departure_stops": 10762,
+    "scheduler_busy_percent": 45.37567389749272,
+    "event_delay_mean": 2.4895051574390274e-06,
+    "event_delay_max": 0.0014167557796094243,
+    "arrival_resets": 1110,
+    "departure_resets": 0,
+    "clock_calibration": {
+      "baseline_seconds": 2.1211382652973196e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 1832251,
+        "seconds": 4.4002805529228235,
+        "raw_seconds": 4.439145129996922,
+        "zeroed_count": 0
+      },
+      "drf_reset": {
+        "count": 1111,
+        "seconds": 0.05748116215387254,
+        "raw_seconds": 0.05750472800000001,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_decision": {
+        "count": 3947,
+        "seconds": 0.07980567467266854,
+        "raw_seconds": 0.07988939600000024,
+        "zeroed_count": 0
+      },
+      "dpdrf_apply": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      }
+    }
+  }
+}

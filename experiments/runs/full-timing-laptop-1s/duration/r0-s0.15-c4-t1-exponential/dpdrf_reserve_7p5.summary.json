@@ -1,0 +1,82 @@
+{
+  "policy": "dpdrf",
+  "reserve": "3/40",
+  "wall_seconds": 0.3411946680134861,
+  "users_checked": 10311,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      7209395,
+      6558054
+    ],
+    "utilization_percent": [
+      90.20584141020207,
+      89.88319945484083
+    ],
+    "full_attempts": 66,
+    "full_completions": 67,
+    "drf_steps": 0,
+    "starts_excluding_initial": 114015,
+    "initial_starts": 2215,
+    "scheduler_stops": 5719,
+    "departure_stops": 108509,
+    "scheduler_busy_percent": 0.0381812767940083,
+    "event_delay_mean": 5.5809125730243075e-08,
+    "event_delay_max": 0.0002578656294200954,
+    "arrival_resets": 49,
+    "departure_resets": 17,
+    "clock_calibration": {
+      "baseline_seconds": 2.1660193877502726e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 67,
+        "seconds": 0.018292590767010213,
+        "raw_seconds": 0.018294042000000003,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_reset": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 20201,
+        "seconds": 0.0007349904234805493,
+        "raw_seconds": 0.0011725479999999263,
+        "zeroed_count": 0
+      },
+      "drf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_apply": {
+        "count": 8838,
+        "seconds": 6.305720651063351e-05,
+        "raw_seconds": 0.00025449000000000446,
+        "zeroed_count": 0
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        90.38075536517576,
+        90.05841820221023
+      ],
+      "scheduler_busy_percent": 0.03567108448007339
+    }
+  }
+}

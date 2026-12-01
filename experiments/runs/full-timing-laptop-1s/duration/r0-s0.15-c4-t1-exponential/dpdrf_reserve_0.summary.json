@@ -1,0 +1,82 @@
+{
+  "policy": "dpdrf",
+  "reserve": "0",
+  "wall_seconds": 0.6794878520013299,
+  "users_checked": 10311,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      7573251,
+      6899668
+    ],
+    "utilization_percent": [
+      94.22201727972424,
+      93.77415821768051
+    ],
+    "full_attempts": 1162,
+    "full_completions": 1163,
+    "drf_steps": 0,
+    "starts_excluding_initial": 123769,
+    "initial_starts": 2308,
+    "scheduler_stops": 11966,
+    "departure_stops": 112028,
+    "scheduler_busy_percent": 0.6577546527510882,
+    "event_delay_mean": 9.643359649446474e-07,
+    "event_delay_max": 0.0004944381750506821,
+    "arrival_resets": 1134,
+    "departure_resets": 28,
+    "clock_calibration": {
+      "baseline_seconds": 2.115611734684678e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 1163,
+        "seconds": 0.3274816704355258,
+        "raw_seconds": 0.3275062749999999,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_reset": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 20143,
+        "seconds": 0.0008907343282823576,
+        "raw_seconds": 0.0013168819999999461,
+        "zeroed_count": 0
+      },
+      "drf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_apply": {
+        "count": 21102,
+        "seconds": 0.0005049216117468898,
+        "raw_seconds": 0.0009513580000002823,
+        "zeroed_count": 0
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        94.1213260973553,
+        93.67476104956634
+      ],
+      "scheduler_busy_percent": 0.6223295923655447
+    }
+  }
+}

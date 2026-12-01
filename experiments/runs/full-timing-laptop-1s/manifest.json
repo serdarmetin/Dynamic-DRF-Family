@@ -1,0 +1,25 @@
+{
+  "commit": "fc023d80a92fee6b737e44e0757d11c2e833fe53",
+  "cpu": 0,
+  "host": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "source_hashes": {
+    "experiments/failure-time-extension/run_dynamic.py": "7447d9f552f286f87b3ce7410311e4326562dd3d55098372604f65d059dec748",
+    "experiments/runs/full_timing.py": "133285295624c348af440acd934a09781545a17096953e712371f276fd0d137d",
+    "implementations/emulated timing/c/Makefile": "020b1614ffc6e36345b3db6657791cafd5cb0780d0ac853f93ae1597c7485b49",
+    "implementations/emulated timing/c/analyse_results.py": "ea2ff4b94ce560d56a344931c529185a33d631415c8dc0ea0afb3936aac9617c",
+    "implementations/emulated timing/c/controller.c": "0da4d2a4771c0985428c7ce12e7fc352bc3c23f66a19ba88c341c9d9733bf08f",
+    "implementations/emulated timing/c/run_c.py": "5c1a95942714b699177cede466aba25383e4f8f66f6ad1e86e21f3946e6359e3",
+    "implementations/emulated timing/c/run_experiment.py": "946804ce406054524ff241747abf76afe5cc90fb1e416fb72bc8c496d62e4eb6",
+    "implementations/emulated timing/c/scheduler_dpdrf.c": "8f337cfea03163c0e6c4d81c9616cde2737b6bc31800971b9ae53950d1103caf",
+    "implementations/emulated timing/c/scheduler_dpdrf.h": "36738a2e9c51b8eeb04d5b11e90d79a27a787f00ab0d119dfa797f34b02a8e0f",
+    "implementations/emulated timing/c/scheduler_internal.h": "e56c150286bcded583e6e1530bab59f8e245bebd1848d61000cc55798a12c077",
+    "implementations/emulated timing/c/scheduler_nrdrf.c": "0fe2ef6c2dd2ee5f879eb6ad9517ed67f09394350a761318c210e8e6909164c7",
+    "implementations/emulated timing/c/scheduler_nrdrf.h": "6df6994f145f04e97e5822366c752903734133c3945dace25e2ec57e9fd79eca",
+    "implementations/emulated timing/c/scheduler_rdrf.c": "54e46451f9300c26392f79123bf449a20354817d1a49e61e99f3514c5f3adabb",
+    "implementations/emulated timing/c/scheduler_rdrf.h": "1e88d77001acb7382f0dd86dc5c4752002826754b34c06fd63bc0c03f5d07630",
+    "pilots/capacity-buffer/run_pilot.py": "8a1f35ac4fc1d9ba171e1eba3f9a97473dc5ed0125804ed347883bf46acb0978",
+    "pilots/matched-pdrf/run_matched.py": "ce4e9f5db3338b5ef940d4f1e5ce3a7a0ec2fa706eecf68a9d30e39ab7dd2f17"
+  }
+}

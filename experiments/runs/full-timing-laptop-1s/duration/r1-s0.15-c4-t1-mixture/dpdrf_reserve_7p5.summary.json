@@ -1,0 +1,82 @@
+{
+  "policy": "dpdrf",
+  "reserve": "3/40",
+  "wall_seconds": 0.39950113800296094,
+  "users_checked": 10218,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      7162251,
+      6631655
+    ],
+    "utilization_percent": [
+      80.90397247545792,
+      92.06856240109087
+    ],
+    "full_attempts": 103,
+    "full_completions": 104,
+    "drf_steps": 0,
+    "starts_excluding_initial": 130835,
+    "initial_starts": 2357,
+    "scheduler_stops": 8948,
+    "departure_stops": 122295,
+    "scheduler_busy_percent": 0.05328275347124248,
+    "event_delay_mean": 8.33962985221998e-08,
+    "event_delay_max": 0.00026272373077063094,
+    "arrival_resets": 79,
+    "departure_resets": 24,
+    "clock_calibration": {
+      "baseline_seconds": 2.1140632652968417e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 104,
+        "seconds": 0.0256798993742041,
+        "raw_seconds": 0.02568209799999999,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_reset": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 19995,
+        "seconds": 0.0008797260501039207,
+        "raw_seconds": 0.001302432999999898,
+        "zeroed_count": 0
+      },
+      "drf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_apply": {
+        "count": 12406,
+        "seconds": 8.175131130728577e-05,
+        "raw_seconds": 0.0003440219999999944,
+        "zeroed_count": 0
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        80.53754102481807,
+        91.82146926264075
+      ],
+      "scheduler_busy_percent": 0.044465752247644375
+    }
+  }
+}

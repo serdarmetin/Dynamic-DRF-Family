@@ -1,0 +1,82 @@
+{
+  "policy": "dpdrf",
+  "reserve": "3/40",
+  "wall_seconds": 0.3393709670053795,
+  "users_checked": 10218,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      7731956,
+      7692715
+    ],
+    "utilization_percent": [
+      80.28938300769354,
+      90.99979505164578
+    ],
+    "full_attempts": 82,
+    "full_completions": 83,
+    "drf_steps": 0,
+    "starts_excluding_initial": 121462,
+    "initial_starts": 2357,
+    "scheduler_stops": 6967,
+    "departure_stops": 114579,
+    "scheduler_busy_percent": 0.045133994500431644,
+    "event_delay_mean": 1.123918429913675e-07,
+    "event_delay_max": 0.00025393998449452226,
+    "arrival_resets": 62,
+    "departure_resets": 20,
+    "clock_calibration": {
+      "baseline_seconds": 2.131778571420598e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 83,
+        "seconds": 0.02163904162378573,
+        "raw_seconds": 0.021640811000000003,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_reset": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 19990,
+        "seconds": 0.0008519464635728929,
+        "raw_seconds": 0.0012780889999998777,
+        "zeroed_count": 0
+      },
+      "drf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_apply": {
+        "count": 10280,
+        "seconds": 7.600916285796877e-05,
+        "raw_seconds": 0.0002951560000000021,
+        "zeroed_count": 0
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        79.87231761499267,
+        90.3799032184515
+      ],
+      "scheduler_busy_percent": 0.03581004926359821
+    }
+  }
+}

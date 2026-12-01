@@ -1,0 +1,82 @@
+{
+  "policy": "dpdrf",
+  "reserve": "3/40",
+  "wall_seconds": 0.3388883360021282,
+  "users_checked": 10311,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      7298846,
+      6835295
+    ],
+    "utilization_percent": [
+      89.21507833690175,
+      90.53680802595031
+    ],
+    "full_attempts": 80,
+    "full_completions": 81,
+    "drf_steps": 0,
+    "starts_excluding_initial": 119414,
+    "initial_starts": 2204,
+    "scheduler_stops": 5992,
+    "departure_stops": 113524,
+    "scheduler_busy_percent": 0.04812815288032013,
+    "event_delay_mean": 1.4064638075359516e-07,
+    "event_delay_max": 0.00047315809610637416,
+    "arrival_resets": 60,
+    "departure_resets": 20,
+    "clock_calibration": {
+      "baseline_seconds": 2.1182556122358895e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 81,
+        "seconds": 0.0231815852129541,
+        "raw_seconds": 0.02318330100000001,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_reset": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 20214,
+        "seconds": 0.0008125508105425401,
+        "raw_seconds": 0.0012407349999999122,
+        "zeroed_count": 0
+      },
+      "drf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_apply": {
+        "count": 9414,
+        "seconds": 6.994041666411024e-05,
+        "raw_seconds": 0.00026935300000001204,
+        "zeroed_count": 0
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        89.06835488647336,
+        90.72810095537285
+      ],
+      "scheduler_busy_percent": 0.04528202399110004
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "policy": "dpdrf",
+  "reserve": "0",
+  "wall_seconds": 0.6096526720066322,
+  "users_checked": 10218,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      7763291,
+      7765576
+    ],
+    "utilization_percent": [
+      82.92523388376698,
+      94.41230715430056
+    ],
+    "full_attempts": 1027,
+    "full_completions": 1028,
+    "drf_steps": 0,
+    "starts_excluding_initial": 128579,
+    "initial_starts": 2441,
+    "scheduler_stops": 11434,
+    "departure_stops": 117322,
+    "scheduler_busy_percent": 0.5520115782358995,
+    "event_delay_mean": 1.0380057568320656e-06,
+    "event_delay_max": 0.00032211325832776083,
+    "arrival_resets": 1006,
+    "departure_resets": 21,
+    "clock_calibration": {
+      "baseline_seconds": 2.1239785714199518e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 1028,
+        "seconds": 0.27453983650028563,
+        "raw_seconds": 0.274561671,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_reset": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 19926,
+        "seconds": 0.0010502470298587305,
+        "raw_seconds": 0.0014734709999999305,
+        "zeroed_count": 0
+      },
+      "drf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_apply": {
+        "count": 18610,
+        "seconds": 0.00041570558785870973,
+        "raw_seconds": 0.0008109780000001734,
+        "zeroed_count": 0
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        82.74947837159593,
+        94.08287996598457
+      ],
+      "scheduler_busy_percent": 0.5273604831542267
+    }
+  }
+}
