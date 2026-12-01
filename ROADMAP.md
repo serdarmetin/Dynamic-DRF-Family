@@ -1,6 +1,6 @@
 # DPDRF roadmap
 
-Updated 29 November 2026. This is the sole active roadmap. Dated reports and checkpoints record development history rather than additional work plans.
+Updated 1 December 2026. See the [second-stage checkpoint](docs/checkpoint-2026-12-01.md) for the completed changes and pilot observations. This is the sole active roadmap. Dated reports and checkpoints record development history rather than additional work plans.
 
 ## Objective and argument
 
@@ -34,50 +34,13 @@ The current entry points are:
 
 The previous model document is retained as a [dated archive](docs/archive/model-checkpoint-2026-11-27.md). Do not treat its experiment plan or publication targets as current instructions.
 
-## 2. C implementation completed; timing review and calibration pending
+## 2. Review the measured execution implementation
 
-Before new comparative measurements:
+The departure-induced reset was removed from DRF. The current C implementation uses a single thread and advances workload time using measured scheduler operation durations. The laptop pilot validated the per-user wait breakdown on a shared trace. See the second-stage checkpoint for the change from calibrated timing, the controller design and the replay comparison.
 
-1. Completed: remove the utilisation-drop full reset from DRF; retain it for DPDRF. Both corrected Python and C implement this distinction.
-2. Preserve DRF's heap ordering by allocated dominant share and user ID, one-task assignments, blocked-user reconsideration after releases, and retention of existing shares.
-3. For resetting DRF, retain the agreed arrival-insufficiency reset outside an ongoing fill. Arrivals during filling join without restarting it.
-4. Review which real operations the timing calibration covers: arrival/departure handling, heap operations, failed-fit checks, reset preparation, and full allocation. Calibrated time must correspond to the corrected implementation.
-5. C now records arrival/departure reset causes, attempts, completions, assignment steps, starts and stops. Review counter coverage in the final measurement pipeline.
-6. Completed for policy/event correctness: 140 deterministic comparisons of C against corrected Python, including event states, service and operation counts. Timing measurement paths still need review.
+## 3. Run the current evaluation matrix
 
-Absence of an observed trigger would not alone certify a fair runtime comparison. The previous replay audit was interrupted and is not a completed audit of the whole study. It is not a substitute for corrected measurements.
-
-The [C implementation](implementations/simulated%20timing/c/README.md) and the Python DRF correction are complete, with strict compilation and deterministic correctness checks. AddressSanitizer and UndefinedBehaviorSanitizer passed; LeakSanitizer could not run under this environment's process tracing. No workload replay, timing benchmark or new comparative experiment has been run.
-
-Keep Python workload generation, analysis and plotting. Use the C policies and shared event engine for the revised measurements after agreeing native C calibration scope. Historical Python calibration values must not be labelled C measurements. Timing benchmarks and experiments still require explicit confirmation.
-
-## 3. Agree the independent experiment series
-
-Replace the former common rescaling of arrivals and sessions with separate controlled series:
-
-| Series | Vary | Hold fixed |
-|---|---|---|
-| Session duration | Mean session duration | Arrival rate and the chosen duration-law shape |
-| Arrival intensity | Arrival rate | Session-duration distribution |
-| Demand spread | Demand-generation spread | Chosen temporal parameters |
-| Capacity/task scale | Capacity scale | Demands and event traces |
-| Duration heterogeneity | Duration spread/type mixture at a fixed overall mean | Arrival rate and independent demand law |
-
-The one-minute common-time-scaling condition is removed altogether from the revised experiment design and paper. Old files remain archived.
-
-Choose temporal ranges against **measured algorithm execution times**, including full DRF filling and full DPDRF recomputation as well as direct admission. Do not determine relevance from a heap operation or an admission microbenchmark alone. Keep a common timing basis across algorithms.
-
-Before approving runs, settle:
-
-- Capacity treatment as expected population changes. With Poisson arrivals and independent exogenous sessions, expected population is lambda times mean session duration; fixing arrival rate while varying duration changes population and resource pressure.
-- Initial population and allocation state for each condition, including how startup is separated from later operation.
-- Physical-time units, observation horizon, warmup where justified, repetitions, and stopping/censoring rules.
-- Which demand spreads, capacity levels, and reserve settings are necessary for a reviewable design.
-- Calibration platform, arithmetic representation, measurement coverage, and the run-time budget.
-
-There is no independently prescribed aggregate departure stream: each user's sampled session duration determines departure. Conditional aggregate departure intensity follows from the population and duration law.
-
-The retained reserve choices are beta = 0 and beta = 0.075 unless explicitly revised. The latter is a representative pilot choice, not an established optimum. Baseline k0 = 1.5 and capacity multipliers from the previous study are historical starting points for protocol discussion, not an automatic new sweep.
+The [full runner](experiments/runs/FULL-TIMING.md) implements the main and session-duration matrices described in the working manuscript. Its two workload-to-physical-time mappings are part of the current design. Later sensitivity studies can vary arrival intensity and session duration independently to establish the range over which the observed utilisation crossover holds.
 
 ## 4. Run only the approved corrected experiments
 
@@ -85,7 +48,7 @@ After confirmation of the protocol and computational budget:
 
 - Use the same workload trace across policies within each comparison.
 - Distinguish independent workload repetitions from evaluations on a shared trace.
-- Save source revisions, parameters, calibration, traces, trigger causes, raw per-user service, operation counts, failures, and incomplete observations.
+- Save source revisions, parameters, timing diagnostics, traces, trigger causes, raw per-user service, operation counts, failures, and incomplete observations.
 - Record arrivals and departures that occur while the scheduler computes.
 - Preserve total-capacity utilisation, actual residuals, and buffer-served admissions.
 - Keep scheduler computation separate from task execution changes.

@@ -16,15 +16,9 @@ The study examines **resource utilisation, lower-end service, admission response
 - [Backtracked experimental trajectories](obsoloted-trajectories/README.md).
 - [Literature notes](docs/literature-notes.md).
 
-## Current checkpoint — 28 November 2026
+## Current checkpoint — 1 December 2026
 
-The current manuscript narrative covers the abstract, introduction, system model, plain DPDRF, arrival–departure analysis, extension, discussion, and conclusion. Related work remains to be written, and the numerical evaluation is being redesigned.
-
-The unwanted departure-induced reset has been removed from the Python DRF comparator. A [C implementation](implementations/simulated%20timing/c/README.md) now provides the policies and shared event engine, with 140 deterministic comparisons against corrected Python. Native C timing calibration, timing-coverage review and replacement comparative measurements remain pending. Historical results have not been rerun.
-
-The one-minute/common-time-scaling condition has been removed from the revised study. New experiments will vary arrival rate and mean session duration separately, with ranges chosen in relation to measured algorithm execution times. Capacity treatment and the complete protocol remain to be agreed.
-
-The author's uploaded draft is now the [working manuscript](manuscript/working-draft/README.md), with separate related-work and conclusion files and consolidated back matter. The [AI-generated initial draft](manuscript/ai-generated-initial-draft/README.md) is archived separately. Existing numerical results, tables, plots, and calibrations remain dated development records, not replacement evidence for the corrected comparator and revised design.
+The [second-stage report](docs/checkpoint-2026-12-01.md) records the comparator and timing corrections, the move to measured execution on the laptop, and the matched pilot's utilisation crossover. The [full experiment runner](experiments/runs/FULL-TIMING.md) is prepared. The working manuscript describes the revised design, with numerical results pending.
 
 ## Working conventions
 
