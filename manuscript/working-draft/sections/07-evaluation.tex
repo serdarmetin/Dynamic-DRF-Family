@@ -517,7 +517,40 @@ The 12 pilot, 72 main, 32 duration-mixture, and 24
 duration-sensitivity trials reported here completed and
 passed the waiting-time checks. The benchmark archive
 also contains the slower workload replay.
-The results above describe
-the execution environment. Comparison with the laptop
-requires matched runs using the same traces and timing
-correction.
+
+\subsection{Cross-environment timing check}
+
+We report the execution-environment runs as the primary
+benchmark. To check the timing conclusions, we replayed all
+26 one-second main and duration workloads on a local machine
+with no other user workloads running concurrently. The
+workload files were byte-for-byte identical, and the
+scheduler sources and timing correction were the same.
+The local replay reproduced the ordering of scheduler busy
+fractions across the four configurations.
+
+Across the 18 main workloads, the median paired ratio of
+local to execution-environment mean RDRF heap-step time was
+4.2. RDRF utilisation fell on both resources in every
+matched main workload. The median paired declines were
+10.2 and 10.9 percentage points. NRDRF and both DPDRF
+configurations showed comparatively stable utilisation
+across environments.
+
+The arrival rate of 200 per second gives a mean interarrival
+interval of 5\,ms. Dividing total measured RDRF scheduler
+time by the expected number of arrivals gives a median of
+0.88\,ms per expected arrival in the execution environment
+and 2.38\,ms locally, or about 18\% and 48\% of the mean
+interarrival interval. This calculation includes work
+triggered by departures and initialisation. RDRF releases
+existing allocations at a reset, then restores utilisation
+through repeated heap assignments. Slower assignments
+extend the time the pool spends partially filled. Both
+DPDRF configurations used a small fraction of the mean
+interarrival interval for scheduling, and most arrivals
+were handled without a full reallocation. NRDRF also
+had a lower scheduler load and retained incumbent
+allocations while filling available capacity. These
+differences explain why the utilisation penalty from
+slower execution was concentrated in RDRF.
