@@ -228,17 +228,22 @@ contributions are $T(S')$ and $Q_r(S')$. Both start
 at the event time. If the event triggers an attempt,
 both remaining contributions are zero.
 
-Weighting each ordinary transition by its probability
-(its rate divided by $\nu(S)$) gives
+Let $w_{\mathrm{ord}}(S,S')$ be the total rate of ordinary
+events taking the system from $S$ to $S'$. Dividing this
+rate by $\nu(S)$ gives the probability that the next
+event is an ordinary transition to $S'$. Conditioning
+on these transitions gives
 \[
-T(S)=\frac{1}{\nu(S)}+\frac{(\Omega T)(S)}{\nu(S)},
+T(S)=\frac{1}{\nu(S)}+
+     \sum_{S'}\frac{w_{\mathrm{ord}}(S,S')}{\nu(S)}T(S'),
 \qquad
 Q_r(S)=\frac{u_r(S)}{\nu(S)}+
-       \frac{(\Omega Q_r)(S)}{\nu(S)}.
+       \sum_{S'}\frac{w_{\mathrm{ord}}(S,S')}{\nu(S)}Q_r(S').
 \]
 The same split applies again from $S'$ after every
 ordinary event, until an attempt ends the interval.
-Multiplying by $\nu(S)$ gives
+Multiplying by $\nu(S)$ and writing the rate-weighted
+sums using $\Omega$ gives
 \begin{align}
 	\nu(S)T(S)&=1+(\Omega T)(S),\\
 	\nu(S)Q_r(S)&=u_r(S)+(\Omega Q_r)(S).
