@@ -302,6 +302,10 @@ recomputation.
 For a fixed number of resource types, full computation
 is linear in the user count, while direct admission
 and ordinary departure handling take constant time.
+The reserve extension sorts the active users before
+its additional-task pass, which raises the cost of a
+full computation to $\mathcal{O}(n\log n)$ for a fixed
+number of resource types (Section~\ref{sec:extension}).
 The residual buffer allows these inexpensive event
 updates to replace full computations until one of the
 reallocation conditions is met.
