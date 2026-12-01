@@ -347,6 +347,20 @@ reduced the median number of full-computation attempts from
 Utilisation fell by a median paired difference of 3.64 and
 3.87 percentage points on the two resources.
 
+Figure~\ref{fig:reserve} shows the paired changes across
+individual workloads.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/reserve-tradeoff.pdf}
+\caption{Reserve trade-off across the 18 matched main workloads
+in the execution environment. Each thin line joins the two
+reserve settings for one workload. The dark line joins the
+per-setting medians. Scheduler time, attempts, and stops use
+logarithmic scales.}
+\label{fig:reserve}
+\end{figure}
+
 \subsection{Utilisation and scheduling cost}
 
 Table~\ref{tab:execution-pilot} reports three replays of
@@ -405,6 +419,20 @@ configuration. The median fifth percentile of session-average
 dominant share at one second was 0.258\% for NRDRF,
 0.503\% for RDRF, 0.535\% for unreserved DPDRF, and
 0.514\% for reserved DPDRF.
+
+Figure~\ref{fig:service} shows how lower-tail service
+varies with capacity and demand spread.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/service-distribution.pdf}
+\caption{Fifth percentile of session-average dominant share
+among completed newcomers, including those with zero service.
+Each point is one execution-environment workload. Within
+each capacity and policy, the horizontal bar marks the median
+of the six workload-level percentiles.}
+\label{fig:service}
+\end{figure}
 
 NRDRF recorded no scheduler-induced task stops. RDRF
 recorded a median of 2.20 million at the one-second mapping,
