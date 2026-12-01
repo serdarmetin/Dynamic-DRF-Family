@@ -38,8 +38,9 @@ Demand draws, arrival times, and session durations are
 mutually independent.
 
 The analysis starts immediately after a valid initial
-allocation. Any demand types present initially can be
-included in $\mathcal{D}$ with arrival probability zero.
+allocation. The set $\mathcal{D}$ includes all demand types present initially.
+A later arrival can have any of these types with probability
+$\pi(d)$, which may be positive or zero.
 
 \subsection{System state}
 
