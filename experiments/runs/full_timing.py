@@ -79,7 +79,7 @@ def verify(rows, policy):
     return summary, users
 
 
-def cases(study, engine, static, matched):
+def cases(study, engine, static, matched, time_scales=(1, 60)):
     if study == "pilot":
         parameters = {"reference_grid": 10000, "mu": .5, "sigma": .15}
         demands = static.generate(200, 20261122, 10000, .5, .15)
@@ -106,7 +106,7 @@ def cases(study, engine, static, matched):
             traces, labels = {"exponential": trace}, None
         else:
             traces, labels = duration_workloads(engine, demands, parameters, rep)
-        for m, scale, (law, trace) in itertools.product(multipliers, (1, 60), traces.items()):
+        for m, scale, (law, trace) in itertools.product(multipliers, time_scales, traces.items()):
             tag = f"r{rep}-s{spread}-c{m}-t{scale}-{law}"
             meta = dict(rep=rep, demand_seed=seed, event_seed=SEED + 4 * rep,
                         parameters=parameters, multiplier=m, seconds_per_unit=scale,
@@ -118,6 +118,8 @@ def cases(study, engine, static, matched):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--study", choices=("pilot", "main", "duration", "all"), default="all")
+    cli.add_argument("--seconds-per-unit", type=int, choices=(1, 60),
+                     help="Select one time mapping for the main and duration studies.")
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--generate-only", action="store_true", help="Save workloads without running schedulers.")
     args = cli.parse_args()
@@ -152,8 +154,9 @@ def main():
     static = load_module(ROOT / "pilots/capacity-buffer/run_pilot.py", "full_static")
     matched = load_module(ROOT / "pilots/matched-pdrf/run_matched.py", "full_matched")
     studies = HORIZONS if args.study == "all" else (args.study,)
+    time_scales = (args.seconds_per_unit,) if args.seconds_per_unit else (1, 60)
     for study in studies:
-        for tag, capacities, demands, trace, meta in cases(study, engine, static, matched):
+        for tag, capacities, demands, trace, meta in cases(study, engine, static, matched, time_scales):
             case = output / study / tag
             case.mkdir(parents=True, exist_ok=True)
             workload = dict(meta, capacities=capacities, initial_demands=demands, trace=trace)
