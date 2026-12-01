@@ -59,7 +59,7 @@ def sampler(parameters, rng):
     def draw():
         dominant = rng.randrange(2)
         ell = 1 + bisect.bisect_left(cdf, rng.random() * total)
-        other = rng.randrange(ell)
+        other = rng.randrange(ell + 1)
         return (ell, other) if dominant == 0 else (other, ell)
     return draw
 

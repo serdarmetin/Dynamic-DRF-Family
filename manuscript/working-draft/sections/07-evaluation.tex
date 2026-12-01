@@ -34,13 +34,14 @@ This is a discretised, truncated Gaussian distribution
 over the reference magnitude $\ell/G_d$.
 
 Assign $\ell$ to the chosen coordinate and draw the other
-coordinate uniformly from $\{0,\ldots,\ell-1\}$.
-The resulting vector is nonzero, has integer components,
-and has one strictly larger coordinate.
+coordinate uniformly from $\{0,\ldots,\ell\}$.
+The resulting vector has nonnegative integer components
+and is nonzero. Its maximum coordinate is $\ell$, and its
+two coordinates can be equal.
 
 This construction lets us control demand heterogeneity across
 users. The parameter $\sigma$ controls the spread of the larger
-demand coordinate, while the uniform draw of the smaller
+demand coordinate, while the uniform draw of the second
 coordinate allows the relative demands for the two resources to
 vary. We vary $\sigma$ to examine how heterogeneity in demand
 magnitude affects resource utilisation, fairness in the

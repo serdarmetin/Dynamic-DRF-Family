@@ -47,7 +47,7 @@ def generate(n, seed, grid, mu, sigma):
     for _ in range(n):
         dominant = rng.randrange(2)
         ell = 1 + bisect.bisect_left(cdf, rng.random() * total)
-        other = rng.randrange(ell)
+        other = rng.randrange(ell + 1)
         demands.append((ell, other) if dominant == 0 else (other, ell))
     return demands
 
