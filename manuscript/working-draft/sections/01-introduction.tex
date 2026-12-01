@@ -161,13 +161,8 @@ capacity target, although task indivisibility may still leave
 residual resources. The parameter therefore allows the utilisation
 and reallocation trade-off to be adjusted to the setting.
 
-Our analysis begins with the plain policy under a minimum-capacity
-condition sufficient for PDRF to allocate at least one task to every
-active user. We establish bounds on users' allocated dominant shares and develop
-an arrival--departure model that follows the system until the first
-failure of the service-guarantee condition. This model allows us
-to analyse reallocation intervals, accumulated resource utilisation,
-and the time to service-guarantee failure.
+We establish bounds on users' allocated dominant shares under
+plain DPDRF and its reserve extension.
 
 We then compare DPDRF with both dynamic DRF adaptations using matched
 synthetic workloads. The evaluation considers resource utilisation,
@@ -195,8 +190,7 @@ The rest of this paper is organised as follows.
 Section~\ref{sec:related-work} reviews related work.
 Section~\ref{sec:model} defines the system model and
 evaluation criteria. Section~\ref{sec:plain} introduces
-plain DPDRF, and Section~\ref{sec:analysis} develops its
-arrival--departure analysis. Section~\ref{sec:extension}
+plain DPDRF. Section~\ref{sec:extension}
 presents the heuristic extension and reserve parameter.
 Section~\ref{sec:evaluation} reports the experimental
 evaluation. Section~\ref{sec:discussion} discusses the
