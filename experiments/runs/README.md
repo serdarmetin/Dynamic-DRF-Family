@@ -13,3 +13,5 @@ Each invocation creates a new directory under `timing-pilot/`. Its `summary.json
 Commit and push the new run directory to archive the results alongside the experiment script.
 
 Each user record includes the observed wait and its three components in workload units. Scheduler busy time ends when arrival processing begins. Resource wait is charged only to NRDRF, from a failed fit until reconsideration, departure or the horizon. The remaining wait is scheduling time. Observation ends at the first allocation, or at departure or the horizon for an unserved user. The pilot verifies the breakdown against these endpoints and records how many user records it checked.
+
+The two older timing pilots used the earlier demand generator, which excluded equal coordinates. Their results are in the [historical archive](../../obsoloted-trajectories/timing-pilot/).

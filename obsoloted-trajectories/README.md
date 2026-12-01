@@ -10,3 +10,5 @@ Shared Python reference code and archive assembly are under [`implementations/py
 The old sweep workflow is retained inside `incremental-drf/workflows/`, outside GitHub's active workflow directory. It is a historical file, not active automation. The publication helper `finalize_unreserved_sweep.py` is also a historical record and must not be used to update the current manuscript or repository narrative.
 
 Numerical data, plots, raw archive parts and saved metadata are preserved. Historical metadata and source hashes may name the original locations; they document the original runs. No experiments were rerun during reorganisation.
+
+- [Emulated timing pilots](timing-pilot/): two runs using the earlier demand generator, which excluded equal coordinates.
