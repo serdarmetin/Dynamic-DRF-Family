@@ -1,31 +1,24 @@
 # Dynamic Precomputed Dominant Resource Fairness
 
-DPDRF adapts PDRF to a changing user pool. Residual capacity serves as an admission buffer: newcomers can receive tasks without changing incumbent allocations, while departures replenish the buffer. Full reallocations use precomputation and apply only task-count differences. A one-pass extension provides a configurable reserve, including the zero-reserve boundary.
+[**Read the manuscript (PDF)**](manuscript/working-draft/main.pdf) · [LaTeX source](manuscript/working-draft/main.tex) · [Benchmark results](experiments/runs/revised-execution-results/README.md)
 
-The study examines **resource utilisation, lower-end service, admission response, scheduler computation, and task allocation changes**. Its comparison policies are non-resetting DRF and release-all resetting DRF. The central question is how the cost of readjusting allocations changes the balance among these measures.
+Dynamic Precomputed Dominant Resource Fairness (DPDRF) adapts PDRF to users who arrive and depart. It uses residual capacity to admit newcomers while retaining incumbent allocations. When a full reallocation is needed, it computes the target directly and applies only the task-count changes. An optional reserve trades some resource utilisation for fewer full reallocations.
 
-## Start here
+The manuscript compares DPDRF at 0% and 7.5% reserve with non-resetting and resetting DRF. It measures resource utilisation, time to first service, distribution of service, scheduler computation, and task-allocation changes under matched workloads.
 
-- [Problem definition, preliminaries, and mechanisms](DPDRF-model.md).
-- [Plain-policy arrival–departure analysis](docs/plain-policy-analysis.md).
-- [Current roadmap](ROADMAP.md): the sole active work plan.
-- [Software design](implementations/code-documentation/README.md): files and their responsibilities.
-- [Working manuscript and source organisation](manuscript/working-draft/README.md).
-- [Parameter-development pilots](pilots/README.md).
-- [Experiment archive and correction status](experiments/README.md).
-- [Backtracked experimental trajectories](obsoloted-trajectories/README.md).
-- [Literature notes](docs/literature-notes.md).
+## Repository structure
 
-## Current checkpoint — 1 December 2026
+| Directory | Contents |
+| --- | --- |
+| [`manuscript/`](manuscript/working-draft/) | Working paper, LaTeX sections, figures, and tables. |
+| [`implementations/`](implementations/) | Scheduler implementations. The manuscript benchmarks use the [C schedulers and controller](implementations/emulated%20timing/c/). |
+| [`experiments/runs/`](experiments/runs/) | Benchmark runner, workload definitions, execution-environment results, and the [matched laptop comparison](experiments/runs/full-timing-laptop-1s/). |
+| [`pilots/`](pilots/) | Exploratory studies that informed the benchmark design and parameter choices. |
+| [`docs/`](docs/) | Model notes, analysis, and development history. |
+| [`obsoloted-trajectories/`](obsoloted-trajectories/) | Earlier experimental designs and results retained for reference. |
 
-The [second-stage report](docs/checkpoint-2026-12-01.md) records the comparator and timing corrections, the move to measured execution on the laptop, and the matched pilot's utilisation crossover. The [full experiment runner](experiments/runs/FULL-TIMING.md) is prepared. The working manuscript describes the revised design, with numerical results pending.
+## Benchmark data and reproduction
 
-## Working conventions
+The [execution-environment results](experiments/runs/revised-execution-results/) contain the per-trial aggregates used to report the main comparison. The [raw run directories](experiments/runs/revised-execution-results/run/) contain 55 workload definitions and 220 trials. Each workload directory has a `workload.json`, four scheduler output files (`.jsonl.gz`), and their corresponding summaries. The per-user records support the manuscript’s service-distribution scatter. The archive includes both the one-second and one-minute workload mappings. The manuscript’s main comparison uses the one-second mapping.
 
-Users declare fixed integer Leontief demand vectors, with no explicit maximum task count. Modelled consumption follows those declarations. Session endings are externally specified. Total capacity is the denominator for dominant shares and utilisation. Task execution changes are counted separately from scheduler computation; hardware switching delays are not estimated.
-
-**Experiments, workload replays, and timing benchmarks require explicit confirmation before they start.** Reading source files and saved records does not authorise rerunning them.
-
-Repository visibility is unchanged. Preprint publication follows completion and review of a clean study, rather than an application deadline.
-
-
+See the [timing runner instructions](experiments/runs/FULL-TIMING.md) to replay the workload matrix on Linux. The runner builds the C schedulers and records the run manifest. Scheduler execution times depend on the host and can affect the observed utilisation.

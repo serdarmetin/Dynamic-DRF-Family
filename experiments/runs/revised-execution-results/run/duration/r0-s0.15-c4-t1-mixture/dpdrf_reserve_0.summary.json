@@ -1,0 +1,82 @@
+{
+  "policy": "dpdrf",
+  "reserve": "0",
+  "wall_seconds": 0.263174346000028,
+  "users_checked": 10311,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      7577584,
+      7125939
+    ],
+    "utilization_percent": [
+      92.5805806826787,
+      93.81076292831841
+    ],
+    "full_attempts": 900,
+    "full_completions": 901,
+    "drf_steps": 0,
+    "starts_excluding_initial": 126352,
+    "initial_starts": 2308,
+    "scheduler_stops": 9686,
+    "departure_stops": 116804,
+    "scheduler_busy_percent": 0.11655085389266644,
+    "event_delay_mean": 4.8553733838009165e-08,
+    "event_delay_max": 0.0002630879369194261,
+    "arrival_resets": 876,
+    "departure_resets": 24,
+    "clock_calibration": {
+      "baseline_seconds": 2.187249489790857e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 901,
+        "seconds": 0.05765150588209699,
+        "raw_seconds": 0.05767121300000001,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_reset": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 20215,
+        "seconds": 0.00043464263023019713,
+        "raw_seconds": 0.0008640129999999799,
+        "zeroed_count": 6940
+      },
+      "drf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_apply": {
+        "count": 16924,
+        "seconds": 0.00018927843400531004,
+        "raw_seconds": 0.0005360429999999105,
+        "zeroed_count": 12709
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        92.48168740816574,
+        94.04540674259643
+      ],
+      "scheduler_busy_percent": 0.11303910978229137
+    }
+  }
+}

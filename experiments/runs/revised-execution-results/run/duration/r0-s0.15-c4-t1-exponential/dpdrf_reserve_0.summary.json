@@ -1,0 +1,82 @@
+{
+  "policy": "dpdrf",
+  "reserve": "0",
+  "wall_seconds": 0.31776333900000964,
+  "users_checked": 10311,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      7573251,
+      6899668
+    ],
+    "utilization_percent": [
+      94.2239489666199,
+      93.77593282233073
+    ],
+    "full_attempts": 1161,
+    "full_completions": 1162,
+    "drf_steps": 0,
+    "starts_excluding_initial": 123752,
+    "initial_starts": 2308,
+    "scheduler_stops": 11954,
+    "departure_stops": 112023,
+    "scheduler_busy_percent": 0.16713606673711365,
+    "event_delay_mean": 1.5531761932013534e-07,
+    "event_delay_max": 0.0013889516022729254,
+    "arrival_resets": 1133,
+    "departure_resets": 28,
+    "clock_calibration": {
+      "baseline_seconds": 2.1861530612194307e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 1162,
+        "seconds": 0.08283585890142871,
+        "raw_seconds": 0.08286126200000013,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_reset": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 20190,
+        "seconds": 0.00040052125663339095,
+        "raw_seconds": 0.0008289069999999642,
+        "zeroed_count": 7095
+      },
+      "drf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_apply": {
+        "count": 21067,
+        "seconds": 0.0003316532105104949,
+        "raw_seconds": 0.0007632529999999225,
+        "zeroed_count": 15808
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        94.12270159214214,
+        93.67595306034218
+      ],
+      "scheduler_busy_percent": 0.1628770658121237
+    }
+  }
+}

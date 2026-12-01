@@ -1,0 +1,82 @@
+{
+  "policy": "rdrf",
+  "reserve": "0",
+  "wall_seconds": 19.111465280999994,
+  "users_checked": 10311,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      7687366,
+      7009644
+    ],
+    "utilization_percent": [
+      97.9189087600943,
+      97.47678124809855
+    ],
+    "full_attempts": 10030,
+    "full_completions": 10031,
+    "drf_steps": 27677584,
+    "starts_excluding_initial": 23612943,
+    "initial_starts": 2300,
+    "scheduler_stops": 23496628,
+    "departure_stops": 116498,
+    "scheduler_busy_percent": 0.5569783532620253,
+    "event_delay_mean": 2.3482388193197657e-10,
+    "event_delay_max": 1.1309994185637606e-06,
+    "arrival_resets": 10030,
+    "departure_resets": 0,
+    "clock_calibration": {
+      "baseline_seconds": 2.1859933673418828e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 27677584,
+        "seconds": 16.485790133417467,
+        "raw_seconds": 17.090793089826917,
+        "zeroed_count": 14861
+      },
+      "drf_reset": {
+        "count": 10031,
+        "seconds": 0.12274912400532167,
+        "raw_seconds": 0.12296840100000093,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_decision": {
+        "count": 20205,
+        "seconds": 0.10081134043168562,
+        "raw_seconds": 0.10124395100001005,
+        "zeroed_count": 4952
+      },
+      "dpdrf_apply": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        97.94225057822877,
+        97.50243125383072
+      ],
+      "scheduler_busy_percent": 0.5509388760338352
+    }
+  }
+}

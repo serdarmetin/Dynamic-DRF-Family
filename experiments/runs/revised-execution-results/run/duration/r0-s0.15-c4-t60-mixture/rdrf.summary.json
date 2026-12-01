@@ -1,0 +1,82 @@
+{
+  "policy": "rdrf",
+  "reserve": "0",
+  "wall_seconds": 18.919164259000013,
+  "users_checked": 10311,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      7687364,
+      7237309
+    ],
+    "utilization_percent": [
+      97.10799513922657,
+      98.38898188147054
+    ],
+    "full_attempts": 10012,
+    "full_completions": 10013,
+    "drf_steps": 27450776,
+    "starts_excluding_initial": 23522251,
+    "initial_starts": 2300,
+    "scheduler_stops": 23400410,
+    "departure_stops": 121939,
+    "scheduler_busy_percent": 0.5504899680393992,
+    "event_delay_mean": 7.991164299575176e-10,
+    "event_delay_max": 8.59678345221937e-06,
+    "arrival_resets": 10012,
+    "departure_resets": 0,
+    "clock_calibration": {
+      "baseline_seconds": 2.1868556122398368e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 27450776,
+        "seconds": 16.299631235767087,
+        "raw_seconds": 16.89991681884879,
+        "zeroed_count": 12647
+      },
+      "drf_reset": {
+        "count": 10013,
+        "seconds": 0.11659335214754629,
+        "raw_seconds": 0.11681232200000041,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_decision": {
+        "count": 20223,
+        "seconds": 0.09847445326160705,
+        "raw_seconds": 0.09890818100000773,
+        "zeroed_count": 4625
+      },
+      "dpdrf_apply": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        97.01679713412489,
+        98.63949738648147
+      ],
+      "scheduler_busy_percent": 0.5546553448614411
+    }
+  }
+}

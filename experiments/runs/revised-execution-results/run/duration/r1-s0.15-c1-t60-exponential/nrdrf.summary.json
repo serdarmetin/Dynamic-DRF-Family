@@ -1,0 +1,82 @@
+{
+  "policy": "nrdrf",
+  "reserve": "0",
+  "wall_seconds": 1.3004317830000218,
+  "users_checked": 10218,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      2366310,
+      1941630
+    ],
+    "utilization_percent": [
+      98.22494959731824,
+      99.58094296998799
+    ],
+    "full_attempts": 0,
+    "full_completions": 1,
+    "drf_steps": 2045037,
+    "starts_excluding_initial": 40886,
+    "initial_starts": 601,
+    "scheduler_stops": 0,
+    "departure_stops": 40739,
+    "scheduler_busy_percent": 0.03212928233113428,
+    "event_delay_mean": 6.604872416570242e-10,
+    "event_delay_max": 1.2332929962610706e-05,
+    "arrival_resets": 0,
+    "departure_resets": 0,
+    "clock_calibration": {
+      "baseline_seconds": 2.186447959178614e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 2045037,
+        "seconds": 0.8797880793300621,
+        "raw_seconds": 0.924476660001769,
+        "zeroed_count": 13680
+      },
+      "drf_reset": {
+        "count": 1,
+        "seconds": 7.840135520408214e-06,
+        "raw_seconds": 7.862e-06,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_decision": {
+        "count": 19998,
+        "seconds": 0.08408255046829995,
+        "raw_seconds": 0.08450889900000862,
+        "zeroed_count": 5945
+      },
+      "dpdrf_apply": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        98.34877184308971,
+        99.51030373478382
+      ],
+      "scheduler_busy_percent": 0.032523514204432225
+    }
+  }
+}

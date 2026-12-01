@@ -1,0 +1,82 @@
+{
+  "policy": "dpdrf",
+  "reserve": "3/40",
+  "wall_seconds": 0.2004684339999585,
+  "users_checked": 10218,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      7201491,
+      6666015
+    ],
+    "utilization_percent": [
+      80.93139418268639,
+      92.1106748033092
+    ],
+    "full_attempts": 105,
+    "full_completions": 106,
+    "drf_steps": 0,
+    "starts_excluding_initial": 131186,
+    "initial_starts": 2357,
+    "scheduler_stops": 9261,
+    "departure_stops": 122324,
+    "scheduler_busy_percent": 0.014394018937937013,
+    "event_delay_mean": 5.251235554976465e-09,
+    "event_delay_max": 7.897626842279237e-05,
+    "arrival_resets": 80,
+    "departure_resets": 25,
+    "clock_calibration": {
+      "baseline_seconds": 2.187180612239835e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 106,
+        "seconds": 0.006455560588551027,
+        "raw_seconds": 0.006457879000000001,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_reset": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 20002,
+        "seconds": 0.0006946994195210693,
+        "raw_seconds": 0.0011190119999999954,
+        "zeroed_count": 7151
+      },
+      "drf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_apply": {
+        "count": 12904,
+        "seconds": 4.674946089807881e-05,
+        "raw_seconds": 0.0003095049999999515,
+        "zeroed_count": 10568
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        80.56047552522153,
+        91.85855096555542
+      ],
+      "scheduler_busy_percent": 0.012403294716403224
+    }
+  }
+}

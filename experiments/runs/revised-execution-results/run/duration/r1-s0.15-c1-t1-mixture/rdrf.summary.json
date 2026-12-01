@@ -1,0 +1,82 @@
+{
+  "policy": "rdrf",
+  "reserve": "0",
+  "wall_seconds": 5.737613630999988,
+  "users_checked": 10218,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      2089410,
+      1941866
+    ],
+    "utilization_percent": [
+      85.3603870171417,
+      97.1653573031366
+    ],
+    "full_attempts": 9049,
+    "full_completions": 9050,
+    "drf_steps": 9014317,
+    "starts_excluding_initial": 5550300,
+    "initial_starts": 601,
+    "scheduler_stops": 5518828,
+    "departure_stops": 31523,
+    "scheduler_busy_percent": 9.615319969240023,
+    "event_delay_mean": 2.881077236354638e-06,
+    "event_delay_max": 0.006083153330784796,
+    "arrival_resets": 9049,
+    "departure_resets": 0,
+    "clock_calibration": {
+      "baseline_seconds": 2.185312244892907e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 9014317,
+        "seconds": 4.611408766567986,
+        "raw_seconds": 4.808366105030361,
+        "zeroed_count": 18439
+      },
+      "drf_reset": {
+        "count": 9050,
+        "seconds": 0.10598070924183793,
+        "raw_seconds": 0.10617847999999996,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_decision": {
+        "count": 19997,
+        "seconds": 0.09027050881589953,
+        "raw_seconds": 0.09069805600000705,
+        "zeroed_count": 5190
+      },
+      "dpdrf_apply": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        85.24786924071631,
+        97.20015906189293
+      ],
+      "scheduler_busy_percent": 9.685434270690495
+    }
+  }
+}

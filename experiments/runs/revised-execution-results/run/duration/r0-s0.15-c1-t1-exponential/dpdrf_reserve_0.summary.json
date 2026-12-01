@@ -1,0 +1,82 @@
+{
+  "policy": "dpdrf",
+  "reserve": "0",
+  "wall_seconds": 0.261980565999977,
+  "users_checked": 10311,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      1892591,
+      1756610
+    ],
+    "utilization_percent": [
+      94.7077886805612,
+      94.05304242445449
+    ],
+    "full_attempts": 1224,
+    "full_completions": 1225,
+    "drf_steps": 0,
+    "starts_excluding_initial": 32874,
+    "initial_starts": 573,
+    "scheduler_stops": 5150,
+    "departure_stops": 27783,
+    "scheduler_busy_percent": 0.146281215507676,
+    "event_delay_mean": 4.0592133023283284e-08,
+    "event_delay_max": 9.153232996439442e-05,
+    "arrival_resets": 1203,
+    "departure_resets": 21,
+    "clock_calibration": {
+      "baseline_seconds": 2.186056632648006e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 1225,
+        "seconds": 0.0724080448062501,
+        "raw_seconds": 0.07243482399999993,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_reset": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 20189,
+        "seconds": 0.00043555999286804805,
+        "raw_seconds": 0.0008636219999999701,
+        "zeroed_count": 7251
+      },
+      "drf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_apply": {
+        "count": 11487,
+        "seconds": 0.0002970029547246889,
+        "raw_seconds": 0.0005342289999999433,
+        "zeroed_count": 7593
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        94.58098798939349,
+        93.92659802122688
+      ],
+      "scheduler_busy_percent": 0.14084233319415773
+    }
+  }
+}

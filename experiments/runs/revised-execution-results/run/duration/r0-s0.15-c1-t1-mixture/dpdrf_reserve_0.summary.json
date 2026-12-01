@@ -1,0 +1,82 @@
+{
+  "policy": "dpdrf",
+  "reserve": "0",
+  "wall_seconds": 0.26201312500000995,
+  "users_checked": 10311,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      1896813,
+      1772982
+    ],
+    "utilization_percent": [
+      94.00174901568451,
+      94.9622798678298
+    ],
+    "full_attempts": 1154,
+    "full_completions": 1155,
+    "drf_steps": 0,
+    "starts_excluding_initial": 34219,
+    "initial_starts": 573,
+    "scheduler_stops": 4937,
+    "departure_stops": 29319,
+    "scheduler_busy_percent": 0.13238215917449286,
+    "event_delay_mean": 3.277176182759944e-08,
+    "event_delay_max": 7.210282960201653e-05,
+    "arrival_resets": 1132,
+    "departure_resets": 22,
+    "clock_calibration": {
+      "baseline_seconds": 2.1865525510153494e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 1155,
+        "seconds": 0.0653931873180357,
+        "raw_seconds": 0.065418442,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_reset": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 20214,
+        "seconds": 0.00040254532728642244,
+        "raw_seconds": 0.0008312179999999677,
+        "zeroed_count": 7250
+      },
+      "drf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_apply": {
+        "count": 10952,
+        "seconds": 0.0003953469419185449,
+        "raw_seconds": 0.0006214829999999643,
+        "zeroed_count": 7264
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        94.11569855976929,
+        95.38767820949722
+      ],
+      "scheduler_busy_percent": 0.13643825313614855
+    }
+  }
+}

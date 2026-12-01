@@ -1,0 +1,82 @@
+{
+  "policy": "dpdrf",
+  "reserve": "3/40",
+  "wall_seconds": 0.18308540300000686,
+  "users_checked": 10311,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      1840881,
+      1724254
+    ],
+    "utilization_percent": [
+      89.45589589175833,
+      90.48242993221082
+    ],
+    "full_attempts": 62,
+    "full_completions": 63,
+    "drf_steps": 0,
+    "starts_excluding_initial": 30860,
+    "initial_starts": 531,
+    "scheduler_stops": 2342,
+    "departure_stops": 28528,
+    "scheduler_busy_percent": 0.008360225616165574,
+    "event_delay_mean": 1.6575056038225845e-09,
+    "event_delay_max": 3.3519735826104124e-05,
+    "arrival_resets": 52,
+    "departure_resets": 10,
+    "clock_calibration": {
+      "baseline_seconds": 2.1860744897908635e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 63,
+        "seconds": 0.0037685667730714316,
+        "raw_seconds": 0.003769944,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_reset": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 20222,
+        "seconds": 0.00039051911345980474,
+        "raw_seconds": 0.0008193559999999767,
+        "zeroed_count": 7245
+      },
+      "drf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_apply": {
+        "count": 3379,
+        "seconds": 2.1026921551055676e-05,
+        "raw_seconds": 8.99710000000048e-05,
+        "zeroed_count": 2683
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        89.45390195191767,
+        90.76852417498183
+      ],
+      "scheduler_busy_percent": 0.008157273047606495
+    }
+  }
+}

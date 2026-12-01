@@ -1,0 +1,82 @@
+{
+  "policy": "dpdrf",
+  "reserve": "0",
+  "wall_seconds": 0.27941317199997684,
+  "users_checked": 10218,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      1992953,
+      1882783
+    ],
+    "utilization_percent": [
+      83.9453290011452,
+      96.4674877357854
+    ],
+    "full_attempts": 1252,
+    "full_completions": 1253,
+    "drf_steps": 0,
+    "starts_excluding_initial": 37287,
+    "initial_starts": 606,
+    "scheduler_stops": 5840,
+    "departure_stops": 31524,
+    "scheduler_busy_percent": 0.002457427878091548,
+    "event_delay_mean": 4.035111294240907e-12,
+    "event_delay_max": 8.071433121870086e-08,
+    "arrival_resets": 1230,
+    "departure_resets": 22,
+    "clock_calibration": {
+      "baseline_seconds": 2.1880249999949322e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 1253,
+        "seconds": 0.0729668260467501,
+        "raw_seconds": 0.072994242,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_reset": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 20002,
+        "seconds": 0.00046470411725067567,
+        "raw_seconds": 0.000889048999999975,
+        "zeroed_count": 7191
+      },
+      "drf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_apply": {
+        "count": 12469,
+        "seconds": 0.00029130617875020276,
+        "raw_seconds": 0.000548609999999941,
+        "zeroed_count": 8384
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        83.75363772063261,
+        96.47738127034754
+      ],
+      "scheduler_busy_percent": 0.002320465725342835
+    }
+  }
+}

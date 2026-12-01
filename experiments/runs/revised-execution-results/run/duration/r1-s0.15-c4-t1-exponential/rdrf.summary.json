@@ -1,0 +1,82 @@
+{
+  "policy": "rdrf",
+  "reserve": "0",
+  "wall_seconds": 15.030896544999962,
+  "users_checked": 10218,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      3075552,
+      3077636
+    ],
+    "utilization_percent": [
+      78.55720275756468,
+      88.96592775631102
+    ],
+    "full_attempts": 7458,
+    "full_completions": 7458,
+    "drf_steps": 21651736,
+    "starts_excluding_initial": 18667867,
+    "initial_starts": 2440,
+    "scheduler_stops": 18558643,
+    "departure_stops": 110776,
+    "scheduler_busy_percent": 26.17729339548279,
+    "event_delay_mean": 5.571860884604638e-06,
+    "event_delay_max": 0.007128823721014754,
+    "arrival_resets": 7458,
+    "departure_resets": 0,
+    "clock_calibration": {
+      "baseline_seconds": 2.184926020403109e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 21651736,
+        "seconds": 12.900635342093798,
+        "raw_seconds": 13.373647702850766,
+        "zeroed_count": 34134
+      },
+      "drf_reset": {
+        "count": 7459,
+        "seconds": 0.09113486536813822,
+        "raw_seconds": 0.09129783900000052,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_decision": {
+        "count": 19990,
+        "seconds": 0.09687685800749697,
+        "raw_seconds": 0.09730703100000464,
+        "zeroed_count": 3624
+      },
+      "dpdrf_apply": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        78.7636858217452,
+        88.9987154084541
+      ],
+      "scheduler_busy_percent": 26.1839025483672
+    }
+  }
+}

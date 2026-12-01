@@ -1,0 +1,82 @@
+{
+  "policy": "dpdrf",
+  "reserve": "3/40",
+  "wall_seconds": 0.19162731400001576,
+  "users_checked": 10311,
+  "summary": {
+    "type": "summary",
+    "horizon": 50,
+    "failed": 0,
+    "initial_completed": 1,
+    "used": [
+      7263602,
+      6803054
+    ],
+    "utilization_percent": [
+      88.98597511429493,
+      90.25023734900142
+    ],
+    "full_attempts": 65,
+    "full_completions": 66,
+    "drf_steps": 0,
+    "starts_excluding_initial": 118312,
+    "initial_starts": 2215,
+    "scheduler_stops": 5311,
+    "departure_stops": 113123,
+    "scheduler_busy_percent": 0.010508833203930928,
+    "event_delay_mean": 1.6884324229232695e-09,
+    "event_delay_max": 3.414516888877728e-05,
+    "arrival_resets": 47,
+    "departure_resets": 18,
+    "clock_calibration": {
+      "baseline_seconds": 2.1855892857092316e-08,
+      "samples": 200000,
+      "trim_each_tail": 2000
+    },
+    "operation_timing": {
+      "dpdrf_full": {
+        "count": 66,
+        "seconds": 0.00448754051107143,
+        "raw_seconds": 0.004488983000000002,
+        "zeroed_count": 0
+      },
+      "drf_step": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "drf_reset": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_decision": {
+        "count": 20222,
+        "seconds": 0.0007413565544649187,
+        "raw_seconds": 0.001170172999999953,
+        "zeroed_count": 7207
+      },
+      "drf_decision": {
+        "count": 0,
+        "seconds": 0,
+        "raw_seconds": 0,
+        "zeroed_count": 0
+      },
+      "dpdrf_apply": {
+        "count": 8369,
+        "seconds": 2.5519536428650286e-05,
+        "raw_seconds": 0.0001960339999999908,
+        "zeroed_count": 6797
+      }
+    },
+    "after_10": {
+      "utilization_percent": [
+        88.92581990405839,
+        90.52244212825498
+      ],
+      "scheduler_busy_percent": 0.009700651948336692
+    }
+  }
+}
