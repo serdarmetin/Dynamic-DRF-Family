@@ -330,6 +330,62 @@ treated as independent workload repetitions.
 
 \subsection{Utilisation and scheduling cost}
 
+\subsubsection{Preliminary execution-environment replay}
+\label{sec:execution-pilot-results}
+
+We replayed one 10-second workload three times on a single
+logical CPU in the execution environment. Each replay used
+the same workload for all four policies, and all 12 policy
+runs completed. The ranges in Table~\ref{tab:execution-pilot}
+describe variation across replays of this trace. This
+exploratory pilot used the earlier demand generator, which
+excluded equal demand coordinates, and raw operation
+durations. The revised demand generator and clock-overhead
+correction apply to the main evaluation.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Execution-environment pilot ranges over three
+replays of a single trace. Utilisation is reported separately
+for the two resources. Wait is the mean newcomer wait in
+each replay.}
+\label{tab:execution-pilot}
+\begin{tabular}{lrrrr}
+\hline
+Policy & Resource 1 (\%) & Resource 2 (\%) &
+Scheduler (ms) & Wait (ms) \\
+\hline
+NRDRF & -- & -- & 203--207 & 8.23--8.49 \\
+RDRF & 95.9--96.0 & 90.0--90.2 & 1221--1263 & 0.183--0.189 \\
+DPDRF ($\beta=0$) & 96.4 & 89.3 & 18.94--19.26 & 0.00926--0.00944 \\
+DPDRF ($\beta=0.075$) & 92.1 & 85.3--85.4 & 1.39--1.79 & 0.00055--0.00072 \\
+\hline
+\end{tabular}
+\end{table}
+
+RDRF and unreserved DPDRF attained similar utilisation on
+this trace. RDRF used slightly more of the second resource,
+while unreserved DPDRF used slightly more of the first and
+spent substantially less time computing. The 7.5\% reserve
+further reduced DPDRF computation and mean newcomer wait,
+with lower utilisation on both resources.
+
+NRDRF had the longest mean newcomer wait despite spending
+less time computing than RDRF. Under NRDRF, a user can
+continue waiting for capacity after the scheduler returns
+control to the controller. Scheduler computation and
+first-service waiting therefore measure different costs.
+For RDRF, the time to refill after a reset depends on the
+number of assignments and the speed at which they execute
+relative to workload events. The results at this workload
+rate describe one operating point for that interaction.
+
+% Pilot provenance: docs/checkpoint-2026-12-01.md records utilisation
+% and replay conditions. Scheduler and wait ranges are from the
+% execution-environment replay summary. NRDRF utilisation was not
+% available in that summary. CPU model and topology were not recorded.
+
 \subsection{Service distribution, response, and task changes}
 
 \subsection{Heterogeneous session durations}
