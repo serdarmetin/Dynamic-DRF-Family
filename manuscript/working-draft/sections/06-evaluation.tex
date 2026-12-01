@@ -442,6 +442,23 @@ changes; each simulated stop carries no additional
 execution delay. Appendix~\ref{app:results} gives counts
 and response measures for representative workload cells.
 
+Figure~\ref{fig:service-scatter} shows the individual service
+outcomes for the representative high-capacity workload.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.91\linewidth]{figures/service-distribution-scatter.pdf}
+\caption{Per-user service distribution for reference demand spread
+$\sigma=0.15$, capacity multiplier 4, and one-second mean sessions.
+Each point represents one completed user. The two repetitions are
+pooled, including initial users and users who received zero service.
+The dashed line represents one task throughout the session. All
+panels share axes. The vertical scale is linear near zero and
+logarithmic above 1\%.}
+\label{fig:service-scatter}
+\end{figure}
+\FloatBarrier
+
 \subsection{Heterogeneous session durations}
 
 To examine whether retaining allocations favours
