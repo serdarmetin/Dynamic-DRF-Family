@@ -28,9 +28,11 @@ static void touch(User *u, double time) {
 
 static void advance(Engine *s, double time) {
     double duration = time - s->now;
+    double after_10 = fmax(0, time - fmax(10, s->now));
     for (int resource = 0; resource < 2; resource++) {
-        s->area[resource] += duration * (double)s->used[resource] /
-                             (double)s->cap[resource];
+        double used_fraction = (double)s->used[resource] / s->cap[resource];
+        s->area[resource] += duration * used_fraction;
+        s->area_after_10[resource] += after_10 * used_fraction;
     }
     s->now = time;
 }
@@ -266,7 +268,9 @@ void operation_end(Engine *s, Operation operation) {
         s->busy_observed_seconds += observed;
     }
     double completion = s->now + duration / s->seconds_per_unit;
-    advance(s, fmin(s->horizon, completion));
+    double end = fmin(s->horizon, completion);
+    s->busy_after_10_seconds += fmax(0, end - fmax(10, s->now)) * s->seconds_per_unit;
+    advance(s, end);
     for (size_t i = 0; i < s->change_count; i++) {
         AllocationChange change = s->changes[i];
         User *u = &s->u[change.id];
@@ -460,7 +464,16 @@ static void finish(Engine *s) {
                s->operation_count[operation],
                s->operation_seconds[operation]);
     }
-    puts("}}");
+    putchar('}');
+    if (s->now > 10) {
+        double window = s->now - 10;
+        printf(",\"after_10\":{\"utilization_percent\":[%.17g,%.17g],"
+               "\"scheduler_busy_percent\":%.17g}",
+               100 * s->area_after_10[0] / window,
+               100 * s->area_after_10[1] / window,
+               100 * s->busy_after_10_seconds / (window * s->seconds_per_unit));
+    }
+    puts("}");
     for (size_t id = 0; id < s->n; id++) {
         User *u = &s->u[id];
         if (isnan(u->arrival)) {

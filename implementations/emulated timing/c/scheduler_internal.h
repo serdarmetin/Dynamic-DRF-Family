@@ -107,6 +107,8 @@ struct Engine {
     double horizon;
     double seconds_per_unit;
     double area[2];
+    double area_after_10[2];
+    double busy_after_10_seconds;
     double event_delay_total;
     double event_delay_max;
     double busy_observed_seconds;
