@@ -144,17 +144,16 @@ whose first task cannot fit triggers release of all
 existing allocations and filling from zero, provided
 a filling operation is not already in progress.
 Arrivals during filling are inserted into the heap
-without restarting that operation. Outside filling,
-the relative departure-trigger rule in
-Equation~\eqref{eq:departure-trigger}, with
-$\varepsilon=0.10$, also triggers a reset.
+without restarting that operation. Departures release
+resources and make blocked users eligible for reconsideration
+while preserving incumbent allocations.
 No capacity reserve is imposed.
 
 \paragraph{DPDRF.}
 Full computations use the extension and admission
 threshold described in Section~\ref{sec:extension}.
 A zero or non-fitting base proposal triggers a full
-computation. Departures use the same relative-drop
+computation. Departures use the relative-drop
 parameter $\varepsilon=0.10$.
 The reserve settings are two operating points of
 the same mechanism.
