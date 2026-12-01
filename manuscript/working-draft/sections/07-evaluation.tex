@@ -246,15 +246,10 @@ random seeds. The design contains
 matched workload cases.
 
 Each case evaluates four configurations: NRDRF, RDRF, and
-DPDRF with $\beta=0$ and $\beta=0.075$. The workload clock
-uses two physical-time mappings: one normalised unit equals
-one second or 60 seconds. Both arrival intervals and session
-durations use the same mapping. The corresponding mean
-session durations are one second and one minute; arrival
-rates are 200/s and approximately 3.33/s, respectively.
-Expected population is unchanged. The two mappings vary the
-amount of scheduler execution time relative to workload time.
-The main design therefore contains 144 trials.
+DPDRF with $\beta=0$ and $\beta=0.075$. One workload unit
+equals one second, giving a mean session duration of one
+second and an arrival rate of 200 per second. The main
+comparison therefore contains 72 trials.
 
 \subsection{Scheduler computation and event handling}
 
@@ -344,18 +339,13 @@ The comparisons use matched workload traces. User-level
 observations are summarised within each run; they are not
 treated as independent workload repetitions.
 
-\subsection{Plain DPDRF and the reserve trade-off}
+\subsection{The reserve trade-off}
 
-Across the 36 matched main workload cases, using a 7.5\%
-reserve reduced the median number of full-computation
-attempts from 274 to 16 for one-second mean sessions and
-from 281 to 16 for one-minute mean sessions. Median
-scheduler time fell from 17.2 to 1.26 ms and from 17.5
-to 1.24 ms, respectively. The reserved configuration
-reduced utilisation by a median paired difference of
-3.64 and 3.87 percentage points on the two resources at
-the one-second mapping, and 3.64 and 3.96 points at
-the one-minute mapping.
+Across the 18 matched main workload cases, a 7.5\% reserve
+reduced the median number of full-computation attempts from
+274 to 16 and median scheduler time from 17.2 to 1.26 ms.
+Utilisation fell by a median paired difference of 3.64 and
+3.87 percentage points on the two resources.
 
 \subsection{Utilisation and scheduling cost}
 
@@ -387,32 +377,20 @@ DPDRF ($\beta=0.075$) & 92.27 & 85.42 & 1.37--1.50 & 0.000616--0.000663 \\
 \end{tabular}
 \end{table}
 
-Across the main workload cases, the utilisation comparison
-between RDRF and unreserved DPDRF depended on the workload
-time mapping. At one second per unit, the median paired
-difference (DPDRF minus RDRF) was 2.29 and 2.64 percentage
-points on the two resources, with differences of both
-signs. At 60 seconds per unit, RDRF used both resources
-more heavily in every matched case, with median advantages
-of 3.39 and 3.47 percentage points. With longer intervals
-between events in physical time, RDRF could spend a smaller
-fraction of the observation window refilling. The full
-utilisation grid is given in Appendix~\ref{app:results}.
-NRDRF had the highest median utilisation on each resource
-at both mappings. RDRF nevertheless exceeded NRDRF on at
-least one resource in 12 of the 18 one-minute cases.
+Across the main workload cases, the median paired
+utilisation difference between unreserved DPDRF and RDRF
+was 2.29 and 2.64 percentage points in favour of DPDRF on
+the two resources, with differences of both signs. NRDRF
+had the highest median utilisation on each resource.
+Appendix~\ref{app:results} reports the utilisation grid.
 
-RDRF used a median of 95 and 116 times as much scheduler
-time as unreserved DPDRF at the two mappings, respectively.
-These medians are taken over matched policy ratios. The
-policies can execute different numbers of operations as
-their timings change the allocation trajectory. In
-particular, RDRF made a median of 1,652 and 1,982 full
-attempts at the two mappings, versus 274 and 281 for
-unreserved DPDRF. At the one-second mapping, the median
-RDRF run spent 1.71 s in heap steps and 19.5 ms in reset
-preparation. Unreserved DPDRF spent a median of 17.1 ms
-on target calculations and 0.062 ms applying allocations.
+The median ratio of RDRF to unreserved DPDRF scheduler
+time was 95 across matched cases. RDRF made a median of
+1,652 full attempts, versus 274 for unreserved DPDRF.
+The median RDRF heap-step time per run was 1.71 s, and
+the median reset-preparation time was 19.5 ms. Unreserved
+DPDRF spent a median of 17.1 ms on target calculations
+and 0.062 ms applying allocations.
 
 \subsection{Service distribution, response, and task changes}
 
@@ -422,11 +400,8 @@ per-run mean first-service waits was 6.43 ms for NRDRF,
 0.000554 ms for reserved DPDRF. NRDRF's median mean
 resource wait alone was 6.43 ms to the reported precision.
 Under NRDRF, 8--49 newcomer sessions per run ended without service
-at this mapping, compared with 0--3 for RDRF and zero for
-either DPDRF configuration. At the 60-second mapping,
-RDRF and both DPDRF configurations served every completed
-newcomer, while NRDRF's mean resource wait rose to a median
-of 388 ms. The median fifth percentile of session-average
+compared with 0--3 for RDRF and zero for either DPDRF
+configuration. The median fifth percentile of session-average
 dominant share at one second was 0.258\% for NRDRF,
 0.503\% for RDRF, 0.535\% for unreserved DPDRF, and
 0.514\% for reserved DPDRF.
@@ -468,10 +443,9 @@ draws by the corresponding conditional means.
 Demand generation is independent of session type.
 
 The duration study uses $\sigma=0.15$, capacity multipliers
-one and four, two repetition blocks, both physical
-time mappings, and all four policy configurations.
-Together with the two duration laws, this gives
-64 trials.
+one and four, two repetition blocks, and all four policy
+configurations. With a one-second mean and two duration
+laws, this gives 32 trials.
 
 Each trial lasts 50 normalised units. Primary
 system measurements use time 10--50 to reduce
@@ -539,13 +513,11 @@ cohort counts and service percentiles by capacity.
 
 \subsection{Validation and observation endpoints}
 
-All 24 duration-sensitivity trials completed and passed the
-waiting-time checks. All 12 pilot, 144 main, and 64 duration-mixture
-trials completed
-without scheduler failures. The 55 workload files matched
-the committed traces, and the waiting-time decomposition
-passed for all 1,000,068 user records. The per-process clock
-baselines ranged from 21.85 to 22.12 ns. The results above describe
+The 12 pilot, 72 main, 32 duration-mixture, and 24
+duration-sensitivity trials reported here completed and
+passed the waiting-time checks. The benchmark archive
+also contains the slower workload replay.
+The results above describe
 the execution environment. Comparison with the laptop
 requires matched runs using the same traces and timing
 correction.

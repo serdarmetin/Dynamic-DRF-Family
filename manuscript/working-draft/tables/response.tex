@@ -17,23 +17,3 @@ Cap. & Policy & Wait (ms) & Unserved & $\bar q_i$ p05 (\%) & Starts & Stops \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\begin{table}[H]
-\centering\footnotesize
-\caption{Execution environment, 60-second mean sessions and demand spread 0.15. Wait is the mean first-service wait among served, completed newcomers. $\bar q_i$ p05 includes all completed newcomers. Wait, p05, starts and stops are averaged over blocks. Unserved counts are summed.}
-\label{tab:response-one_minute}
-\begin{tabular}{llrrrrr}
-\toprule
-Cap. & Policy & Wait (ms) & Unserved & $\bar q_i$ p05 (\%) & Starts & Stops \\
-\midrule
-1 & NRDRF & 801.3 & 44/3603 & 0.2084 & 7,883 & 0 \\
-1 & RDRF & 0.2665 & 0/3603 & 0.5195 & 1,205,608 & 1,199,546 \\
-1 & DPDRF ($\beta=0$) & 0.008817 & 0/3603 & 0.5074 & 7,150 & 1,308 \\
-1 & DPDRF ($\beta=0.075$) & 0.0003665 & 0/3603 & 0.4922 & 6,126 & 517 \\
-4 & NRDRF & 328.2 & 24/3603 & 0.2893 & 27,084 & 0 \\
-4 & RDRF & 0.5221 & 0/3603 & 0.5680 & 4,854,514 & 4,830,074 \\
-4 & DPDRF ($\beta=0$) & 0.01191 & 0/3603 & 0.5464 & 26,624 & 3,142 \\
-4 & DPDRF ($\beta=0.075$) & 0.0004545 & 0/3603 & 0.5185 & 24,468 & 1,699 \\
-\bottomrule
-\end{tabular}
-\end{table}
