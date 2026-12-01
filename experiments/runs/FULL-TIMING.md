@@ -1,13 +1,14 @@
 # Full emulated timing run
 
-From the repository root on Linux:
+Run the manuscript's one-second comparison from the repository root on Linux:
 
 ```sh
-python3 experiments/runs/full_timing.py --output experiments/runs/full-timing-laptop
+python3 experiments/runs/full_timing.py --seconds-per-unit 1 --output experiments/runs/full-timing-laptop-1s
 ```
 
 The runner builds the schedulers and pins itself and its child processes to one
-logical CPU. It runs 144 main trials and 64 session-duration trials. Use
+logical CPU. This command runs 72 main trials and 32 duration-mixture trials.
+Omitting the selector also runs the archived one-minute workload mapping. Use
 `--study main` or `--study duration` to run either study separately. To resume,
 rerun the command with the same output directory and source checkout. Finished
 configurations are skipped. Use one runner per output directory.
