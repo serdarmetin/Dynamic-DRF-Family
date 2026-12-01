@@ -12,6 +12,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from fractions import Fraction
 
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "implementations/emulated timing/c"
@@ -79,6 +80,19 @@ def verify(rows, policy):
 
 
 def cases(study, engine, static, matched):
+    if study == "pilot":
+        parameters = {"reference_grid": 10000, "mu": .5, "sigma": .15}
+        demands = static.generate(200, 20261122, 10000, .5, .15)
+        base, _, _, balance = static.balance(demands, 20261123)
+        trace = list(matched.event_stream(engine, {"parameters": parameters}, demands,
+                                          0, 20261123, 200, 1, 10))
+        capacities = tuple(math.floor(v * Fraction("1.999")) for v in base)
+        for rep in range(3):
+            yield f"repeat-{rep + 1:02d}", capacities, demands, trace, dict(
+                rep=rep, demand_seed=20261122, event_seed=20261123,
+                parameters=parameters, capacity_scale="1.999", seconds_per_unit=1,
+                horizon=10, duration_law="exponential", balance=balance)
+        return
     spreads = ("0.05", "0.15", "0.25") if study == "main" else ("0.15",)
     multipliers = (1, 2, 4) if study == "main" else (1, 4)
     for rep, spread in itertools.product(range(2), spreads):
@@ -103,34 +117,37 @@ def cases(study, engine, static, matched):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--study", choices=("main", "duration", "all"), default="all")
+    cli.add_argument("--study", choices=("pilot", "main", "duration", "all"), default="all")
     cli.add_argument("--output", type=Path, required=True)
+    cli.add_argument("--generate-only", action="store_true", help="Save workloads without running schedulers.")
     args = cli.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    cpu = min(os.sched_getaffinity(0))
-    os.sched_setaffinity(0, {cpu})
-    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    sources = [path for path in BUILD.iterdir() if path.suffix in {".c", ".h", ".py"}
-               or path.name == "Makefile"]
-    sources += [Path(__file__).resolve(),
-                ROOT / "experiments/failure-time-extension/run_dynamic.py",
-                ROOT / "pilots/capacity-buffer/run_pilot.py",
-                ROOT / "pilots/matched-pdrf/run_matched.py"]
-    manifest = dict(commit=commit, cpu=cpu, host=platform.platform(), python=platform.python_version(),
-                    compiler=subprocess.check_output(["cc", "--version"], text=True).splitlines()[0],
-                    source_hashes={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-                                   for p in sorted(sources)})
-    manifest_path = output / "manifest.json"
-    if manifest_path.exists():
-        if json.loads(manifest_path.read_text()) != manifest:
-            cli.error("Source or runtime metadata changed. Use a new --output directory.")
-    elif any(output.iterdir()):
-        cli.error("Use a new directory or resume from an existing experiment manifest.")
-    else:
-        write_json(manifest_path, manifest)
+    if not args.generate_only:
+        cpu = min(os.sched_getaffinity(0))
+        os.sched_setaffinity(0, {cpu})
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        sources = [path for path in BUILD.iterdir() if path.suffix in {".c", ".h", ".py"}
+                   or path.name == "Makefile"]
+        sources += [Path(__file__).resolve(),
+                    ROOT / "experiments/failure-time-extension/run_dynamic.py",
+                    ROOT / "pilots/capacity-buffer/run_pilot.py",
+                    ROOT / "pilots/matched-pdrf/run_matched.py"]
+        manifest = dict(commit=commit, cpu=cpu, host=platform.platform(), python=platform.python_version(),
+                        compiler=subprocess.check_output(["cc", "--version"], text=True).splitlines()[0],
+                        source_hashes={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+                                       for p in sorted(sources)})
+        manifest_path = output / "manifest.json"
+        if manifest_path.exists():
+            if json.loads(manifest_path.read_text()) != manifest:
+                cli.error("Source or runtime metadata changed. Use a new --output directory.")
+        elif any(p.name not in HORIZONS and p.name != "pilot"
+                                             for p in output.iterdir()):
+            cli.error("Use a new directory or resume from an existing experiment manifest.")
+        else:
+            write_json(manifest_path, manifest)
 
-    subprocess.run(["make", "-B"], cwd=BUILD, check=True)
+        subprocess.run(["make", "-B"], cwd=BUILD, check=True)
     engine = load_module(ROOT / "experiments/failure-time-extension/run_dynamic.py", "full_engine")
     static = load_module(ROOT / "pilots/capacity-buffer/run_pilot.py", "full_static")
     matched = load_module(ROOT / "pilots/matched-pdrf/run_matched.py", "full_matched")
@@ -140,7 +157,16 @@ def main():
             case = output / study / tag
             case.mkdir(parents=True, exist_ok=True)
             workload = dict(meta, capacities=capacities, initial_demands=demands, trace=trace)
-            write_json(case / "workload.json", workload)
+            workload_path = case / "workload.json"
+            if workload_path.exists():
+                saved = json.loads(workload_path.read_text())
+                if saved != json.loads(json.dumps(workload, allow_nan=False)):
+                    cli.error(f"Workload differs in {case}. Use a new --output directory.")
+            else:
+                write_json(workload_path, workload)
+            if args.generate_only:
+                print(study, tag, f"{len(trace)} events", flush=True)
+                continue
             for policy, name, reserve in RUNS:
                 summary_path = case / (Path(name).stem + ".summary.json")
                 raw = case / (name + ".gz")
