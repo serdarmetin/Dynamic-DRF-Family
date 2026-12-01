@@ -120,7 +120,7 @@ user by at most one task relative to DRF. Sorting raises the total
 runtime of the extended algorithm to $\mathcal{O}(n\log n)$,
 where $n$ is the number of users.
 
-Rounding the precomputed allocations to integer task counts leaves
+Rounding the precomputed allocations to integer task counts and not allocating partial subcyles leave
 residual capacity. In a static allocation, this capacity appears as
 underutilisation. In a dynamic setting, however, it can serve another
 purpose: admitting newcomers without immediately readjusting the
