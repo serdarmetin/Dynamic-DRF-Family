@@ -2,17 +2,30 @@
 
 ## What the first stage revealed
 
-Reviewing the [AI-generated initial draft](../manuscript/ai-generated-initial-draft/README.md) against the [software documentation](../implementations/code-documentation/README.md) exposed two issues that mattered for the comparison. The DRF comparator could reset after a departure-induced utilisation drop, adding work and changes to incumbent allocations beyond the intended policy. That trigger was removed from DRF and retained for DPDRF. The earlier timing method also relied on premeasured operation costs and interpolation. Unstable timings and differences in how scheduler operations scale made those estimates unsuitable as the basis for the revised comparison. The earlier implementations, measurements and draft are retained as development records.
+Reviewing the [AI-generated initial draft](../manuscript/ai-generated-initial-draft/README.md) against the [software documentation](../implementations/code-documentation/README.md) exposed two issues that mattered for the comparison. The DRF comparator could reset after a departure-induced utilisation drop, adding work and changes to incumbent allocations beyond the intended policy. That trigger was removed from DRF and retained for DPDRF. The earlier timing method also relied on premeasured operation costs and interpolation. Linear interpolation between input-size knots assumes linear scaling within each interval. That assumption is theoretically inconsistent as a common cost model because operations have different complexity profiles. For example, a heap update scales logarithmically in heap size, while a pass through the users scales linearly. Those differences, together with unstable measured timings, made it difficult to choose reliable knots and obtain stable estimates. The earlier implementations, measurements and draft are retained as development records.
 
 ## From timing tables to measured execution
 
-The revised design combines a simulated workload clock with real execution of the C schedulers. An initial version used a separate controller thread and an independent timer. Reviewing the implementation showed that policies reach operation boundaries at different frequencies. Boundary checks and timing instrumentation could therefore change when events were delivered relative to scheduling work.
+The revised design uses a hybrid simulation/emulation architecture. The controller simulates the workload clock and event trace, and the C schedulers execute their operations directly. An initial version used a separate controller thread and an independent timer. Reviewing the implementation showed that policies reach operation boundaries at different frequencies. Boundary checks and timing instrumentation could therefore change when events were delivered relative to scheduling work.
 
 The current [single-thread implementation](../implementations/emulated%20timing/c/README.md) measures each scheduler operation and advances workload time by that duration. Events due during the operation are handled at its completion. When there is no runnable scheduling work, the controller advances directly to the next workload event. Those advances contribute to elapsed user waiting, including NRDRF resource waiting, and scheduler computation is measured separately. The per-user records distinguish arrival-processing delay, scheduling wait and resource wait. In the [laptop pilot](../experiments/runs/timing-pilot/20261201T001815Z-l1ifr3k4/summary.json), all 26,484 wait records passed the consistency checks.
 
+Each timed operation starts immediately before the corresponding scheduler work and ends when that work returns:
+
+| Operation | Boundary |
+|---|---|
+| DRF reset preparation | One complete reset preparation, before incremental filling starts. |
+| DRF heap step | One heap selection, its feasibility check, and any one-task assignment. |
+| DRF decisions | One arrival-processing step or one pass that reconsiders blocked users. |
+| DPDRF target calculation | One complete calculation of the target allocation. |
+| DPDRF allocation work | One pass preparing capacity commitments, or one application of an allocation change to an individual user. |
+| DPDRF decisions | One arrival or departure decision. Any full target calculation it triggers is timed separately. |
+
+The controller checks for due events after the closing timestamp. This puts event polling, workload-clock bookkeeping and output outside the timed operation. Their wall-clock cost does not advance workload time. The two timestamp reads still introduce a measurement cost. We characterise it by timing an empty interval with the same wrapper. This is the only quantity measured in advance for the timing methodology. It is a diagnostic in the current runner: no baseline is subtracted from the recorded operation durations, which are measured live.
+
 ## Moving timing runs to the laptop
 
-We chose the local laptop for the full timing run. Empty timing intervals had similar typical costs on the laptop and in the execution environment, but the largest observed interval was about 50 µs on the laptop versus 2.60 ms in the environment. These are observations from short benchmarks. The laptop's repeated scheduler pilot also gave similar aggregate timings across three repeats. The [full runner](../experiments/runs/FULL-TIMING.md) is prepared for 144 main trials and 64 session-duration trials. The pilot is the evidence reported here.
+We moved the full timing run to the local laptop to measure scheduler operation times more precisely. The laptop gives us more control over the background processes that can interrupt short measurements. We used the empty timing intervals to compare background timing noise across the two environments. Typical clock-reading costs were similar, but the largest observed interval was about 50 µs on the laptop versus 2.60 ms in the execution environment. These are observations from short benchmarks. The laptop's repeated scheduler pilot also gave similar aggregate timings across three repeats. The [full runner](../experiments/runs/FULL-TIMING.md) is prepared for 144 main trials and 64 session-duration trials. The pilot is the evidence reported here.
 
 ## An unplanned utilisation crossover
 
