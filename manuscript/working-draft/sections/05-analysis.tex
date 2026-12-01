@@ -219,12 +219,26 @@ state $S$. Thus, $T(S)$ is the expected remaining
 interval duration, and $Q_r(S)$ is its expected
 accumulated utilisation of resource $r$.
 
-Before the next event, the allocation remains unchanged.
-This contributes expected duration $1/\nu(S)$ and
-expected accumulated utilisation $u_r(S)/\nu(S)$.
-An ordinary event continues the interval from its
-destination; an attempt terminates it. Conditioning
-on that next event therefore gives
+Split the remaining interval at the next event. Until
+that event, the allocation stays fixed in state $S$,
+contributing expected time $1/\nu(S)$ and expected
+accumulated utilisation $u_r(S)/\nu(S)$. If the
+event is ordinary and leads to $S'$, the remaining
+contributions are $T(S')$ and $Q_r(S')$. Both start
+at the event time. If the event triggers an attempt,
+both remaining contributions are zero.
+
+Weighting each ordinary transition by its probability
+(its rate divided by $\nu(S)$) gives
+\[
+T(S)=\frac{1}{\nu(S)}+\frac{(\Omega T)(S)}{\nu(S)},
+\qquad
+Q_r(S)=\frac{u_r(S)}{\nu(S)}+
+       \frac{(\Omega Q_r)(S)}{\nu(S)}.
+\]
+The same split applies again from $S'$ after every
+ordinary event, until an attempt ends the interval.
+Multiplying by $\nu(S)$ gives
 \begin{align}
 	\nu(S)T(S)&=1+(\Omega T)(S),\\
 	\nu(S)Q_r(S)&=u_r(S)+(\Omega Q_r)(S).
