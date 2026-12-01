@@ -471,6 +471,40 @@ arrivals, because they remain active longer.
 
 \subsection{Seniority and allocation intensity}
 
+Under a single exponential duration law with a one-second
+mean, the longest quarter of completed newcomers had a higher
+mean session-average dominant share than the shortest quarter
+in all 18 NRDRF cases. The median within-case gap was 0.332
+percentage points. Each user contributes one average over
+their entire session, including time at zero share.
+
+We then varied the mean exponential session duration over
+0.5, 1, and 2 seconds at a fixed arrival rate of 200 per
+second. The expected active population was 100, 200, and
+400, respectively. We scaled capacities in proportion to
+that population and matched arrival times, demands, and
+underlying exponential lifetime draws across the duration
+settings. We ran NRDRF and RDRF using two workload blocks and
+two capacity levels. All newcomers arriving in the cohort
+window $[10,30)$ completed by the 50-second horizon.
+
+For NRDRF, the median ratio of mean session-average dominant
+share in the longest quarter to that in the shortest quarter
+fell from 2.25 to 1.91 to 1.78 as the mean session duration
+increased. The ratio fell at both steps in all four matched
+comparisons. For RDRF, the corresponding medians were 1.02,
+1.02, and 1.03. In the shortest NRDRF quarter, median
+per-run mean resource wait stayed between 8.5 and 9.9 ms,
+while the median fraction of session time spent waiting for
+first service fell from 23.4\% to 15.3\% to 9.2\%.
+The longer sessions lost a smaller fraction of their
+lifetime to a similar wait.
+
+The duration mixture tests a separate change, introducing
+heterogeneity at a fixed overall mean. Its matched baseline
+uses independently assigned type labels with the same
+duration law in both groups.
+
 In the one-second duration mixture, the median of the
 per-run fifth percentiles of session-average dominant
 share under NRDRF was 0.041\% for short sessions and
@@ -488,7 +522,9 @@ cohort counts and service percentiles by capacity.
 
 \subsection{Validation and observation endpoints}
 
-All 12 pilot, 144 main, and 64 duration trials completed
+All 24 duration-sensitivity trials completed and passed the
+waiting-time checks. All 12 pilot, 144 main, and 64 duration-mixture
+trials completed
 without scheduler failures. The 55 workload files matched
 the committed traces, and the waiting-time decomposition
 passed for all 1,000,068 user records. The per-process clock
