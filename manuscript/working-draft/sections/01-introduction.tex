@@ -117,12 +117,13 @@ user by at most one task relative to DRF. Sorting raises the total
 runtime of the extended algorithm to $\mathcal{O}(n\log n)$,
 where $n$ is the number of users.
 
-Rounding the precomputed allocations to integer task counts and not allocating partial subcyles leave
-residual capacity. In a static allocation, this capacity appears as
-underutilisation, only to be amended by the heuristic extension. In a dynamic setting, however, it can serve another
-purpose: admitting newcomers without immediately readjusting the
-allocations of incumbent users. This observation motivates
-\emph{Dynamic Precomputed Dominant Resource Fairness} (DPDRF).
+Rounding the precomputed allocations to integer task counts and not
+allocating partial subcyles leave residual capacity. In a static 
+allocation, this capacity appears as underutilisation, only to be
+amended by the heuristic extension. In a dynamic setting, however,
+it can serve another purpose: admitting newcomers without immediately
+readjusting the allocations of incumbent users. This observation
+motivates \emph{Dynamic Precomputed Dominant Resource Fairness} (DPDRF).
 
 The plain DPDRF policy retains the allocation level established by
 the most recent full PDRF computation. On an arrival, it calculates
@@ -137,13 +138,11 @@ allocations established under substantially greater competition.
 
 We use \emph{buffer} to denote residual resource capacity available
 for these admissions; it is a capacity buffer, not a queue of waiting
-tasks. At a full recomputation, DPDRF applies the difference between
-the new and existing task allocations. Tasks whose allocations are
-unchanged need not be interrupted. We distinguish these task
-allocation changes from the computation needed to determine them:
-execution-side costs such as checkpointing, migration, and context
-switching depend on the deployment environment and are not included
-in our simulated scheduling time.
+tasks. At a full recomputation, DPDRF applies \textit{the difference}
+between the new and existing task allocations, instead of a full release
+and reallocation. Tasks whose allocations are unchanged need not be
+interrupted. We distinguish these task allocation changes from the
+computation needed to determine them. Although applying only the task allocation changes reduces the number of allocation operations and can thereby significantly lower execution-side costs such as checkpointing, migration, and context switching, these costs depend on the deployment environment and are thusly excluded from our simulated scheduling time.
 
 The plain mechanism does not independently control the size of its
 residual buffer. We therefore introduce a one-pass extension with a
