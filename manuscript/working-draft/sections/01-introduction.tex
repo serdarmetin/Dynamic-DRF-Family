@@ -3,7 +3,7 @@
 Shared computing systems allocate several types of resources, such as
 processing capacity and memory, among users with heterogeneous needs.
 A fair allocation policy must determine not only how much of each resource
-is used, but also how the resulting service is distributed among users.
+is utilised, but also how the resulting service is distributed among users.
 High aggregate resource utilisation does not, by itself, establish that
 users receive fair allocations.
 
@@ -17,7 +17,7 @@ $g_i$ tasks to user $i$ therefore requires $g_i d_{ir}$ units of each
 resource $r$. Users do not declare a maximum task
 count; the allocation mechanism determines how many tasks each user
 may be allocated, subject to resource availability and its fairness
-criterion. We assume that every allocated task continuously utilises
+criterion. The resource capacities, each component of the demand vector, and the number of tasks are integer quantities. We assume that every allocated task continuously utilises
 resources according to its declared demand vector.
 
 Dominant Resource Fairness (DRF), introduced by Ghodsi et al. \cite{ghodsi2011drf}, extends
@@ -43,7 +43,7 @@ shares. Equivalently, the shares sorted in ascending order are
 lexicographically maximised. DRF applies this objective to users'
 dominant shares.
 
-With indivisible tasks, the discrete greedy procedure pursues this
+With indivisible tasks, the original DRF algorithm pursues this
 objective by giving priority to a user with the smallest current
 dominant share. Task indivisibility and tie-breaking can lead to a
 result that differs from the lexicographic optimum. When the
@@ -85,9 +85,6 @@ was low can retain it after other users arrive. In particular,
 long-lived users may acquire and hold allocations that would be
 smaller if the current demand pool were allocated from scratch.
 We refer to this observed tendency as a \emph{seniority effect}.
-It need not be undesirable in a system that explicitly rewards
-incumbency, but it differs from allocating solely according to the
-current demand pool without a seniority entitlement.
 
 The second adaptation, \emph{resetting DRF}, permits existing
 allocations to be interrupted. When a newcomer cannot be served,
