@@ -118,6 +118,32 @@ allocations. Its stronger lower-end service and reduced seniority
 effect arise from readjusting current allocations, rather than
 balancing historical entitlements.
 
+\subsection{Weighting policies}
+\label{sec:weighting}
+
+The PDRF weighting formulation~\cite{metin2025precomputed}
+assigns each user a positive weight $w_{ir}$ for each resource
+$r$, with weights normalised separately for each resource.
+For a reference pool $I$, the normalisation is
+$\sum_{i\in I}w_{ir}=1$. The weighted per-task dominant share is
+\[
+ds_i^{(w)}=\max_r\frac{d_{ir}}{R_r w_{ir}}.
+\]
+DPDRF can use these weighted shares to identify the pivot and
+compute the base allocations. In extended DPDRF, the extra-task
+pass and threshold $c$ would likewise use the base allocated
+weighted shares $p_i ds_i^{(w)}$. Capacity, reserve, and admission
+feasibility checks continue to use the physical demand vectors.
+
+Between full recomputations, a newcomer must be evaluated on the
+same weight scale as the retained allocation level and threshold.
+One way to do this is to keep the per-resource normalisation
+factors from the last full computation and use them to scale the
+newcomer's weights. A subsequent full recomputation can then
+normalise weights over the new active pool and refresh the
+retained quantities together. Weighted policies were outside the
+scope of the present evaluation.
+
 \subsection{Potential applications}
 
 The service-distribution results motivate applications in which
