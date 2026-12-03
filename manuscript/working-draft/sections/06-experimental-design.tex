@@ -310,14 +310,13 @@ mean, while the overall mean remains one:
 0.8\frac{5}{14}+0.2\frac{25}{7}=1.
 \]
 
-A matched baseline assigns the same independent
-type labels but gives both types exponential
-durations of mean one. The baseline and mixture
-share arrival times, demands, type labels, and
-underlying unit-exponential draws; mixture
-durations are obtained by multiplying those
-draws by the corresponding conditional means.
-Demand generation is independent of session type.
+The baseline and mixture use the same arrivals, demands,
+and unit-mean exponential draws. In the baseline, each draw
+is used directly as the session duration. In the mixture,
+it is multiplied by the mean of the user's assigned group.
+We use the same group assignments to compare service across
+the two workloads. The scheduler receives only the resulting
+event trace. Demand generation is independent of group assignment.
 
 The duration study uses $\sigma=0.15$, capacity multipliers
 one and four, two repetition blocks, and all four policy
