@@ -1,0 +1,29 @@
+{
+  "cpu": 0,
+  "processor": "",
+  "cpuinfo": "model name\t: AMD EPYC 9V74 80-Core Processor",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source": "7cdf99190cd7d9ae1bc76b5426c45919b3c5df48",
+  "mean_session": 1,
+  "switch": 10,
+  "horizon": 20,
+  "rates": [
+    100,
+    300
+  ],
+  "capacity_rule": "1.5 times balanced base of 200 users",
+  "demand": {
+    "reference_grid": 10000,
+    "mu": 0.5,
+    "sigma": 0.15
+  },
+  "checkpoint_times": [
+    8,
+    10,
+    10.25,
+    10.5,
+    11,
+    12,
+    13
+  ]
+}

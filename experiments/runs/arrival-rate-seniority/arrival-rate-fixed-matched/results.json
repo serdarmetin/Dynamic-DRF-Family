@@ -1,0 +1,294 @@
+[
+  {
+    "seed": "r0",
+    "policy": "nrdrf",
+    "active_at_switch": 290,
+    "served_at_switch": 283,
+    "retention": {
+      "10.25": {
+        "active": 289,
+        "survivors": 219,
+        "hold_or_gain": 219,
+        "tasks_before": 499,
+        "tasks_after": 565,
+        "incumbent_share_percent": 0.5549626093339098,
+        "newcomer_share_percent": 0.3493693142078857
+      },
+      "10.5": {
+        "active": 273,
+        "survivors": 160,
+        "hold_or_gain": 160,
+        "tasks_before": 361,
+        "tasks_after": 434,
+        "incumbent_share_percent": 0.5714567433322092,
+        "newcomer_share_percent": 0.4579561063990583
+      },
+      "11": {
+        "active": 308,
+        "survivors": 103,
+        "hold_or_gain": 103,
+        "tasks_before": 213,
+        "tasks_after": 251,
+        "incumbent_share_percent": 0.5486677474091355,
+        "newcomer_share_percent": 0.39456004286195795
+      },
+      "12": {
+        "active": 303,
+        "survivors": 39,
+        "hold_or_gain": 39,
+        "tasks_before": 75,
+        "tasks_after": 108,
+        "incumbent_share_percent": 0.6828381729747163,
+        "newcomer_share_percent": 0.451613965668771
+      },
+      "13": {
+        "active": 299,
+        "survivors": 13,
+        "hold_or_gain": 13,
+        "tasks_before": 18,
+        "tasks_after": 19,
+        "incumbent_share_percent": 0.38688972314675457,
+        "newcomer_share_percent": 0.5070209187100062
+      }
+    },
+    "cohorts": {
+      "8": {
+        "arrivals": 601,
+        "served_within_25_ms_percent": 53.07820299500832,
+        "median_wait_ms": 22.989986088106207,
+        "departed_unserved": 11
+      },
+      "10": {
+        "arrivals": 586,
+        "served_within_25_ms_percent": 50.68259385665529,
+        "median_wait_ms": 23.501331852416207,
+        "departed_unserved": 12
+      },
+      "12": {
+        "arrivals": 577,
+        "served_within_25_ms_percent": 57.19237435008665,
+        "median_wait_ms": 20.66896380276706,
+        "departed_unserved": 11
+      }
+    }
+  },
+  {
+    "seed": "r0",
+    "policy": "rdrf",
+    "active_at_switch": 290,
+    "served_at_switch": 290,
+    "retention": {
+      "10.25": {
+        "active": 289,
+        "survivors": 225,
+        "hold_or_gain": 223,
+        "tasks_before": 421,
+        "tasks_after": 427,
+        "incumbent_share_percent": 0.4574159524482567,
+        "newcomer_share_percent": 0.4607104846284552
+      },
+      "10.5": {
+        "active": 273,
+        "survivors": 163,
+        "hold_or_gain": 163,
+        "tasks_before": 301,
+        "tasks_after": 314,
+        "incumbent_share_percent": 0.4657493640660145,
+        "newcomer_share_percent": 0.47784876940636567
+      },
+      "11": {
+        "active": 308,
+        "survivors": 104,
+        "hold_or_gain": 84,
+        "tasks_before": 192,
+        "tasks_after": 172,
+        "incumbent_share_percent": 0.3929962477429141,
+        "newcomer_share_percent": 0.4035976742311453
+      },
+      "12": {
+        "active": 303,
+        "survivors": 40,
+        "hold_or_gain": 37,
+        "tasks_before": 71,
+        "tasks_after": 68,
+        "incumbent_share_percent": 0.41235369809299127,
+        "newcomer_share_percent": 0.42197420665816426
+      },
+      "13": {
+        "active": 299,
+        "survivors": 13,
+        "hold_or_gain": 13,
+        "tasks_before": 22,
+        "tasks_after": 22,
+        "incumbent_share_percent": 0.43755467704268325,
+        "newcomer_share_percent": 0.44359707500475076
+      }
+    },
+    "cohorts": {
+      "8": {
+        "arrivals": 601,
+        "served_within_25_ms_percent": 100.0,
+        "median_wait_ms": 0.16253291516754587,
+        "departed_unserved": 0
+      },
+      "10": {
+        "arrivals": 586,
+        "served_within_25_ms_percent": 99.82935153583618,
+        "median_wait_ms": 0.1675393241864498,
+        "departed_unserved": 1
+      },
+      "12": {
+        "arrivals": 577,
+        "served_within_25_ms_percent": 100.0,
+        "median_wait_ms": 0.16414317134660905,
+        "departed_unserved": 0
+      }
+    }
+  },
+  {
+    "seed": "r1",
+    "policy": "nrdrf",
+    "active_at_switch": 278,
+    "served_at_switch": 271,
+    "retention": {
+      "10.25": {
+        "active": 276,
+        "survivors": 212,
+        "hold_or_gain": 212,
+        "tasks_before": 537,
+        "tasks_after": 572,
+        "incumbent_share_percent": 0.5711432466257591,
+        "newcomer_share_percent": 0.3556151054203802
+      },
+      "10.5": {
+        "active": 293,
+        "survivors": 176,
+        "hold_or_gain": 176,
+        "tasks_before": 449,
+        "tasks_after": 493,
+        "incumbent_share_percent": 0.5843823621613,
+        "newcomer_share_percent": 0.3476172271885828
+      },
+      "11": {
+        "active": 293,
+        "survivors": 104,
+        "hold_or_gain": 104,
+        "tasks_before": 262,
+        "tasks_after": 300,
+        "incumbent_share_percent": 0.6152900717256388,
+        "newcomer_share_percent": 0.4259440549116592
+      },
+      "12": {
+        "active": 293,
+        "survivors": 38,
+        "hold_or_gain": 38,
+        "tasks_before": 99,
+        "tasks_after": 124,
+        "incumbent_share_percent": 0.6975308106186808,
+        "newcomer_share_percent": 0.4855802926176952
+      },
+      "13": {
+        "active": 267,
+        "survivors": 10,
+        "hold_or_gain": 10,
+        "tasks_before": 20,
+        "tasks_after": 39,
+        "incumbent_share_percent": 0.7474048853981207,
+        "newcomer_share_percent": 0.5478463581482157
+      }
+    },
+    "cohorts": {
+      "8": {
+        "arrivals": 613,
+        "served_within_25_ms_percent": 66.06851549755302,
+        "median_wait_ms": 13.94630897719562,
+        "departed_unserved": 5
+      },
+      "10": {
+        "arrivals": 568,
+        "served_within_25_ms_percent": 69.71830985915493,
+        "median_wait_ms": 16.1816619411006,
+        "departed_unserved": 10
+      },
+      "12": {
+        "arrivals": 600,
+        "served_within_25_ms_percent": 71.66666666666667,
+        "median_wait_ms": 13.29909658033479,
+        "departed_unserved": 7
+      }
+    }
+  },
+  {
+    "seed": "r1",
+    "policy": "rdrf",
+    "active_at_switch": 278,
+    "served_at_switch": 277,
+    "retention": {
+      "10.25": {
+        "active": 276,
+        "survivors": 218,
+        "hold_or_gain": 215,
+        "tasks_before": 460,
+        "tasks_after": 465,
+        "incumbent_share_percent": 0.48186593568054004,
+        "newcomer_share_percent": 0.4713020785524839
+      },
+      "10.5": {
+        "active": 293,
+        "survivors": 182,
+        "hold_or_gain": 167,
+        "tasks_before": 387,
+        "tasks_after": 373,
+        "incumbent_share_percent": 0.45560249835648636,
+        "newcomer_share_percent": 0.44730517362568095
+      },
+      "11": {
+        "active": 293,
+        "survivors": 108,
+        "hold_or_gain": 105,
+        "tasks_before": 229,
+        "tasks_after": 226,
+        "incumbent_share_percent": 0.4647272756127025,
+        "newcomer_share_percent": 0.4546307698116461
+      },
+      "12": {
+        "active": 293,
+        "survivors": 39,
+        "hold_or_gain": 39,
+        "tasks_before": 78,
+        "tasks_after": 78,
+        "incumbent_share_percent": 0.45941771061486875,
+        "newcomer_share_percent": 0.45590890971725906
+      },
+      "13": {
+        "active": 267,
+        "survivors": 10,
+        "hold_or_gain": 10,
+        "tasks_before": 20,
+        "tasks_after": 22,
+        "incumbent_share_percent": 0.5033117229840149,
+        "newcomer_share_percent": 0.48959066055707473
+      }
+    },
+    "cohorts": {
+      "8": {
+        "arrivals": 613,
+        "served_within_25_ms_percent": 100.0,
+        "median_wait_ms": 0.17045263742865302,
+        "departed_unserved": 0
+      },
+      "10": {
+        "arrivals": 568,
+        "served_within_25_ms_percent": 100.0,
+        "median_wait_ms": 0.1593750716137876,
+        "departed_unserved": 0
+      },
+      "12": {
+        "arrivals": 600,
+        "served_within_25_ms_percent": 100.0,
+        "median_wait_ms": 0.1620824589547709,
+        "departed_unserved": 0
+      }
+    }
+  }
+]
