@@ -1,0 +1,144 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Resource utilisation and service distribution}
+
+The results distinguish aggregate resource utilisation from the
+distribution of service among users. Non-resetting DRF keeps
+resources occupied without interrupting incumbent allocations.
+However, allocations acquired under lower competition can persist
+after the demand pool changes. Users arriving later may consequently
+receive less service even when their demands would permit a larger
+allocation if the current pool were redistributed.
+
+The heterogeneous-duration experiments make this effect particularly
+visible. Longer-lived users have more opportunities to acquire
+resources and can retain those resources as other users arrive and
+depart. The resulting seniority effect appears in session-average
+dominant shares, so it is not explained merely by longer sessions
+accumulating more service. It reflects a difference in allocation
+intensity as well as session duration.
+
+Resetting DRF and DPDRF readjust existing allocations and thereby
+reduce this dependence on allocation history. Their stronger
+lower-end service is relevant when the allocation policy is intended
+to protect users receiving the least service, rather than preserve
+allocations acquired earlier. The choice among the mechanisms
+therefore depends on the importance assigned to utilisation,
+service distribution, and allocation stability.
+
+\subsection{Residual capacity as an admission buffer}
+
+The central idea of DPDRF is to give residual capacity an operational
+role. Capacity left unused by a full allocation remains available
+for newcomers, allowing their admission without immediately
+recomputing the entire pool. Departures replenish this capacity,
+while subsequent arrivals consume it.
+
+The reserve parameter controls the extent to which the heuristic
+extension fills the residual capacity after a full computation.
+A smaller reserve permits higher initial utilisation but leaves
+less room for subsequent arrivals. A larger reserve allows more
+arrivals to be handled between full reallocations, at the cost of
+lower immediate utilisation. The measured trade-off provides a
+basis for selecting the parameter according to application needs.
+
+Zero reserve is a boundary setting of the same mechanism. It removes
+the protected capacity target, although indivisible task demands
+can still leave residual capacity. Plain DPDRF offers another
+operating point: it avoids the sorting and additional assignments
+of the extension, with lower utilisation and less direct control
+over buffer size.
+
+Utilisation is measured against total physical capacity, including
+capacity retained for admissions. This records the resource cost
+of buffering while allowing its benefits to be evaluated through
+admission response, recomputation frequency, and allocation changes.
+
+\subsection{Scheduling work and task allocation changes}
+
+Scheduling computation and the execution of allocation changes
+are distinct costs. PDRF calculates a full allocation directly,
+whereas DRF assigns tasks iteratively. Between full computations,
+DPDRF calculates a newcomer's allocation from the retained
+allocation level and checks whether it fits.
+
+DPDRF also applies a full recomputation through the differences
+between the new and existing allocations. Resources corresponding
+to unchanged task allocations can remain in use. In contrast,
+resetting DRF releases the existing allocations and refills the
+pool. These different procedures account for the substantial
+differences in task allocation changes observed in the experiments.
+
+The practical value of reducing such changes depends on the
+execution environment. Interruptions may involve checkpointing,
+restoring state, moving memory, or losing work. We report task-unit
+starts and stops separately from scheduler computation, allowing
+these costs to be assessed for a particular deployment. The
+simulation does not assign execution-side delays to these operations.
+
+The comparison also shows why session duration matters. When
+allocation computation occupies an appreciable fraction of a
+session, delays in filling or refilling the pool reduce the
+service delivered during that session. When computation is short
+relative to session duration, this effect diminishes. Thus, both
+the workload and the frequency of readjustment influence the value
+of faster allocation.
+
+\subsection{Interpretation of fairness}
+
+Our analysis and experiments address related but distinct aspects
+of fairness. The mathematical analysis bounds users' allocated
+dominant shares relative to the retained allocation level.
+The experiments examine the service accumulated over sessions
+and the corresponding session-average dominant shares.
+
+These measurements reveal how instantaneous allocation decisions
+affect service over time. They do not introduce compensation for
+service received before a reallocation. In particular, DPDRF does
+not retain a user's accumulated service as an offset against future
+allocations. Its stronger lower-end service and reduced seniority
+effect arise from readjusting current allocations, rather than
+balancing historical entitlements.
+
+\subsection{Potential applications}
+
+The service-distribution results motivate applications in which
+poorly served users or components can limit the value of the whole
+system. One possible example is a multi-agent AI system whose
+components compete for processing capacity, memory, or other
+well-defined resources. If the quality of a joint result depends
+on several components, protecting the least-served components may
+be more valuable than maximising aggregate resource utilisation.
+
+Investigating this possibility would require a model connecting
+resource allocation to component performance and the quality of
+the combined output. The present study supplies an allocation
+mechanism and evidence about its service distribution; the
+application-level relationship remains a question for further work.
+
+\subsection{Scope of the evaluation}
+
+The experiments use synthetic workloads with two resource types
+and assume that tasks continuously consume their declared demands.
+Session durations are externally determined. Consequently, the
+evaluation measures service during a session rather than reductions
+in completion time caused by receiving more resources.
+
+The allocation bounds describe the plain and extended policies
+under instantaneous event handling. The experiments measure the
+extended policy and account for scheduler computation during
+arrivals and departures.
+
+The numerical results are descriptive measurements from matched
+workloads and a limited number of independent repetitions.
+Scheduler timings reflect the implementation and calibration used
+in the experiments. Machine placement, interference, and
+execution-side task-switching delays are outside the simulation.
+
+Finally, service-guarantee failure denotes the point at which the
+PDRF minimum-service condition is no longer satisfied. It marks
+the boundary of the operating regime analysed here; it does not
+establish that every possible allocation serving all users has
+become infeasible.
+
