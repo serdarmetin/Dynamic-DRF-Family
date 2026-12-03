@@ -166,7 +166,9 @@ when a reset is triggered.
 \paragraph{DRF.}
 Initial allocation starts from zero. Newcomers enter
 at zero allocation, while departures release their
-entire allocations. Incumbent task counts do not
+entire allocations. A user whose next task does not fit waits
+for resources to be released. A newcomer whose first task does
+not fit waits at zero allocation. Incumbent task counts do not
 decrease before departure. The scheduler continues
 assigning tasks according to the heap order, updating
 the heap after each assignment, rather than waiting
