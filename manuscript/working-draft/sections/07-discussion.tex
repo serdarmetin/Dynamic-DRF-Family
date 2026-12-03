@@ -57,12 +57,15 @@ arrivals to be handled between full reallocations, at the cost of
 lower immediate utilisation. The measured trade-off provides a
 basis for selecting the parameter according to application needs.
 
-Zero reserve is a boundary setting of the same mechanism. It removes
-the protected capacity target, although indivisible task demands
-can still leave residual capacity. Plain DPDRF offers another
-operating point: it avoids the sorting and additional assignments
-of the extension, with lower utilisation and less direct control
-over buffer size.
+Zero-reserve extended DPDRF and plain DPDRF are the two
+boundary cases of the reserve mechanism. At $\beta=0$, the
+additional-task pass can use the full physical capacities,
+although indivisible task demands can still leave residual
+capacity. As $\beta$ approaches~1, the budget for additional
+tasks tends to zero, leaving the base PDRF allocation and
+its residual capacity as an admission buffer. Plain DPDRF
+implements this limit directly by omitting the sorting and
+additional-task pass.
 
 Utilisation is measured against total physical capacity, including
 capacity retained for admissions. This records the resource cost
