@@ -121,6 +121,10 @@ balancing historical entitlements.
 \subsection{Weighting policies}
 \label{sec:weighting}
 
+Although weighting policies are outside the scope of the present
+study, they can be readily integrated into DPDRF using the same
+approach as for PDRF. We give a brief exposition here.
+
 The PDRF weighting formulation~\cite{metin2025precomputed}
 assigns each user a positive weight $w_{ir}$ for each resource
 $r$, with weights normalised separately for each resource.
@@ -141,8 +145,7 @@ One way to do this is to keep the per-resource normalisation
 factors from the last full computation and use them to scale the
 newcomer's weights. A subsequent full recomputation can then
 normalise weights over the new active pool and refresh the
-retained quantities together. Weighted policies were outside the
-scope of the present evaluation.
+retained quantities together.
 
 \subsection{Potential applications}
 
