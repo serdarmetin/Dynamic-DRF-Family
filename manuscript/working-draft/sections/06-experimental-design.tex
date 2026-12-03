@@ -4,10 +4,19 @@
 The evaluation compares resource utilisation, service
 distribution, admission response, scheduler computation,
 and task-allocation changes under matched workloads.
-The controller supplies the same timed workload events
-to each scheduling policy. The schedulers execute their
-algorithms during each run, and operation durations are
-measured directly from wall-clock time. Sparrow illustrates
+We use a hybrid of discrete-event simulation and scheduler
+emulation. The simulation represents user arrivals, departures,
+and task allocations on a workload clock. The \emph{controller}
+is the program component that maintains this clock, delivers
+events from the same workload trace to each scheduling policy,
+and invokes the scheduler at the appropriate points. The
+scheduler executes its actual allocation code during each run.
+The controller measures how long each scheduler operation takes
+in wall-clock time and uses that duration to advance the simulated
+workload clock. This couples the simulated workload to the cost
+of running the scheduler.
+
+Sparrow illustrates
 why scheduling latency matters for short tasks in distributed
 clusters \cite{ousterhout2013sparrow}. Here, measuring scheduler
 computation lets us examine how it affects waiting for an
