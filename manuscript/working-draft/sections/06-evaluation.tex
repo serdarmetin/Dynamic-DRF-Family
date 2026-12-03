@@ -505,7 +505,9 @@ approximately 71.4\% of the expected active
 population despite representing only 20\% of
 arrivals, because they remain active longer.
 
-\subsection{Seniority and allocation intensity}
+\subsection{Seniority effects}
+
+\subsubsection{Mean session duration}
 
 Under a single exponential duration law with a one-second
 mean, the longest quarter of completed newcomers had a higher
@@ -536,6 +538,8 @@ first service fell from 23.4\% to 15.3\% to 9.2\%.
 The longer sessions lost a smaller fraction of their
 lifetime to a similar wait.
 
+\subsubsection{Heterogeneous session durations}
+
 The duration mixture tests a separate change, introducing
 heterogeneity at a fixed overall mean. Its matched baseline
 uses independently assigned type labels with the same
@@ -556,10 +560,42 @@ short- and long-session lower-tail shares ranged from
 0.482\% to 0.520\%. Appendix~\ref{app:duration} reports the
 cohort counts and service percentiles by capacity.
 
+\subsubsection{Arrival-rate changes}
+
+We compared a within-run increase from 100 to 300 arrivals per
+second at time 10 with a steady rate of 300 arrivals per second.
+Capacity and the one-second mean session duration were fixed within
+each matched pair. The steady-rate control preserved the order,
+demands, and lifetimes of the original pre-switch arrivals while
+moving their arrival times into the denser stream. Added arrivals
+received newly drawn demands. The two conditions had identical
+arrival and departure events for users arriving from time 10 onward.
+We ran both NRDRF and RDRF on two matched workload blocks.
+
+At time 11, we compared the mean allocated dominant share of
+incumbents with that of newcomers. The incumbent cohort comprised
+the same users across conditions who held at least one task at
+time 10 and remained active at time 11 in both conditions.
+The newcomer cohort comprised the same active post-switch
+arrivals in both conditions. Under NRDRF, the incumbent-to-newcomer
+share ratios were 3.69 and 3.85 after the rate increase, and
+1.84 and 1.59 at the steady rate. Every NRDRF incumbent in this
+comparison retained at least its time-10 task count. For RDRF,
+the ratios ranged from 0.99 to 1.01 across both conditions.
+
+Among served newcomers arriving in the first two seconds after
+time 10, mean NRDRF first-service wait decreased from 30.12 to
+24.57\,ms with the rate increase in one block and increased from
+19.85 to 22.29\,ms in the other. Mean RDRF wait stayed below
+0.33\,ms in all four runs. Thus the increase in NRDRF's incumbent
+share advantage was consistent across the two blocks, while
+the change in mean first-service wait was mixed.
+
 \subsection{Validation and observation endpoints}
 
 The 12 pilot, 72 main, 32 duration-mixture, and 24
-duration-sensitivity trials reported here completed and
+duration-sensitivity trials, and the eight arrival-rate trials
+reported here completed and
 passed the waiting-time checks. The benchmark archive
 also contains the slower workload replay.
 
