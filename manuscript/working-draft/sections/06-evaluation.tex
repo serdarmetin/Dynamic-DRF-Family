@@ -92,9 +92,14 @@ Set $B=\max\{S_1/\gamma,S_2\}$ and define the base capacities
 $(R_1^{(0)},R_2^{(0)})=(\gamma B,B)$. This is the smallest
 pool at the chosen ratio that can hold one subcycle.
 
-We sought a reference capacity at which the pivot receives
-exactly one task. Before capacity rounding, any subcycle count
-$1\le k_0<2$ gives the pivot $\lfloor k_0\rfloor=1$ task.
+A PDRF subcycle contains exactly one task equivalent for the
+pivot~\cite{metin2025precomputed}. Capacity for one complete
+subcycle satisfies the minimum-service condition in
+Proposition~\ref{prop:service}, which guarantees at least one
+task per user. We therefore sought a reference capacity at which
+the pivot receives exactly one task. Before capacity rounding,
+any subcycle count $1\le k_0<2$ gives the pivot
+$\lfloor k_0\rfloor=1$ task.
 We examined whether the fractional part of $k_0$ could be used
 to control the residual buffer in plain DPDRF. The residual
 capacities varied non-monotonically with $k_0$ in the capacity
