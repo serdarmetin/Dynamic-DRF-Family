@@ -1,4 +1,4 @@
-\section{Experimental Evaluation}
+\section{Experimental Design}
 \label{sec:evaluation}
 
 The evaluation compares resource utilisation, service
@@ -269,6 +269,76 @@ equals one second, giving a mean session duration of one
 second and an arrival rate of 200 per second. The main
 comparison therefore contains 72 trials.
 
+\subsubsection{Mean session duration}
+
+We varied the mean exponential session duration over
+0.5, 1, and 2 seconds at a fixed arrival rate of 200 per
+second. The expected active population was 100, 200, and
+400, respectively. We scaled capacities in proportion to
+that population and matched arrival times, demands, and
+underlying exponential lifetime draws across the duration
+settings. We ran DRF and rDRF using two workload blocks and
+two capacity levels. All newcomers arriving in the cohort
+window $[10,30)$ completed by the 50-second horizon.
+
+\subsubsection{Heterogeneous session durations}
+
+To examine whether retaining allocations favours
+longer-lived users, we introduce two session types.
+Each user is independently assigned to the short
+type with probability 0.8 or the long type with
+probability 0.2. Conditional durations are
+exponential, with means
+\[
+\mathbb{E}[\ell_i\mid\text{short}]=\frac{5}{14},
+\qquad
+\mathbb{E}[\ell_i\mid\text{long}]=\frac{25}{7}.
+\]
+The long-type mean is ten times the short-type
+mean, while the overall mean remains one:
+\[
+0.8\frac{5}{14}+0.2\frac{25}{7}=1.
+\]
+
+A matched baseline assigns the same independent
+type labels but gives both types exponential
+durations of mean one. The baseline and mixture
+share arrival times, demands, type labels, and
+underlying unit-exponential draws; mixture
+durations are obtained by multiplying those
+draws by the corresponding conditional means.
+Demand generation is independent of session type.
+
+The duration study uses $\sigma=0.15$, capacity multipliers
+one and four, two repetition blocks, and all four policy
+configurations. With a one-second mean and two duration
+laws, this gives 32 trials.
+
+Each trial lasts 50 normalised units. Primary
+system measurements use time 10--50 to reduce
+startup effects. Primary user measurements
+include users arriving at or after time 10 and
+completing before the common observation endpoint.
+Incomplete sessions are counted separately by type.
+
+The overall expected population remains 200.
+In the mixture, long-type users account for
+approximately 71.4\% of the expected active
+population despite representing only 20\% of
+arrivals, because they remain active longer.
+
+\subsubsection{Arrival-rate changes}
+
+We compared a within-run increase from 100 to 300 arrivals per
+second at time 10 with a steady rate of 300 arrivals per second.
+Capacity and the one-second mean session duration were fixed within
+each matched pair. The steady-rate control preserved the order,
+demands, and lifetimes of the original pre-switch arrivals while
+moving their arrival times into the denser stream. Added arrivals
+received newly drawn demands. The two conditions had identical
+arrival and departure events for users arriving from time 10 onward.
+We ran both DRF and rDRF on two matched workload blocks.
+
 \subsection{Scheduler computation and event handling}
 \label{handling}
 
@@ -362,6 +432,17 @@ Users without service are counted separately.
 The comparisons use matched workload traces. User-level
 observations are summarised within each run; they are not
 treated as independent workload repetitions.
+
+\subsection{Run validation}
+
+The 12 pilot, 72 main, 32 duration-mixture, and 24
+duration-sensitivity trials, and the eight arrival-rate trials
+reported here completed and
+passed the waiting-time checks. The benchmark archive
+also contains the slower workload replay.
+
+\section{Results}
+\label{sec:results}
 
 \subsection{The reserve trade-off}
 
@@ -483,52 +564,6 @@ logarithmic above 1\%.}
 \end{figure}
 \FloatBarrier
 
-\subsection{Heterogeneous session durations}
-
-To examine whether retaining allocations favours
-longer-lived users, we introduce two session types.
-Each user is independently assigned to the short
-type with probability 0.8 or the long type with
-probability 0.2. Conditional durations are
-exponential, with means
-\[
-\mathbb{E}[\ell_i\mid\text{short}]=\frac{5}{14},
-\qquad
-\mathbb{E}[\ell_i\mid\text{long}]=\frac{25}{7}.
-\]
-The long-type mean is ten times the short-type
-mean, while the overall mean remains one:
-\[
-0.8\frac{5}{14}+0.2\frac{25}{7}=1.
-\]
-
-A matched baseline assigns the same independent
-type labels but gives both types exponential
-durations of mean one. The baseline and mixture
-share arrival times, demands, type labels, and
-underlying unit-exponential draws; mixture
-durations are obtained by multiplying those
-draws by the corresponding conditional means.
-Demand generation is independent of session type.
-
-The duration study uses $\sigma=0.15$, capacity multipliers
-one and four, two repetition blocks, and all four policy
-configurations. With a one-second mean and two duration
-laws, this gives 32 trials.
-
-Each trial lasts 50 normalised units. Primary
-system measurements use time 10--50 to reduce
-startup effects. Primary user measurements
-include users arriving at or after time 10 and
-completing before the common observation endpoint.
-Incomplete sessions are counted separately by type.
-
-The overall expected population remains 200.
-In the mixture, long-type users account for
-approximately 71.4\% of the expected active
-population despite representing only 20\% of
-arrivals, because they remain active longer.
-
 \subsection{Seniority effects}
 
 \subsubsection{Mean session duration}
@@ -539,16 +574,6 @@ mean session-average dominant share than the shortest quarter
 in all 18 DRF cases. The median within-case gap was 0.332
 percentage points. Each user contributes one average over
 their entire session, including time at zero share.
-
-We then varied the mean exponential session duration over
-0.5, 1, and 2 seconds at a fixed arrival rate of 200 per
-second. The expected active population was 100, 200, and
-400, respectively. We scaled capacities in proportion to
-that population and matched arrival times, demands, and
-underlying exponential lifetime draws across the duration
-settings. We ran DRF and rDRF using two workload blocks and
-two capacity levels. All newcomers arriving in the cohort
-window $[10,30)$ completed by the 50-second horizon.
 
 For DRF, the median ratio of mean session-average dominant
 share in the longest quarter to that in the shortest quarter
@@ -586,16 +611,6 @@ cohort counts and service percentiles by capacity.
 
 \subsubsection{Arrival-rate changes}
 
-We compared a within-run increase from 100 to 300 arrivals per
-second at time 10 with a steady rate of 300 arrivals per second.
-Capacity and the one-second mean session duration were fixed within
-each matched pair. The steady-rate control preserved the order,
-demands, and lifetimes of the original pre-switch arrivals while
-moving their arrival times into the denser stream. Added arrivals
-received newly drawn demands. The two conditions had identical
-arrival and departure events for users arriving from time 10 onward.
-We ran both DRF and rDRF on two matched workload blocks.
-
 At time 11, we compared the mean allocated dominant share of
 incumbents with that of newcomers. The incumbent cohort comprised
 the same users across conditions who held at least one task at
@@ -614,14 +629,6 @@ time 10, mean DRF first-service wait decreased from 30.12 to
 0.33\,ms in all four runs. Thus the increase in DRF's incumbent
 share advantage was consistent across the two blocks, while
 the change in mean first-service wait was mixed.
-
-\subsection{Validation and observation endpoints}
-
-The 12 pilot, 72 main, 32 duration-mixture, and 24
-duration-sensitivity trials, and the eight arrival-rate trials
-reported here completed and
-passed the waiting-time checks. The benchmark archive
-also contains the slower workload replay.
 
 \subsection{Cross-environment timing check}
 
