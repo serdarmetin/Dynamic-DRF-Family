@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.25)  1 DEC 2026 21:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.25)  3 DEC 2026 17:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -586,14 +586,36 @@ lated-work.tex [4]) (./sections/03-model.tex
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
 put line 207.
  [9] [10])
-(./sections/06-extension.tex [11] [12] [13]) (./sections/07-evaluation.tex
-[14] [15] [16] [17] [18] [19{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super
--ts1.enc}] [20]) (./sections/08-discussion.tex [21] [22])
-(./sections/09-conclusion.tex) (./sections/10-back-matter.tex (./main.bbl
-[23]) [24] (./tables/sweep-grid.tex) (./tables/response.tex) [25
+(./sections/05-extension.tex [11] [12] [13]) (./sections/06-evaluation.tex
+[14] [15] [16] [17] [18]
+<figures/reserve-tradeoff.pdf, id=459, 650.43pt x 325.215pt>
+File: figures/reserve-tradeoff.pdf Graphic file (type pdf)
+<use figures/reserve-tradeoff.pdf>
+Package pdftex.def Info: figures/reserve-tradeoff.pdf  used on input line 355.
+(pdftex.def)             Requested size: 469.75502pt x 234.88408pt.
+ [19{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc} <./figures/res
+erve-tradeoff.pdf>]
+<figures/service-distribution.pdf, id=483, 650.43pt x 227.6505pt>
+File: figures/service-distribution.pdf Graphic file (type pdf)
+<use figures/service-distribution.pdf>
+Package pdftex.def Info: figures/service-distribution.pdf  used on input line 4
+28.
+(pdftex.def)             Requested size: 469.75502pt x 164.41885pt.
+<figures/service-distribution-scatter.pdf, id=486, 505.89pt x 411.939pt>
+File: figures/service-distribution-scatter.pdf Graphic file (type pdf)
+<use figures/service-distribution-scatter.pdf>
+Package pdftex.def Info: figures/service-distribution-scatter.pdf  used on inpu
+t line 450.
+(pdftex.def)             Requested size: 427.47878pt x 348.09438pt.
+ [20] [21 <./figures/service-distribution.pdf>] [22 <./figures/service-distribu
+tion-scatter.pdf>] [23
 
-]
-(./tables/duration-service.tex)) [26
+])
+(./sections/07-discussion.tex [24] [25]) (./sections/08-conclusion.tex [26])
+(./sections/09-back-matter.tex (./main.bbl [27]) [28] (./tables/sweep-grid.tex)
+(./tables/response.tex) [29
+
+] (./tables/duration-service.tex)) [30
 
 ] (./main.aux)
  ***********
@@ -601,16 +623,16 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: FD0B2DF54F25C4E7188289CB67FF76DF;9820.
+(rerunfilecheck)             Checksum: A79FA46F2AD27C50D2B4806C6176C272;10035.
  ) 
 Here is how much of TeX's memory you used:
- 15709 strings out of 467533
- 238447 string characters out of 5422137
- 869142 words of memory out of 5000000
- 43951 multiletter control sequences out of 15000+600000
- 648185 words of font info for 204 fonts, out of 8000000 for 9000
+ 15747 strings out of 467533
+ 239579 string characters out of 5422137
+ 870133 words of memory out of 5000000
+ 43979 multiletter control sequences out of 15000+600000
+ 648236 words of font info for 205 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,11n,79p,2002b,1254s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,1991b,1254s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texl
@@ -631,10 +653,10 @@ type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
 /amsfonts/symbols/msbm10.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm
 1095.pfb>
-Output written on main.pdf (26 pages, 355716 bytes).
+Output written on main.pdf (30 pages, 604151 bytes).
 PDF statistics:
- 658 PDF objects out of 1000 (max. 8388607)
- 582 compressed objects within 6 object streams
- 217 named destinations out of 1000 (max. 500000)
- 40305 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 755 PDF objects out of 1000 (max. 8388607)
+ 640 compressed objects within 7 object streams
+ 225 named destinations out of 1000 (max. 500000)
+ 40328 words of extra memory for PDF output out of 42996 (max. 10000000)
 

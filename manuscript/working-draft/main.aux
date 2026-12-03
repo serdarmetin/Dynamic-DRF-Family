@@ -88,25 +88,32 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Scheduler computation and event handling}{18}{subsection.6.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.6}Measurements}{18}{subsection.6.6}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.7}The reserve trade-off}{19}{subsection.6.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.8}Utilisation and scheduling cost}{19}{subsection.6.8}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Revised pilot ranges over three replays of one trace. Wait is the mean first-service wait among served, completed newcomers within each replay.}}{19}{table.1}\protected@file@percent }
-\newlabel{tab:execution-pilot}{{1}{19}{Revised pilot ranges over three replays of one trace. Wait is the mean first-service wait among served, completed newcomers within each replay}{table.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Reserve trade-off across the 18 matched main workloads in the execution environment. Each thin line joins the two reserve settings for one workload. The dark line joins the per-setting medians. Scheduler time, attempts, and stops use logarithmic scales.}}{19}{figure.1}\protected@file@percent }
+\newlabel{fig:reserve}{{1}{19}{Reserve trade-off across the 18 matched main workloads in the execution environment. Each thin line joins the two reserve settings for one workload. The dark line joins the per-setting medians. Scheduler time, attempts, and stops use logarithmic scales}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.8}Utilisation and scheduling cost}{20}{subsection.6.8}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Revised pilot ranges over three replays of one trace. Wait is the mean first-service wait among served, completed newcomers within each replay.}}{20}{table.1}\protected@file@percent }
+\newlabel{tab:execution-pilot}{{1}{20}{Revised pilot ranges over three replays of one trace. Wait is the mean first-service wait among served, completed newcomers within each replay}{table.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.9}Service distribution, response, and task changes}{20}{subsection.6.9}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.10}Heterogeneous session durations}{20}{subsection.6.10}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.11}Seniority and allocation intensity}{20}{subsection.6.11}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.12}Validation and observation endpoints}{21}{subsection.6.12}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Discussion}{21}{section.7}\protected@file@percent }
-\newlabel{sec:discussion}{{7}{21}{Discussion}{section.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Resource utilisation and service distribution}{21}{subsection.7.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Residual capacity as an admission buffer}{22}{subsection.7.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Scheduling work and task allocation changes}{22}{subsection.7.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Interpretation of fairness}{22}{subsection.7.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Fifth percentile of session-average dominant share among completed newcomers, including those with zero service. Each point is one execution-environment workload. Within each capacity and policy, the horizontal bar marks the median of the six workload-level percentiles.}}{21}{figure.2}\protected@file@percent }
+\newlabel{fig:service}{{2}{21}{Fifth percentile of session-average dominant share among completed newcomers, including those with zero service. Each point is one execution-environment workload. Within each capacity and policy, the horizontal bar marks the median of the six workload-level percentiles}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Per-user service distribution for reference demand spread $\sigma =0.15$, capacity multiplier 4, and one-second mean sessions. Each point represents one completed user. The two repetitions are pooled, including initial users and users who received zero service. The dashed line represents one task throughout the session. All panels share axes. The vertical scale is linear near zero and logarithmic above 1\%.}}{22}{figure.3}\protected@file@percent }
+\newlabel{fig:service-scatter}{{3}{22}{Per-user service distribution for reference demand spread $\sigma =0.15$, capacity multiplier 4, and one-second mean sessions. Each point represents one completed user. The two repetitions are pooled, including initial users and users who received zero service. The dashed line represents one task throughout the session. All panels share axes. The vertical scale is linear near zero and logarithmic above 1\%}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.10}Heterogeneous session durations}{23}{subsection.6.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.11}Seniority and allocation intensity}{23}{subsection.6.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.12}Validation and observation endpoints}{24}{subsection.6.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.13}Cross-environment timing check}{24}{subsection.6.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Discussion}{24}{section.7}\protected@file@percent }
+\newlabel{sec:discussion}{{7}{24}{Discussion}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Resource utilisation and service distribution}{24}{subsection.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Residual capacity as an admission buffer}{25}{subsection.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Scheduling work and task allocation changes}{25}{subsection.7.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Interpretation of fairness}{25}{subsection.7.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Potential applications}{26}{subsection.7.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.6}Scope of the evaluation}{26}{subsection.7.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{26}{section.8}\protected@file@percent }
+\newlabel{sec:conclusion}{{8}{26}{Conclusion}{section.8}{}}
 \bibstyle{plain}
 \bibdata{references}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Potential applications}{23}{subsection.7.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.6}Scope of the evaluation}{23}{subsection.7.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{23}{section.8}\protected@file@percent }
-\newlabel{sec:conclusion}{{8}{23}{Conclusion}{section.8}{}}
 \bibcite{fikioris2024dynamic}{1}
 \bibcite{friedman2017controlled}{2}
 \bibcite{ghodsi2011drf}{3}
@@ -121,14 +128,14 @@
 \bibcite{vardi2022dynamic}{12}
 \bibcite{vuppalapati2023karma}{13}
 \bibcite{wang2013drfh}{14}
-\@writefile{toc}{\contentsline {section}{\numberline {A}Additional numerical results}{25}{appendix.A}\protected@file@percent }
-\newlabel{app:results}{{A}{25}{Additional numerical results}{appendix.A}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Execution environment, 1-second mean sessions. Resource 1/Resource 2 utilisation in percent, averaged over two workload blocks.}}{25}{table.2}\protected@file@percent }
-\newlabel{tab:grid-one_second}{{2}{25}{Execution environment, 1-second mean sessions. Resource 1/Resource 2 utilisation in percent, averaged over two workload blocks}{table.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Execution environment, 1-second mean sessions and demand spread 0.15. Wait is the mean first-service wait among served, completed newcomers. $\bar  q_i$ p05 includes all completed newcomers. Wait, p05, starts and stops are averaged over blocks. Unserved counts are summed.}}{25}{table.3}\protected@file@percent }
-\newlabel{tab:response-one_second}{{3}{25}{Execution environment, 1-second mean sessions and demand spread 0.15. Wait is the mean first-service wait among served, completed newcomers. $\bar q_i$ p05 includes all completed newcomers. Wait, p05, starts and stops are averaged over blocks. Unserved counts are summed}{table.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {B}Duration-type service and censoring}{26}{appendix.B}\protected@file@percent }
-\newlabel{app:duration}{{B}{26}{Duration-type service and censoring}{appendix.B}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Execution environment, duration mixture with a 1-second overall mean. Cohort counts are summed across blocks. Percentiles among completed newcomers are computed within blocks and then averaged. $J_i$ uses percent share times normalised time.}}{26}{table.4}\protected@file@percent }
-\newlabel{tab:duration-one_second}{{4}{26}{Execution environment, duration mixture with a 1-second overall mean. Cohort counts are summed across blocks. Percentiles among completed newcomers are computed within blocks and then averaged. $J_i$ uses percent share times normalised time}{table.4}{}}
-\gdef \@abspage@last{26}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Additional numerical results}{29}{appendix.A}\protected@file@percent }
+\newlabel{app:results}{{A}{29}{Additional numerical results}{appendix.A}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Execution environment, 1-second mean sessions. Resource 1/Resource 2 utilisation in percent, averaged over two workload blocks.}}{29}{table.2}\protected@file@percent }
+\newlabel{tab:grid-one_second}{{2}{29}{Execution environment, 1-second mean sessions. Resource 1/Resource 2 utilisation in percent, averaged over two workload blocks}{table.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Execution environment, 1-second mean sessions and demand spread 0.15. Wait is the mean first-service wait among served, completed newcomers. $\bar  q_i$ p05 includes all completed newcomers. Wait, p05, starts and stops are averaged over blocks. Unserved counts are summed.}}{29}{table.3}\protected@file@percent }
+\newlabel{tab:response-one_second}{{3}{29}{Execution environment, 1-second mean sessions and demand spread 0.15. Wait is the mean first-service wait among served, completed newcomers. $\bar q_i$ p05 includes all completed newcomers. Wait, p05, starts and stops are averaged over blocks. Unserved counts are summed}{table.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Duration-type service and censoring}{30}{appendix.B}\protected@file@percent }
+\newlabel{app:duration}{{B}{30}{Duration-type service and censoring}{appendix.B}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Execution environment, duration mixture with a 1-second overall mean. Cohort counts are summed across blocks. Percentiles among completed newcomers are computed within blocks and then averaged. $J_i$ uses percent share times normalised time.}}{30}{table.4}\protected@file@percent }
+\newlabel{tab:duration-one_second}{{4}{30}{Execution environment, duration mixture with a 1-second overall mean. Cohort counts are summed across blocks. Percentiles among completed newcomers are computed within blocks and then averaged. $J_i$ uses percent share times normalised time}{table.4}{}}
+\gdef \@abspage@last{30}
