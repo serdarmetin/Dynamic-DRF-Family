@@ -4,7 +4,7 @@
 \subsection{Resource utilisation and service distribution}
 
 The results distinguish aggregate resource utilisation from the
-distribution of service among users. Non-resetting DRF keeps
+distribution of service among users. DRF keeps
 resources occupied without interrupting incumbent allocations.
 However, allocations acquired under lower competition can persist
 after the demand pool changes. Users arriving later may consequently
@@ -21,7 +21,7 @@ dominant shares, so it is not explained merely by longer sessions
 accumulating more service. It reflects a difference in allocation
 intensity as well as session duration.
 
-Resetting DRF and DPDRF readjust existing allocations and thereby
+rDRF and DPDRF readjust existing allocations and thereby
 reduce this dependence on allocation history. Their stronger
 lower-end service is relevant when the allocation policy is intended
 to protect users receiving the least service, rather than preserve
@@ -83,7 +83,7 @@ allocation level and checks whether it fits.
 DPDRF also applies a full recomputation through the differences
 between the new and existing allocations. Resources corresponding
 to unchanged task allocations can remain in use. In contrast,
-resetting DRF releases the existing allocations and refills the
+rDRF releases the existing allocations and refills the
 pool. These different procedures account for the substantial
 differences in task allocation changes observed in the experiments.
 

@@ -69,7 +69,7 @@ duration is an external workload characteristic in our model; it is
 not determined by how much service the user receives.
 
 We investigate two dynamic adaptations of discrete DRF. The first,
-\emph{non-resetting DRF}, retains incumbent allocations and repeatedly
+\emph{DRF}, retains incumbent allocations and repeatedly
 assigns additional tasks whenever resources permit. Arrivals enter the
 set of users eligible for allocation, and departures release resources
 for further assignments. Users may wait when their next task cannot
@@ -86,7 +86,7 @@ long-lived users may acquire and hold allocations that would be
 smaller if the current demand pool were allocated from scratch.
 We refer to this observed tendency as a \emph{seniority effect}.
 
-The second adaptation, \emph{resetting DRF}, permits existing
+The second adaptation, \emph{resetting DRF} (rDRF), permits existing
 allocations to be interrupted. When a newcomer cannot be served,
 the policy releases the existing allocations and restarts iterative
 DRF allocation over the current user pool. Between resets, it
@@ -170,11 +170,11 @@ shares, obtained by dividing this accumulated service by session
 duration, so that differences in allocation intensity can be
 distinguished from differences in session length.
 
-The results identify a conditional trade-off. Non-resetting DRF
+The results identify a conditional trade-off. DRF
 provides the highest aggregate utilisation in the tested settings,
 but exhibits weaker lower-end service and a seniority effect
 that becomes more pronounced under heterogeneous session durations.
-Resetting DRF readjusts the service
+rDRF readjusts the service
 distribution at greater scheduling and allocation-change costs.
 DPDRF offers an adjustable intermediate position, using residual
 capacity to serve arrivals between comparatively inexpensive full
