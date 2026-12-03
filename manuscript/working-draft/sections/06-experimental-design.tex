@@ -341,13 +341,23 @@ arrivals, because they remain active longer.
 To further examine the extent of the seniority effect, we compared
 a within-run increase from 100 to 300 arrivals per second at time 10
 with a steady rate of 300 arrivals per second.
-Capacity and the one-second mean session duration were fixed within
-each matched pair. The steady-rate control preserved the order,
-demands, and lifetimes of the original pre-switch arrivals while
-moving their arrival times into the denser stream. Added arrivals
-received newly drawn demands. The two conditions had identical
-arrival and departure events for users arriving from time 10 onward.
-We ran both DRF and rDRF on two matched workload blocks.
+Each trial lasts 20 seconds. Session durations are exponential
+with a mean of one second. Demand generation uses $\mu=0.5$,
+$\sigma=0.15$, and a reference grid of 10,000. In each matched
+block, both conditions use the same capacities, obtained by
+multiplying the balanced base capacity for 200 users by 1.5
+and rounding each resource capacity to the nearest integer.
+
+The switching condition starts with 100 users. The steady-rate
+control starts with these same 100 users and 200 additional users.
+Before time 10, the control preserves the order, demands, and
+lifetimes of the original arrivals, placing them in a random
+subset of the denser stream's arrival slots. Additional arrivals
+receive newly drawn demands and lifetimes. Arrival and departure
+events match across conditions for users arriving from time 10 onward.
+
+We run DRF and rDRF under both arrival conditions in two matched
+workload blocks, giving eight trials.
 
 \subsection{Scheduler computation and event handling}
 \label{handling}
