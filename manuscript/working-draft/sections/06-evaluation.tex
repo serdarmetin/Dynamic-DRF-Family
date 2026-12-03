@@ -92,12 +92,6 @@ Set $B=\max\{S_1/\gamma,S_2\}$ and define the base capacities
 $(R_1^{(0)},R_2^{(0)})=(\gamma B,B)$. This is the smallest
 pool at the chosen ratio that can hold one subcycle.
 
-Within $1\le k_0<2$, the residual capacities need not vary
-monotonically with $k_0$. Before capacity rounding, increasing
-$k_0$ increases capacity continuously, while the base PDRF task
-counts increase in integer steps. We use the midpoint $k_0=1.5$
-as a convenient baseline.
-
 In the main and duration-mixture sweeps, we multiply the
 base capacities by the nominal subcycle count $k_0=1.5$
 and the capacity multiplier $\alpha\in\{1,2,4\}$, then round:
@@ -108,6 +102,11 @@ Rounding can slightly change the realised capacity ratio
 and subcycle count. The scheduler computes dominant shares
 from the resulting integer capacities, which remain fixed
 throughout each run.
+
+For $1\le k_0<2$, residual capacity need not vary monotonically
+with $k_0$. Increasing $k_0$ can leave more capacity unused when
+task counts stay the same, and less when PDRF assigns additional
+tasks. We choose the midpoint $k_0=1.5$ as a convenient baseline.
 
 \subsection{Compared scheduling policies}
 \label{sec:comparators}
