@@ -283,6 +283,11 @@ controller advances workload time directly to the next event.
 A DRF step consists of heap selection, a feasibility check,
 and a possible one-task assignment. A newcomer processed
 during filling can participate in the next heap selection.
+In rDRF, reset preparation is atomic: releasing the existing
+allocations and rebuilding the heap complete before the controller
+processes any arrivals or departures that became due during the reset.
+The subsequent refill proceeds one assignment step at a time,
+with events processed between steps.
 For DPDRF, target calculation runs to completion and the
 resulting allocation changes are applied one user at a time.
 Arrivals processed during application are checked against
