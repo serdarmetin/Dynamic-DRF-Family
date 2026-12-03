@@ -1,0 +1,225 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{The reserve trade-off}
+
+Across the 18 matched main workload cases, a 7.5\% reserve
+reduced the median number of full-computation attempts from
+274 to 16 and median scheduler time from 17.2 to 1.26 ms.
+Utilisation fell by a median paired difference of 3.64 and
+3.87 percentage points on the two resources.
+
+Figure~\ref{fig:reserve} shows the paired changes across
+individual workloads.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/reserve-tradeoff.pdf}
+\caption{Reserve trade-off across the 18 matched main workloads
+in the execution environment. Each thin line joins the two
+reserve settings for one workload. The dark line joins the
+per-setting medians. Scheduler time, attempts, and stops use
+logarithmic scales.}
+\label{fig:reserve}
+\end{figure}
+
+\subsection{Utilisation and scheduling cost}
+
+Table~\ref{tab:execution-pilot} reports three replays of
+one 10-second pilot workload. The main and duration sweeps
+were run in the same Linux execution environment on one
+logical CPU of an AMD EPYC 9V74, using GCC 14.2.0 and
+Python 3.12.14. All runs used the revised demand generator
+and corrected scheduler durations. The wider pilot timing
+range for unreserved DPDRF was driven by one replay in
+which measured target calculation totalled 37.7 ms,
+compared with about 19.0 ms in the other two.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Revised pilot ranges over three replays of one
+trace. Wait is the mean first-service wait among served,
+completed newcomers within each replay.}
+\label{tab:execution-pilot}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Resource 1 (\%) & Resource 2 (\%) & Scheduler (ms) & Wait (ms) \\
+\midrule
+DRF & 98.68--98.72 & 98.85--99.02 & 219--224 & 8.34--8.43 \\
+rDRF & 95.48--95.76 & 89.68--89.95 & 1281--1375 & 0.187--0.218 \\
+DPDRF ($\beta=0$) & 96.29 & 88.92 & 19.1--37.9 & 0.00939--0.01969 \\
+DPDRF ($\beta=0.075$) & 92.27 & 85.42 & 1.37--1.50 & 0.000616--0.000663 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across the main workload cases, the median paired
+utilisation difference between unreserved DPDRF and rDRF
+was 2.29 and 2.64 percentage points in favour of DPDRF on
+the two resources, with differences of both signs. DRF
+had the highest median utilisation on each resource.
+Appendix~\ref{app:results} reports the utilisation grid.
+
+The median ratio of rDRF to unreserved DPDRF scheduler
+time was 95 across matched cases. rDRF made a median of
+1,652 full attempts, versus 274 for unreserved DPDRF.
+The median rDRF heap-step time per run was 1.71 s, and
+the median reset-preparation time was 19.5 ms. Unreserved
+DPDRF spent a median of 17.1 ms on target calculations
+and 0.062 ms applying allocations.
+
+\subsection{Service distribution, response, and task changes}
+
+Across the 18 one-second main cases, the median of the
+per-run mean first-service waits was 6.43 ms for DRF,
+0.185 ms for rDRF, 0.00860 ms for unreserved DPDRF, and
+0.000554 ms for reserved DPDRF. DRF's median mean
+resource wait alone was 6.43 ms to the reported precision.
+Under DRF, 8--49 newcomer sessions per run ended without service
+compared with 0--3 for rDRF and zero for either DPDRF
+configuration. The median fifth percentile of session-average
+dominant share at one second was 0.258\% for DRF,
+0.503\% for rDRF, 0.535\% for unreserved DPDRF, and
+0.514\% for reserved DPDRF.
+
+Figure~\ref{fig:service} shows how lower-tail service
+varies with capacity and demand spread.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/service-distribution.pdf}
+\caption{Fifth percentile of session-average dominant share
+among completed newcomers, including those with zero service.
+Each point is one execution-environment workload. Within
+each capacity and policy, the horizontal bar marks the median
+of the six workload-level percentiles.}
+\label{fig:service}
+\end{figure}
+
+DRF recorded no scheduler-induced task stops. rDRF
+recorded a median of 2.20 million at the one-second mapping,
+compared with 1,891 for unreserved DPDRF and 1,086 for
+reserved DPDRF. These counts represent task-unit allocation
+changes; each simulated stop carries no additional
+execution delay. Appendix~\ref{app:results} gives counts
+and response measures for representative workload cells.
+
+Figure~\ref{fig:service-scatter} shows the individual service
+outcomes for the representative high-capacity workload.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.91\linewidth]{figures/service-distribution-scatter.pdf}
+\caption{Per-user service distribution for reference demand spread
+$\sigma=0.15$, capacity multiplier 4, and one-second mean sessions.
+Each point represents one completed user. The two repetitions are
+pooled, including initial users and users who received zero service.
+The dashed line represents one task throughout the session. All
+panels share axes. The vertical scale is linear near zero and
+logarithmic above 1\%.}
+\label{fig:service-scatter}
+\end{figure}
+\FloatBarrier
+
+\subsection{Seniority effects}
+
+\subsubsection{Mean session duration}
+
+Under a single exponential duration law with a one-second
+mean, the longest quarter of completed newcomers had a higher
+mean session-average dominant share than the shortest quarter
+in all 18 DRF cases. The median within-case gap was 0.332
+percentage points. Each user contributes one average over
+their entire session, including time at zero share.
+
+For DRF, the median ratio of mean session-average dominant
+share in the longest quarter to that in the shortest quarter
+fell from 2.25 to 1.91 to 1.78 as the mean session duration
+increased. The ratio fell at both steps in all four matched
+comparisons. For rDRF, the corresponding medians were 1.02,
+1.02, and 1.03. In the shortest DRF quarter, median
+per-run mean resource wait stayed between 8.5 and 9.9 ms,
+while the median fraction of session time spent waiting for
+first service fell from 23.4\% to 15.3\% to 9.2\%.
+The longer sessions lost a smaller fraction of their
+lifetime to a similar wait.
+
+\subsubsection{Heterogeneous session durations}
+
+The duration mixture tests a separate change, introducing
+heterogeneity at a fixed overall mean. Its matched baseline
+uses independently assigned type labels with the same
+duration law in both groups.
+
+In the one-second duration mixture, the median of the
+per-run fifth percentiles of session-average dominant
+share under DRF was 0.041\% for short sessions and
+0.217\% for long sessions. Under the matched exponential
+baseline, where both labels have the same duration law,
+the corresponding values were 0.237\% and 0.227\%.
+The difference in the mixture is therefore visible even
+after normalising for session length. The median
+unserved fractions under DRF in the mixture were
+4.26\% for short and 0.57\% for long completed sessions.
+For rDRF and both DPDRF configurations, the corresponding
+short- and long-session lower-tail shares ranged from
+0.482\% to 0.520\%. Appendix~\ref{app:duration} reports the
+cohort counts and service percentiles by capacity.
+
+\subsubsection{Arrival-rate changes}
+
+At time 11, we compared the mean allocated dominant share of
+incumbents with that of newcomers. The incumbent cohort comprised
+the same users across conditions who held at least one task at
+time 10 and remained active at time 11 in both conditions.
+The newcomer cohort comprised the same active post-switch
+arrivals in both conditions. Under DRF, the incumbent-to-newcomer
+share ratios were 3.69 and 3.85 after the rate increase, and
+1.84 and 1.59 at the steady rate. Every DRF incumbent in this
+comparison retained at least its time-10 task count. For rDRF,
+the ratios ranged from 0.99 to 1.01 across both conditions.
+
+Among served newcomers arriving in the first two seconds after
+time 10, mean DRF first-service wait decreased from 30.12 to
+24.57\,ms with the rate increase in one block and increased from
+19.85 to 22.29\,ms in the other. Mean rDRF wait stayed below
+0.33\,ms in all four runs. Thus the increase in DRF's incumbent
+share advantage was consistent across the two blocks, while
+the change in mean first-service wait was mixed.
+
+\subsection{Cross-environment timing check}
+
+We report the execution-environment runs as the primary
+benchmark. To check the timing conclusions, we replayed all
+26 one-second main and duration workloads on a local machine
+with no other user workloads running concurrently. The
+workload files were byte-for-byte identical, and the
+scheduler sources and timing correction were the same.
+The local replay reproduced the ordering of scheduler busy
+fractions across the four configurations.
+
+Across the 18 main workloads, the median paired ratio of
+local to execution-environment mean rDRF heap-step time was
+4.2. rDRF utilisation fell on both resources in every
+matched main workload. The median paired declines were
+10.2 and 10.9 percentage points. DRF and both DPDRF
+configurations showed comparatively stable utilisation
+across environments.
+
+The arrival rate of 200 per second gives a mean interarrival
+interval of 5\,ms. Dividing total measured rDRF scheduler
+time by the expected number of arrivals gives a median of
+0.88\,ms per expected arrival in the execution environment
+and 2.38\,ms locally, or about 18\% and 48\% of the mean
+interarrival interval. This calculation includes work
+triggered by departures and initialisation. rDRF releases
+existing allocations at a reset, then restores utilisation
+through repeated heap assignments. Slower assignments
+extend the time the pool spends partially filled. Both
+DPDRF configurations used a small fraction of the mean
+interarrival interval for scheduling, and most arrivals
+were handled without a full reallocation. DRF also
+had a lower scheduler load and retained incumbent
+allocations while filling available capacity. These
+differences explain why the utilisation penalty from
+slower execution was concentrated in rDRF.
