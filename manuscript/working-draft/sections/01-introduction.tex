@@ -110,9 +110,8 @@ in contrast to DRF's pseudo-polynomial runtime. A heuristic extension
 improves the approximation by sorting users in ascending order of
 their allocated dominant shares and making an additional pass over this
 ordered list. For each user, it attempts to allocate one additional
-task if the remaining resources permit. The heuristic is motivated
-by the discrepancy bound establishing that PDRF underallocates any
-user by at most one task relative to DRF. Sorting raises the total
+task if the remaining resources permit. The one-task limit is motivated
+by the lower discrepancy bound discussed in Section~\ref{sec:extension}. Sorting raises the total
 runtime of the extended algorithm to $\mathcal{O}(n\log n)$,
 where $n$ is the number of users.
 
