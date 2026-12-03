@@ -92,16 +92,18 @@ Set $B=\max\{S_1/\gamma,S_2\}$ and define the base capacities
 $(R_1^{(0)},R_2^{(0)})=(\gamma B,B)$. This is the smallest
 pool at the chosen ratio that can hold one subcycle.
 
-A PDRF subcycle contains exactly one task equivalent for the
-pivot~\cite{metin2025precomputed}. Capacity for one complete
+A PDRF subcycle is characterised by one task for the pivot and 
+\(ds^{\ast}/ds_i\) task equivalents for each other user \(i\)
+~\cite{metin2025precomputed}. Capacity for one complete
 subcycle satisfies the minimum-service condition in
 Proposition~\ref{prop:service}, which guarantees at least one
 task per user. We therefore sought a reference capacity at which
 the pivot receives exactly one task. Before capacity rounding,
 any subcycle count $1\le k_0<2$ gives the pivot
 $\lfloor k_0\rfloor=1$ task.
-We examined whether the fractional part of $k_0$ could be used
-to control the residual buffer in plain DPDRF. The residual
+We examined whether the fractional part of $k_0$,
+which conceptually corresponds to a partial subcycle, could be used
+to control the residual buffer in plain DPDRF. However, the residual
 capacities varied non-monotonically with $k_0$ in the capacity
 pilot, so we fixed the reference at the midpoint $k_0=1.5$.
 
@@ -147,8 +149,9 @@ A user is not assigned its entire eventual allocation
 in one operation. New arrivals can enter while
 iterative filling is in progress. At the next heap
 selection, a newcomer with zero allocated share
-precedes users with positive shares. It does not
-cancel an assignment already being computed.
+precedes users with positive shares. An assignment step 
+already in progress completes before the newcomer can be considered.
+In other words, it cannot be interrupted (see Section ~\ref{handling}).
 
 This differs from DPDRF, which computes a newcomer's
 task count directly from the retained allocation
@@ -265,6 +268,7 @@ second and an arrival rate of 200 per second. The main
 comparison therefore contains 72 trials.
 
 \subsection{Scheduler computation and event handling}
+\label{handling}
 
 The controller and scheduler run on one thread. A monotonic
 wall clock measures each scheduler operation. On completion,

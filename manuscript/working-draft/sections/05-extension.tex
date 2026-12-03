@@ -30,18 +30,6 @@ C_r=\sum_{i\in I}p_i d_{ir}.
 The base allocation and its unrounded level $h$ are
 calculated exactly as in Section~\ref{sec:plain}.
 
-The lower discrepancy bound for PDRF~\cite{metin2025precomputed}
-motivates the one-task limit. Let $g_i$ be the task count assigned
-to user $i$ by the corresponding greedy DRF allocation that stops
-at the first infeasible assignment. The bound $p_i-g_i\ge-1$ means
-that any user receiving fewer tasks under PDRF is short by exactly
-one task. One additional task therefore suffices to close any such
-per-user shortfall if the assignment is feasible. The pass uses
-the base allocated dominant shares to give priority to users with
-smaller shares. It can also grant an extra task to a user whose
-base count already equals or exceeds $g_i$, since it uses the
-PDRF allocation and the resource budget to make its decisions.
-
 Sort users in ascending order of their base allocated
 dominant shares $p_i ds_i$, breaking ties by user ID.
 The ordering is fixed before additional assignments
@@ -107,10 +95,9 @@ For a newcomer $i$, first calculate the base proposal
 p_i=\left\lfloor\frac{h}{ds_i}\right\rfloor.
 \]
 If $p_i<1$, or if this proposal exceeds the residual
-capacity of any resource, trigger a full computation
-using the extended mechanism.
-
+capacity of any resource, trigger a full computation.
 Otherwise, the base proposal can be served directly.
+
 The newcomer is eligible for one additional task if
 the retained threshold exists and
 \begin{equation}
@@ -127,15 +114,8 @@ only if
 	\qquad\text{for every resource }r.
 	\label{eq:extra-fit}
 \end{equation}
-This check uses the physical residual capacity.
-The reserve is available for arrivals and is not
-protected from their allocations.
 
-If the additional task does not fit, assign the
-feasible base proposal. Failure to fit the extra
-task alone does not trigger recomputation.
-Direct admissions leave incumbent allocations,
-$h$, $c$, and the reference totals unchanged.
+If the additional task does not fit, the newcomer receives the feasible base allocation without triggering a full recomputation. This follows the same skipping rule as the extension pass. Had the newcomer been part of the original allocation set, the pass could likewise have skipped its additional task.
 
 Departures and the relative utilisation-drop trigger
 operate as in plain DPDRF. Every triggered full
@@ -189,15 +169,11 @@ the single-pass limit.
 A positive reserve limits additional assignments
 after a full computation, leaving capacity available
 for later arrivals. This can reduce reallocation
-frequency at the cost of lower immediate utilisation.
+frequency at the cost of lower immediate and total utilisation.
 The resulting buffer size and its operational effects
 are measured in the evaluation.
 
-Plain DPDRF is distinct from zero-reserve extended
-DPDRF. The plain mechanism performs no additional-task
-pass and retains no threshold $c$. It remains an
-option when avoiding the extension's sorting and
-additional assignments is preferable.
+Plain DPDRF resides at the opposite extreme from zero-reserve extended DPDRF, leaving all residual capacity available to admit arrivals. It performs no additional-task pass and retains no threshold \(c\). It remains an option for systems where the lower scheduling overhead achieved by omitting the extension’s sorting and additional assignments is preferable to higher resource utilisation.
 
 The minimum-service check remains $k\ge1$, as defined
 for the base PDRF allocation. The extension is applied
