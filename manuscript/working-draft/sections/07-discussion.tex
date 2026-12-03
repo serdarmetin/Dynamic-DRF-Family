@@ -29,6 +29,18 @@ allocations acquired earlier. The choice among the mechanisms
 therefore depends on the importance assigned to utilisation,
 service distribution, and allocation stability.
 
+In both DRF variants, ties in allocated dominant share are broken
+by user ID. This gives a deterministic baseline without
+systematically favouring higher or lower per-task dominant shares,
+although it gives precedence to earlier arrivals among tied users.
+Preferring the higher per-task dominant share gives a
+lexicographically better outcome when either tied user can receive
+the final task. Earlier in the allocation sequence, the tie-break
+can change which subsequent tasks fit, and we observed in our
+initial trials that favouring the lower per-task dominant share
+yielded higher total utilisation in most cases, possibly because
+of task granularity.
+
 \subsection{Residual capacity as an admission buffer}
 
 The central idea of DPDRF is to give residual capacity an operational
