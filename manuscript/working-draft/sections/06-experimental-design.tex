@@ -260,9 +260,10 @@ durations are independent exponential random variables
 with mean one unit. The observation horizon is 10
 normalised units.
 
-We generate two independent repetition blocks. Within each
-block, policy and capacity comparisons use the same demands,
-arrivals, and departures. Demand-spread conditions use paired
+We generate two independent repetition blocks to check whether
+the observed differences between policies recur across workload
+draws. Within each block, policy and capacity comparisons use
+the same demands, arrivals, and departures. Demand-spread conditions use paired
 random seeds. The design contains
 \[
 3\text{ spreads}\times
