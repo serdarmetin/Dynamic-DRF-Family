@@ -109,17 +109,6 @@ DPDRF ($\beta=0.075$) & 0.000554 & 0 & 0.514 & 1,086 \\
 Figure~\ref{fig:service} shows how lower-tail service
 varies with capacity and demand spread.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/service-distribution.pdf}
-\caption{Fifth percentile of session-average dominant share
-among completed newcomers, including those with zero service.
-Each point is one execution-environment workload. Within
-each capacity and policy, the horizontal bar marks the median
-of the six workload-level percentiles.}
-\label{fig:service}
-\end{figure}
-
 By design, DRF leaves running tasks in place and therefore records
 no scheduler-induced stops. We report stop counts separately from
 scheduler time and exclude the associated execution costs
@@ -129,8 +118,17 @@ and response measures for representative workload cells.
 Figure~\ref{fig:service-scatter} shows the individual service
 outcomes for the representative high-capacity workload.
 
-\begin{figure}[htbp]
+\begin{figure}[p]
 \centering
+\includegraphics[width=\linewidth]{figures/service-distribution.pdf}
+\caption{Fifth percentile of session-average dominant share
+among completed newcomers, including those with zero service.
+Each point is one execution-environment workload. Within
+each capacity and policy, the horizontal bar marks the median
+of the six workload-level percentiles.}
+\label{fig:service}
+
+\par\medskip
 \includegraphics[width=0.91\linewidth]{figures/service-distribution-scatter.pdf}
 \caption{Per-user service distribution for reference demand spread
 $\sigma=0.15$, capacity multiplier 4, and one-second mean sessions.
