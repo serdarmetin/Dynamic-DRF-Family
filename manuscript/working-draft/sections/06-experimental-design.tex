@@ -364,8 +364,9 @@ workload blocks, giving eight trials.
 
 The controller and scheduler run on one thread. A monotonic
 wall clock measures each scheduler operation. On completion,
-the controller advances workload time by the corrected duration
-converted to workload units. The completion of an operation is an
+the controller subtracts the estimated timing overhead from the
+measured duration, floors the result at zero, and converts it to
+workload units before advancing the workload clock. The completion of an operation is an
 \emph{event-processing boundary}: before the next scheduler
 operation begins, the controller processes all arrivals and
 departures due at or before the new workload time, in trace
