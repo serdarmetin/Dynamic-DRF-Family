@@ -207,29 +207,29 @@ accounts for scheduler computation time.
 	\caption{Plain DPDRF}
 	\label{alg:plain}
 	\begin{lstlisting}
-		Recompute($I$):
-		Compute candidate $S,k,h,p$.
-		If $k<1$: record service-guarantee failure and stop.
-		Apply task-count decreases before increases.
-		Set $g\gets p$.
-		Store $h$, residual capacities, and $C^{\mathrm{ref}}$.
-		
-		Arrival($i$):
-		Add $i$ to $I$ with allocation zero.
-		If no allocation level has been established:
-		Recompute($I$).
-		Otherwise:
-		Set $p_i\gets\lfloor h/ds_i\rfloor$.
-		If $p_i\ge1$ and $p_i d_{ir}\le L_r$ for every $r$:
-		Assign $p_i$ tasks to $i$.
-		Update residual capacities.
-		Otherwise:
-		Recompute($I$).
-		
-		Departure($i$):
-		Release user $i$'s allocation and remove $i$.
-		If users remain and the departure trigger holds:
-		Recompute($I$).
+Recompute($I$):
+  Compute candidate $S,k,h,p$.
+  If $k<1$: record service-guarantee failure and stop.
+  Apply task-count decreases before increases.
+  Set $g\gets p$.
+  Store $h$, residual capacities, and $C^{\mathrm{ref}}$.
+
+Arrival($i$):
+  Add $i$ to $I$ with allocation zero.
+  If no allocation level has been established:
+    Recompute($I$).
+  Otherwise:
+    Set $p_i\gets\lfloor h/ds_i\rfloor$.
+    If $p_i\ge1$ and $p_i d_{ir}\le L_r$ for every $r$:
+      Assign $p_i$ tasks to $i$.
+      Update residual capacities.
+    Otherwise:
+      Recompute($I$).
+
+Departure($i$):
+  Release user $i$'s allocation and remove $i$.
+  If users remain and the departure trigger holds:
+    Recompute($I$).
 	\end{lstlisting}
 \end{algorithm}
 

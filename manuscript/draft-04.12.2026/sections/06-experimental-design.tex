@@ -36,11 +36,11 @@ $\ell\in\{1,\ldots,G_d\}$ according to
 		\sum_{v=1}^{G_d}
 		\exp\left[-\frac{(v/G_d-\mu)^2}{2\sigma^2}\right]
 	},
-	\qquad \mu=0.5.
+	
 	\label{eq:demand-generation}
 \end{equation}
 This is a discretised, truncated Gaussian distribution
-over the reference magnitude $\ell/G_d$.
+over the reference magnitude $\ell/G_d$, with $\mu=0.5$.
 
 Assign $\ell$ to the chosen coordinate and draw the other
 coordinate uniformly from $\{0,\ldots,\ell\}$.
@@ -207,7 +207,9 @@ None of the policies receives an explicit priority
 based on session duration or accumulated historical
 service.
 
-\begin{algorithm}[htbp]
+
+\begin{algorithm}[!t]
+
 	\caption{Heap-based DRF assignment}
 	\label{alg:drf-heap}
 	\begin{lstlisting}
@@ -250,7 +252,7 @@ Reset:
   Resume filling.
 \end{lstlisting}
 \end{algorithm}
-\FloatBarrier
+
 
 \subsection{Arrival and departure workloads}
 
