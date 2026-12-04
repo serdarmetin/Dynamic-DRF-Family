@@ -1,0 +1,371 @@
+\section{Results}
+\label{sec:results}
+
+In the main experiments, DRF achieved the highest mean
+utilisation on both resources, while rDRF and DPDRF provided
+better service to newcomers at the lower end of the distribution.
+DPDRF used substantially less scheduler time and incurred fewer
+task stops than rDRF. A positive reserve further reduced scheduling
+work and first-service waits at the cost of lower utilisation.
+The section also examines how session durations and arrival rates
+affect the seniority effect and checks the timing results against
+matched runs on a local machine.
+
+\subsection{Utilisation and scheduling cost}
+
+Table~\ref{tab:execution-pilot} summarises runs of one 10-second pilot workload. The main and duration sweeps
+were run in the same Linux execution environment on one
+logical CPU of an AMD EPYC 9V74, using GCC 14.2.0 and
+Python 3.12.14. All runs used the demand generation and timing procedures
+described in Section~\ref{sec:evaluation}.
+
+One of the three initial unreserved DPDRF runs spent
+37.7 ms calculating allocation targets, compared with about
+19.0 ms in the other two. This timing outlier did not recur
+in 12 further runs of the same trace. For the scheduler-time range in the table, we replace the
+outlying run's total scheduler time with the median of the
+12 reruns (19.36 ms) and retain the other two original timings.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Pilot results for one trace. Values are ranges over three
+replays. For unreserved DPDRF, one scheduler-time measurement
+is replaced by the median of 12 additional replays. Wait is the mean first-service wait among served,
+completed newcomers within each replay.}
+\label{tab:execution-pilot}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Resource 1 (\%) & Resource 2 (\%) & Scheduler (ms) & Wait (ms) \\
+\midrule
+DRF & 98.68--98.72 & 98.85--99.02 & 219--224 & 8.34--8.43 \\
+rDRF & 95.48--95.76 & 89.68--89.95 & 1281--1375 & 0.187--0.218 \\
+DPDRF ($\beta=0$) & 96.29 & 88.92 & 19.14--19.36 & 0.00939--0.01969 \\
+DPDRF ($\beta=0.075$) & 92.27 & 85.42 & 1.37--1.50 & 0.000616--0.000663 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main-utilisation} reports mean utilisation across the
+18 main workload cases. With a 7.5\% reserve, DPDRF was within
+0.3 percentage points of rDRF on both resources. Unreserved DPDRF
+exceeded rDRF by 3.60 and 3.81 percentage points on average,
+although rDRF achieved higher utilisation in some matched cases.
+Appendix~\ref{app:results} reports the utilisation grid.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Mean utilisation in the execution environment across the
+18 main workload cases with one-second mean sessions. Each case
+receives equal weight.}
+\label{tab:main-utilisation}
+\begin{tabular}{lrr}
+\toprule
+Policy & Resource 1 (\%) & Resource 2 (\%) \\
+\midrule
+DRF & 98.29 & 99.15 \\
+rDRF & 87.79 & 90.18 \\
+DPDRF ($\beta=0$) & 91.39 & 93.99 \\
+DPDRF ($\beta=0.075$) & 87.52 & 89.92 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The median ratio of rDRF to unreserved DPDRF scheduler
+time was 95 across matched cases. rDRF made a median of
+1,652 full attempts, versus 274 for unreserved DPDRF.
+The median rDRF heap-step time per run was 1.71 s, and
+the median reset-preparation time was 19.5 ms. Unreserved
+DPDRF spent a median of 17.1 ms on target calculations
+and 0.062 ms applying allocations.
+
+\subsection{Service distribution, response, and task changes}
+
+Table~\ref{tab:main-service} summarises newcomer service and task
+stops for the same 18 cases. Under DRF, the median per-run mean
+resource wait alone was 6.43\,ms to the reported precision.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Newcomer service and task stops in the 18 main workload
+cases with one-second mean sessions. Wait is the median of the
+per-run mean first-service waits among served, completed newcomers.
+The fifth percentile of session-average dominant share includes
+all completed newcomers and is summarised by its median across runs.
+Unserved counts are ranges across runs. Stops are median
+scheduler-induced task-unit stops per run.}
+\label{tab:main-service}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Wait (ms) & Unserved & Share p05 (\%) & Stops \\
+\midrule
+DRF & 6.43 & 8--49 & 0.258 & 0 \\
+rDRF & 0.185 & 0--3 & 0.503 & 2.20 million \\
+DPDRF ($\beta=0$) & 0.00860 & 0 & 0.535 & 1,891 \\
+DPDRF ($\beta=0.075$) & 0.000554 & 0 & 0.514 & 1,086 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:service} shows how lower-tail service
+varies with capacity and demand spread.
+
+By design, DRF leaves running tasks in place and therefore records
+no scheduler-induced stops. We report stop counts separately from
+scheduler time and exclude the associated execution costs
+(Section~\ref{handling}). Appendix~\ref{app:results} gives counts
+and response measures for representative workload cells.
+
+Figure~\ref{fig:service-scatter} shows the individual service
+outcomes for the representative high-capacity workload.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{figures/service-distribution.pdf}
+\caption{Fifth percentile of session-average dominant share
+among completed newcomers, including those with zero service.
+Each point is one execution-environment workload. Within
+each capacity and policy, the horizontal bar marks the median
+of the six workload-level percentiles.}
+\label{fig:service}
+
+\par\medskip
+\includegraphics[width=0.91\linewidth]{figures/service-distribution-scatter.pdf}
+\caption{Per-user service distribution for reference demand spread
+$\sigma=0.15$, capacity multiplier 4, and one-second mean sessions.
+Each point represents one completed user. The two repetitions are
+pooled, including initial users and users who received zero service.
+The dashed line represents one task throughout the session. All
+panels share axes. The vertical scale is linear near zero and
+logarithmic above 1\%.}
+\label{fig:service-scatter}
+\end{figure}
+\FloatBarrier
+
+\subsection{The reserve trade-off}
+
+This comparison is between two parametrisations of extended
+DPDRF, with reserves of 0\% and 7.5\%, on the same workloads.
+
+Table~\ref{tab:reserve-tradeoff} summarises the trade-off.
+The 7.5\% reserve reduced full-computation attempts and scheduler
+time, with lower utilisation on both resources.
+Figure~\ref{fig:reserve} shows how the paired changes varied
+across workloads.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Reserve trade-off across the 18 matched main workloads.
+Attempts and scheduler time are medians computed separately at
+each reserve setting. Utilisation declines are medians of the
+within-workload differences from 0\% to 7.5\% reserve.}
+\label{tab:reserve-tradeoff}
+\begin{tabular}{lr}
+\toprule
+Measure & Result \\
+\midrule
+Full-computation attempts per run & $274 \to 16$ \\
+Scheduler time per run (ms) & $17.2 \to 1.26$ \\
+Utilisation decline, resource 1 (percentage points) & 3.64 \\
+Utilisation decline, resource 2 (percentage points) & 3.87 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/reserve-tradeoff.pdf}
+\caption{Reserve trade-off across the 18 matched main workloads
+in the execution environment. Each thin line joins the two
+reserve settings for one workload. The dark line joins the
+per-setting medians. Scheduler time, attempts, and stops use
+logarithmic scales.}
+\label{fig:reserve}
+\end{figure}
+
+\subsection{The seniority effect}
+\label{sec:results-seniority}
+
+So far, we have considered how much capacity each policy uses and
+how it distributes service across users. We now ask how that service
+depends on when users arrive and how long they stay. We refer to
+the advantage that can accrue to users who have been in the system
+longer as the seniority effect.
+
+Under DRF, longer sessions tended to receive higher session-average
+dominant shares. The gap narrowed as mean session duration increased,
+and short sessions received weaker lower-end service when durations
+were heterogeneous. An increase in the arrival rate also widened the
+share gap between incumbents and newcomers under DRF.
+
+In the mean session duration experiment, we compared the
+longest-lived and shortest-lived quarters of completed newcomers.
+In the heterogeneous-duration experiment, we compared users
+assigned to the short- and long-session groups. In the arrival-rate
+experiment, we compared incumbents with newcomers after the rate
+increase and at the same time under both steady-rate controls. We
+ran DRF and rDRF on the same traces in each experiment. The
+heterogeneous-duration experiment also included both DPDRF
+configurations.
+
+\subsubsection{Mean session duration}
+\label{sec:results-mean-duration}
+
+In the first set of experiments, we investigated the effect of
+absolute mean session durations over the seniority effect. The
+results indicated that the seniority effect is more pronounced
+with shorter session durations.
+
+In the 18 main DRF workload cases (three demand spreads, three
+capacity multipliers, and two independent workload blocks), all with
+a one-second mean session duration, the longest-lived quarter of completed newcomers
+had a higher mean session-average dominant share than the
+shortest-lived quarter. The median within-case gap was 0.332
+percentage points. It should be noted that each user's share was averaged over their
+entire session, including time at zero share. Therefore these results are independent
+of the absolute values of accumulated dominant shares, which are naturally higher for longer sessions.
+
+In a separate duration experiment, we tested mean session
+durations of 0.5, 1, and 2 seconds at 200 arrivals per second,
+scaling resource capacities in proportion to the expected active
+population (Section~\ref{sec:design-mean-duration}). Two workload
+blocks at two capacity levels (1.5x and 3x) gave four matched comparisons
+for each policy. Under DRF, the median ratio of the longest-lived
+quarter's mean session-average dominant share to that of the
+shortest-lived quarter fell from 2.25 to 1.91 to 1.78. The ratio
+fell at both steps in all four comparisons. Under rDRF, the
+corresponding medians were 1.02, 1.02, and 1.03.
+
+In the shortest-lived DRF quarter, median per-run mean resource
+wait stayed between 8.5 and 9.9 ms, while the median fraction
+of session time spent waiting for first service fell from
+23.4\% to 15.3\% to 9.2\% as the workload's mean session duration
+increased. This suggests that the seniority effect narrowed in
+part because first-service waits took up a smaller fraction of
+longer sessions.
+
+\subsubsection{Heterogeneous session durations}
+\label{sec:results-duration-variance}
+
+We next examine whether the seniority effect appears when session
+durations vary between groups at a fixed overall mean. The matched
+workloads in Section~\ref{sec:design-heterogeneous-duration} use the
+same group assignments, arrivals, demands, and underlying lifetime
+draws. In the exponential baseline, both groups have a one-second
+mean. In the mixture, the long group's mean is ten times the short
+group's mean, while the overall mean remains one second.
+
+Please note that in this set of experimental runs the short
+and long labels were assigned independently
+of realised session duration. Both groups therefore included users
+with a range of realised durations, and we analysed all completed
+sessions in each assigned group together. The quartiles in the
+preceding experiment were, instead, formed by ranking realised session
+durations.
+
+Under DRF, the two assigned groups had similar lower-end
+service in the baseline.
+The median across runs of the fifth percentile of session-average
+dominant share was 0.237\% for the group labelled short and
+0.227\% for the group labelled long. In the mixture, these values
+were 0.041\% and 0.217\%, respectively. The difference is visible
+after averaging each user's dominant share over their own session.
+Among completed sessions in the mixture, the median fraction
+receiving no service was 4.26\% for the short group and 0.57\%
+for the long group.
+
+For rDRF and both DPDRF configurations, the corresponding
+short- and long-group fifth percentiles ranged from 0.482\%
+to 0.520\%. Appendix~\ref{app:duration} reports cohort counts
+and service percentiles by capacity.
+
+\subsubsection{Arrival-rate changes}
+\label{sec:results-arrival-rate}
+
+To examine whether a rise in arrivals strengthens the seniority
+effect, we compared a workload whose arrival rate rose from
+100 to 300 users per second 10 seconds into the run with matched
+controls that stayed at 100 or 300 users per second throughout
+(Section~\ref{sec:design-arrival-rate}).
+
+We measured mean allocated dominant shares 11 seconds into
+each run, one second after the rate increase in the switching
+condition. For each policy and workload block we used the same
+users across all three conditions. Incumbents held at least
+one task at 10 seconds and remained active at 11 seconds in
+all three runs. Newcomers arrived at or after 10 seconds and
+were active at 11 seconds in all three runs.
+
+Under DRF, the ratio of incumbent to newcomer mean share
+was 3.77 and 4.06 in the two workload blocks after the rate
+increase, compared with 1.68 and 1.26 at the steady rate of
+100 and 1.85 and 1.67 at the steady rate of 300. Under rDRF,
+the ratios ranged from 0.98 to 1.03 across the three conditions.
+
+Among served newcomers arriving in the two-second window
+starting 10 seconds into each run, mean DRF first-service wait
+was 10.73 and 13.05\,ms at the steady rate of 100, 24.57 and
+22.29\,ms after the rate increase, and 30.12 and 19.85\,ms at
+the steady rate of 300. These wait measurements include all
+served newcomers in the window for each run. Mean rDRF wait
+stayed below 0.33\,ms in all six runs. The rate increase
+produced a larger incumbent share advantage under DRF than
+either steady-rate control in both blocks. Mean first-service
+wait increased relative to the steady rate of 100 in both
+blocks, with mixed results relative to the steady rate of 300.
+
+We also observed that the DRF ratio was higher at the steady rate
+of 300 than at 100 arrivals per second in both tested blocks. For
+investigating this observation, we run a follow-up with capacity
+proportional to the expected active population (Section~\ref{sec:design-arrival-rate}).
+We compared the same incumbent and newcomer cohorts at 11 seconds
+in the two steady-rate conditions. The median DRF
+incumbent-to-newcomer share ratio was 1.90 at 100 arrivals per
+second and 1.55 at 300. The ratio fell in eight of the ten
+matched blocks, with a median paired change of $-0.26$.
+The rDRF median was 1.00 at both rates. Thus, the direction
+of the observed steady-rate difference depended on how
+capacity was set. The fixed-capacity results alone do not
+establish that a higher steady arrival rate strengthens
+the seniority effect.
+
+\subsection{Cross-environment timing check}
+\label{sec:results-cross-environment}
+
+To check the timing conclusions, we replayed all
+26 one-second main and duration workloads on a local machine
+with no other user workloads running concurrently. We regard the
+local timing measurements as reliable because we could better control
+interference from background processes on the local machine, a 13-inch
+MacBook Air (2013). We used byte-for-byte identical workload files,
+the same scheduler sources, and the same timing correction in both
+environments. The local runs reproduced the ordering of all four
+configurations by scheduler busy fraction, and utilisation was
+similar for DRF and both DPDRF configurations. This agreement
+supports the reliability of the execution-environment data, which
+we report as the main findings.
+
+One discrepancy between the two environments concerned rDRF
+performance.
+Across the 18 main workloads, the mean time per rDRF heap step
+was a median of 4.2 times as long locally, taking the ratio for
+each matched workload first. rDRF utilisation was lower locally
+on both resources in every matched workload. The median declines
+were 10.2 and 10.9 percentage points on the two resources. DRF
+and both DPDRF configurations showed comparatively stable
+utilisation across environments.
+
+At 200 arrivals per second, the mean interarrival interval is
+5\,ms. For each run, we divided total rDRF scheduler time, which
+includes initialisation and work triggered by departures, by
+the expected number of arrivals. The median was 0.88\,ms per
+expected arrival in the execution environment and 2.38\,ms
+locally, equivalent to about 18\% and 48\% of the mean
+interarrival interval, respectively.
+
+At each reset, rDRF releases existing allocations and refills
+the pool through repeated heap assignments. Slower heap steps
+leave the pool partly filled for longer. DRF retains existing
+allocations while assigning available capacity, and both DPDRF
+configurations handle most arrivals without a full reallocation.
+These differences help explain why the slower local execution
+had its largest effect on rDRF utilisation.

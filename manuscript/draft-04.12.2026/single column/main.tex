@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[pdftex]{graphicx}
+\usepackage{booktabs,multirow,array,longtable}
+\usepackage{float,listings}
+\floatstyle{ruled}
+\newfloat{algorithm}{tbp}{loa}
+\floatname{algorithm}{Algorithm}
+\lstset{basicstyle=\ttfamily\small,numbers=left,numberstyle=\tiny,
+        numbersep=7pt,mathescape=true,breaklines=true,columns=fullflexible,
+        keepspaces=true,xleftmargin=1.5em}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[pdftex,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{enumitem}
+\usepackage{placeins}
+\setlist{nosep}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ds}{ds}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\DP}{DPDRF}
+\newcommand{\NR}{DRF}
+\newcommand{\RD}{rDRF}
+\newcommand{\repo}{\url{https://github.com/serdarmetin/Dynamic-Precomputed-Dominant-Resource-Fairness}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Dynamic Precomputed Dominant Resource Fairness},
+            pdfauthor={Serdar Metin},pdfsubject={Working research manuscript}}
+\title{Dynamic Precomputed Dominant Resource Fairness}
+\author{Serdar Metin}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Dominant Resource Fairness (DRF) is an allocation scheme that extends max-min fairness to systems with multiple resource types. When users arrive and depart, retaining incumbent allocations allows DRF to achieve high utilisation, but can leave newcomers waiting for capacity and lead to poor service among the least-served users. We call the advantage that users can gain by acquiring resources earlier and retaining them as others arrive the \textit{seniority effect}. Resetting DRF (rDRF) addresses the disparity in service by releasing and rebuilding allocations when a newcomer cannot be served. This restores competition for capacity among the active users, at the cost of repeated scheduling work, task stops, and context switches. We introduce Dynamic Precomputed Dominant Resource Fairness (DPDRF), which computes allocations directly and uses residual capacity to admit newcomers between full reallocations. When DPDRF reallocates, it applies only the changes to existing allocations, allowing unaffected tasks to keep running, substantially cutting the computational overhead arising from the context switches. A configurable reserve lets the scheduler trade immediate utilisation for room to admit later arrivals. We evaluate the policies on matched workloads that model user arrivals and departures and incorporate measured scheduler runtimes into the simulation. We assess resource utilisation alongside the service users receive and the frequency of allocation changes. DPDRF improved lower-end service relative to DRF and used less scheduler time than either DRF variant. With a reserve, DPDRF nearly matched rDRF's mean utilisation on both resources while substantially reducing scheduler time and task stops. Without a reserve, it exceeded rDRF's mean utilisation on both resources. These properties are relevant to shared compute and memory systems where users frequently arrive and depart. They may also benefit multi-agent systems in which the quality of a joint output depends on service to the least-served components.
+\end{abstract}
+\input{sections/01-introduction}
+\input{sections/02-related-work}
+\input{sections/03-model}
+\input{sections/04-plain}
+\input{sections/05-extension}
+\input{sections/06-experimental-design}
+\input{sections/07-results}
+\input{sections/08-discussion}
+\input{sections/09-conclusion}
+\input{sections/10-back-matter}
+\end{document}

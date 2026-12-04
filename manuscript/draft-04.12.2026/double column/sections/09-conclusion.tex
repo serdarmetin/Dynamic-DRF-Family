@@ -1,0 +1,30 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Fair resource allocation in a dynamic system requires decisions about
+both the distribution of resources and the readjustment of existing
+allocations. Our comparison identifies different consequences of
+these decisions. DRF achieves the highest aggregate
+resource utilisation, but retaining incumbent allocations produces
+weaker lower-end service and a seniority effect that becomes more
+pronounced at shorter mean session durations, when session durations
+varied more at the same mean, and following a surge in arrivals
+compared with either steady arrival rate. rDRF
+readjusts the service distribution at the cost of repeated allocation
+work and task interruptions.
+
+DPDRF combines precomputed allocation with residual capacity used
+as a buffer for newcomers. This allows arrivals to be served between
+full reallocations while retaining incumbent allocations. When a
+full reallocation is needed, only the differences from existing
+allocations need to be applied. A heuristic extension with a
+configurable reserve parameter provides control over the trade-off
+between utilisation and reallocation frequency.
+
+The numerical evaluation shows
+how the extended mechanism balances resource utilisation, lower-end
+service, admission response, scheduling cost, and task allocation
+changes. Together, these results provide a basis for choosing the
+reserve according to the service and operational requirements of
+the application.
+
