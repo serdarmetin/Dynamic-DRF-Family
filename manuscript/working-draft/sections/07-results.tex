@@ -201,25 +201,28 @@ longer sessions.
 
 \subsubsection{Heterogeneous session durations}
 
-The duration mixture tests a separate change, introducing
-heterogeneity at a fixed overall mean. Its matched baseline
-uses independently assigned type labels with the same
-duration law in both groups.
+We next examine whether the seniority effect appears when session
+durations vary between groups at a fixed overall mean. The matched
+workloads in Section~\ref{sec:design-heterogeneous-duration} use the
+same group assignments, arrivals, demands, and underlying lifetime
+draws. In the exponential baseline, both groups have a one-second
+mean. In the mixture, the long group's mean is ten times the short
+group's mean, while the overall mean remains one second.
 
-In the one-second duration mixture, the median of the
-per-run fifth percentiles of session-average dominant
-share under DRF was 0.041\% for short sessions and
-0.217\% for long sessions. Under the matched exponential
-baseline, where both labels have the same duration law,
-the corresponding values were 0.237\% and 0.227\%.
-The difference in the mixture is therefore visible even
-after normalising for session length. The median
-unserved fractions under DRF in the mixture were
-4.26\% for short and 0.57\% for long completed sessions.
+Under DRF, the groups had similar lower-end service in the baseline.
+The median across runs of the fifth percentile of session-average
+dominant share was 0.237\% for the group labelled short and
+0.227\% for the group labelled long. In the mixture, these values
+were 0.041\% and 0.217\%, respectively. The difference is visible
+after averaging each user's dominant share over their own session.
+Among completed sessions in the mixture, the median fraction
+receiving no service was 4.26\% for the short group and 0.57\%
+for the long group.
+
 For rDRF and both DPDRF configurations, the corresponding
-short- and long-session lower-tail shares ranged from
-0.482\% to 0.520\%. Appendix~\ref{app:duration} reports the
-cohort counts and service percentiles by capacity.
+short- and long-group fifth percentiles ranged from 0.482\%
+to 0.520\%. Appendix~\ref{app:duration} reports cohort counts
+and service percentiles by capacity.
 
 \subsubsection{Arrival-rate changes}
 
