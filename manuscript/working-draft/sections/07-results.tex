@@ -286,34 +286,33 @@ the seniority effect.
 
 To check the timing conclusions, we replayed all
 26 one-second main and duration workloads on a local machine
-with no other user workloads running concurrently. The
-workload files were byte-for-byte identical, and the
-scheduler sources and timing correction were the same.
-The local replay reproduced the ordering of scheduler busy
-fractions across the four configurations.
+with no other user workloads running concurrently. The local
+machine was a 13-inch MacBook Air (2013). We used byte-for-byte
+identical workload files, the same scheduler sources, and the
+same timing correction as in the execution environment. The
+ordering of the four configurations by scheduler busy fraction
+was the same in both environments.
 
-Across the 18 main workloads, the median paired ratio of
-local to execution-environment mean rDRF heap-step time was
-4.2. rDRF utilisation fell on both resources in every
-matched main workload. The median paired declines were
-10.2 and 10.9 percentage points. DRF and both DPDRF
-configurations showed comparatively stable utilisation
-across environments.
+Across the 18 main workloads, the mean time per rDRF heap step
+was a median of 4.2 times as long locally, taking the ratio for
+each matched workload first. rDRF utilisation was lower locally
+on both resources in every matched workload. The median declines
+were 10.2 and 10.9 percentage points on the two resources. DRF
+and both DPDRF configurations showed comparatively stable
+utilisation across environments.
 
-The arrival rate of 200 per second gives a mean interarrival
-interval of 5\,ms. Dividing total measured rDRF scheduler
-time by the expected number of arrivals gives a median of
-0.88\,ms per expected arrival in the execution environment
-and 2.38\,ms locally, or about 18\% and 48\% of the mean
-interarrival interval. This calculation includes work
-triggered by departures and initialisation. rDRF releases
-existing allocations at a reset, then restores utilisation
-through repeated heap assignments. Slower assignments
-extend the time the pool spends partially filled. Both
-DPDRF configurations used a small fraction of the mean
-interarrival interval for scheduling, and most arrivals
-were handled without a full reallocation. DRF also
-had a lower scheduler load and retained incumbent
-allocations while filling available capacity. These
-differences explain why the utilisation penalty from
-slower execution was concentrated in rDRF.
+At 200 arrivals per second, the mean interarrival interval is
+5\,ms. For each run, we divided total rDRF scheduler time, which
+includes initialisation and work triggered by departures, by
+the expected number of arrivals. The median was 0.88\,ms per
+expected arrival in the execution environment and 2.38\,ms
+locally, equivalent to about 18\% and 48\% of the mean
+interarrival interval, respectively.
+
+At each reset, rDRF releases existing allocations and refills
+the pool through repeated heap assignments. Slower heap steps
+leave the pool partly filled for longer. DRF retains existing
+allocations while assigning available capacity, and both DPDRF
+configurations handle most arrivals without a full reallocation.
+These differences help explain why the slower local execution
+had its largest effect on rDRF utilisation.
