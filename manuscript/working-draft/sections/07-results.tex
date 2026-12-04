@@ -148,14 +148,30 @@ logarithmic above 1\%.}
 This comparison is between two parametrisations of extended
 DPDRF, with reserves of 0\% and 7.5\%, on the same workloads.
 
-Across the 18 matched main workload cases, a 7.5\% reserve
-reduced the median number of full-computation attempts from
-274 to 16 and median scheduler time from 17.2 to 1.26 ms.
-Utilisation fell by a median paired difference of 3.64 and
-3.87 percentage points on the two resources.
+Table~\ref{tab:reserve-tradeoff} summarises the trade-off.
+The 7.5\% reserve reduced full-computation attempts and scheduler
+time, with lower utilisation on both resources.
+Figure~\ref{fig:reserve} shows how the paired changes varied
+across workloads.
 
-Figure~\ref{fig:reserve} shows the paired changes across
-individual workloads.
+\begin{table}[htbp]
+\centering\small
+\caption{Reserve trade-off across the 18 matched main workloads.
+Attempts and scheduler time are medians computed separately at
+each reserve setting. Utilisation declines are medians of the
+within-workload differences from 0\% to 7.5\% reserve.}
+\label{tab:reserve-tradeoff}
+\begin{tabular}{lr}
+\toprule
+Measure & Result \\
+\midrule
+Full-computation attempts per run & $274 \to 16$ \\
+Scheduler time per run (ms) & $17.2 \to 1.26$ \\
+Utilisation decline, resource 1 (percentage points) & 3.64 \\
+Utilisation decline, resource 2 (percentage points) & 3.87 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[htbp]
 \centering
