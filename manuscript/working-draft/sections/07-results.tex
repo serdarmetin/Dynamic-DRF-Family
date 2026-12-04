@@ -1,7 +1,7 @@
 \section{Results}
 \label{sec:results}
 
-In the main experiments, DRF achieved the highest median
+In the main experiments, DRF achieved the highest mean
 utilisation on both resources, while rDRF and DPDRF provided
 better service to newcomers at the lower end of the distribution.
 DPDRF used substantially less scheduler time and incurred fewer
@@ -45,12 +45,14 @@ DPDRF ($\beta=0.075$) & 92.27 & 85.42 & 1.37--1.50 & 0.000616--0.000663 \\
 \end{tabular}
 \end{table}
 
-Across the main workload cases, the median paired
-utilisation difference between unreserved DPDRF and rDRF
-was 2.29 and 2.64 percentage points in favour of DPDRF on
-the two resources, with differences of both signs. DRF
-had the highest median utilisation on each resource.
-Appendix~\ref{app:results} reports the utilisation grid.
+Across the 18 main workload cases, mean utilisation on resources
+1 and 2 was 98.29\% and 99.15\% for DRF, 87.79\% and 90.18\%
+for rDRF, 91.39\% and 93.99\% for unreserved DPDRF, and
+87.52\% and 89.92\% for reserved DPDRF. These means give each
+workload case equal weight. Unreserved DPDRF exceeded rDRF by
+3.60 and 3.81 percentage points on average, with paired
+differences of both signs. Appendix~\ref{app:results} reports
+the utilisation grid.
 
 The median ratio of rDRF to unreserved DPDRF scheduler
 time was 95 across matched cases. rDRF made a median of
