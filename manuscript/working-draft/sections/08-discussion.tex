@@ -1,74 +1,72 @@
 \section{Discussion}
 \label{sec:discussion}
 
-In the present study, we adapted PDRF to a dynamical setting to respond to arrivals and departures. We named the new algorithm Dynamic PDRF and compared its performance to the DRF baseline in the same setting. We investigated DRF in two variations and detected their drawbacks, and shown that DPDRF is a sound solution to the problems encountered by DRF in the dynamical setting.
+We adapted PDRF to handle arrivals and departures and compared
+the resulting Dynamic PDRF with two variants of DRF. The comparison
+shows how retaining incumbent allocations affects newcomer service
+and how an admission reserve can reduce the work needed to
+readjust allocations.
 
 \subsection{Service and allocation history}
 
-High aggregate utilisation can coexist with weak service for some
-newcomers (Tables~\ref{tab:main-utilisation} and~\ref{tab:main-service}).
-The arrival-rate comparison illustrates why allocation history
-matters under DRF. At the same post-switch arrival rate, incumbents
-had a greater advantage when they had acquired resources under
-lighter competition. The steady-rate comparisons also show why
-capacity must be considered when interpreting that advantage
+High aggregate utilisation under DRF can coexist with weak service
+for newcomers (Tables~\ref{tab:main-utilisation} and~\ref{tab:main-service}).
+In the arrival-rate experiment, DRF incumbents had a larger advantage
+after a rate increase than under either steady-rate control. The
+steady-rate comparisons also show that the direction of the observed
+difference varied with the capacity setting
 (Section~\ref{sec:results-seniority}).
 
-The smaller gaps observed with readjustment concern service over
-the session. The bounds in Sections~\ref{sec:plain}
-and~\ref{sec:extension} concern allocated shares relative to the
-current retained level. DPDRF readjusts those shares using the
-current pool, without carrying past service forward.
+Readjusting allocations can improve service over a session. The bounds
+in Sections~\ref{sec:plain} and~\ref{sec:extension} describe allocated
+shares relative to the retained level at a given time. DPDRF computes
+that level from the current pool at each full recomputation, without
+using the service that users received in earlier intervals.
 
-The deterministic tie-break in the DRF variants gives precedence
-to earlier arrivals among tied users (Section~\ref{sec:comparators}).
-When either tied user can receive the final task, favouring the
-higher per-task dominant share gives a lexicographically better
-outcome. Earlier in the sequence, the choice can change which
-subsequent tasks fit. In our initial trials, favouring the lower
-per-task dominant share gave higher total utilisation in most cases,
-possibly because of task granularity.
+Both DRF variants give precedence to earlier arrivals when allocated
+dominant shares tie (Section~\ref{sec:comparators}). When either tied
+user can receive the final task, favouring the higher per-task
+dominant share gives a lexicographically better outcome. Earlier in
+the sequence, tie-breaking can change which subsequent tasks fit.
+In our initial trials, favouring the lower per-task dominant share
+yielded higher total utilisation in most cases, possibly because of
+task granularity.
 
 \subsection{Choosing a reserve}
 
-In the main workloads, the 7.5\% reserve brought DPDRF close to
-rDRF's mean utilisation on both resources while keeping recomputations
-and task stops substantially lower. The zero-reserve configuration
-exceeded rDRF's mean utilisation on both resources
+Across the main workloads, DPDRF with a 7.5\% reserve nearly matched
+rDRF's mean utilisation on both resources with substantially less
+scheduler time and fewer task stops. At zero reserve, DPDRF exceeded
+rDRF's mean utilisation on both resources. The two settings illustrate
+how a reserve can trade some utilisation for fewer full recomputations
 (Tables~\ref{tab:main-utilisation}, \ref{tab:main-service},
-and~\ref{tab:reserve-tradeoff}). The choice between the two tested
-settings therefore depends on how much capacity can be set aside to
-admit newcomers without recomputing the allocation.
+and~\ref{tab:reserve-tradeoff}).
 
-The plain DPDRF pilot illustrates the value of leaving residual
-capacity available for admissions (Section~\ref{sec:plain}). The
-extension makes that trade-off tunable (Section~\ref{sec:extension}).
-Its unreserved fraction provides a reference level for interpreting
-utilisation over a run. Admissions can temporarily take utilisation
-above that level, while the reported time averages at a 7.5\% reserve
-were below it (Table~\ref{tab:grid-one_second}).
-
+The plain DPDRF pilot illustrates how residual capacity can serve as
+an admission buffer (Section~\ref{sec:plain}). In the extension, the
+unreserved fraction is a reference level for utilisation
+(Section~\ref{sec:extension}). Direct admissions can temporarily take
+utilisation above that level, while the reported time averages at a
+7.5\% reserve remained below it (Table~\ref{tab:grid-one_second}).
 
 \subsection{Deployment and scope}
 
-The stop counts in Table~\ref{tab:main-service} indicate how often
-a deployment may incur costs such as checkpointing or migration.
-The cost of each interruption depends on the deployment
-(Section~\ref{handling}). The cross-environment comparison also
-shows that slower refill can reduce rDRF utilisation when scheduling
-takes up an appreciable share of the interarrival interval
-(Section~\ref{sec:results-cross-environment}).
+Scheduler-induced stop counts give an indication of how often
+execution-side costs such as checkpointing and migration may arise
+(Table~\ref{tab:main-service}). Their duration depends on the deployment
+(Section~\ref{handling}). The timing comparison shows that slower refill reduced rDRF utilisation
+when scheduling occupied an appreciable fraction of the interarrival
+interval (Section~\ref{sec:results-cross-environment}).
 
-The results describe matched synthetic workloads with two resource
-types and externally determined session durations
-(Section~\ref{sec:evaluation}). They measure service delivered
-during a session. Applications in which poorly served components
-limit a joint result, such as multi-agent systems sharing compute
-and memory, would also need a model linking allocation to component
-performance and output quality. The operating regime analysed here
-ends when the PDRF minimum-service condition fails
-(Section~\ref{sec:plain}). Feasibility under other allocation
-rules remains open at that boundary.
+The experiments measure service during externally determined sessions
+in synthetic workloads with two resource types
+(Section~\ref{sec:evaluation}). Evaluating the effect of allocation on
+application performance would require a model linking resource use to
+outcomes. For example, in a multi-agent system sharing compute and
+memory, the quality of a joint output may depend on the performance of
+the least-served component. The analysis ends at failure of the PDRF
+minimum-service condition (Section~\ref{sec:plain}). Other allocation
+rules may remain feasible at that boundary.
 
 \subsection{Weighting policies}
 \label{sec:weighting}
@@ -76,9 +74,8 @@ rules remains open at that boundary.
 A weighted DPDRF could use PDRF's weighted per-task dominant share
 $ds_i^{(w)}=\max_r d_{ir}/(R_r w_{ir})$, with positive weights
 normalised separately for each resource over the reference pool
-\cite{metin2025precomputed}. The weighted shares would determine
-the pivot, base allocations, and extra-task ordering and threshold.
-Feasibility checks would continue to use physical demand. Between
-full recomputations, newcomer weights would use the retained
-normalisation factors so that their shares are comparable with the
-retained allocation level and threshold.
+\cite{metin2025precomputed}. These shares would determine the pivot,
+base allocations, and extra-task ordering and threshold. Feasibility
+checks would still use physical demands. Between full recomputations,
+newcomer weights would use the retained normalisation factors to
+keep their shares comparable with the retained level and threshold.
