@@ -11,28 +11,6 @@ The section also examines how session durations and arrival rates
 affect the seniority effect and checks the timing results against
 matched runs on a local machine.
 
-\subsection{The reserve trade-off}
-
-Across the 18 matched main workload cases, a 7.5\% reserve
-reduced the median number of full-computation attempts from
-274 to 16 and median scheduler time from 17.2 to 1.26 ms.
-Utilisation fell by a median paired difference of 3.64 and
-3.87 percentage points on the two resources.
-
-Figure~\ref{fig:reserve} shows the paired changes across
-individual workloads.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/reserve-tradeoff.pdf}
-\caption{Reserve trade-off across the 18 matched main workloads
-in the execution environment. Each thin line joins the two
-reserve settings for one workload. The dark line joins the
-per-setting medians. Scheduler time, attempts, and stops use
-logarithmic scales.}
-\label{fig:reserve}
-\end{figure}
-
 \subsection{Utilisation and scheduling cost}
 
 Table~\ref{tab:execution-pilot} reports three replays of
@@ -131,7 +109,39 @@ logarithmic above 1\%.}
 \end{figure}
 \FloatBarrier
 
+\subsection{The reserve trade-off}
+
+This comparison is between two parametrisations of extended
+DPDRF, with reserves of 0\% and 7.5\%, on the same workloads.
+
+Across the 18 matched main workload cases, a 7.5\% reserve
+reduced the median number of full-computation attempts from
+274 to 16 and median scheduler time from 17.2 to 1.26 ms.
+Utilisation fell by a median paired difference of 3.64 and
+3.87 percentage points on the two resources.
+
+Figure~\ref{fig:reserve} shows the paired changes across
+individual workloads.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/reserve-tradeoff.pdf}
+\caption{Reserve trade-off across the 18 matched main workloads
+in the execution environment. Each thin line joins the two
+reserve settings for one workload. The dark line joins the
+per-setting medians. Scheduler time, attempts, and stops use
+logarithmic scales.}
+\label{fig:reserve}
+\end{figure}
+
 \subsection{Seniority effects}
+
+Under DRF, longer sessions tended to receive higher session-average
+dominant shares. The gap narrowed as mean session duration increased,
+and short sessions received weaker lower-end service when durations
+were heterogeneous. An increase in the arrival rate also widened the
+share gap between incumbents and newcomers under DRF. The corresponding
+comparisons showed much smaller gaps under rDRF.
 
 \subsubsection{Mean session duration}
 
