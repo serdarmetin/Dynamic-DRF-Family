@@ -280,16 +280,30 @@ second and an arrival rate of 200 per second. The main
 comparison therefore contains 72 trials.
 
 \subsubsection{Mean session duration}
+\label{sec:design-mean-duration}
 
-We varied the mean exponential session duration over
-0.5, 1, and 2 seconds at a fixed arrival rate of 200 per
-second. The expected active population was 100, 200, and
-400, respectively. We scaled capacities in proportion to
-that population and matched arrival times, demands, and
-underlying exponential lifetime draws across the duration
-settings. We ran DRF and rDRF using two workload blocks and
-two capacity levels. All newcomers arriving in the cohort
-window $[10,30)$ completed by the 50-second horizon.
+In a separate experiment, we tested exponential session durations
+with means of 0.5, 1, and 2 seconds at a fixed Poisson arrival rate
+of 200 users per second. Each trial started with 100, 200, or 400
+users, respectively, matching the expected active population.
+Demand generation used $\mu=0.5$, $\sigma=0.15$, and a reference
+grid of 10,000. Within each of two workload blocks, we matched
+newcomer arrival times, demands, and underlying unit-mean exponential
+lifetime draws across the three duration settings.
+
+For each block, we constructed balanced base capacities from a
+200-user reference sample. At the one-second mean, the two capacity
+levels were 1.5 and 3 times the base capacities. At the 0.5- and
+2-second means, each of these levels was halved and doubled,
+respectively, to keep capacity proportional to the expected
+population. We rounded the resulting resource capacities to the
+nearest integer. Each combination of workload block and capacity
+level yielded one matched comparison across the three means.
+We ran both DRF and rDRF in each case, for 24 trials overall.
+
+Each trial lasted 50 seconds. We analysed newcomers arriving in
+the interval $[10,30)$ seconds, all of whom completed by the end
+of the trial.
 
 \subsubsection{Heterogeneous session durations}
 
