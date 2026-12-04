@@ -7,58 +7,60 @@ shows that DRF suffers from lower end service fairness, and if it is adapted to 
 
 \subsection{Scheduling trade-offs}
 
-Retaining incumbent allocations lets DRF achieve high utilisation,
-but under contention it can leave newcomers waiting for service and
-give them a smaller share of resources over their sessions. Resetting
-DRF reduces that disparity by redistributing resources among active
-users. Its resets entail long refill times and frequent task stops,
-which can incur context-switching and other execution costs
-(Sections~\ref{sec:results} and~\ref{sec:results-cross-environment},
-and Table~\ref{tab:main-service}).
+DRF retains incumbent allocations. Under contention, this can leave
+newcomers waiting for their first task and receiving a smaller share
+over their sessions. Resetting DRF improves lower-end service by
+redistributing resources among active users. Releasing and refilling
+the allocation, however, takes substantial scheduler time and causes
+frequent task stops, which can incur context-switching costs
+(Table~\ref{tab:main-service} and
+Section~\ref{sec:results-cross-environment}).
 
-DPDRF substantially improved service for the least-served newcomers
-relative to DRF, while using less scheduler time than either DRF
-variant in the reported comparisons. It also incurred far fewer task
-stops than rDRF, reducing the occasions for context switching.
-The cost was lower total utilisation than DRF, with the size of
-that cost depending on the reserve
+DPDRF addresses both problems. It improves service for the least-served
+newcomers relative to DRF and uses less scheduler time than either DRF
+variant in the reported comparisons. The admission buffer lets it serve
+most newcomers directly, and when it recomputes, it applies only the
+changes to the allocation. This keeps task stops far below those of
+rDRF. DPDRF achieves these gains with a modest reduction in mean
+utilisation relative to DRF in the main workloads
 (Tables~\ref{tab:execution-pilot}, \ref{tab:main-utilisation},
 and~\ref{tab:main-service}).
 
-The reserve determines how much residual capacity the extension can
-use for extra tasks (Section~\ref{sec:extension}). At one extreme,
-plain DPDRF omits the extra-task pass and leaves the entire residual
-capacity available for direct admissions. This design minimises the
-work of a full computation and is intended to reduce the need for
-recomputations and the task stops they can cause. At the other
-extreme, the zero-reserve extension makes the most capacity available
-for immediate allocation and achieved the highest utilisation of
-the two DPDRF configurations benchmarked. Positive reserve values
-in $(0,1)$ allow intermediate trade-offs. In the main workloads,
-a reserve of $\beta=0.075$ nearly matched rDRF's mean utilisation
-on both resources while retaining DPDRF's advantages in scheduler
-time and task stops (Tables~\ref{tab:main-utilisation},
+The reserve makes this trade-off configurable by controlling how much
+residual capacity the extension can use for extra tasks
+(Section~\ref{sec:extension}). Plain DPDRF omits the extra-task pass
+and leaves the full residual capacity available for direct admissions,
+minimising the work of each full computation and giving newcomers
+the most room before a recomputation is needed. The zero-reserve
+extension makes the largest capacity budget available for immediate
+allocation and achieved the highest utilisation of the benchmarked
+DPDRF settings. Values of $\beta$ in $(0,1)$ tune the trade-off between
+those priorities. In particular, $\beta=0.075$ nearly matched rDRF's
+mean utilisation on both resources while retaining DPDRF's advantages
+in scheduler time and task stops (Tables~\ref{tab:main-utilisation},
 \ref{tab:main-service}, and~\ref{tab:reserve-tradeoff}).
 
 \subsection{The seniority effect}
 
-The duration-mixture experiment showed a pronounced seniority effect
-under DRF. The two tested DPDRF configurations showed little separation
-between short- and long-session groups in lower-end service
-(Section~\ref{sec:results-seniority}). This suggests that readjusting
-allocations limits the advantage that can accumulate through holding
-resources over time.
+The lower-end service gap under DRF reflects an advantage that users
+can build up by retaining allocations as others arrive. In the
+duration-mixture experiment, that advantage was pronounced under
+DRF, while both tested DPDRF settings gave the short- and long-session
+groups similar lower-end service (Section~\ref{sec:results-seniority}).
+DPDRF's ability to readjust existing allocations helps explain why
+the effect was much weaker.
 
 \subsection{Sensitivity to execution speed}
 
-DPDRF utilisation was comparatively stable across the two execution
-environments at the tested workload timescale. The slower local
-execution reduced rDRF utilisation by prolonging refill after resets
-(Section~\ref{sec:results-cross-environment}). For DPDRF, execution
-speed could become a bottleneck on substantially finer scheduling
-timescales, where its computation would occupy a larger fraction
-of the interarrival interval. That regime lies outside the scope
-of this evaluation.
+The scheduler-time advantage also matters when execution speed varies.
+At the tested workload timescale, utilisation remained comparatively
+stable for both DPDRF settings across the two environments. Slower
+execution reduced rDRF utilisation by prolonging refill after each
+reset (Section~\ref{sec:results-cross-environment}). Execution speed
+could become a bottleneck for DPDRF at substantially finer scheduling
+timescales, where its computation would occupy a larger fraction of
+the interarrival interval. That regime lies outside the scope of
+this evaluation.
 
 \subsection{Weighting policies}
 \label{sec:weighting}
