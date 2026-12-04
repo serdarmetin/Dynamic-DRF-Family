@@ -53,3 +53,15 @@ speed could become a bottleneck on substantially finer scheduling
 timescales, where its computation would occupy a larger fraction
 of the interarrival interval. That regime lies outside the scope
 of this evaluation.
+
+\subsection{Weighting policies}
+\label{sec:weighting}
+
+A weighted DPDRF could use PDRF's weighted per-task dominant share
+$ds_i^{(w)}=\max_r d_{ir}/(R_r w_{ir})$, with positive weights
+normalised separately for each resource over the reference pool
+\cite{metin2025precomputed}. These shares would determine the pivot,
+base allocations, and extra-task ordering and threshold. Feasibility
+checks would still use physical demands. Between full recomputations,
+newcomer weights would use the retained normalisation factors to
+keep their shares comparable with the retained level and threshold.
