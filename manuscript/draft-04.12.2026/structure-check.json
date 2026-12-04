@@ -1,0 +1,45 @@
+{
+  "source_archive": "dpdrf.tar.gz",
+  "source_archive_sha256": "b013c32cfee110c601e431be8d5a191bbdcf72af6e5f86d2fe2ffd1d6e12c469",
+  "import_date": "2026-11-28",
+  "changes": [
+    "Extract related work from introduction",
+    "Split discussion, conclusion and acknowledgement",
+    "Combine acknowledgement, bibliography and appendices in back matter",
+    "Renumber section files 01 through 10 and update main.tex",
+    "Compile existing figures and tables by default; explicit option to regenerate saved assets",
+    "Keep the DRF pseudocode inside its policy subsection and restore indentation",
+    "Provide build-only bullet-font compatibility in minimal TeX runtimes",
+    "Set title to Dynamic Precomputed Dominant Resource Fairness and date to 28 November 2026 at author request"
+  ],
+  "expanded_tex_content_preserved_ignoring_whitespace": false,
+  "section_files": [
+    "01-introduction.tex",
+    "02-related-work.tex",
+    "03-model.tex",
+    "04-plain.tex",
+    "05-analysis.tex",
+    "06-extension.tex",
+    "07-evaluation.tex",
+    "08-discussion.tex",
+    "09-conclusion.tex",
+    "10-back-matter.tex"
+  ],
+  "unchanged_assets_sha256": {
+    "data/durations.csv": "51086e75cbfbd514776f2ab2fd9e7812d69d760e9c6b2b566e7fd8015fde2c35",
+    "data/model-source.md": "c2445d90c579fe85f1d4c7efad0c975d3dbeb7300b643590abd15786644bf4db",
+    "data/representative-service.csv": "cc19f2c694bc525dfd316d2f3d2b4ede7b0e5340ca1ab653bcf53eaf9e2f401a",
+    "data/reserve-summary.json": "9fdfaf68fd5dbd388be0d3e879a4eeabcf1661c97dc69ff33705026e27c23614",
+    "data/sweep.csv": "40664a778ce013a0c8ab6fe19f0b884ec7d435c4909bdeb6bd8cc61f7fdd2efa",
+    "figures/reserve-tradeoff.pdf": "c3a7680e68eb72ed62e200831bd6aab12905768a894ac7361d48f8d299f75f72",
+    "figures/service-distribution.pdf": "e22d2355f8b210eb5578a7438cce9a83ed8de8d501392448cfb522d428991939",
+    "tables/duration-service.tex": "4942d8cf20e3be756473043f9dc00848112e132bd5b79723f78b34b95ec104a5",
+    "tables/duration.tex": "905d3e98691baaa6e657fb45a6304756f348ded846778b081e496f9362060a6c",
+    "tables/plain.tex": "fd67a50e500b4527f4e2acb1f2442115c444db9b29ddbf7bf79cfcae26eb209d",
+    "tables/response.tex": "6751cd9daa5ed6cdfc697e7cbe403fa5f15b1bdbced3601823f6ae76378b0e6b",
+    "tables/sweep-grid.tex": "206809ab2f5a19736f461faf2af29c646143bbd372cfee78d84dcd92a31d798d",
+    "tables/system.tex": "09ef61e1cfe726694cfd77008882c93cc736ccf7c1533a9f6da93dffa0c92024"
+  },
+  "expanded_tex_content_preserved_ignoring_whitespace_and_float_controls": true,
+  "content_comparison_note": "Float controls and indentation were intentionally adjusted; expanded content is preserved after ignoring whitespace and these float controls."
+}
