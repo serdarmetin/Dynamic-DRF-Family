@@ -26,7 +26,7 @@ in 12 further runs of the same trace. For the scheduler-time range in the table,
 outlying run's total scheduler time with the median of the
 12 reruns (19.36 ms) and retain the other two original timings.
 
-\begin{table}[htbp]
+\begin{resulttable}[htbp]
 \centering\small
 \caption{Pilot results for one trace. Values are ranges over three
 replays. For unreserved DPDRF, one scheduler-time measurement
@@ -43,7 +43,7 @@ DPDRF ($\beta=0$) & 96.29 & 88.92 & 19.14--19.36 & 0.00939--0.01969 \\
 DPDRF ($\beta=0.075$) & 92.27 & 85.42 & 1.37--1.50 & 0.000616--0.000663 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{resulttable}
 
 Table~\ref{tab:main-utilisation} reports mean utilisation across the
 18 main workload cases. With a 7.5\% reserve, DPDRF was within
@@ -52,7 +52,7 @@ exceeded rDRF by 3.60 and 3.81 percentage points on average,
 although rDRF achieved higher utilisation in some matched cases.
 Appendix~\ref{app:results} reports the utilisation grid.
 
-\begin{table}[htbp]
+\begin{resulttable}[htbp]
 \centering\small
 \caption{Mean utilisation in the execution environment across the
 18 main workload cases with one-second mean sessions. Each case
@@ -68,7 +68,7 @@ DPDRF ($\beta=0$) & 91.39 & 93.99 \\
 DPDRF ($\beta=0.075$) & 87.52 & 89.92 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{resulttable}
 
 The median ratio of rDRF to unreserved DPDRF scheduler
 time was 95 across matched cases. rDRF made a median of
@@ -84,7 +84,7 @@ Table~\ref{tab:main-service} summarises newcomer service and task
 stops for the same 18 cases. Under DRF, the median per-run mean
 resource wait alone was 6.43\,ms to the reported precision.
 
-\begin{table}[htbp]
+\begin{resulttable}[htbp]
 \centering\small
 \caption{Newcomer service and task stops in the 18 main workload
 cases with one-second mean sessions. Wait is the median of the
@@ -104,7 +104,7 @@ DPDRF ($\beta=0$) & 0.00860 & 0 & 0.535 & 1,891 \\
 DPDRF ($\beta=0.075$) & 0.000554 & 0 & 0.514 & 1,086 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{resulttable}
 
 Figure~\ref{fig:service} shows how lower-tail service
 varies with capacity and demand spread.
@@ -118,9 +118,9 @@ and response measures for representative workload cells.
 Figure~\ref{fig:service-scatter} shows the individual service
 outcomes for the representative high-capacity workload.
 
-\begin{figure}[p]
+\begin{resultfigure}[p]
 \centering
-\includegraphics[width=\linewidth]{figures/service-distribution.pdf}
+\includegraphics[width=0.98\linewidth]{figures/service-distribution.pdf}
 \caption{Fifth percentile of session-average dominant share
 among completed newcomers, including those with zero service.
 Each point is one execution-environment workload. Within
@@ -138,7 +138,7 @@ The dashed line represents one task throughout the session. All
 panels share axes. The vertical scale is linear near zero and
 logarithmic above 1\%.}
 \label{fig:service-scatter}
-\end{figure}
+\end{resultfigure}
 \FloatBarrier
 
 \subsection{The reserve trade-off}
@@ -152,7 +152,7 @@ time, with lower utilisation on both resources.
 Figure~\ref{fig:reserve} shows how the paired changes varied
 across workloads.
 
-\begin{table}[htbp]
+\begin{resulttable}[htbp]
 \centering\small
 \caption{Reserve trade-off across the 18 matched main workloads.
 Attempts and scheduler time are medians computed separately at
@@ -169,9 +169,9 @@ Utilisation decline, resource 1 (percentage points) & 3.64 \\
 Utilisation decline, resource 2 (percentage points) & 3.87 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{resulttable}
 
-\begin{figure}[htbp]
+\begin{resultfigure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/reserve-tradeoff.pdf}
 \caption{Reserve trade-off across the 18 matched main workloads
@@ -180,7 +180,7 @@ reserve settings for one workload. The dark line joins the
 per-setting medians. Scheduler time, attempts, and stops use
 logarithmic scales.}
 \label{fig:reserve}
-\end{figure}
+\end{resultfigure}
 
 \subsection{The seniority effect}
 \label{sec:results-seniority}

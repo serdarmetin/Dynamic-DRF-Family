@@ -36,11 +36,11 @@ $\ell\in\{1,\ldots,G_d\}$ according to
 		\sum_{v=1}^{G_d}
 		\exp\left[-\frac{(v/G_d-\mu)^2}{2\sigma^2}\right]
 	},
-	\qquad \mu=0.5.
+	\ifdefined\DoubleColumnDraft\else\qquad \mu=0.5.\fi
 	\label{eq:demand-generation}
 \end{equation}
 This is a discretised, truncated Gaussian distribution
-over the reference magnitude $\ell/G_d$.
+over the reference magnitude $\ell/G_d$\ifdefined\DoubleColumnDraft, with $\mu=0.5$\fi.
 
 Assign $\ell$ to the chosen coordinate and draw the other
 coordinate uniformly from $\{0,\ldots,\ell\}$.

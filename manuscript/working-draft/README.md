@@ -4,7 +4,8 @@ This is the author's edited working copy, imported from `dpdrf.tar.gz` on 28 Nov
 
 - [Working PDF](DPDRF_working_draft.pdf)
 - [Editable source bundle](DPDRF_working_source.zip)
-- [Main source](main.tex)
+- Build entry files: [single column](main.tex) and [double column](main-double.tex)
+- [Shared manuscript source](manuscript.tex)
 - [Review and remaining work](REVIEW.md)
 
 ## File organisation
@@ -32,7 +33,12 @@ With Python and a TeX Live installation containing pdfLaTeX, BibTeX, AMS mathema
 
     python build.py
 
-The output is `DPDRF_working_draft.pdf`. Existing tables and figures are used by default. Alternatively run pdfLaTeX, BibTeX, then pdfLaTeX twice on `main.tex`.
+The output is `DPDRF_working_draft.pdf`. Existing tables and figures are used by default. Run either layout directly with:
+
+    latexmk -pdf main.tex
+    latexmk -pdf main-double.tex
+
+These commands produce `main.pdf` and `main-double.pdf`, respectively. Both layouts use the same abstract, sections, bibliography, tables, and figures. Edit `manuscript.tex` for the abstract and `sections/` for the body.
 
 `python build.py --refresh-assets` explicitly regenerates assets from saved data and additionally needs NumPy and Matplotlib. It does not run workload experiments. Asset regeneration was not performed for this import.
 
