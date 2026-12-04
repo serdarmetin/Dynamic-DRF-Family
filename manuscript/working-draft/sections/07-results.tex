@@ -45,14 +45,30 @@ DPDRF ($\beta=0.075$) & 92.27 & 85.42 & 1.37--1.50 & 0.000616--0.000663 \\
 \end{tabular}
 \end{table}
 
-Across the 18 main workload cases, mean utilisation on resources
-1 and 2 was 98.29\% and 99.15\% for DRF, 87.79\% and 90.18\%
-for rDRF, 91.39\% and 93.99\% for unreserved DPDRF, and
-87.52\% and 89.92\% for reserved DPDRF. These means give each
-workload case equal weight. Unreserved DPDRF exceeded rDRF by
-3.60 and 3.81 percentage points on average, with paired
-differences of both signs. Appendix~\ref{app:results} reports
-the utilisation grid.
+Table~\ref{tab:main-utilisation} reports mean utilisation across the
+18 main workload cases. With a 7.5\% reserve, DPDRF was within
+0.3 percentage points of rDRF on both resources. Unreserved DPDRF
+exceeded rDRF by 3.60 and 3.81 percentage points on average,
+although rDRF achieved higher utilisation in some matched cases.
+Appendix~\ref{app:results} reports the utilisation grid.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Mean utilisation in the execution environment across the
+18 main workload cases with one-second mean sessions. Each case
+receives equal weight.}
+\label{tab:main-utilisation}
+\begin{tabular}{lrr}
+\toprule
+Policy & Resource 1 (\%) & Resource 2 (\%) \\
+\midrule
+DRF & 98.29 & 99.15 \\
+rDRF & 87.79 & 90.18 \\
+DPDRF ($\beta=0$) & 91.39 & 93.99 \\
+DPDRF ($\beta=0.075$) & 87.52 & 89.92 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 The median ratio of rDRF to unreserved DPDRF scheduler
 time was 95 across matched cases. rDRF made a median of
@@ -64,17 +80,31 @@ and 0.062 ms applying allocations.
 
 \subsection{Service distribution, response, and task changes}
 
-Across the 18 one-second main cases, the median of the
-per-run mean first-service waits was 6.43 ms for DRF,
-0.185 ms for rDRF, 0.00860 ms for unreserved DPDRF, and
-0.000554 ms for reserved DPDRF. DRF's median mean
-resource wait alone was 6.43 ms to the reported precision.
-Under DRF, 8--49 newcomer sessions per run ended without service
-compared with 0--3 for rDRF and zero for either DPDRF
-configuration. The median fifth percentile of session-average
-dominant share at one second was 0.258\% for DRF,
-0.503\% for rDRF, 0.535\% for unreserved DPDRF, and
-0.514\% for reserved DPDRF.
+Table~\ref{tab:main-service} summarises newcomer service and task
+stops for the same 18 cases. Under DRF, the median per-run mean
+resource wait alone was 6.43\,ms to the reported precision.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Newcomer service and task stops in the 18 main workload
+cases with one-second mean sessions. Wait is the median of the
+per-run mean first-service waits among served, completed newcomers.
+The fifth percentile of session-average dominant share includes
+all completed newcomers and is summarised by its median across runs.
+Unserved counts are ranges across runs. Stops are median
+scheduler-induced task-unit stops per run.}
+\label{tab:main-service}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Wait (ms) & Unserved & Share p05 (\%) & Stops \\
+\midrule
+DRF & 6.43 & 8--49 & 0.258 & 0 \\
+rDRF & 0.185 & 0--3 & 0.503 & 2.20 million \\
+DPDRF ($\beta=0$) & 0.00860 & 0 & 0.535 & 1,891 \\
+DPDRF ($\beta=0.075$) & 0.000554 & 0 & 0.514 & 1,086 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Figure~\ref{fig:service} shows how lower-tail service
 varies with capacity and demand spread.
@@ -90,12 +120,10 @@ of the six workload-level percentiles.}
 \label{fig:service}
 \end{figure}
 
-DRF recorded no scheduler-induced task stops. rDRF
-recorded a median of 2.20 million at the one-second mapping,
-compared with 1,891 for unreserved DPDRF and 1,086 for
-reserved DPDRF. These counts represent task-unit allocation
-changes; each simulated stop carries no additional
-execution delay. Appendix~\ref{app:results} gives counts
+By design, DRF leaves running tasks in place and therefore records
+no scheduler-induced stops. We report stop counts separately from
+scheduler time and exclude the associated execution costs
+(Section~\ref{handling}). Appendix~\ref{app:results} gives counts
 and response measures for representative workload cells.
 
 Figure~\ref{fig:service-scatter} shows the individual service
