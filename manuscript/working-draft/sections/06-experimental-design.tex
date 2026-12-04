@@ -365,8 +365,10 @@ workload blocks, giving eight trials.
 The controller and scheduler run on one thread. A monotonic
 wall clock measures each scheduler operation. On completion,
 the controller subtracts the estimated timing overhead from the
-measured duration, floors the result at zero, and converts it to
-workload units before advancing the workload clock. The completion of an operation is an
+measured duration, using zero when the measurement is at or below
+that overhead. The controller converts the resulting duration to
+workload units and advances the workload clock. The completion
+of an operation is an
 \emph{event-processing boundary}: before the next scheduler
 operation begins, the controller processes all arrivals and
 departures due at or before the new workload time, in trace
@@ -406,8 +408,19 @@ Trace checks, controller bookkeeping, and output logging take
 place outside the measured intervals and do not advance the
 workload clock. At process startup, we measure 200,000 empty
 intervals after 1,000 warm-up intervals. We trim 1\% from each
-tail and subtract the remaining mean from every measured
-operation duration, flooring the result at zero.
+tail and use the remaining mean as the overhead estimate.
+In the 72 main trials, this estimate was about 22\,ns.
+When an operation's measured interval is at or below the
+empty-interval mean, its runtime cannot be resolved separately
+from variation in the timing overhead. At this limit of our
+measurement method, we treat its contribution to workload time
+as negligible, given the mean interarrival interval of 5\,ms.
+
+This applied to 0.42\% of all measured scheduler operations
+in the main trials, including 74\% of DPDRF allocation-application
+operations and 0.17\% of DRF heap steps. Every full DPDRF target
+calculation and rDRF reset preparation had a measured duration
+above the overhead estimate.
 
 Task execution changes are counted separately from
 scheduler computation. Context switching, checkpointing,
