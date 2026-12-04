@@ -269,9 +269,19 @@ blocks, with mixed results relative to the steady rate of 300.
 
 We also observed that the DRF ratio was higher at the steady rate
 of 300 than at 100 arrivals per second in both tested blocks.
-Further experiments would be needed to establish whether this
-pattern persists across workloads and when capacity scales with
-the expected active population.
+
+In the follow-up with capacity proportional to the expected
+active population (Section~\ref{sec:design-arrival-rate}), we
+compared the same incumbent and newcomer cohorts at 11 seconds
+in the two steady-rate conditions. The median DRF
+incumbent-to-newcomer share ratio was 1.90 at 100 arrivals per
+second and 1.55 at 300. The ratio fell in eight of the ten
+matched blocks, with a median paired change of $-0.26$.
+The rDRF median was 1.00 at both rates. Thus, the direction
+of the observed steady-rate difference depended on how
+capacity was set. The fixed-capacity results alone do not
+establish that a higher steady arrival rate strengthens
+the seniority effect.
 
 \subsection{Cross-environment timing check}
 
