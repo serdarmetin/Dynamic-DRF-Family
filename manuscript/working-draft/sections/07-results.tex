@@ -1,3 +1,6 @@
+\ifdefined\DoubleColumnDraft
+\renewcommand{\dbltopfraction}{0.85}
+\fi
 \section{Results}
 \label{sec:results}
 
@@ -118,7 +121,11 @@ and response measures for representative workload cells.
 Figure~\ref{fig:service-scatter} shows the individual service
 outcomes for the representative high-capacity workload.
 
+\ifdefined\DoubleColumnDraft
+\begin{resultfigure}[t]
+\else
 \begin{resultfigure}[p]
+\fi
 \centering
 \includegraphics[width=0.98\linewidth]{figures/service-distribution.pdf}
 \caption{Fifth percentile of session-average dominant share
@@ -128,8 +135,13 @@ each capacity and policy, the horizontal bar marks the median
 of the six workload-level percentiles.}
 \label{fig:service}
 
+\ifdefined\DoubleColumnDraft
+\par\medskip
+\includegraphics[width=0.70\linewidth]{figures/service-distribution-scatter.pdf}
+\else
 \par\medskip
 \includegraphics[width=0.91\linewidth]{figures/service-distribution-scatter.pdf}
+\fi
 \caption{Per-user service distribution for reference demand spread
 $\sigma=0.15$, capacity multiplier 4, and one-second mean sessions.
 Each point represents one completed user. The two repetitions are
@@ -139,7 +151,7 @@ panels share axes. The vertical scale is linear near zero and
 logarithmic above 1\%.}
 \label{fig:service-scatter}
 \end{resultfigure}
-\FloatBarrier
+\ifdefined\DoubleColumnDraft\else\FloatBarrier\fi
 
 \subsection{The reserve trade-off}
 
@@ -173,7 +185,11 @@ Utilisation decline, resource 2 (percentage points) & 3.87 \\
 
 \begin{resultfigure}[htbp]
 \centering
+\ifdefined\DoubleColumnDraft
+\includegraphics[width=0.82\linewidth]{figures/reserve-tradeoff.pdf}
+\else
 \includegraphics[width=\linewidth]{figures/reserve-tradeoff.pdf}
+\fi
 \caption{Reserve trade-off across the 18 matched main workloads
 in the execution environment. Each thin line joins the two
 reserve settings for one workload. The dark line joins the
