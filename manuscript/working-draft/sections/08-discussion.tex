@@ -76,10 +76,10 @@ The scheduler-time advantage also matters when execution speed varies.
 At the tested workload timescale, utilisation remained comparatively
 stable for both DPDRF settings across the two environments. Slower
 execution reduced rDRF utilisation by prolonging refill after each
-reset (Section~\ref{sec:results-cross-environment}). Execution speed
-could become a bottleneck for DPDRF only at substantially finer scheduling
-timescales, where its computation would occupy a larger fraction of
-the interarrival interval. That regime lies outside the scope of
+reset (Section~\ref{sec:results-cross-environment}). At the workload timescales evaluated here, execution speed did
+not bottleneck DPDRF. Only at substantially finer scheduling
+timescales might the same computation occupy a large enough
+fraction of the interarrival interval to become a bottleneck. That regime lies outside the scope of
 this evaluation.
 
 \subsection{Interpretation of fairness}
