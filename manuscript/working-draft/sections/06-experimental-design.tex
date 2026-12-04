@@ -385,15 +385,19 @@ assignment step to finish before being considered. The controller
 then inserts the newcomer into the heap before the scheduler selects
 the next user. If the newcomer is next in heap order and her first
 task fits, she receives an allocation in that step.
+
 In rDRF, reset preparation is one atomic operation that releases
-existing allocations and rebuilds the heap. We use \emph{refill}
-for the subsequent assignment loop. At the end of reset preparation,
-the controller processes all due events. Newcomers who arrived
+existing allocations and rebuilds the heap. At the end of reset preparation,
+the controller processes all due events. We call that subsequent
+assignment loop a \emph{refill}. Newcomers who arrived
 during preparation enter the heap before the first user selection
-of the refill. During the refill, events are processed after each
+of the refill. During the refill, event log is checked after each
 assignment step, so a newcomer who arrives during a step enters
-the heap before the next user selection.
-For DPDRF, target calculation runs to completion and the
+the heap before the next user selection. Although this prolongs the
+simulation, it is not reflected in scheduler timing measurement, since
+the wall clock stops during checking operations.
+
+Similarly, in the case of DPDRF, target calculation runs to completion and the
 resulting allocation changes are applied one user at a time.
 Arrivals processed during application are checked against
 residual capacity with planned assignments taken into account.
