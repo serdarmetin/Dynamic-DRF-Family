@@ -1,81 +1,55 @@
 \section{Discussion}
 \label{sec:discussion}
 
-We adapted PDRF to handle arrivals and departures and compared
-the resulting Dynamic PDRF with two variants of DRF. The comparison
-shows how retaining incumbent allocations affects newcomer service
-and how an admission reserve can reduce the work needed to
-readjust allocations.
+\subsection{Scheduling trade-offs}
 
-\subsection{Service and allocation history}
+Retaining incumbent allocations lets DRF achieve high utilisation,
+but under contention it can leave newcomers waiting for service and
+give them a smaller share of resources over their sessions. Resetting
+DRF reduces that disparity by redistributing resources among active
+users. Its resets entail long refill times and frequent task stops,
+which can incur context-switching and other execution costs
+(Sections~\ref{sec:results} and~\ref{sec:results-cross-environment},
+and Table~\ref{tab:main-service}).
 
-High aggregate utilisation under DRF can coexist with weak service
-for newcomers (Tables~\ref{tab:main-utilisation} and~\ref{tab:main-service}).
-In the arrival-rate experiment, DRF incumbents had a larger advantage
-after a rate increase than under either steady-rate control. The
-steady-rate comparisons also show that the direction of the observed
-difference varied with the capacity setting
-(Section~\ref{sec:results-seniority}).
+DPDRF substantially improved service for the least-served newcomers
+relative to DRF, while using less scheduler time than either DRF
+variant in the reported comparisons. It also incurred far fewer task
+stops than rDRF, reducing the occasions for context switching.
+The cost was lower total utilisation than DRF, with the size of
+that cost depending on the reserve
+(Tables~\ref{tab:execution-pilot}, \ref{tab:main-utilisation},
+and~\ref{tab:main-service}).
 
-Readjusting allocations can improve service over a session. The bounds
-in Sections~\ref{sec:plain} and~\ref{sec:extension} describe allocated
-shares relative to the retained level at a given time. DPDRF computes
-that level from the current pool at each full recomputation, without
-using the service that users received in earlier intervals.
+The reserve determines how much residual capacity the extension can
+use for extra tasks (Section~\ref{sec:extension}). At one extreme,
+plain DPDRF omits the extra-task pass and leaves the entire residual
+capacity available for direct admissions. This design minimises the
+work of a full computation and is intended to reduce the need for
+recomputations and the task stops they can cause. At the other
+extreme, the zero-reserve extension makes the most capacity available
+for immediate allocation and achieved the highest utilisation of
+the two DPDRF configurations benchmarked. Positive reserve values
+in $(0,1)$ allow intermediate trade-offs. In the main workloads,
+a reserve of $\beta=0.075$ nearly matched rDRF's mean utilisation
+on both resources while retaining DPDRF's advantages in scheduler
+time and task stops (Tables~\ref{tab:main-utilisation},
+\ref{tab:main-service}, and~\ref{tab:reserve-tradeoff}).
 
-Both DRF variants give precedence to earlier arrivals when allocated
-dominant shares tie (Section~\ref{sec:comparators}). When either tied
-user can receive the final task, favouring the higher per-task
-dominant share gives a lexicographically better outcome. Earlier in
-the sequence, tie-breaking can change which subsequent tasks fit.
-In our initial trials, favouring the lower per-task dominant share
-yielded higher total utilisation in most cases, possibly because of
-task granularity.
+\subsection{Seniority and sensitivity to execution speed}
 
-\subsection{Choosing a reserve}
+The duration-mixture experiment showed a pronounced seniority effect
+under DRF. The two tested DPDRF configurations showed little separation
+between short- and long-session groups in lower-end service
+(Section~\ref{sec:results-seniority}). This suggests that readjusting
+allocations limits the advantage that can accumulate through holding
+resources over time.
 
-Across the main workloads, DPDRF with a 7.5\% reserve nearly matched
-rDRF's mean utilisation on both resources with substantially less
-scheduler time and fewer task stops. At zero reserve, DPDRF exceeded
-rDRF's mean utilisation on both resources. The two settings illustrate
-how a reserve can trade some utilisation for fewer full recomputations
-(Tables~\ref{tab:main-utilisation}, \ref{tab:main-service},
-and~\ref{tab:reserve-tradeoff}).
-
-The plain DPDRF pilot illustrates how residual capacity can serve as
-an admission buffer (Section~\ref{sec:plain}). In the extension, the
-unreserved fraction is a reference level for utilisation
-(Section~\ref{sec:extension}). Direct admissions can temporarily take
-utilisation above that level, while the reported time averages at a
-7.5\% reserve remained below it (Table~\ref{tab:grid-one_second}).
-
-\subsection{Deployment and scope}
-
-Scheduler-induced stop counts give an indication of how often
-execution-side costs such as checkpointing and migration may arise
-(Table~\ref{tab:main-service}). Their duration depends on the deployment
-(Section~\ref{handling}). The timing comparison shows that slower refill reduced rDRF utilisation
-when scheduling occupied an appreciable fraction of the interarrival
-interval (Section~\ref{sec:results-cross-environment}).
-
-The experiments measure service during externally determined sessions
-in synthetic workloads with two resource types
-(Section~\ref{sec:evaluation}). Evaluating the effect of allocation on
-application performance would require a model linking resource use to
-outcomes. For example, in a multi-agent system sharing compute and
-memory, the quality of a joint output may depend on the performance of
-the least-served component. The analysis ends at failure of the PDRF
-minimum-service condition (Section~\ref{sec:plain}). Other allocation
-rules may remain feasible at that boundary.
-
-\subsection{Weighting policies}
-\label{sec:weighting}
-
-A weighted DPDRF could use PDRF's weighted per-task dominant share
-$ds_i^{(w)}=\max_r d_{ir}/(R_r w_{ir})$, with positive weights
-normalised separately for each resource over the reference pool
-\cite{metin2025precomputed}. These shares would determine the pivot,
-base allocations, and extra-task ordering and threshold. Feasibility
-checks would still use physical demands. Between full recomputations,
-newcomer weights would use the retained normalisation factors to
-keep their shares comparable with the retained level and threshold.
+DPDRF utilisation was comparatively stable across the two execution
+environments at the tested workload timescale. The slower local
+execution reduced rDRF utilisation by prolonging refill after resets
+(Section~\ref{sec:results-cross-environment}). For DPDRF, execution
+speed could become a bottleneck on substantially finer scheduling
+timescales, where its computation would occupy a larger fraction
+of the interarrival interval. That regime lies outside the scope
+of this evaluation.
