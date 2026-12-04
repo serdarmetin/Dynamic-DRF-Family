@@ -286,20 +286,19 @@ the seniority effect.
 
 To check the timing conclusions, we replayed all
 26 one-second main and duration workloads on a local machine
-with no other user workloads running concurrently. We treat the
-local runs as a reliable reference for this comparison because
-we could better control interference from background processes.
-We use the execution-environment data as our primary results because the local
-replays reproduced the ordering of the four configurations by scheduler
-busy fraction and showed similar utilisation for DRF and both DPDRF
-configurations. This agreement supports the reliability of those
-comparisons across the two environments. rDRF utilisation was more
-sensitive to execution speed, as detailed below.
+with no other user workloads running concurrently. We regard the
+local timing measurements as reliable because we could better control
+interference from background processes on the local machine, a 13-inch
+MacBook Air (2013). We used byte-for-byte identical workload files,
+the same scheduler sources, and the same timing correction in both
+environments. The local runs reproduced the ordering of all four
+configurations by scheduler busy fraction, and utilisation was
+similar for DRF and both DPDRF configurations. This agreement
+supports the reliability of the execution-environment data, which
+we report as the main findings.
 
-The local machine was a 13-inch MacBook Air (2013). We used
-byte-for-byte identical workload files, the same scheduler sources,
-and the same timing correction in both environments.
-
+One discrepancy between the two environments concerned rDRF
+performance.
 Across the 18 main workloads, the mean time per rDRF heap step
 was a median of 4.2 times as long locally, taking the ratio for
 each matched workload first. rDRF utilisation was lower locally
