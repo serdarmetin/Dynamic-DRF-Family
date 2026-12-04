@@ -361,7 +361,7 @@ with two steady-rate controls, at 100 and 300 arrivals per second.
 Each trial lasts 20 seconds. Session durations are exponential
 with a mean of one second. Demand generation uses $\mu=0.5$,
 $\sigma=0.15$, and a reference grid of 10,000. In each matched
-block, both conditions use the same capacities, obtained by
+block, all three conditions use the same capacities, obtained by
 multiplying the balanced base capacity for 200 users by 1.5
 and rounding each resource capacity to the nearest integer.
 
@@ -371,7 +371,8 @@ Before time 10, the control preserves the order, demands, and
 lifetimes of the original arrivals, placing them in a random
 subset of the denser stream's arrival slots. Additional arrivals
 receive newly drawn demands and lifetimes. Arrival and departure
-events match across conditions for users arriving from time 10 onward.
+events match between the switching and steady 300-arrivals-per-second
+conditions for users arriving from time 10 onward.
 
 The 100-arrivals-per-second control uses the same initial users,
 capacities, and arrivals as the switching condition up to the switch.
@@ -383,6 +384,19 @@ switching workload from the same block.
 
 We run DRF and rDRF under all three arrival conditions in two
 matched workload blocks, giving twelve trials.
+
+For a separate comparison of steady arrival rates, we ran ten
+matched workload blocks at 100 and 300 arrivals per second.
+Each run lasted 20 seconds with exponential session durations
+of mean one second and the same demand distribution as above.
+The 300-arrivals-per-second workload added an independent
+200-arrivals-per-second stream to the 100-arrivals-per-second
+workload. We tripled the initial population from 100 to 300
+and tripled both resource capacities, keeping capacity per
+expected active user constant. At 100 arrivals per second,
+capacity was $0.75$ times the balanced base for a 200-user
+reference sample, rounded to the nearest integer before
+tripling. Both DRF and rDRF ran at each rate, for 40 trials.
 
 \subsection{Scheduler computation and event handling}
 \label{handling}
@@ -515,7 +529,8 @@ treated as independent workload repetitions.
 \subsection{Run validation}
 
 The 12 pilot, 72 main, 32 duration-mixture, and 24
-duration-sensitivity trials, and the twelve arrival-rate trials
-reported here completed and
+duration-sensitivity trials, twelve fixed-capacity arrival-rate
+trials, and forty scaled-capacity arrival-rate trials reported
+here completed and
 passed the waiting-time checks. The benchmark archive
 also contains the slower workload replay.
