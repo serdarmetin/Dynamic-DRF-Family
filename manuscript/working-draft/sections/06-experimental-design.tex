@@ -388,16 +388,17 @@ task fits, she receives an allocation in that step.
 
 In rDRF, reset preparation is one atomic operation that releases
 existing allocations and rebuilds the heap. At the end of reset preparation,
-the controller processes all due events. We call that subsequent
+the controller processes all due events. We call the subsequent
 assignment loop a \emph{refill}. Newcomers who arrived
 during preparation enter the heap before the first user selection
-of the refill. During the refill, event log is checked after each
+of the refill. During the refill, the controller checks the event trace after each
 assignment step, so a newcomer who arrives during a step enters
-the heap before the next user selection. Although this prolongs the
-simulation, it is not reflected in scheduler timing measurement, since
-the wall clock stops during checking operations.
+the heap before the next user selection. The trace checks add to the elapsed
+time of the experiment but occur outside the measured scheduler
+intervals and do not advance the workload clock. Scheduler decisions
+triggered by due events are timed separately.
 
-Similarly, in the case of DPDRF, target calculation runs to completion and the
+For DPDRF, target calculation runs to completion and the
 resulting allocation changes are applied one user at a time.
 Arrivals processed during application are checked against
 residual capacity with planned assignments taken into account.
@@ -408,7 +409,7 @@ preparation, DRF heap steps, DPDRF target calculation,
 DPDRF allocation work, and the decisions of each policy.
 The DPDRF allocation category includes preparation of
 capacity commitments and per-user allocation changes.
-Trace checks, controller bookkeeping, and output logging take
+Controller bookkeeping and output logging take
 place outside the measured intervals and do not advance the
 workload clock. At process startup, we measure 200,000 empty
 intervals after 1,000 warm-up intervals. We trim 1\% from each
