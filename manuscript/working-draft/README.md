@@ -38,7 +38,7 @@ The output is `DPDRF_working_draft.pdf`. Existing tables and figures are used by
     latexmk -pdf main.tex
     latexmk -pdf main-double.tex
 
-These commands produce `main.pdf` and `main-double.pdf`, respectively. Both layouts use the same abstract, sections, bibliography, tables, and figures. Edit `manuscript.tex` for the abstract and `sections/` for the body.
+These commands produce `main.pdf` and `main-double.pdf`, respectively. The double-column build requires `elsarticle` (included in Debian and Ubuntu's `texlive-publishers` package). Both layouts use the same abstract, sections, bibliography, tables, and figures. Edit `manuscript.tex` for the abstract and `sections/` for the body.
 
 `python build.py --refresh-assets` explicitly regenerates assets from saved data and additionally needs NumPy and Matplotlib. It does not run workload experiments. Asset regeneration was not performed for this import.
 

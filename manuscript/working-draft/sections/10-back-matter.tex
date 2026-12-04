@@ -2,7 +2,11 @@
 ChatGPT assisted with mathematical checks, implementation, data analysis and manuscript preparation. The manuscript and its claims remain subject to the author's verification and approval.
 \begingroup
 \small
-\bibliographystyle{plain}
+\ifdefined\DoubleColumnDraft
+  \bibliographystyle{elsarticle-num}
+\else
+  \bibliographystyle{plain}
+\fi
 \bibliography{references}
 \endgroup
 \ifdefined\DoubleColumnDraft\onecolumn\else\clearpage\fi
