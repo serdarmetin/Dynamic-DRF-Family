@@ -92,9 +92,11 @@ of the six workload-level percentiles.}
 \label{fig:service}
 \end{figure}
 
-DRF recorded no scheduler-induced task stops. rDRF
-recorded a median of 2.20 million at the one-second mapping,
-compared with 1,891 for unreserved DPDRF and 1,086 for
+By design, DRF leaves running tasks in place and therefore
+records no scheduler-induced task-unit stops. Across the 18
+workload cases with one-second mean sessions, rDRF recorded
+a median of 2.20 million scheduler-induced task-unit stops per
+run, compared with 1,891 for unreserved DPDRF and 1,086 for
 reserved DPDRF. These counts represent task-unit allocation
 changes; each simulated stop carries no additional
 execution delay. Appendix~\ref{app:results} gives counts
