@@ -49,12 +49,10 @@ Across the 18 main workload cases, mean utilisation on resources
 1 and 2 was 98.29\% and 99.15\% for DRF, 87.79\% and 90.18\%
 for rDRF, 91.39\% and 93.99\% for unreserved DPDRF, and
 87.52\% and 89.92\% for reserved DPDRF. These means give each
-workload case equal weight. With a 7.5\% reserve, mean DPDRF
-utilisation was within 0.3 percentage points of rDRF on both
-resources. Unreserved DPDRF exceeded rDRF by 3.60 and 3.81
-percentage points on average, although rDRF achieved higher
-utilisation in some matched workload cases.
-Appendix~\ref{app:results} reports the utilisation grid.
+workload case equal weight. Unreserved DPDRF exceeded rDRF by
+3.60 and 3.81 percentage points on average, with paired
+differences of both signs. Appendix~\ref{app:results} reports
+the utilisation grid.
 
 The median ratio of rDRF to unreserved DPDRF scheduler
 time was 95 across matched cases. rDRF made a median of
@@ -92,14 +90,12 @@ of the six workload-level percentiles.}
 \label{fig:service}
 \end{figure}
 
-By design, DRF leaves running tasks in place and therefore
-records no scheduler-induced task-unit stops. Across the 18
-workload cases with one-second mean sessions, rDRF recorded
-a median of 2.20 million scheduler-induced task-unit stops per
-run, compared with 1,891 for unreserved DPDRF and 1,086 for
-reserved DPDRF. We report stop counts separately from scheduler time and
-exclude the associated execution costs, such as context switching,
-checkpointing, restoration, and migration (Section~\ref{handling}). Appendix~\ref{app:results} gives counts
+DRF recorded no scheduler-induced task stops. rDRF
+recorded a median of 2.20 million at the one-second mapping,
+compared with 1,891 for unreserved DPDRF and 1,086 for
+reserved DPDRF. These counts represent task-unit allocation
+changes; each simulated stop carries no additional
+execution delay. Appendix~\ref{app:results} gives counts
 and response measures for representative workload cells.
 
 Figure~\ref{fig:service-scatter} shows the individual service
@@ -144,16 +140,22 @@ logarithmic scales.}
 \label{fig:reserve}
 \end{figure}
 
-\subsection{The seniority effect}
+\subsection{Seniority effects}
 
 Under DRF, longer sessions tended to receive higher session-average
 dominant shares. The gap narrowed as mean session duration increased,
 and short sessions received weaker lower-end service when durations
 were heterogeneous. An increase in the arrival rate also widened the
-share gap between incumbents and newcomers under DRF. The corresponding
-comparisons showed much smaller gaps under rDRF.
+share gap between incumbents and newcomers under DRF.
+
+Throughout the tests, we compared the highest quarters to the lowest quarters of the user population as the indicator of the effect. We also compared the results against the same traces run with rDRF, which showed much smaller gaps. DPDRF versions are left out of the comparison.
 
 \subsubsection{Mean session duration}
+
+In the first set of experiments, we investigated the effect of
+absolute mean session durations over the seniority effect. The
+results indicated that the seniority effect is more pronounced
+with shorter session durations.
 
 Under a single exponential duration law with a one-second
 mean, the longest quarter of completed newcomers had a higher
@@ -162,18 +164,17 @@ in all 18 DRF cases. The median within-case gap was 0.332
 percentage points. Each user contributes one average over
 their entire session, including time at zero share.
 
-In a separate experiment, we varied mean session duration across
-0.5, 1, and 2 seconds. Across the four matched comparisons, the
-median ratio of mean session-average dominant share in the
-longest-lived quarter to that in the shortest-lived quarter fell
-from 2.25 to 1.91 to 1.78 under DRF. The ratio fell at both steps
-in all four comparisons. Under rDRF, the corresponding medians
-were 1.02, 1.02, and 1.03. In the shortest-lived DRF quarter, median
+For DRF, the median ratio of mean session-average dominant
+share in the longest quarter to that in the shortest quarter
+fell from 2.25 to 1.91 to 1.78 as the mean session duration
+increased. The ratio fell at both steps in all four matched
+comparisons. For rDRF, the corresponding medians were 1.02,
+1.02, and 1.03. In the shortest DRF quarter, median
 per-run mean resource wait stayed between 8.5 and 9.9 ms,
 while the median fraction of session time spent waiting for
 first service fell from 23.4\% to 15.3\% to 9.2\%.
-Even in the shortest-lived quarter, first-service wait took up
-a smaller fraction of session time as mean session duration increased.
+The longer sessions lost a smaller fraction of their
+lifetime to a similar wait.
 
 \subsubsection{Heterogeneous session durations}
 

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.25)  4 DEC 2026 04:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.25)  4 DEC 2026 17:06
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -589,31 +589,30 @@ put line 207.
 (./sections/05-extension.tex [11] [12] [13])
 (./sections/06-experimental-design.tex [14] [15] [16] [17] [18] [19])
 (./sections/07-results.tex [20{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-sup
-er-ts1.enc}]
-<figures/service-distribution.pdf, id=511, 650.43pt x 227.6505pt>
+er-ts1.enc}] [21]
+<figures/service-distribution.pdf, id=516, 650.43pt x 227.6505pt>
 File: figures/service-distribution.pdf Graphic file (type pdf)
 <use figures/service-distribution.pdf>
 Package pdftex.def Info: figures/service-distribution.pdf  used on input line 8
-2.
+6.
 (pdftex.def)             Requested size: 469.75502pt x 164.41885pt.
- [21]
-<figures/service-distribution-scatter.pdf, id=519, 505.89pt x 411.939pt>
+<figures/service-distribution-scatter.pdf, id=520, 505.89pt x 411.939pt>
 File: figures/service-distribution-scatter.pdf Graphic file (type pdf)
 <use figures/service-distribution-scatter.pdf>
 Package pdftex.def Info: figures/service-distribution-scatter.pdf  used on inpu
-t line 104.
+t line 110.
 (pdftex.def)             Requested size: 427.47878pt x 348.09438pt.
  [22 <./figures/service-distribution.pdf>] [23 <./figures/service-distribution-
 scatter.pdf>]
-<figures/reserve-tradeoff.pdf, id=589, 650.43pt x 325.215pt>
+<figures/reserve-tradeoff.pdf, id=590, 650.43pt x 325.215pt>
 File: figures/reserve-tradeoff.pdf Graphic file (type pdf)
 <use figures/reserve-tradeoff.pdf>
-Package pdftex.def Info: figures/reserve-tradeoff.pdf  used on input line 132.
+Package pdftex.def Info: figures/reserve-tradeoff.pdf  used on input line 138.
 (pdftex.def)             Requested size: 469.75502pt x 234.88408pt.
  [24 <./figures/reserve-tradeoff.pdf>])
-(./sections/08-discussion.tex [25] [26] [27]) (./sections/09-conclusion.tex
-[28]) (./sections/10-back-matter.tex (./main.bbl [29]) [30]
-(./tables/sweep-grid.tex) (./tables/response.tex) [31
+(./sections/08-discussion.tex [25] [26] [27] [28])
+(./sections/09-conclusion.tex) (./sections/10-back-matter.tex (./main.bbl
+[29]) [30] (./tables/sweep-grid.tex) (./tables/response.tex) [31
 
 ]
 (./tables/duration-service.tex)) [32
@@ -624,7 +623,7 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: FFF22099CEE3234D8CFF4B343BAD9C29;11144.
+(rerunfilecheck)             Checksum: 416C7D314AAD1DB98EBE4D7AF9931A4D;11162.
  ) 
 Here is how much of TeX's memory you used:
  15766 strings out of 467533
@@ -654,10 +653,10 @@ type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
 /amsfonts/symbols/msbm10.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm
 1095.pfb>
-Output written on main.pdf (32 pages, 643230 bytes).
+Output written on main.pdf (32 pages, 643991 bytes).
 PDF statistics:
- 812 PDF objects out of 1000 (max. 8388607)
- 691 compressed objects within 7 object streams
+ 813 PDF objects out of 1000 (max. 8388607)
+ 692 compressed objects within 7 object streams
  235 named destinations out of 1000 (max. 500000)
  40392 words of extra memory for PDF output out of 42996 (max. 10000000)
 
