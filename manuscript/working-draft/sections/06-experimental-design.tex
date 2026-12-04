@@ -374,8 +374,11 @@ controller advances workload time directly to the next event.
 
 In each DRF step, the scheduler selects a user from the heap,
 checks whether the user's next task fits, and assigns it if feasible.
-A newcomer processed during filling is eligible for selection in
-the next step.
+A newcomer who arrives during filling waits only for the ongoing
+assignment step to finish before being considered. The controller
+then inserts the newcomer into the heap before the scheduler selects
+the next user. If the newcomer is next in heap order and her first
+task fits, she receives an allocation in that step.
 In rDRF, reset preparation is atomic: releasing the existing
 allocations and rebuilding the heap complete before the controller
 processes any arrivals or departures that became due during the reset.
