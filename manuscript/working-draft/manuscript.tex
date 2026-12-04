@@ -9,10 +9,15 @@
 \usepackage{booktabs,multirow,array,longtable}
 \usepackage{float,listings}
 \ifdefined\DoubleColumnDraft
-  \newenvironment{resulttable}[1][htbp]{\begin{table*}[tp]}{\end{table*}}
+  \usepackage{adjustbox}
+  \newenvironment{resulttable}[1][htbp]{\begin{table}[#1]}{\end{table}}
+  \newenvironment{resulttabular}[1]
+    {\setlength{\tabcolsep}{3pt}\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{#1}}
+    {\end{tabular}\end{adjustbox}}
   \newenvironment{resultfigure}[1][htbp]{\begin{figure*}[#1]}{\end{figure*}}
 \else
   \newenvironment{resulttable}[1][htbp]{\begin{table}[#1]}{\end{table}}
+  \newenvironment{resulttabular}[1]{\begin{tabular}{#1}}{\end{tabular}}
   \newenvironment{resultfigure}[1][htbp]{\begin{figure}[#1]}{\end{figure}}
 \fi
 \floatstyle{ruled}
@@ -21,6 +26,9 @@
 \lstset{basicstyle=\ttfamily\small,numbers=left,numberstyle=\tiny,
         numbersep=7pt,mathescape=true,breaklines=true,columns=fullflexible,
         keepspaces=true,xleftmargin=1.5em}
+\ifdefined\DoubleColumnDraft
+  \lstset{xleftmargin=0pt,numbersep=3pt,numbers=none,breakindent=1em}
+\fi
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage[pdftex,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}

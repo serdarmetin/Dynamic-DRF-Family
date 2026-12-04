@@ -126,34 +126,34 @@ new reference totals and a new threshold.
 	\caption{PDRF extension with reserve and threshold admission}
 	\label{alg:extension}
 	\begin{lstlisting}
-		ExtendedFull($I,\beta$):
-		Compute base $p,k,h$.
-		If $k<1$: record service-guarantee failure and stop.
-		Set $C_r\gets\sum_i p_i d_{ir}$.
-		Set $c$ undefined.
-		Fix order $O$ by ascending $(p_i ds_i,i)$.
-		For each $i$ in $O$:
-		If $C_r+d_{ir}\le(1-\beta)R_r$ for every $r$:
-		Set $c\gets p_i ds_i$.
-		Set $p_i\gets p_i+1$.
-		Set $C\gets C+d_i$.
-		Apply task-count decreases before increases.
-		Set $g\gets p$.
-		Store $h,c,C^{\mathrm{ref}}\gets C$, and residuals.
-		
-		ExtendedArrival($i$):
-		Add $i$ with allocation zero.
-		If no allocation level has been established:
-		ExtendedFull($I,\beta$).
-		Otherwise:
-		Set $p_i\gets\lfloor h/ds_i\rfloor$.
-		If $p_i<1$ or $p_i d_{ir}>L_r$ for some $r$:
-		ExtendedFull($I,\beta$).
-		Otherwise:
-		If $c$ exists and $p_i ds_i\le c$:
-		If $(p_i+1)d_{ir}\le L_r$ for every $r$:
-		Set $p_i\gets p_i+1$.
-		Assign $p_i$ tasks and update residuals.
+ExtendedFull($I,\beta$):
+  Compute base $p,k,h$.
+  If $k<1$: record service-guarantee failure and stop.
+  Set $C_r\gets\sum_i p_i d_{ir}$.
+  Set $c$ undefined.
+  Fix order $O$ by ascending $(p_i ds_i,i)$.
+  For each $i$ in $O$:
+    If $C_r+d_{ir}\le(1-\beta)R_r$ for every $r$:
+      Set $c\gets p_i ds_i$.
+      Set $p_i\gets p_i+1$.
+      Set $C\gets C+d_i$.
+  Apply task-count decreases before increases.
+  Set $g\gets p$.
+  Store $h,c,C^{\mathrm{ref}}\gets C$, and residuals.
+
+ExtendedArrival($i$):
+  Add $i$ with allocation zero.
+  If no allocation level has been established:
+    ExtendedFull($I,\beta$).
+  Otherwise:
+    Set $p_i\gets\lfloor h/ds_i\rfloor$.
+    If $p_i<1$ or $p_i d_{ir}>L_r$ for some $r$:
+      ExtendedFull($I,\beta$).
+    Otherwise:
+      If $c$ exists and $p_i ds_i\le c$:
+        If $(p_i+1)d_{ir}\le L_r$ for every $r$:
+          Set $p_i\gets p_i+1$.
+    Assign $p_i$ tasks and update residuals.
 	\end{lstlisting}
 \end{algorithm}
 
