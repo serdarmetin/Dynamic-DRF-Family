@@ -235,24 +235,38 @@ and service percentiles by capacity.
 
 \subsubsection{Arrival-rate changes}
 
-At time 11, we compared the mean allocated dominant share of
-incumbents with that of newcomers. The incumbent cohort comprised
-the same users across conditions who held at least one task at
-time 10 and remained active at time 11 in both conditions.
-The newcomer cohort comprised the same active post-switch
-arrivals in both conditions. Under DRF, the incumbent-to-newcomer
-share ratios were 3.69 and 3.85 after the rate increase, and
-1.84 and 1.59 at the steady rate. Every DRF incumbent in this
-comparison retained at least its time-10 task count. For rDRF,
-the ratios ranged from 0.99 to 1.01 across both conditions.
+To examine whether a rise in arrivals strengthens the seniority
+effect, we compared a workload whose arrival rate rose from
+100 to 300 users per second 10 seconds into the run with a
+matched control that stayed at 300 users per second throughout
+(Section~\ref{sec:design-arrival-rate}).
 
-Among served newcomers arriving in the first two seconds after
-time 10, mean DRF first-service wait decreased from 30.12 to
-24.57\,ms with the rate increase in one block and increased from
-19.85 to 22.29\,ms in the other. Mean rDRF wait stayed below
-0.33\,ms in all four runs. Thus the increase in DRF's incumbent
-share advantage was consistent across the two blocks, while
-the change in mean first-service wait was mixed.
+We measured the mean allocated dominant share of incumbents
+and newcomers 11 seconds into each run, one second after the
+rate increase in the switching condition. Incumbents were
+users who held at least one task at 10 seconds and were still
+active at 11 seconds in both conditions. Newcomers were users
+who arrived at or after 10 seconds and were active at the
+measurement time. We compared the same users across conditions
+within each cohort.
+
+Under DRF, the ratio of incumbent to newcomer mean share
+was 3.69 and 3.85 in the two workload blocks after the rate
+increase, compared with 1.84 and 1.59 in the steady-rate
+control. Every DRF incumbent in the comparison still held
+at least as many tasks at 11 seconds as at 10 seconds.
+Under rDRF, the ratios ranged from 0.99 to 1.01 across both
+conditions.
+
+We also measured first-service wait among served newcomers
+who arrived in the two-second window starting 10 seconds
+into each run. Compared with the steady-rate control, mean
+DRF wait fell from 30.12 to 24.57\,ms in one workload block
+and rose from 19.85 to 22.29\,ms in the other. Mean rDRF wait
+stayed below 0.33\,ms in all four runs. The increase in the
+incumbent share advantage under DRF was consistent across
+the two blocks, while the change in mean first-service wait
+was mixed.
 
 \subsection{Cross-environment timing check}
 
