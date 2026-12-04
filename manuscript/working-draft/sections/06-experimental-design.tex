@@ -365,9 +365,12 @@ workload blocks, giving eight trials.
 The controller and scheduler run on one thread. A monotonic
 wall clock measures each scheduler operation. On completion,
 the controller advances workload time by the corrected duration
-converted to workload units. It then processes events due at
-or before the new time in trace order. An event that becomes
-due during an operation is processed at the operation boundary.
+converted to workload units. The completion of an operation is an
+\emph{event-processing boundary}: before the next scheduler
+operation begins, the controller processes all arrivals and
+departures due at or before the new workload time, in trace
+order. An event that becomes due during an operation therefore
+waits until that operation finishes.
 The difference between its scheduled and processing times is
 recorded as event delay. When scheduling work runs out, the
 controller advances workload time directly to the next event.
@@ -379,11 +382,14 @@ assignment step to finish before being considered. The controller
 then inserts the newcomer into the heap before the scheduler selects
 the next user. If the newcomer is next in heap order and her first
 task fits, she receives an allocation in that step.
-In rDRF, reset preparation is atomic: releasing the existing
-allocations and rebuilding the heap complete before the controller
-processes any arrivals or departures that became due during the reset.
-The subsequent refill proceeds one assignment step at a time,
-with events processed between steps.
+In rDRF, reset preparation is one atomic operation that releases
+existing allocations and rebuilds the heap. We use \emph{refill}
+for the subsequent assignment loop. At the end of reset preparation,
+the controller processes all due events. Newcomers who arrived
+during preparation enter the heap before the first user selection
+of the refill. During the refill, events are processed after each
+assignment step, so a newcomer who arrives during a step enters
+the heap before the next user selection.
 For DPDRF, target calculation runs to completion and the
 resulting allocation changes are applied one user at a time.
 Arrivals processed during application are checked against
