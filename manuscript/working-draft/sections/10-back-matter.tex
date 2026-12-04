@@ -11,12 +11,27 @@ ChatGPT assisted with mathematical checks, implementation, data analysis and man
 \endgroup
 \ifdefined\DoubleColumnDraft\onecolumn\else\clearpage\fi
 \appendix
-\section{Additional numerical results}
+\section{Resource utilisation and newcomer service across workloads}
 \label{app:results}
+
+Table~\ref{tab:grid-one_second} compares utilisation on both resources
+across all demand spreads and capacity multipliers in the main
+experiments. Table~\ref{tab:response-one_second} gives the service and
+allocation breakdown at a demand spread of 0.15 and capacity
+multipliers of 1 and 4, including first-service waits, unserved
+newcomers, lower-end service, and task starts and stops.
+
 \input{tables/sweep-grid}
 \input{tables/response}
 \clearpage
 \section{Duration-type service and censoring}
 \label{app:duration}
+
+Table~\ref{tab:duration-one_second} separates newcomers by their
+assigned short or long session type. It reports how many sessions
+completed and how many were still active at the end of observation,
+along with the fifth percentiles of session-average dominant share
+and cumulative service among completed sessions.
+
 \input{tables/duration-service}
 
