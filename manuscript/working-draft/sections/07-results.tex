@@ -268,11 +268,10 @@ wait increased relative to the steady rate of 100 in both
 blocks, with mixed results relative to the steady rate of 300.
 
 We also observed that the DRF ratio was higher at the steady rate
-of 300 than at 100 arrivals per second in both tested blocks.
-
-In the follow-up with capacity proportional to the expected
-active population (Section~\ref{sec:design-arrival-rate}), we
-compared the same incumbent and newcomer cohorts at 11 seconds
+of 300 than at 100 arrivals per second in both tested blocks. For
+investigating this observation, we run a follow-up with capacity
+proportional to the expected active population (Section~\ref{sec:design-arrival-rate}).
+We compared the same incumbent and newcomer cohorts at 11 seconds
 in the two steady-rate conditions. The median DRF
 incumbent-to-newcomer share ratio was 1.90 at 100 arrivals per
 second and 1.55 at 300. The ratio fell in eight of the ten
@@ -291,7 +290,7 @@ with no other user workloads running concurrently. The
 workload files were byte-for-byte identical, and the
 scheduler sources and timing correction were the same.
 The local replay reproduced the ordering of scheduler busy
-fractions across the four configurations. The
+fractions across the four configurations.
 
 Across the 18 main workloads, the median paired ratio of
 local to execution-environment mean rDRF heap-step time was
