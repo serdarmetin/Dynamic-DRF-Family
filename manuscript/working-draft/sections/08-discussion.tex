@@ -42,13 +42,33 @@ in scheduler time and task stops (Tables~\ref{tab:main-utilisation},
 
 \subsection{The seniority effect}
 
-The lower-end service gap under DRF reflects an advantage that users
-can build up by retaining allocations as others arrive. In the
-duration-mixture experiment, that advantage was pronounced under
-DRF, while both tested DPDRF settings gave the short- and long-session
-groups similar lower-end service (Section~\ref{sec:results-seniority}).
-DPDRF's ability to readjust existing allocations helps explain why
-the effect was much weaker.
+Under DRF, users who acquire resources early can retain them as
+competition changes. The resulting advantage shows up in the share
+users receive on average over their sessions.
+
+When mean session duration was shorter, the gap between the
+longest- and shortest-lived quarters was larger under DRF. First-service
+wait took up a greater fraction of the shortest sessions, leaving
+less of each session in which newcomers could receive service. The
+corresponding share ratios under rDRF stayed close to one
+(Section~\ref{sec:results-mean-duration}).
+
+When session durations varied more at the same overall mean,
+short-lived users under DRF received weaker lower-end service and
+more often finished without service than long-lived users. Both
+DPDRF settings gave the two groups similar lower-end service, as did
+rDRF. Readjusting allocations as the active pool changes limits the
+advantage users can accumulate by holding resources over time
+(Section~\ref{sec:results-duration-variance}).
+
+When arrivals surged, incumbents under DRF had a larger advantage over
+newcomers than under either steady arrival rate. Users who had acquired
+resources under lighter competition could retain them as more users
+arrived. With a continuously higher arrival rate, the direction of
+the difference varied across the fixed- and scaled-capacity comparisons.
+The burst comparison therefore highlights the role of prior competition,
+while the steady-rate comparisons show why available capacity matters
+when interpreting the effect (Section~\ref{sec:results-arrival-rate}).
 
 \subsection{Sensitivity to execution speed}
 
@@ -65,11 +85,28 @@ this evaluation.
 \subsection{Weighting policies}
 \label{sec:weighting}
 
-A weighted DPDRF could use PDRF's weighted per-task dominant share
-$ds_i^{(w)}=\max_r d_{ir}/(R_r w_{ir})$, with positive weights
-normalised separately for each resource over the reference pool
-\cite{metin2025precomputed}. These shares would determine the pivot,
-base allocations, and extra-task ordering and threshold. Feasibility
-checks would still use physical demands. Between full recomputations,
-newcomer weights would use the retained normalisation factors to
-keep their shares comparable with the retained level and threshold.
+Weighting is outside the scope of the present evaluation. DPDRF can
+incorporate unequal entitlements using the same weighting formulation
+as PDRF~\cite{metin2025precomputed}. For each resource $r$, assign
+user $i$ a positive policy weight $a_{ir}$. At a full recomputation,
+normalise the weights over the active pool $I$:
+\[
+W_r=\sum_{j\in I}a_{jr},\qquad w_{ir}=\frac{a_{ir}}{W_r}.
+\]
+The weighted per-task dominant share is
+\[
+ds_i^{(w)}=\max_r\frac{d_{ir}}{R_r w_{ir}}.
+\]
+This compares the demand of one task with the user's weighted
+entitlement on each resource. DPDRF uses these shares to compute the
+pivot and base allocation. The extended policy also uses the allocated
+weighted shares $p_i ds_i^{(w)}$ to order the additional-task pass and
+set the admission threshold $c$. The reserve and feasibility checks
+continue to use physical resource demands and capacities.
+
+Between full recomputations, DPDRF can retain the normalisation factors
+$W_r$ alongside the allocation level and threshold. It evaluates a
+newcomer's policy weights on that same scale before checking whether
+the proposed tasks fit in the buffer. At the next full recomputation,
+it normalises the weights over the new active pool and updates the
+allocation level and threshold together.
