@@ -207,7 +207,11 @@ None of the policies receives an explicit priority
 based on session duration or accumulated historical
 service.
 
+\ifdefined\DoubleColumnDraft
+\begin{algorithm}[!t]
+\else
 \begin{algorithm}[htbp]
+\fi
 	\caption{Heap-based DRF assignment}
 	\label{alg:drf-heap}
 	\begin{lstlisting}
@@ -250,7 +254,7 @@ Reset:
   Resume filling.
 \end{lstlisting}
 \end{algorithm}
-\FloatBarrier
+\ifdefined\DoubleColumnDraft\else\FloatBarrier\fi
 
 \subsection{Arrival and departure workloads}
 
