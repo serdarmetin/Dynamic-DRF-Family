@@ -1,24 +1,7 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\subsection{Choosing a reserve}
-
-In the main workloads, the 7.5\% reserve brought DPDRF close to
-rDRF's mean utilisation on both resources while keeping recomputations
-and task stops substantially lower. The zero-reserve configuration
-exceeded rDRF's mean utilisation on both resources
-(Tables~\ref{tab:main-utilisation}, \ref{tab:main-service},
-and~\ref{tab:reserve-tradeoff}). The choice between the two tested
-settings therefore depends on how much capacity can be set aside to
-admit newcomers without recomputing the allocation.
-
-The plain DPDRF pilot illustrates the value of leaving residual
-capacity available for admissions (Section~\ref{sec:plain}). The
-extension makes that trade-off tunable (Section~\ref{sec:extension}).
-Its unreserved fraction provides a reference level for interpreting
-utilisation over a run. Admissions can temporarily take utilisation
-above that level, while the reported time averages at a 7.5\% reserve
-were below it (Table~\ref{tab:grid-one_second}).
+In the present study, we adapted PDRF to a dynamical setting to respond to arrivals and departures. We named the new algorithm Dynamic PDRF and compared its performance to the DRF baseline in the same setting. We investigated DRF in two variations and detected their drawbacks, and shown that DPDRF is a sound solution to the problems encountered by DRF in the dynamical setting.
 
 \subsection{Service and allocation history}
 
@@ -45,6 +28,26 @@ outcome. Earlier in the sequence, the choice can change which
 subsequent tasks fit. In our initial trials, favouring the lower
 per-task dominant share gave higher total utilisation in most cases,
 possibly because of task granularity.
+
+\subsection{Choosing a reserve}
+
+In the main workloads, the 7.5\% reserve brought DPDRF close to
+rDRF's mean utilisation on both resources while keeping recomputations
+and task stops substantially lower. The zero-reserve configuration
+exceeded rDRF's mean utilisation on both resources
+(Tables~\ref{tab:main-utilisation}, \ref{tab:main-service},
+and~\ref{tab:reserve-tradeoff}). The choice between the two tested
+settings therefore depends on how much capacity can be set aside to
+admit newcomers without recomputing the allocation.
+
+The plain DPDRF pilot illustrates the value of leaving residual
+capacity available for admissions (Section~\ref{sec:plain}). The
+extension makes that trade-off tunable (Section~\ref{sec:extension}).
+Its unreserved fraction provides a reference level for interpreting
+utilisation over a run. Admissions can temporarily take utilisation
+above that level, while the reported time averages at a 7.5\% reserve
+were below it (Table~\ref{tab:grid-one_second}).
+
 
 \subsection{Deployment and scope}
 
