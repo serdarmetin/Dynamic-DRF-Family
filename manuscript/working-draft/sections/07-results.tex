@@ -148,7 +148,15 @@ and short sessions received weaker lower-end service when durations
 were heterogeneous. An increase in the arrival rate also widened the
 share gap between incumbents and newcomers under DRF.
 
-Throughout the tests, we compared the highest quarters to the lowest quarters of the user population as the indicator of the effect. We also compared the results against the same traces run with rDRF, which showed much smaller gaps. DPDRF versions are left out of the comparison.
+In the mean session duration experiment, we compared the
+longest-lived and shortest-lived quarters of completed newcomers.
+In the heterogeneous-duration experiment, we compared users
+assigned to the short- and long-session groups. In the arrival-rate
+experiment, we compared incumbents with newcomers after the rate
+increase and at the same time under the steady-rate control. We
+ran DRF and rDRF on the same traces in each experiment. The
+heterogeneous-duration experiment also included both DPDRF
+configurations.
 
 \subsubsection{Mean session duration}
 
