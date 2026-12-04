@@ -413,9 +413,11 @@ The DPDRF allocation category includes preparation of
 capacity commitments and per-user allocation changes.
 Controller bookkeeping and output logging take
 place outside the measured intervals and do not advance the
-workload clock. At process startup, we measure 200,000 empty
+workload clock.
+
+At process startup, we measure 200,000 empty
 intervals after 1,000 warm-up intervals. We trim 1\% from each
-tail and use the remaining mean as the overhead estimate.
+tail and use the remaining mean as the clock reading overhead estimate.
 In the 72 main trials, this estimate was about 22\,ns.
 When an operation's measured interval is at or below the
 empty-interval mean, its runtime cannot be resolved separately
