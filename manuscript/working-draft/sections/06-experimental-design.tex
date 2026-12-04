@@ -431,11 +431,12 @@ operations and 0.17\% of DRF heap steps. Every full DPDRF target
 calculation and rDRF reset preparation had a measured duration
 above the overhead estimate.
 
-Task execution changes are counted separately from
-scheduler computation. Context switching, checkpointing,
-restoration, and migration are outside the model and add
-no simulated delay. Initial filling is included in the
-observation period.
+Context switching, checkpointing, restoration, and migration
+are outside the model and add no simulated delay. We therefore
+report task-allocation changes as counts of task-unit starts and
+scheduler-induced task-unit stops, separately from scheduler
+computation time. Initial filling is included in the observation
+period.
 
 \subsection{Measurements}
 
