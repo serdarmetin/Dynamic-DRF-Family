@@ -17,7 +17,9 @@ Table~\ref{tab:execution-pilot} summarises runs of one 10-second pilot workload.
 were run in the same Linux execution environment on one
 logical CPU of an AMD EPYC 9V74, using GCC 14.2.0 and
 Python 3.12.14. All runs used the demand generation and timing procedures
-described in Section~\ref{sec:evaluation}. One of the three initial unreserved DPDRF runs spent
+described in Section~\ref{sec:evaluation}.
+
+One of the three initial unreserved DPDRF runs spent
 37.7 ms calculating allocation targets, compared with about
 19.0 ms in the other two. This timing outlier did not recur
 in 12 further runs of the same trace. For the scheduler-time range in the table, we replace the
