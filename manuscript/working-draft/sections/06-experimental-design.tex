@@ -372,9 +372,10 @@ The difference between its scheduled and processing times is
 recorded as event delay. When scheduling work runs out, the
 controller advances workload time directly to the next event.
 
-A DRF step consists of heap selection, a feasibility check,
-and a possible one-task assignment. A newcomer processed
-during filling can participate in the next heap selection.
+In each DRF step, the scheduler selects a user from the heap,
+checks whether the user's next task fits, and assigns it if feasible.
+A newcomer processed during filling is eligible for selection in
+the next step.
 In rDRF, reset preparation is atomic: releasing the existing
 allocations and rebuilding the heap complete before the controller
 processes any arrivals or departures that became due during the reset.
