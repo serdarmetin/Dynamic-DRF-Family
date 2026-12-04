@@ -18,10 +18,11 @@ one 10-second pilot workload. The main and duration sweeps
 were run in the same Linux execution environment on one
 logical CPU of an AMD EPYC 9V74, using GCC 14.2.0 and
 Python 3.12.14. All runs used the demand generation and timing procedures
-described in Section~\ref{sec:evaluation}. The wider pilot timing
-range for unreserved DPDRF was driven by one replay in
-which measured target calculation totalled 37.7 ms,
-compared with about 19.0 ms in the other two.
+described in Section~\ref{sec:evaluation}. In three runs of unreserved DPDRF on the same pilot trace,
+the total time spent calculating allocation targets was about
+19.0 ms in two runs and 37.7 ms in the third. This difference
+accounts for most of the variation in total scheduler time
+across the three runs.
 
 \begin{table}[htbp]
 \centering\small
