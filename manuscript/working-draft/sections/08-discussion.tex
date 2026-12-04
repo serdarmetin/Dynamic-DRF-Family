@@ -57,6 +57,13 @@ arrivals to be handled between full reallocations, at the cost of
 lower immediate utilisation. The measured trade-off provides a
 basis for selecting the parameter according to application needs.
 
+Across the main workloads, extended DPDRF with a 7.5\% reserve
+achieved mean utilisation close to that of rDRF on both resources.
+Without a reserve, extended DPDRF achieved higher mean utilisation
+than rDRF on both resources. This comparison shows how the reserve
+can trade some utilisation for fewer recomputations while keeping
+mean utilisation close to the rDRF baseline.
+
 Zero-reserve extended DPDRF and plain DPDRF are the two
 boundary cases of the reserve mechanism. At $\beta=0$, the
 additional-task pass can use the full physical capacities,
