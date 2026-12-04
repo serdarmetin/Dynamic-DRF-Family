@@ -307,3 +307,22 @@ number of resource types (Section~\ref{sec:extension}).
 The residual buffer allows these inexpensive event
 updates to replace full computations until one of the
 reallocation conditions is met.
+
+\subsection{Preliminary evaluation}
+
+An initial pilot tested plain DPDRF over 32 independent
+trajectories, each lasting 100 mean-session time units.
+Direct admissions from the residual buffer served 638,928 of
+638,961 arrivals (99.9948\%). The remaining 33 arrivals
+triggered successful full recomputations. Time-weighted
+utilisation was 75.95\% and 69.71\% on the two resources.
+The pilot protocol and results are recorded in the
+\href{https://github.com/serdarmetin/Dynamic-Precomputed-Dominant-Resource-Fairness/blob/0ed3c5a8c9da88426a7b5581a19d2878234e601e/experiments/low-buffer-recomputation-pilot/README.md}{experiment archive}.
+
+The pilot showed that residual capacity can absorb almost all
+arrivals under the tested conditions. The unused capacity also
+motivated the extension in Section~\ref{sec:extension}, which
+uses part of the residual capacity to increase utilisation while
+retaining a reserve for admissions. The subsequent experiments
+therefore focus on extended DPDRF and examine how the reserve
+affects utilisation and recomputation frequency.
