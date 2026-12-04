@@ -72,6 +72,17 @@ capacity retained for admissions. This records the resource cost
 of buffering while allowing its benefits to be evaluated through
 admission response, recomputation frequency, and allocation changes.
 
+Between full computations, admissions can draw on the reserve,
+temporarily taking utilisation above the unreserved fraction
+$1-\beta$. Departures free capacity, and each full computation
+again applies the reserve budget to additional assignments.
+The unreserved fraction thus provides a reference level for
+interpreting utilisation over the run. For $\beta=0.075$, it is
+92.5\% of physical capacity. The time-averaged utilisation
+values reported in Table~\ref{tab:grid-one_second} lie below
+this level, ranging from 85.07\% to 91.65\% across resources
+and workload settings.
+
 \subsection{Scheduling work and task allocation changes}
 
 Scheduling computation and the execution of allocation changes
