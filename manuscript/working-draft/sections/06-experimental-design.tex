@@ -402,7 +402,9 @@ For DPDRF, target calculation runs to completion and the
 resulting allocation changes are applied one user at a time.
 Arrivals processed during application are checked against
 residual capacity with planned assignments taken into account.
-Allocation changes take effect at operation completion.
+The simulation counts each user's previous allocation towards service
+and utilisation until that user's update finishes. From that point
+onwards, it counts the new allocation.
 
 We record counts and elapsed times separately for DRF reset
 preparation, DRF heap steps, DPDRF target calculation,
