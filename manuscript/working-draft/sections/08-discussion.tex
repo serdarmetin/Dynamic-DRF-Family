@@ -44,7 +44,7 @@ in scheduler time and task stops (Tables~\ref{tab:main-utilisation},
 
 Under DRF, users who acquire resources early can retain them as
 competition changes. The resulting advantage shows up in the share
-users receive on average over their sessions.
+users receive on average over their sessions. We observed $3$ distinct patterns that contribute to this effect.
 
 When mean session duration was shorter, the gap between the
 longest- and shortest-lived quarters was larger under DRF. First-service
@@ -77,15 +77,57 @@ At the tested workload timescale, utilisation remained comparatively
 stable for both DPDRF settings across the two environments. Slower
 execution reduced rDRF utilisation by prolonging refill after each
 reset (Section~\ref{sec:results-cross-environment}). Execution speed
-could become a bottleneck for DPDRF at substantially finer scheduling
+could become a bottleneck for DPDRF only at substantially finer scheduling
 timescales, where its computation would occupy a larger fraction of
 the interarrival interval. That regime lies outside the scope of
 this evaluation.
 
+\subsection{Interpretation of fairness}
+
+Our analysis and experiments address related but distinct aspects
+of fairness. The mathematical analysis bounds users' allocated
+dominant shares relative to the retained allocation level.
+The experiments examine the service accumulated over sessions
+and the corresponding session-average dominant shares.
+
+These measurements reveal how instantaneous allocation decisions
+affect service over time. They do not introduce compensation for
+service received before a reallocation. In particular, DPDRF does
+not retain a user's accumulated service as an offset against future
+allocations. Its stronger lower-end service and reduced seniority
+effect arise from readjusting current allocations, rather than
+balancing historical entitlements.
+
+\subsection{Scope of the evaluation}
+
+The experiments use synthetic workloads with two resource types
+and assume that tasks continuously consume their declared demands.
+Session durations are externally determined. Consequently, the
+evaluation measures service during a session rather than reductions
+in completion time caused by receiving more resources.
+
+The allocation bounds describe the plain and extended policies
+under instantaneous event handling. The experiments measure the
+extended policy and account for scheduler computation during
+arrivals and departures.
+
+The numerical results are descriptive measurements from matched
+workloads and a limited number of independent repetitions.
+Scheduler timings reflect the implementation and calibration used
+in the experiments. Machine placement, interference, and
+execution-side task-switching delays are outside the simulation.
+
+Finally, service-guarantee failure denotes the point at which the
+PDRF minimum-service condition is no longer satisfied. It marks
+the boundary of the operating regime analysed here; it does not
+establish that every possible allocation serving all users has
+become infeasible.
+
+
 \subsection{Weighting policies}
 \label{sec:weighting}
 
-Weighting is outside the scope of the present evaluation. DPDRF can
+Weighting is kept outside the scope of the present evaluation. Nevertheless, DPDRF can
 incorporate unequal entitlements using the same weighting formulation
 as PDRF~\cite{metin2025precomputed}. For each resource $r$, assign
 user $i$ a positive policy weight $a_{ir}$. At a full recomputation,
@@ -110,3 +152,20 @@ newcomer's policy weights on that same scale before checking whether
 the proposed tasks fit in the buffer. At the next full recomputation,
 it normalises the weights over the new active pool and updates the
 allocation level and threshold together.
+
+
+\subsection{Potential applications}
+
+The service-distribution results motivate applications in which
+poorly served users or components can limit the value of the whole
+system. One possible example is a multi-agent AI system whose
+components compete for processing capacity, memory, or other
+well-defined resources. If the quality of a joint result depends
+on several components, protecting the least-served components may
+be more valuable than maximising aggregate resource utilisation.
+
+Investigating this possibility would require a model connecting
+resource allocation to component performance and the quality of
+the combined output. The present study supplies an allocation
+mechanism and evidence about its service distribution; the
+application-level relationship remains a question for further work.
