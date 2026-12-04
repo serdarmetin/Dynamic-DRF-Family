@@ -286,8 +286,10 @@ the seniority effect.
 
 To check the timing conclusions, we replayed all
 26 one-second main and duration workloads on a local machine
-with no other user workloads running concurrently. We use the
-execution-environment data as our primary results because the local
+with no other user workloads running concurrently. We treat the
+local runs as a reliable reference for this comparison because
+we could better control interference from background processes.
+We use the execution-environment data as our primary results because the local
 replays reproduced the ordering of the four configurations by scheduler
 busy fraction and showed similar utilisation for DRF and both DPDRF
 configurations. This agreement supports the reliability of those
