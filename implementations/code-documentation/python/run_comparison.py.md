@@ -4,7 +4,7 @@
 
 Provides shared service accounting, the incremental DRF reference, and helpers used by other Python scripts. It also retains an older command-line comparison runner.
 
-**Input:** When imported: state and observations supplied by callers. The historical runner reads `pilots/capacity-buffer/results/summary.json` and `demands_and_ratios.csv`, plus command-line settings.
+**Input:** When imported: state and observations supplied by callers. The historical runner reads `experiments/pilots/capacity-buffer/results/summary.json` and `demands_and_ratios.csv`, plus command-line settings.
 
 **Output:** When imported: values returned to callers. The historical runner writes `users.csv`, `paired_users.csv`, `events.csv.gz` and `summary.json` in the chosen output directory.
 

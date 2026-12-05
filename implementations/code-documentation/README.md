@@ -37,4 +37,4 @@ Each file below has its own description page, including its purpose, input/outpu
 </tbody>
 </table>
 
-The controller writes fixed workload and result filenames under its output directory; the analysis script writes its tables and figures in an `analysis` subdirectory. Pilot-specific code and results are indexed under [pilots](../../pilots/README.md); superseded experiments are indexed under [obsoloted-trajectories](../../obsoloted-trajectories/README.md).
+The controller writes fixed workload and result filenames under its output directory; the analysis script writes its tables and figures in an `analysis` subdirectory. Pilot-specific code and results are indexed under [pilots](../../experiments/pilots/README.md); superseded experiments are indexed under [obsoloted-trajectories](../../obsoloted-trajectories/README.md).

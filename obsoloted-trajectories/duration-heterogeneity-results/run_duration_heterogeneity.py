@@ -120,7 +120,7 @@ def main():
                 demand_duration_independence=True,matched_arrivals_and_demands=True,
                 calibration='Reuse original reserved/DRF and saved unreserved catch-up costs unchanged')
     write_json(out/'protocol.json',config)
-    engine=module(Path(__file__).resolve().parents[2]/'experiments/failure-time-extension/run_dynamic.py','duration_engine')
+    engine=module(Path(__file__).resolve().parents[2]/'experiments/pilots/failure-time-extension/run_dynamic.py','duration_engine')
     started=time.perf_counter();summaries=[];checks=[];prefix_checks=[]
     for rep in (0,1):
         original=Path(__file__).resolve().parents[2]/'obsoloted-trajectories/incremental-drf/sweep-batch-01'/f'workload-s0.15-r{rep}'

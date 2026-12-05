@@ -13,8 +13,8 @@ from full_timing import load_module, run, verify, write_json
 
 cpu = min(os.sched_getaffinity(0))
 os.sched_setaffinity(0, {cpu})
-engine = load_module(root / "experiments/failure-time-extension/run_dynamic.py", "fixed_engine")
-static = load_module(root / "pilots/capacity-buffer/run_pilot.py", "fixed_static")
+engine = load_module(root / "experiments/pilots/failure-time-extension/run_dynamic.py", "fixed_engine")
+static = load_module(root / "experiments/pilots/capacity-buffer/run_pilot.py", "fixed_static")
 manifest = json.loads((previous / "manifest.json").read_text())
 manifest.update(rates=[300,300], cpu=cpu, comparison_time=10,
                 matching="Original pre-switch arrivals are moved in order onto a random subset of the 300/s arrival times. Their demands and lifetimes are preserved. Post-switch events match exactly.")

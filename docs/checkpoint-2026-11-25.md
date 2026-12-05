@@ -77,9 +77,9 @@ The two agreed next investigations are **heterogeneous residence times** and **i
 ## Retained evidence
 
 - [Original incremental-DRF comparison and buffer audit](../obsoloted-trajectories/incremental-drf/README.md).
-- [Empirical buffer estimator](../pilots/buffer-estimation/README.md).
+- [Empirical buffer estimator](../experiments/pilots/buffer-estimation/README.md).
 - [Historical extended/nearest pilot](../obsoloted-trajectories/incremental-drf/extended-results/README.md), including the demand-share fairness figure.
-- [Three-level cutoff reserve search](../pilots/reserve-search/README.md).
+- [Three-level cutoff reserve search](../experiments/pilots/reserve-search/README.md).
 - [Raw archive assembly instructions](../obsoloted-trajectories/incremental-drf/README.md#raw-archives); all raw users, events, and full-allocation logs are retained in verified split archives.
 
 Saved validation reports cover scan-versus-heap DRF, independent service integration, full-extension and rounding boundaries, cutoff ties, non-fitting extras, absent cutoffs, historical controls, identical observation windows, and service conservation. Reproduction commands are recorded in the individual reports. No new simulation is needed to inspect this checkpoint.

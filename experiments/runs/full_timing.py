@@ -132,9 +132,9 @@ def main():
         sources = [path for path in BUILD.iterdir() if path.suffix in {".c", ".h", ".py"}
                    or path.name == "Makefile"]
         sources += [Path(__file__).resolve(),
-                    ROOT / "experiments/failure-time-extension/run_dynamic.py",
-                    ROOT / "pilots/capacity-buffer/run_pilot.py",
-                    ROOT / "pilots/matched-pdrf/run_matched.py"]
+                    ROOT / "experiments/pilots/failure-time-extension/run_dynamic.py",
+                    ROOT / "experiments/pilots/capacity-buffer/run_pilot.py",
+                    ROOT / "experiments/pilots/matched-pdrf/run_matched.py"]
         manifest = dict(commit=commit, cpu=cpu, host=platform.platform(), python=platform.python_version(),
                         compiler=subprocess.check_output(["cc", "--version"], text=True).splitlines()[0],
                         source_hashes={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
@@ -150,9 +150,9 @@ def main():
             write_json(manifest_path, manifest)
 
         subprocess.run(["make", "-B"], cwd=BUILD, check=True)
-    engine = load_module(ROOT / "experiments/failure-time-extension/run_dynamic.py", "full_engine")
-    static = load_module(ROOT / "pilots/capacity-buffer/run_pilot.py", "full_static")
-    matched = load_module(ROOT / "pilots/matched-pdrf/run_matched.py", "full_matched")
+    engine = load_module(ROOT / "experiments/pilots/failure-time-extension/run_dynamic.py", "full_engine")
+    static = load_module(ROOT / "experiments/pilots/capacity-buffer/run_pilot.py", "full_static")
+    matched = load_module(ROOT / "experiments/pilots/matched-pdrf/run_matched.py", "full_matched")
     studies = HORIZONS if args.study == "all" else (args.study,)
     time_scales = (args.seconds_per_unit,) if args.seconds_per_unit else (1, 60)
     for study in studies:

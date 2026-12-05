@@ -23,13 +23,13 @@ def main():
     if out.exists():raise SystemExit('Choose a fresh output directory')
     out.mkdir(parents=True)
     here=Path(__file__).resolve().parent;root=Path(__file__).resolve().parents[2]/'experiments'
-    engine=module(root/'failure-time-extension/run_dynamic.py','nonreset_engine')
+    engine=module(root/'pilots/failure-time-extension/run_dynamic.py','nonreset_engine')
     resultrows=[];userrows=[];eventrows=[];checks=[]
     for capacity in (1,2,4):
         saved=here/'timing-aware-results' if capacity==1 else here/'timing-capacity-results'/f'scale-{capacity}'
         spec=json.loads((saved/'summary.json').read_text())
         calibration=json.loads((saved/'calibration.json').read_text())
-        _,ratio,caps,demands=engine.load_inputs(Path(__file__).resolve().parents[2]/'pilots'/'capacity-buffer/results',F('1.5')*capacity)
+        _,ratio,caps,demands=engine.load_inputs(Path(__file__).resolve().parents[2]/'experiments/pilots'/'capacity-buffer/results',F('1.5')*capacity)
         assert list(map(str,caps))==spec['capacities']
         for run in range(2):
             with gzip.open(saved/f'trace_{run}.json.gz','rt') as f:

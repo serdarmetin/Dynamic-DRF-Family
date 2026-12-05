@@ -5,6 +5,6 @@ The DPDRF manuscript compares non-resetting DRF, resetting DRF, and DPDRF with 0
 ## Directory outline
 
 - [`runs/`](runs/README.md) contains the main benchmark results, the matched local-machine runs, the arrival-rate seniority experiments, and instructions for replaying the benchmarks. Its README maps each item to its filename or directory.
-- [`failure-time-extension/`](failure-time-extension/) continued one early low-buffer DPDRF run to see when a full recomputation would first fail to give every active user at least one task. The run reached its 150-second wall-clock limit without a failure. Earlier runners also use its allocation engine.
+- [`pilots/`](pilots/README.md) contains the exploratory studies, including the [failure-time extension](pilots/failure-time-extension/README.md). That pilot extended one low-buffer DPDRF run to see when full recomputation would first fail to give every active user at least one task. The run reached its 150-second wall-clock limit without a failure.
 
-The [parameter-development pilots](../pilots/README.md) document earlier capacity, reserve, and trigger choices. The [historical archive](../obsoloted-trajectories/README.md) preserves superseded comparisons.
+The [historical archive](../obsoloted-trajectories/README.md) preserves superseded comparisons.

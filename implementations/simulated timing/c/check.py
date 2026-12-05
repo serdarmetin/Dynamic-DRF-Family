@@ -13,7 +13,7 @@ REFERENCE = Path(__file__).resolve().parents[1] / 'python'
 sys.path.insert(0, str(REFERENCE))
 import scheduling_reference as timed
 from run_comparison import module
-engine = module(ROOT / 'experiments/failure-time-extension/run_dynamic.py', 'c_check_engine')
+engine = module(ROOT / 'experiments/pilots/failure-time-extension/run_dynamic.py', 'c_check_engine')
 ORIGINAL_EXTENDED = timed.extended
 
 

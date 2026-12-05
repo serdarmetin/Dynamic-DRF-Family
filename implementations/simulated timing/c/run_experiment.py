@@ -45,11 +45,11 @@ def main():
     root = Path(__file__).resolve().parents[3]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", type=Path,
-                        default=root / "experiments/failure-time-extension/run_dynamic.py")
+                        default=root / "experiments/pilots/failure-time-extension/run_dynamic.py")
     parser.add_argument("--matched-generator", type=Path,
-                        default=root / "pilots/matched-pdrf/run_matched.py")
+                        default=root / "experiments/pilots/matched-pdrf/run_matched.py")
     parser.add_argument("--static-results", type=Path,
-                        default=root / "pilots/capacity-buffer/results")
+                        default=root / "experiments/pilots/capacity-buffer/results")
     parser.add_argument("--output", type=Path,
                         default=root / "experiments/native-c/results")
     parser.add_argument("--runs", type=int, default=1)

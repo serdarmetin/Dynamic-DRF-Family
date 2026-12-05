@@ -32,7 +32,7 @@ def oracle_full(users,caps,reserve):
 
 def main():
     p=Path(__file__).resolve().parent
-    engine=module(Path(__file__).resolve().parents[2]/'experiments/failure-time-extension/run_dynamic.py','ext_validation_engine')
+    engine=module(Path(__file__).resolve().parents[2]/'experiments/pilots/failure-time-extension/run_dynamic.py','ext_validation_engine')
     rng=random.Random(7819);caps=(F(500),F(750));ratio=F(2,3)
     for trial in range(200):
         demands=[(rng.randrange(1,26),rng.randrange(1,26)) for _ in range(rng.randrange(2,16))]

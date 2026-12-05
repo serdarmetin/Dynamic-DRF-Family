@@ -262,12 +262,12 @@ def main():
     parser.add_argument(
         "--engine",
         type=Path,
-        default=root / "experiments/failure-time-extension/run_dynamic.py",
+        default=root / "experiments/pilots/failure-time-extension/run_dynamic.py",
     )
     parser.add_argument(
         "--static-results",
         type=Path,
-        default=root / "pilots/capacity-buffer/results",
+        default=root / "experiments/pilots/capacity-buffer/results",
     )
     parser.add_argument("--capacity-scale", default="1.5")
     parser.add_argument("--max-population", type=int, default=400)
@@ -292,7 +292,7 @@ def main():
 
     pilot_spec = importlib.util.spec_from_file_location(
         "capacity_pilot",
-        root / "pilots/capacity-buffer/run_pilot.py",
+        root / "experiments/pilots/capacity-buffer/run_pilot.py",
     )
     pilot = importlib.util.module_from_spec(pilot_spec)
     sys.modules[pilot_spec.name] = pilot

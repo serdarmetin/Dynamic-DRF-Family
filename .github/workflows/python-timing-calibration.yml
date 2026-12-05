@@ -11,9 +11,9 @@ on:
       - "implementations/analysis/compare_timing_calibrations.py"
       - "implementations/simulated timing/python/run_comparison.py"
       - "implementations/simulated timing/python/scheduling_reference.py"
-      - "experiments/failure-time-extension/run_dynamic.py"
-      - "pilots/capacity-buffer/run_pilot.py"
-      - "pilots/capacity-buffer/results/summary.json"
+      - "experiments/pilots/failure-time-extension/run_dynamic.py"
+      - "experiments/pilots/capacity-buffer/run_pilot.py"
+      - "experiments/pilots/capacity-buffer/results/summary.json"
 
 permissions:
   contents: read

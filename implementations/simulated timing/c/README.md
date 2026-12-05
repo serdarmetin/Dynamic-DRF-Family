@@ -47,7 +47,7 @@ Supplied action costs are interpolated by current admitted population exactly as
 
 ## Python handoff
 
-`run_experiment.py` generates a matched workload, calls the three programs four times, and saves four JSONL files. It reuses `pilots/matched-pdrf/run_matched.py` and `experiments/failure-time-extension/run_dynamic.py` for the trace, capacities, and initial demands:
+`run_experiment.py` generates a matched workload, calls the three programs four times, and saves four JSONL files. It reuses `experiments/pilots/matched-pdrf/run_matched.py` and `experiments/pilots/failure-time-extension/run_dynamic.py` for the trace, capacities, and initial demands:
 
 ```sh
 make

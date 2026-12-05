@@ -91,7 +91,7 @@ python obsoloted-trajectories/incremental-drf/plot_results.py
 - `results/service_and_utilization.png`: duration-weighted service quantiles (axes exchanged at the user's request) and individual-event utilisation for the first 5,000 run-0 events.
 - `results/raw_outputs.zip`: compressed copy of raw CSVs and event log.
 
-The unchanged helper files in `pilots/matched-pdrf` and `experiments/failure-time-extension`, and the saved `pilots/capacity-buffer` inputs, are dependencies.
+The unchanged helper files in `experiments/pilots/matched-pdrf` and `experiments/pilots/failure-time-extension`, and the saved `experiments/pilots/capacity-buffer` inputs, are dependencies.
 
 ## Residual-capacity audit of existing traces
 
@@ -109,7 +109,7 @@ The positive part of net accumulation above each interval's starting residual av
 
 Most observed residual therefore originates at the full distributions. Tightening the departure trigger targets a smaller additional accumulation component; these logs do not predict the counterfactual recomputation frequency or utilisation under another threshold. Resource 2's demand-mix slack must not be called rounding loss or exclusively departure-induced slack.
 
-Detailed values and snapshot decomposition are now in `pilots/buffer-estimation/results/buffer_audit.json` and `pilots/buffer-estimation/results/buffer_snapshots.json`. Reproduce using `python pilots/buffer-estimation/audit_buffer.py`. This audit and the axis change were postprocessing only. Subsequently authorized extended-PDRF and cutoff-reserve pilots are recorded separately below; the departure trigger remains unchanged.
+Detailed values and snapshot decomposition are now in `experiments/pilots/buffer-estimation/results/buffer_audit.json` and `experiments/pilots/buffer-estimation/results/buffer_snapshots.json`. Reproduce using `python experiments/pilots/buffer-estimation/audit_buffer.py`. This audit and the axis change were postprocessing only. Subsequently authorized extended-PDRF and cutoff-reserve pilots are recorded separately below; the departure trigger remains unchanged.
 
 
 ## Raw archives
@@ -121,7 +121,7 @@ python implementations/python/assemble_raw.py --results obsoloted-trajectories/i
 python -m zipfile -e obsoloted-trajectories/incremental-drf/results/raw_outputs.zip obsoloted-trajectories/incremental-drf/results
 ```
 
-Repeat with `extended-results` in place of `results`; for the reserve pilot use `--results pilots/reserve-search`. Each directory's `raw_archive_manifest.json` records archive and part sizes and SHA-256 hashes. The helper verifies all parts and the joined archive. Existing `raw_manifest.json` files retain the original output hashes. The full simulation scripts regenerate the raw outputs, but should only be run after explicit confirmation. The assembly, extraction, and validation steps do not launch the recorded workload experiments.
+Repeat with `extended-results` in place of `results`; for the reserve pilot use `--results experiments/pilots/reserve-search`. Each directory's `raw_archive_manifest.json` records archive and part sizes and SHA-256 hashes. The helper verifies all parts and the joined archive. Existing `raw_manifest.json` files retain the original output hashes. The full simulation scripts regenerate the raw outputs, but should only be run after explicit confirmation. The assembly, extraction, and validation steps do not launch the recorded workload experiments.
 
 ## Retained comparison reports
 

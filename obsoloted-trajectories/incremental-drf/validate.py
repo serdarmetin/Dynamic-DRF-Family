@@ -15,7 +15,7 @@ from run_comparison import module, Incremental
 
 def main():
     here=Path(__file__).resolve().parent
-    engine=module(Path(__file__).resolve().parents[2]/'experiments/failure-time-extension/run_dynamic.py','oracle_engine')
+    engine=module(Path(__file__).resolve().parents[2]/'experiments/pilots/failure-time-extension/run_dynamic.py','oracle_engine')
     rng=random.Random(49812); caps=(F(50),F(75)); demands=[(2,9),(7,2),(5,6)]
     policy=Incremental(engine,F(2,3),caps,demands)
     users={i:[d,0] for i,d in enumerate(demands)}
@@ -51,8 +51,8 @@ def main():
     result=dict(independent_oracle_events=2000,independent_integrals=len(records),
                 oracle_status='passed')
     summary=json.loads((here/'results/summary.json').read_text())
-    historical=json.loads((Path(__file__).resolve().parents[2]/'pilots/matched-pdrf/results/summary.json').read_text())
-    old=list(csv.DictReader((Path(__file__).resolve().parents[2]/'pilots/matched-pdrf/results/runs.csv').open()))
+    historical=json.loads((Path(__file__).resolve().parents[2]/'experiments/pilots/matched-pdrf/results/summary.json').read_text())
+    old=list(csv.DictReader((Path(__file__).resolve().parents[2]/'experiments/pilots/matched-pdrf/results/runs.csv').open()))
     for r in summary['runs']:
         trace=next(x for x in historical['exogenous_trace_sha256'] if x['run']==r['run'])
         assert trace['sha256']==r['trace_sha256'] and trace['events']==r['events']

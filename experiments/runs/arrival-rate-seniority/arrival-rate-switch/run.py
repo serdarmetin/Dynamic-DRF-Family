@@ -13,8 +13,8 @@ from full_timing import load_module, run, verify, write_json
 
 cpu = min(os.sched_getaffinity(0))
 os.sched_setaffinity(0, {cpu})
-engine = load_module(root / "experiments/failure-time-extension/run_dynamic.py", "switch_engine")
-static = load_module(root / "pilots/capacity-buffer/run_pilot.py", "switch_static")
+engine = load_module(root / "experiments/pilots/failure-time-extension/run_dynamic.py", "switch_engine")
+static = load_module(root / "experiments/pilots/capacity-buffer/run_pilot.py", "switch_static")
 switch, horizon = 10, 20
 params = dict(reference_grid=10000, mu=.5, sigma=.15)
 write_json(output / "manifest.json", dict(cpu=cpu, processor=platform.processor(),

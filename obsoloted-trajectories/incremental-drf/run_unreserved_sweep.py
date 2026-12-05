@@ -68,7 +68,7 @@ def main():
                   historical_policies='Reused from saved sweep, not regenerated',
                   status='running')
     write_json(args.output/'protocol.json', config)
-    engine = module(Path(__file__).resolve().parents[2]/'experiments/failure-time-extension/run_dynamic.py', 'unreserved_engine')
+    engine = module(Path(__file__).resolve().parents[2]/'experiments/pilots/failure-time-extension/run_dynamic.py', 'unreserved_engine')
     began = time.perf_counter()
     previous = here/'unreserved-catchup-results'
     summaries = json.loads((previous/'summary.json').read_text())['results']
