@@ -21,7 +21,7 @@ def oracle(policy, caps, demands, trace, calibration, scale, horizon, reserve):
     timed.extended = ORIGINAL_EXTENDED
     p = timed.Timed('dpdrf' if policy == 'dpdrf' else 'drf',
                     engine, caps[0] / caps[1], caps, demands, calibration,
-                    scale, policy != 'nrdrf', reserve)
+                    scale, policy != 'drf', reserve)
     states, index = [], 0
     while True:
         p.dispatch()
@@ -98,7 +98,7 @@ def main():
         oracle_caps = tuple(F(math.floor(cap)) for cap in caps)
         for scale in (math.inf, 1.):
             for policy, reserve in [('dpdrf', F(0)), ('dpdrf', F(3, 40)),
-                                     ('nrdrf', F(0)), ('rdrf', F(0))]:
+                                     ('drf', F(0)), ('rdrf', F(0))]:
                 label = (name, scale, policy, str(reserve))
                 try:
                     suffix = '-sanitize' if args.sanitize else ''
@@ -135,7 +135,7 @@ def main():
                         for k in ('terminal_tasks', 'completed'): assert a[k] == b[k]
                         if a['waiting_to_first'] is None: assert b['waiting_to_first'] is None
                         else: close(a['waiting_to_first'], b['waiting_to_first'])
-                    if policy in ('rdrf', 'nrdrf'): assert summary['departure_resets'] == 0
+                    if policy in ('rdrf', 'drf'): assert summary['departure_resets'] == 0
                     if name == 'departure_drop' and policy == 'dpdrf': assert summary['departure_resets'] > 0
                 except Exception:
                     print('FAILED fixture:', label, file=sys.stderr)

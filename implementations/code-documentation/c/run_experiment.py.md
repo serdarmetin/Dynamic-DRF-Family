@@ -2,7 +2,7 @@
 
 [Overall structure](../README.md) · [Source file](../../simulated%20timing/c/run_experiment.py)
 
-Builds one matched workload from the repository's existing static demand/capacity inputs and event generator, then invokes NRDRF, RDRF, and DPDRF with 0% and 7.5% reserve. All four invocations receive the same workload for each run; supplied inputs are assumed valid.
+Builds one matched workload from the repository's existing static demand/capacity inputs and event generator, then invokes DRF, RDRF, and DPDRF with 0% and 7.5% reserve. All four invocations receive the same workload for each run; supplied inputs are assumed valid.
 
 **Input:** Static results, arrival/departure rates, horizon, capacity scale, seed, and optional C timing-calibration JSON.
 

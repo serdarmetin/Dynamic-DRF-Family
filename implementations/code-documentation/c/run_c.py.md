@@ -8,4 +8,4 @@ Encodes one generated workload in the C parser's fixed field order, invokes the 
 
 **Output:** Parsed records from the selected executable. The controller writes those records to separate files.
 
-**Connections:** Used by `run_experiment.py`; invokes one of `nrdrf`, `rdrf`, or `dpdrf`.
+**Connections:** Used by `run_experiment.py`; invokes one of `drf`, `rdrf`, or `dpdrf`.

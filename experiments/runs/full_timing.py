@@ -73,7 +73,7 @@ def verify(rows, policy):
         if (any(v < 0 for v in parts)
                 or not math.isclose(sum(parts), endpoint, abs_tol=1e-10)
                 or not math.isclose(row["wait_observed"], endpoint, abs_tol=1e-10)
-                or (policy != "nrdrf" and parts[2] != 0)):
+                or (policy != "drf" and parts[2] != 0)):
             raise ValueError(f"{policy}: invalid wait breakdown for user {row['user_id']}")
         users += 1
     return summary, users

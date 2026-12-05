@@ -2,9 +2,9 @@
 
 This directory contains three standalone C schedulers and the Python controller for emulation with measured operation times:
 
-- `nrdrf`: non-resetting heap-based DRF;
+- `drf`: non-resetting heap-based DRF;
 - `rdrf`: release-all resetting DRF;
-- `dpdrf`: DPDRF, run with 0% and 7.5% reserve.
+- `dpdrf`: DPDRF with configurable reserve capacity, used for both variants in the study (0% and 7.5%).
 
 The controller and scheduler run on one thread. Each scheduler operation is measured with a monotonic clock. At completion, the controller advances workload time by the measured duration and handles due events before the scheduler continues. When the scheduler has no work, the controller advances directly to the next event.
 
@@ -21,7 +21,7 @@ The engine records monotonic wall-clock duration and count for:
 
 DPDRF target calculation is atomic. Its allocation changes are applied user by user. Arrivals during target calculation enter the pool and cause a following recomputation. During allocation, committed but not yet applied assignments are included in feasibility checks.
 
-NRDRF retains users whose next task does not fit and reconsiders them after resources are released. RDRF and DPDRF handle an event after the current atomic operation. Allocations take effect at operation completion within the observation window. Departures release resources and end service at the boundary where they are handled. The output reports event-to-boundary delay in workload units and operation time in seconds.
+DRF retains users whose next task does not fit and reconsiders them after resources are released. RDRF and DPDRF handle an event after the current atomic operation. Allocations take effect at operation completion within the observation window. Departures release resources and end service at the boundary where they are handled. The output reports event-to-boundary delay in workload units and operation time in seconds.
 
 ## Build and run
 
@@ -33,7 +33,7 @@ make
 python3 run_c.py example-workload.json
 ```
 
-To generate a matched workload and run NRDRF, RDRF, and the two DPDRF reserve settings:
+To generate a matched workload and run DRF, RDRF, and the two DPDRF reserve settings:
 
 ```sh
 python3 run_experiment.py --seconds-per-unit 1

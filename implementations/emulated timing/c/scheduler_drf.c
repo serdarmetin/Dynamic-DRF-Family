@@ -1,6 +1,6 @@
-#include "scheduler_nrdrf.h"
+#include "scheduler_drf.h"
 
-static void nrdrf_start_full(Engine *s, bool departure) {
+static void drf_start_full(Engine *s, bool departure) {
     if (!s->initial) {
         s->attempts++;
         if (departure) {
@@ -27,7 +27,7 @@ static void nrdrf_start_full(Engine *s, bool departure) {
     safe_boundary(s);
 }
 
-static void nrdrf_arrival(Engine *s, size_t id) {
+static void drf_arrival(Engine *s, size_t id) {
     operation_begin(s, DRF_DECISION);
     pool_add(s, id);
     push(s, id);
@@ -36,7 +36,7 @@ static void nrdrf_arrival(Engine *s, size_t id) {
     safe_boundary(s);
 }
 
-static bool nrdrf_run_step(Engine *s) {
+static bool drf_run_step(Engine *s) {
     if (s->wake) {
         operation_begin(s, DRF_DECISION);
         for (size_t index = 0; index < s->work_count; index++) {
@@ -100,15 +100,15 @@ static bool nrdrf_run_step(Engine *s) {
     return false;
 }
 
-const SchedulerOps nrdrf_scheduler = {
+const SchedulerOps drf_scheduler = {
     .dpdrf = false,
-    .start_full = nrdrf_start_full,
-    .arrival = nrdrf_arrival,
+    .start_full = drf_start_full,
+    .arrival = drf_arrival,
     .departure = NULL,
-    .run_step = nrdrf_run_step
+    .run_step = drf_run_step
 };
 
 int main(int argc, char **argv) {
     (void)argv;
-    return scheduler_main(&nrdrf_scheduler, argc);
+    return scheduler_main(&drf_scheduler, argc);
 }

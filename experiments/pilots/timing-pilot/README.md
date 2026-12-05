@@ -8,7 +8,7 @@ Run the matched emulated timing pilot from the repository root:
 python3 experiments/pilots/timing-pilot/timing_pilot.py
 ```
 
-The pilot builds the schedulers and replays one fixed trace three times under non-resetting DRF (`nrdrf`), resetting DRF (`rdrf`), and DPDRF with 0% and 7.5% reserve. It pins the runner and its child processes to one logical CPU. The 60-second limit applies to the three repetitions together, after compilation. Leave the machine idle during the run.
+The pilot builds the schedulers and replays one fixed trace three times under non-resetting DRF (`drf`), resetting DRF (`rdrf`), and DPDRF with 0% and 7.5% reserve. It pins the runner and its child processes to one logical CPU. The 60-second limit applies to the three repetitions together, after compilation. Leave the machine idle during the run.
 
 Each invocation creates a new directory under `runs/` in this pilot directory. Its `summary.json` records the source commit, settings, elapsed time per repetition, workload trace hash, and scheduler summaries. Each repetition keeps its workload, manifest, raw JSONL outputs, and runner log. If a run times out, the directory retains the results collected so far.
 

@@ -6,6 +6,6 @@ Builds three independent executables. Each combines `scheduler.c` with exactly o
 
 **Input:** The C sources, the C compiler and `libm`. Check targets also use `check.py` and the Python reference.
 
-**Output:** `nrdrf`, `rdrf` and `dpdrf`, plus matching sanitizer builds.
+**Output:** `drf`, `rdrf` and `dpdrf`, plus matching sanitizer builds.
 
 **Connections:** `run_experiment.py` invokes each executable separately; the check target compares them with the Python reference.

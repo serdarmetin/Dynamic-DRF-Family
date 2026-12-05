@@ -7,7 +7,7 @@ import statistics
 from pathlib import Path
 
 RUN_FILES = (
-    ("NRDRF", "nrdrf.jsonl"),
+    ("DRF", "drf.jsonl"),
     ("RDRF", "rdrf.jsonl"),
     ("DPDRF, 0% reserve", "dpdrf_reserve_0.jsonl"),
     ("DPDRF, 7.5% reserve", "dpdrf_reserve_7p5.jsonl"),
@@ -41,7 +41,10 @@ def main():
         workload = json.loads((run_dir / "workload.json").read_text())
         capacities = [float(value) for value in workload["capacities"]]
         for label, filename in RUN_FILES:
-            records = read_jsonl(run_dir / filename)
+            trace_path = run_dir / filename
+            if filename == "drf.jsonl" and not trace_path.exists():
+                trace_path = run_dir / "nrdrf.jsonl"
+            records = read_jsonl(trace_path)
             summary = next(row for row in records if row["type"] == "summary")
             users = [row for row in records if row["type"] == "user"]
             states = [row for row in records if row["type"] in ("external", "operation")]

@@ -6,11 +6,11 @@ The [software design document](../../code-documentation/README.md) introduces th
 
 ## Policies
 
-- `nrdrf`: heap-based DRF with incumbent allocations retained.
+- `drf`: heap-based DRF with incumbent allocations retained.
 - `rdrf`: the same heap, with release-all reset when an arrival's first task cannot fit outside an ongoing fill.
 - `dpdrf`: extended DPDRF, run with either 0% or 7.5% reserve.
 
-Each algorithm has its own source file and header, and builds as a separate executable. The common `scheduler.c` contains no allocation policy; each algorithm's source provides only its own policy callbacks and `main`. This avoids copying the same event and reporting code into all three policies. The controller invokes NRDRF once, RDRF once, and DPDRF twice with the two reserve settings. Each run shares one generated workload and records it with the output files.
+Each algorithm has its own source file and header, and builds as a separate executable. The common `scheduler.c` contains no allocation policy; each algorithm's source provides only its own policy callbacks and `main`. This avoids copying the same event and reporting code into all three policies. The controller invokes DRF once, RDRF once, and DPDRF twice with the two reserve settings. Each run shares one generated workload and records it with the output files.
 
 **DPDRF uses the 10% relative departure-drop trigger in both reserve runs.** The corresponding unwanted check was also removed from the Python reference `../python/scheduling_reference.py`. Historical results are unchanged.
 
@@ -33,7 +33,7 @@ Demand coordinates, task counts and resource totals use `unsigned long`; inputs 
 
 The per-task weight is the dominant share `max(d_1 / C_1, d_2 / C_2)`. DPDRF computes its target and buffer cutoff in these share units using `long double`.
 
-NRDRF and RDRF use a binary minimum heap ordered by allocated dominant share and then user ID, plus a blocked-user array: the heap selects the next smallest allocated dominant share, and blocked users are reconsidered after pool changes. Their active-user index supports constant-time pool removal. DPDRF has no heap; its `work_ids` array preserves the active-user snapshot while arrivals and departures occur during a calculation, and a temporary merge-sort buffer orders candidate allocations. Candidate allocations are stored per user until the calculation completes, so a failed candidate cannot partially change live allocations. Full calculations scan the active pool rather than the historical user list. Extension ordering makes one extra-task pass; direct admission performs no active-pool scan.
+DRF and RDRF use a binary minimum heap ordered by allocated dominant share and then user ID, plus a blocked-user array: the heap selects the next smallest allocated dominant share, and blocked users are reconsidered after pool changes. Their active-user index supports constant-time pool removal. DPDRF has no heap; its `work_ids` array preserves the active-user snapshot while arrivals and departures occur during a calculation, and a temporary merge-sort buffer orders candidate allocations. Candidate allocations are stored per user until the calculation completes, so a failed candidate cannot partially change live allocations. Full calculations scan the active pool rather than the historical user list. Extension ordering makes one extra-task pass; direct admission performs no active-pool scan.
 
 The engine preloads the externally supplied trace and retains service records for output. This observer storage is proportional to total trace size; it is distinct from active scheduler state. The engine currently accepts two resources and a nonempty initial pool, matching the retained experiment setup. Users' IDs start at zero; arriving users have consecutive fresh IDs. Counters and resource quantities must fit `unsigned long` on the build platform.
 
@@ -55,7 +55,7 @@ python run_experiment.py
 python analyse_results.py ../../../experiments/native-c/results
 ```
 
-Each `run_XXXX` directory contains the shared `workload.json` and `nrdrf.jsonl`, `rdrf.jsonl`, `dpdrf_reserve_0.jsonl`, and `dpdrf_reserve_7p5.jsonl`. The controller defaults to instantaneous simulated controller costs. Pass `--calibration path.json` when a measured calibration table is available. `analyse_results.py` writes `summary.csv`, `users.csv`, utilisation-over-time plots, and a per-user average-share plot under `analysis/`.
+Each `run_XXXX` directory contains the shared `workload.json` and `drf.jsonl`, `rdrf.jsonl`, `dpdrf_reserve_0.jsonl`, and `dpdrf_reserve_7p5.jsonl`. The controller defaults to instantaneous simulated controller costs. Pass `--calibration path.json` when a measured calibration table is available. `analyse_results.py` writes `summary.csv`, `users.csv`, utilisation-over-time plots, and a per-user average-share plot under `analysis/`.
 
 A minimal workload is included as `example-workload.json`. Its artificial costs demonstrate the interface only. Input keys are `policy`, `capacities` (floored to integer units after applying the scale), `initial_demands`, a sorted `trace` of `[time, "arrival"|"departure", user_id, [d_1,d_2]]`, `calibration.by_population`, `seconds_per_unit`, `horizon`, and optional rational-string `reserve`.
 

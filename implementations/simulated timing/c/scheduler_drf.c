@@ -1,6 +1,6 @@
-#include "scheduler_nrdrf.h"
+#include "scheduler_drf.h"
 
-static void nrdrf_start_full(Engine *s,bool departure) {
+static void drf_start_full(Engine *s,bool departure) {
     if(!s->initial) {
         s->attempts++;
         if(departure)s->departure_resets++;
@@ -11,13 +11,13 @@ static void nrdrf_start_full(Engine *s,bool departure) {
     schedule(s,RESET,2);
 }
 
-static void nrdrf_arrival(Engine *s,size_t id) {
+static void drf_arrival(Engine *s,size_t id) {
     pool_add(s,id);
     push(s,id);
     s->filling=true;
 }
 
-static void nrdrf_dispatch_idle(Engine *s) {
+static void drf_dispatch_idle(Engine *s) {
     if(s->wake) {
         for(size_t j=0;j<s->work_count;j++)s->heap[s->hn++]=s->work_ids[j];
         heapify(s);
@@ -41,14 +41,14 @@ static void nrdrf_dispatch_idle(Engine *s) {
     }
 }
 
-static void nrdrf_reset_complete(Engine *s) {
+static void drf_reset_complete(Engine *s) {
     s->hn=s->work_count=0;
     for(size_t j=0;j<s->pooln;j++)s->heap[s->hn++]=s->active[j];
     heapify(s);
     s->wake=false;
 }
 
-static void nrdrf_step_complete(Engine *s) {
+static void drf_step_complete(Engine *s) {
     User *u=&s->u[s->action_id];
     s->steps++;
     if(u->position!=SIZE_MAX) {
@@ -60,20 +60,20 @@ static void nrdrf_step_complete(Engine *s) {
     }
 }
 
-const SchedulerOps nrdrf_scheduler={
+const SchedulerOps drf_scheduler={
     .dpdrf=false,
-    .start_full=nrdrf_start_full,
-    .arrival=nrdrf_arrival,
+    .start_full=drf_start_full,
+    .arrival=drf_arrival,
     .departure=NULL,
-    .dispatch_idle=nrdrf_dispatch_idle,
+    .dispatch_idle=drf_dispatch_idle,
     .full_complete=NULL,
-    .reset_complete=nrdrf_reset_complete,
-    .step_complete=nrdrf_step_complete
+    .reset_complete=drf_reset_complete,
+    .step_complete=drf_step_complete
 };
 
 
 int main(int argc,char **argv) {
     (void)argv;
-    return scheduler_main(&nrdrf_scheduler,argc);
+    return scheduler_main(&drf_scheduler,argc);
 }
 

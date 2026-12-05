@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate one matched workload and run NRDRF, RDRF, and two DPDRF settings."""
+"""Generate one matched workload and run DRF, RDRF, and two DPDRF settings."""
 import argparse
 import hashlib
 import importlib.util
@@ -13,7 +13,7 @@ from run_c import KEYS, run
 
 
 RUNS = (
-    ("nrdrf", "nrdrf.jsonl", F(0)),
+    ("drf", "drf.jsonl", F(0)),
     ("rdrf", "rdrf.jsonl", F(0)),
     ("dpdrf", "dpdrf_reserve_0.jsonl", F(0)),
     ("dpdrf", "dpdrf_reserve_7p5.jsonl", F(3, 40)),

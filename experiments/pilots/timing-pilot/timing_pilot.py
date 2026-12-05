@@ -93,7 +93,7 @@ def main():
                     if (any(part < 0 for part in parts)
                             or not math.isclose(sum(parts), endpoint, abs_tol=1e-10)
                             or not math.isclose(row["wait_observed"], endpoint, abs_tol=1e-10)
-                            or (configuration["policy"] != "nrdrf" and parts[2] != 0)):
+                            or (configuration["policy"] != "drf" and parts[2] != 0)):
                         raise ValueError(f"Invalid wait breakdown in {configuration['file']} for user {row['user_id']}")
                     users_checked += 1
                 if summary is None:
