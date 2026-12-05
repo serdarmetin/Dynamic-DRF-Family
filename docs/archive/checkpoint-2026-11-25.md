@@ -12,7 +12,7 @@ Plain DPDRF retains h between distributions. A newcomer receives floor(h/ds_i) i
 
 The direct benchmark is **non-preemptive incremental DRF with skipping**. It starts at zero allocations on the same initial user set, repeatedly chooses the smallest current g_i ds_i, assigns one task if feasible, skips non-fitting users, and continues until none can receive a task. It retains incumbent allocations. Arrivals enter at zero; departures release all their resources and the assignment loop resumes. Waiting users remain eligible until their externally determined departure. The continuously ready loop is drained after each state change; this is not a periodic full DRF recomputation. Equal shares are ordered by user ID.
 
-This is a direct DRF adaptation, not a reproduction of the complete Volcano scheduler. The [pinned Volcano implementation audit](../volcano-derived-model.md) is retained as background. The earlier fresh-static-PDRF-at-every-event comparison remains diagnostic, rather than the main benchmark.
+This is a direct DRF adaptation, not a reproduction of the complete Volcano scheduler. The pinned Volcano implementation audit is retained as background. The earlier fresh-static-PDRF-at-every-event comparison remains diagnostic, rather than the main benchmark.
 
 ## Experimental extension at this checkpoint
 

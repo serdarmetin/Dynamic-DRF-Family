@@ -6,7 +6,7 @@ Updated 28 November 2026. The author-edited draft is the basis for the next manu
 
 The author has reviewed the abstract, introduction, system model, plain DPDRF mechanism, extension, discussion, and conclusion.
 
-The [current model](../DPDRF-model.md) and [detailed analysis](../docs/plain-policy-analysis.md) carry the manuscript's model and concepts into the repository.
+The [current model](../../DPDRF-model.md) and [detailed analysis](../../docs/plain-policy-analysis.md) carry the manuscript's model and concepts into the repository.
 
 The narrative defines users, tasks, sessions, dominant shares and service before using them; explains dynamic DRF's retention/readjustment choices; introduces plain buffering; and then adds the reserve-controlled extension.
 

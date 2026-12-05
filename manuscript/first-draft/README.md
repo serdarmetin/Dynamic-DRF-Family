@@ -1,9 +1,8 @@
 # DPDRF working manuscript
 
-This is the author's edited working copy, imported from `dpdrf.tar.gz` on 28 November 2026 and reorganised for section-by-section editing. The earlier repository draft is preserved separately as the [AI-generated initial draft](ai-generated-initial-draft/README.md).
+This is the author's edited working copy, imported from `dpdrf.tar.gz` on 28 November 2026 and reorganised for section-by-section editing. The earlier repository draft is preserved separately as the [AI-generated initial draft](../ai-generated-initial-draft/README.md).
 
-- [Working PDF](DPDRF_working_draft.pdf)
-- [Editable source bundle](DPDRF_working_source.zip)
+- [Working PDF](main.pdf)
 - [Main source](main.tex)
 - [Review and remaining work](REVIEW.md)
 
