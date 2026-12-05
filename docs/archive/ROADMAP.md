@@ -1,6 +1,8 @@
 # DPDRF roadmap
 
-Updated 1 December 2026. See the [second-stage checkpoint](docs/checkpoint-2026-12-01.md) for the completed changes and pilot observations. This is the sole active roadmap. Dated reports and checkpoints record development history rather than additional work plans.
+**Historical roadmap, last updated 1 December 2026.** See the [manuscript submission source](../../manuscript/draft-04.12.2026/) and [experiment index](../../experiments/README.md) for the study and its completed evaluation.
+
+See the [second-stage checkpoint](checkpoint-2026-12-01.md) for the completed changes and pilot observations.
 
 ## Objective and argument
 
@@ -26,13 +28,13 @@ Carry the manuscript narrative into the problem definition and preliminaries. Se
 
 The current entry points are:
 
-- [Model and preliminaries](DPDRF-model.md).
-- [Software design](implementations/code-documentation/README.md).
-- [Plain-policy analysis](docs/plain-policy-analysis.md).
-- [Experiment index](experiments/README.md).
-- [Manuscript review status](manuscript/working-draft/REVIEW.md).
+- [Model and preliminaries](../../DPDRF-model.md).
+- [Software design](../../implementations/code-documentation/README.md).
+- [Plain-policy analysis](../plain-policy-analysis.md).
+- [Experiment index](../../experiments/README.md).
+- [Manuscript review status](../../manuscript/working-draft/REVIEW.md).
 
-The previous model document is retained as a [dated archive](docs/archive/model-checkpoint-2026-11-27.md). Do not treat its experiment plan or publication targets as current instructions.
+The previous model document is retained as a [dated archive](model-checkpoint-2026-11-27.md). Do not treat its experiment plan or publication targets as current instructions.
 
 ## 2. Review the measured execution implementation
 
@@ -40,7 +42,7 @@ The departure-induced reset was removed from DRF. The current C implementation u
 
 ## 3. Run the current evaluation matrix
 
-The [full runner](experiments/runs/FULL-TIMING.md) implements the main and session-duration matrices described in the working manuscript. Its two workload-to-physical-time mappings are part of the current design. Later sensitivity studies can vary arrival intensity and session duration independently to establish the range over which the observed utilisation crossover holds.
+The [full runner](../../experiments/runs/FULL-TIMING.md) implements the main and session-duration matrices described in the working manuscript. Its two workload-to-physical-time mappings are part of the current design. Later sensitivity studies can vary arrival intensity and session duration independently to establish the range over which the observed utilisation crossover holds.
 
 ## 4. Run only the approved corrected experiments
 

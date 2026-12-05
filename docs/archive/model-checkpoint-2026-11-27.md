@@ -1,6 +1,6 @@
 # Dynamic Precomputed Dominant Resource Fairness
 
-> Historical snapshot before the 28 November restructuring. Current specification: [model](../../DPDRF-model.md). Current plan: [roadmap](../../ROADMAP.md). The body is preserved from revision 116b90dfc36f3ea6ab4f7660ce207ae650ce4141; relative links to repository files have been adjusted for this archive location.
+> Historical snapshot before the 28 November restructuring. Later model notes: [model](../../DPDRF-model.md). Later roadmap: [roadmap](ROADMAP.md). The body is preserved from revision 116b90dfc36f3ea6ab4f7660ce207ae650ce4141; relative links to repository files have been adjusted for this archive location.
 
 ## Purpose and scope
 

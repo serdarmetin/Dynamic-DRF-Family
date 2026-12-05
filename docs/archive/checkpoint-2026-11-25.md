@@ -1,6 +1,6 @@
 # DPDRF checkpoint — 25 November 2026
 
-**Historical checkpoint.** This records the methods and decisions at that date; it does not prescribe current settings or priorities. Use the [model and current roadmap](../DPDRF-model.md), [experiment index](../experiments/README.md), and [first sweep](../obsoloted-trajectories/incremental-drf/sweep-batch-01/README.md) for the present study. Later updates formerly appended here have been consolidated into those documents.
+**Historical checkpoint.** This records the methods and decisions at that date; it does not prescribe current settings or priorities. Use the [model notes](../../DPDRF-model.md), [experiment index](../../experiments/README.md), and [first sweep](../../obsoloted-trajectories/incremental-drf/sweep-batch-01/README.md) for related documentation.
 
 ## Setting and comparison
 
@@ -12,7 +12,7 @@ Plain DPDRF retains h between distributions. A newcomer receives floor(h/ds_i) i
 
 The direct benchmark is **non-preemptive incremental DRF with skipping**. It starts at zero allocations on the same initial user set, repeatedly chooses the smallest current g_i ds_i, assigns one task if feasible, skips non-fitting users, and continues until none can receive a task. It retains incumbent allocations. Arrivals enter at zero; departures release all their resources and the assignment loop resumes. Waiting users remain eligible until their externally determined departure. The continuously ready loop is drained after each state change; this is not a periodic full DRF recomputation. Equal shares are ordered by user ID.
 
-This is a direct DRF adaptation, not a reproduction of the complete Volcano scheduler. The [pinned Volcano implementation audit](volcano-derived-model.md) is retained as background. The earlier fresh-static-PDRF-at-every-event comparison remains diagnostic, rather than the main benchmark.
+This is a direct DRF adaptation, not a reproduction of the complete Volcano scheduler. The [pinned Volcano implementation audit](../volcano-derived-model.md) is retained as background. The earlier fresh-static-PDRF-at-every-event comparison remains diagnostic, rather than the main benchmark.
 
 ## Experimental extension at this checkpoint
 
@@ -48,7 +48,7 @@ Resource utilization is accumulated usage divided by capacity and total observed
 
 Incremental DRF's ordinary absolute mean first-service waiting time among served completed users is **0.00822 mean-session-duration units**, including immediate service. Among positive waits it is 0.00832, with a 95th percentile of 0.02505. The 658 users departing unserved are reported separately and are not assigned a finite time to first service. All are shorter than 0.1 mean session durations; DPDRF also has higher observed minima when restricting to sessions of at least 0.1, 0.5, or 1 unit. DPDRF has no intentional waiting under instantaneous computation; real controller/binding latency is not measured.
 
-The [initial extended pilot](../obsoloted-trajectories/incremental-drf/extended-results/README.md) used nearest arrivals. Without a reserve it attained 95.25% / 87.24% utilization but made 8,151 full recomputations, versus 142 for plain DPDRF. Its 7.5% reserved version made 411. Those are historical combined-rule comparisons, not interchangeable with the later cutoff search.
+The [initial extended pilot](../../obsoloted-trajectories/incremental-drf/extended-results/README.md) used nearest arrivals. Without a reserve it attained 95.25% / 87.24% utilization but made 8,151 full recomputations, versus 142 for plain DPDRF. Its 7.5% reserved version made 411. Those are historical combined-rule comparisons, not interchangeable with the later cutoff search.
 
 ## What the buffer audit establishes
 
@@ -76,10 +76,10 @@ The two agreed next investigations are **heterogeneous residence times** and **i
 
 ## Retained evidence
 
-- [Original incremental-DRF comparison and buffer audit](../obsoloted-trajectories/incremental-drf/README.md).
-- [Empirical buffer estimator](../experiments/pilots/buffer-estimation/README.md).
-- [Historical extended/nearest pilot](../obsoloted-trajectories/incremental-drf/extended-results/README.md), including the demand-share fairness figure.
-- [Three-level cutoff reserve search](../experiments/pilots/reserve-search/README.md).
-- [Raw archive assembly instructions](../obsoloted-trajectories/incremental-drf/README.md#raw-archives); all raw users, events, and full-allocation logs are retained in verified split archives.
+- [Original incremental-DRF comparison and buffer audit](../../obsoloted-trajectories/incremental-drf/README.md).
+- [Empirical buffer estimator](../../experiments/pilots/buffer-estimation/README.md).
+- [Historical extended/nearest pilot](../../obsoloted-trajectories/incremental-drf/extended-results/README.md), including the demand-share fairness figure.
+- [Three-level cutoff reserve search](../../experiments/pilots/reserve-search/README.md).
+- [Raw archive assembly instructions](../../obsoloted-trajectories/incremental-drf/README.md#raw-archives); all raw users, events, and full-allocation logs are retained in verified split archives.
 
 Saved validation reports cover scan-versus-heap DRF, independent service integration, full-extension and rounding boundaries, cutoff ties, non-fitting extras, absent cutoffs, historical controls, identical observation windows, and service conservation. Reproduction commands are recorded in the individual reports. No new simulation is needed to inspect this checkpoint.

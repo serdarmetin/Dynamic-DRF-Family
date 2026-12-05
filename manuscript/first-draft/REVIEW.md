@@ -44,5 +44,5 @@ The previous line-number review list referred to the superseded initial draft.
 
 Produce a clean, checked work before preprint submission. Oxford or Berkeley application timing does not determine the release date. Applications can describe a manuscript in preparation, with a provisional anticipated date if the author chooses.
 
-The [roadmap](../ROADMAP.md) is the sole active work plan. Repository visibility and submission status are unchanged.
+The [roadmap](../../docs/archive/ROADMAP.md) records the work plan at that stage. Repository visibility and submission status are unchanged.
 

@@ -1,6 +1,6 @@
 # DPDRF: problem definition, preliminaries, and mechanisms
 
-Current specification, 28 November 2026. This document follows the manuscript narrative. The [roadmap](ROADMAP.md) gives the active work plan; the [analysis](docs/plain-policy-analysis.md) gives the plain-policy derivations. Experimental corrections and redesign are identified separately from the mathematical model.
+Model notes, 28 November 2026. This document follows the manuscript narrative. The [roadmap](docs/archive/ROADMAP.md) records the development plan at that stage; the [analysis](docs/plain-policy-analysis.md) gives the plain-policy derivations. Experimental corrections and redesign are identified separately from the mathematical model.
 
 ## 1. Problem and contribution
 
@@ -337,7 +337,7 @@ Potential multi-agent AI applications belong in the discussion: resource-distrib
 
 ## 8. Work status and source integration
 
-The model foundations are recorded here and in the detailed analysis. [ROADMAP.md](ROADMAP.md) governs the remaining work.
+The model foundations are recorded here and in the detailed analysis. [ROADMAP.md](docs/archive/ROADMAP.md) records the work planned at that stage.
 
 The manuscript directory now contains the author's uploaded working copy, with separate related-work, discussion and conclusion files, renumbered main inputs, consolidated back matter, and adjusted DRF pseudocode placement. The earlier repository draft is archived as the AI-generated initial draft. Appendix notation alignment and the experimental corrections remain pending; the structural import preserves the author's text and existing numerical assets.
 

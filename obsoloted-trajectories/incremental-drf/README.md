@@ -1,6 +1,6 @@
 # Incremental DRF with skipping: matched service pilot
 
-> **Superseded experimental trajectory.** This folder preserves the earlier comparisons and Python timing sweeps. Their settings and measurements are not the current C evaluation. Original reports below remain historical records. See the [archive overview](../README.md) and [current roadmap](../../ROADMAP.md).
+> **Superseded experimental trajectory.** This folder preserves the earlier comparisons and Python timing sweeps. Their settings and measurements are not the current C evaluation. Original reports below remain historical records. See the [archive overview](../README.md) and [current roadmap](../../docs/archive/ROADMAP.md).
 
 25 November 2026. **Historical plain-PDRF comparison.** For the current three-policy results, see the [first sweep](sweep-batch-01/README.md) and [scatterplots](sweep-batch-01/service-scatterplots/README.md). The [model](../../DPDRF-model.md) defines current settings and the roadmap. 
 

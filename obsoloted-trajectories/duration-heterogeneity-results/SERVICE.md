@@ -1,6 +1,6 @@
 # Service by duration type
 
-> **Superseded experimental trajectory.** Retained for the history of a backtracked experimental design, not as current evidence. See the [archive overview](../README.md) and [current roadmap](../../ROADMAP.md). The original report follows; historical conclusions and status statements are dated records.
+> **Superseded experimental trajectory.** Retained for the history of a backtracked experimental design, not as current evidence. See the [archive overview](../README.md) and [current roadmap](../../docs/archive/ROADMAP.md). The original report follows; historical conclusions and status statements are dated records.
 
 Completed sessions arriving at time ≥10, pooled over two repetitions with equal user weights. Zero service is retained. Censored sessions arrived in the same window but had not departed at the matched endpoint. J uses normalized mean-session time units; multiply by 1 or 60 for seconds. Baseline type labels do not affect duration.
 

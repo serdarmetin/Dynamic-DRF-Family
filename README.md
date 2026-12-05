@@ -14,7 +14,7 @@ The manuscript compares DPDRF at 0% and 7.5% reserve with non-resetting and rese
 | [`implementations/`](implementations/) | Scheduler implementations. The manuscript benchmarks use the [C schedulers and controller](implementations/emulated%20timing/c/). |
 | [`experiments/runs/`](experiments/runs/README.md) | Benchmark runner, workload definitions, measured results, and replay instructions. |
 | [`experiments/pilots/`](experiments/pilots/) | Exploratory studies that informed the benchmark design and parameter choices. |
-| [`docs/`](docs/) | Model notes, analysis, and development history. |
+| [`docs/`](docs/README.md) | Model notes, analysis, and development history. |
 | [`obsoloted-trajectories/`](obsoloted-trajectories/) | Earlier experimental designs and results retained for reference. |
 
 ## Build the submission source
