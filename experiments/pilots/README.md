@@ -1,8 +1,8 @@
-# Parameter-development pilots
+# Experimental pilots
 
-This folder contains the pilot studies that helped shape the experimental parameters. It documents how the choices developed before the final comparative experiments. Each study has its own folder; its internal data and result structure is retained.
+These pilots helped shape the study’s allocation policies, parameter choices, and timing methodology. Each pilot folder contains its own documentation and saved files.
 
-| Pilot | What it informed |
+| Pilot | Purpose and findings |
 |---|---|
 | [Capacity buffer](capacity-buffer/README.md) | How capacity and rounding residues determine the initial buffer; examination of the lower and upper boundaries of the one-pivot-task interval. |
 | [Low-buffer recomputation](low-buffer-recomputation/README.md) | Initial arrival-triggered DPDRF operation; helped identify the need to restore allocations after departures. |
@@ -15,8 +15,8 @@ This folder contains the pilot studies that helped shape the experimental parame
 | [Capacity sensitivity](capacity-sensitivity/README.md) | Comparison of initial subcycle multipliers 1.001, 1.5 and 1.999; informed the historical baseline choice of 1.5. |
 | [Timing pilot](timing-pilot/README.md) | Matched timing replays and checks of the breakdown of waiting time. |
 
-These studies explain the origin of parameter choices; they do not establish that the choices are universally optimal. The [benchmark run index](../runs/README.md) covers the later comparative experiments.
+The [benchmark run index](../runs/README.md) covers the later comparative experiments.
 
-Superseded or backtracked experimental paths belong in [obsoloted-trajectories](../../obsoloted-trajectories/README.md); comparative experiment reports are indexed under [experiments](../README.md).
+The [historical archive](../../obsoloted-trajectories/README.md) contains superseded experiments.
 
-Pilot-specific runners, checks and analysis scripts are now in their respective pilot folders. Shared Python reference code and archive assembly are under [`implementations/python/`](../../implementations/simulated%20timing/python/README.md). Some runners also use the allocation engine in the failure-time extension. Historical numerical records and archive contents are unchanged.
+Pilot-specific scripts are stored with their studies. See the [shared Python implementation](../../implementations/simulated%20timing/python/README.md) for reference code and archive tools. Some runners also use the allocation engine in the failure-time extension.
