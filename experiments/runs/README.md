@@ -1,9 +1,15 @@
 # Experiment runs
 
-- [Main benchmark results](revised-execution-results/) include workload definitions, raw scheduler outputs, and per-trial summaries.
-- [Benchmark replay instructions](FULL-TIMING.md) describe how to rebuild the C schedulers and rerun the workload matrix.
-- [Matched local-machine results](full-timing-laptop-1s/) support the timing comparison.
-- [Arrival-rate seniority runs](arrival-rate-seniority/README.md) document the workload switch and steady-rate control.
+| Description | File or directory |
+| --- | --- |
+| Main benchmark results | [`revised-execution-results/`](revised-execution-results/) |
+| Benchmark replay instructions | [`FULL-TIMING.md`](FULL-TIMING.md) |
+| Benchmark runner | [`full_timing.py`](full_timing.py) |
+| Matched local-machine results | [`full-timing-laptop-1s/`](full-timing-laptop-1s/) |
+| Arrival-rate seniority runs | [`arrival-rate-seniority/`](arrival-rate-seniority/README.md) |
+| Saved timing pilot results | [`revised-pilot/`](revised-pilot/) |
+| Saved main and session-duration sweep results | [`revised-sweep/`](revised-sweep/) |
+| Timing pilot runner | [`timing_pilot.py`](timing_pilot.py) |
 
 ## Timing pilot
 
