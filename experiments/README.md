@@ -1,12 +1,14 @@
 # Experiments
 
-This directory is reserved for the study's redesigned comparative experiments. No corrected native-C comparison results have been produced yet; timing calibration and the experimental protocol remain pending under the [roadmap](../ROADMAP.md).
+The DPDRF manuscript compares non-resetting DRF, resetting DRF, and DPDRF with 0% and 7.5% reserve on matched workloads. The benchmarks use the [native C schedulers and controller](../implementations/emulated%20timing/c/README.md) and incorporate measured scheduler runtimes into the workload replay.
 
-- [Parameter-development pilots](../pilots/README.md) document how capacity, reserve and trigger choices developed.
-- [Backtracked experimental trajectories](../obsoloted-trajectories/README.md) retain superseded comparisons, including all result sets formerly grouped under `incremental-drf-pilot`.
-- [C implementation](../implementations/simulated%20timing/c/README.md) contains the current schedulers and event engine.
-- [Python reference and shared utilities](../implementations/simulated%20timing/python/README.md) support correctness checks and saved-data handling.
+## Results and reproduction
 
-The earlier `failure-time-extension` directory remains here for now. Its allocation engine is still used by the reference and historical runners. The low-buffer recomputation and matched-PDRF studies are now under `pilots/`. None of these earlier studies is a new corrected C comparison result.
+- [Main benchmark results](runs/revised-execution-results/) contain workload definitions, raw scheduler outputs, and per-trial summaries.
+- [Matched local-machine runs](runs/full-timing-laptop-1s/) support the comparison of scheduler timings across environments.
+- [Arrival-rate seniority experiments](runs/arrival-rate-seniority/README.md) document the rate-switch experiment and matched steady-rate control.
+- [Replay instructions](runs/FULL-TIMING.md) explain how to build the schedulers and rerun the workload matrix on Linux. See the [experiment run index](runs/README.md) for the timing pilot.
 
-Experiments, workload replays and timing measurements require explicit confirmation. Reading, reorganising or documenting saved files does not authorise rerunning them.
+## Earlier experiments
+
+The [parameter-development pilots](../pilots/README.md) document earlier capacity, reserve, and trigger choices. The [historical archive](../obsoloted-trajectories/README.md) preserves superseded comparisons. The [failure-time extension](failure-time-extension/) remains here because earlier runners use its allocation engine.
