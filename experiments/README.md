@@ -11,4 +11,5 @@ The DPDRF manuscript compares non-resetting DRF, resetting DRF, and DPDRF with 0
 
 ## Earlier experiments
 
-The [parameter-development pilots](../pilots/README.md) document earlier capacity, reserve, and trigger choices. The [historical archive](../obsoloted-trajectories/README.md) preserves superseded comparisons. The [failure-time extension](failure-time-extension/) remains here because earlier runners use its allocation engine.
+The [parameter-development pilots](../pilots/README.md) document earlier capacity, reserve, and trigger choices. The [historical archive](../obsoloted-trajectories/README.md) preserves superseded comparisons. 
+The [failure-time extension](failure-time-extension/) continued one early low-buffer DPDRF run to see when a full recomputation would first fail to give every active user at least one task. The run reached its 150-second wall-clock limit without a failure. Earlier runners also use its allocation engine.
