@@ -8,7 +8,7 @@ on:
     paths:
       - ".github/workflows/python-timing-calibration.yml"
       - "implementations/simulated timing/python/legacy_python_calibration.py"
-      - "analysis/compare_timing_calibrations.py"
+      - "implementations/analysis/compare_timing_calibrations.py"
       - "implementations/simulated timing/python/run_comparison.py"
       - "implementations/simulated timing/python/scheduling_reference.py"
       - "experiments/failure-time-extension/run_dynamic.py"
@@ -41,7 +41,7 @@ jobs:
 
       - name: Compare calibration stability
         run: |
-          python analysis/compare_timing_calibrations.py \
+          python implementations/analysis/compare_timing_calibrations.py \
             results/calibration-1.json \
             results/calibration-2.json \
             results/calibration-3.json \
