@@ -6,8 +6,11 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 results = []
 for case in sorted(root.glob('r[01]')):
-    for policy in ('nrdrf', 'rdrf'):
-        with gzip.open(case / f'{policy}.jsonl.gz', 'rt') as stream:
+    for policy in ('drf', 'rdrf'):
+        trace_path = case / f'{policy}.jsonl.gz'
+        if policy == 'drf' and not trace_path.exists():
+            trace_path = case / 'nrdrf.jsonl.gz'
+        with gzip.open(trace_path, 'rt') as stream:
             records = [json.loads(line) for line in stream]
         states = {row['time']: dict(row['counts']) for row in records
                   if row['type'] == 'checkpoint'}

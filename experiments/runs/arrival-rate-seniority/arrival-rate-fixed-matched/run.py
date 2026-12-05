@@ -64,7 +64,7 @@ for rep in range(2):
     trace.sort()
     write_json(case / "workload.json", dict(seed=seed, capacities=original["capacities"],
         initial_demands=initial, trace=trace, matched_post_ids=post_ids, matched_all_ids=id_map))
-    for policy in (("nrdrf","rdrf") if rep==0 else ("rdrf","nrdrf")):
+    for policy in (("drf","rdrf") if rep==0 else ("rdrf","drf")):
         rows = run(previous / "build", policy, original["capacities"], initial, trace, None, 1, 20, 0)
         summary, n = verify(rows, policy)
         assert not summary["failed"] and summary["initial_completed"] and n==i+len(post_ids)

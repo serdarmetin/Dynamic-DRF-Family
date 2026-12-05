@@ -49,7 +49,7 @@ for rep in range(2):
     case.mkdir(exist_ok=True)
     write_json(case / "workload.json", dict(seed=seed, capacities=caps,
         initial_demands=initial, trace=trace))
-    for policy in (("nrdrf","rdrf") if rep == 0 else ("rdrf","nrdrf")):
+    for policy in (("drf","rdrf") if rep == 0 else ("rdrf","drf")):
         rows = run(output / "build", policy, caps, initial, trace, None, 1, horizon, 0)
         summary, n = verify(rows, policy)
         assert not summary["failed"] and summary["initial_completed"] and n == i

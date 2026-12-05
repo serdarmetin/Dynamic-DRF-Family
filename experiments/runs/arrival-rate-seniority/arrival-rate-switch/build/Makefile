@@ -4,12 +4,12 @@ CFLAGS += -std=c11 -Wall -Wextra -Wpedantic -Werror
 LDLIBS += -lm
 
 ENGINE = controller.c
-HEADERS = scheduler_internal.h scheduler_nrdrf.h scheduler_rdrf.h scheduler_dpdrf.h
+HEADERS = scheduler_internal.h scheduler_drf.h scheduler_rdrf.h scheduler_dpdrf.h
 
-all: nrdrf rdrf dpdrf
+all: drf rdrf dpdrf
 
-nrdrf: $(ENGINE) scheduler_nrdrf.c $(HEADERS)
-	$(CC) $(CPPFLAGS) $(CFLAGS) $(ENGINE) scheduler_nrdrf.c $(LDLIBS) -o $@
+drf: $(ENGINE) scheduler_drf.c $(HEADERS)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(ENGINE) scheduler_drf.c $(LDLIBS) -o $@
 
 rdrf: $(ENGINE) scheduler_rdrf.c $(HEADERS)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(ENGINE) scheduler_rdrf.c $(LDLIBS) -o $@
@@ -18,6 +18,6 @@ dpdrf: $(ENGINE) scheduler_dpdrf.c $(HEADERS)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(ENGINE) scheduler_dpdrf.c $(LDLIBS) -o $@
 
 clean:
-	rm -f nrdrf rdrf dpdrf
+	rm -f drf rdrf dpdrf
 
 .PHONY: all clean
