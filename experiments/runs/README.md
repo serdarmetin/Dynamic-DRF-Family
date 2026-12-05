@@ -1,5 +1,12 @@
 # Experiment runs
 
+- [Main benchmark results](revised-execution-results/) include workload definitions, raw scheduler outputs, and per-trial summaries.
+- [Benchmark replay instructions](FULL-TIMING.md) describe how to rebuild the C schedulers and rerun the workload matrix.
+- [Matched local-machine results](full-timing-laptop-1s/) support the timing comparison.
+- [Arrival-rate seniority runs](arrival-rate-seniority/README.md) document the workload switch and steady-rate control.
+
+## Timing pilot
+
 Run the matched emulated timing pilot from the repository root:
 
 ```sh

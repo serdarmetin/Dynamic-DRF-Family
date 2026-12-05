@@ -1,6 +1,6 @@
 # Dynamic Precomputed Dominant Resource Fairness
 
-[**Read the manuscript (PDF)**](manuscript/working-draft/main.pdf) · [LaTeX source](manuscript/working-draft/main.tex) · [Benchmark results](experiments/runs/revised-execution-results/README.md)
+[**4 December arXiv submission source**](manuscript/draft-04.12.2026/) · [Working manuscript](manuscript/working-draft/README.md) · [Experiment index](experiments/runs/README.md)
 
 Dynamic Precomputed Dominant Resource Fairness (DPDRF) adapts PDRF to users who arrive and depart. It uses residual capacity to admit newcomers while retaining incumbent allocations. When a full reallocation is needed, it computes the target directly and applies only the task-count changes. An optional reserve trades some resource utilisation for fewer full reallocations.
 
@@ -10,12 +10,21 @@ The manuscript compares DPDRF at 0% and 7.5% reserve with non-resetting and rese
 
 | Directory | Contents |
 | --- | --- |
-| [`manuscript/`](manuscript/working-draft/) | Working paper, LaTeX sections, figures, and tables. |
+| [`manuscript/`](manuscript/) | Submission source, working manuscript, and earlier drafts. |
 | [`implementations/`](implementations/) | Scheduler implementations. The manuscript benchmarks use the [C schedulers and controller](implementations/emulated%20timing/c/). |
-| [`experiments/runs/`](experiments/runs/) | Benchmark runner, workload definitions, execution-environment results, and the [matched laptop comparison](experiments/runs/full-timing-laptop-1s/). |
+| [`experiments/runs/`](experiments/runs/README.md) | Benchmark runner, workload definitions, measured results, and replay instructions. |
 | [`pilots/`](pilots/) | Exploratory studies that informed the benchmark design and parameter choices. |
 | [`docs/`](docs/) | Model notes, analysis, and development history. |
 | [`obsoloted-trajectories/`](obsoloted-trajectories/) | Earlier experimental designs and results retained for reference. |
+
+## Build the submission source
+
+From the repository root, run the following with LaTeX, BibTeX, `elsarticle`, and `adjustbox` installed.
+
+```sh
+cd manuscript/draft-04.12.2026
+latexmk -pdf main.tex
+```
 
 ## Benchmark data and reproduction
 
