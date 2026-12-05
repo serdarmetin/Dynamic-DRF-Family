@@ -13,6 +13,7 @@ This folder contains the pilot studies that helped shape the experimental parame
 | [Reserve search](reserve-search/README.md) | Initial comparison of extension reserve levels using cutoff-based newcomer allocations. |
 | [Reserve refinement](reserve-refinement/README.md) | Finer reserve comparisons and regressions; informed the representative 7.5% reserve choice while retaining reserve size as a use-case-dependent parameter. |
 | [Capacity sensitivity](capacity-sensitivity/README.md) | Comparison of initial subcycle multipliers 1.001, 1.5 and 1.999; informed the historical baseline choice of 1.5. |
+| [Timing pilot](timing-pilot/README.md) | Matched timing replays and checks of the breakdown of waiting time. |
 
 These studies explain the origin of parameter choices; they do not establish that the choices are universally optimal. The [benchmark run index](../runs/README.md) covers the later comparative experiments.
 

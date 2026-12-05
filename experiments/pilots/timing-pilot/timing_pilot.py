@@ -10,9 +10,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import mkdtemp
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 BUILD = ROOT / "implementations/emulated timing/c"
-ARCHIVE = Path(__file__).resolve().parent / "timing-pilot"
+ARCHIVE = Path(__file__).resolve().parent / "runs"
 PARAMETERS = ["--runs", "1", "--horizon", "10", "--seed", "20261123"]
 REPEATS = 3
 LIMIT = 60
