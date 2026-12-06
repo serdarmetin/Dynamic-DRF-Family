@@ -8,7 +8,7 @@ We contribute three dynamic DRF (DDRF) algorithms for this setting. The two heap
 
 \begin{itemize}
 \item \emph{Rollback DDRF} (RDDRF) assigns tasks in static DRF order and reclaims them in reverse order. We prove that once rebalancing settles, it reproduces a fresh static DRF allocation. It achieves high utilisation and has the highest mean scheduler time among the tested configurations at each capacity.
-\item \emph{Catch-up DDRF} (CDDRF) uses the incumbent minimum allocated dominant share at arrival as the newcomer's reclamation target. It achieves utilisation close to RDDRF while using less scheduler time and incurring fewer task stops. Its settled allocation can differ from the static reference.
+\item \emph{Catch-up DDRF} (CDDRF) uses the incumbent minimum allocated dominant share at arrival as the newcomer's reclamation target. It achieves utilisation close to RDDRF, using less scheduler time and incurring fewer task stops.
 \item \emph{Precomputed DDRF} (PDDRF) uses PDRF \cite{metin2025precomputed} to compute target task counts directly and admits users from residual capacity between recomputations. Its reserve controls how much capacity remains available for later arrivals. With a 2\% reserve, it has the lowest mean scheduler time and incurs the fewest task stops among the four main configurations at every tested combination of capacity and spread. Its resource utilisation is lower than that of both heap-based algorithms.
 \end{itemize}
 
