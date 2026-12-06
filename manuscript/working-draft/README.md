@@ -30,4 +30,4 @@ latexmk -pdf main.tex
 latexmk -pdf main-double.tex
 ```
 
-The double-column layout requires `elsarticle` and `adjustbox`. Both builds use the tables and figures already in this directory. See the [experiment index](../../experiments/runs/README.md) for the benchmark data and replay instructions.
+The double-column layout requires `elsarticle` and `adjustbox`. Both builds use the tables and figures already in this directory. See the [experiment index](../../experiments/README.md) for the benchmark data and replay instructions.

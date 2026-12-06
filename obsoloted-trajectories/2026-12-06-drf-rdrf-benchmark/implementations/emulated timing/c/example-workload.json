@@ -1,0 +1,40 @@
+{
+  "policy": "dpdrf",
+  "capacities": [
+    20,
+    20
+  ],
+  "reserve": "3/40",
+  "seconds_per_unit": 1,
+  "horizon": 1,
+  "initial_demands": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "trace": [
+    [
+      0.25,
+      "arrival",
+      2,
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      0.75,
+      "departure",
+      0,
+      [
+        0,
+        0
+      ]
+    ]
+  ]
+}

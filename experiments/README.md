@@ -1,10 +1,6 @@
 # Experiments
 
-The DPDRF manuscript compares non-resetting DRF, resetting DRF, and DPDRF with 0% and 7.5% reserve on matched workloads. The benchmarks use the [native C schedulers and controller](../implementations/emulated%20timing/c/README.md) and incorporate measured scheduler runtimes into the workload replay.
+On 6 December 2026, double-heap DRF superseded the non-resetting and resetting DRF comparators. The [benchmark transition note](../obsoloted-trajectories/2026-12-06-drf-rdrf-benchmark/README.md) explains the change and links to the earlier runs. The new comparison uses the saved one-second workload definitions and reports double-heap DRF against DPDRF at 0% and 7.5% reserve.
 
-## Directory outline
-
-- [`runs/`](runs/README.md) contains the main benchmark results, the matched local-machine runs, the arrival-rate seniority experiments, and instructions for replaying the benchmarks. Its README maps each item to its filename or directory.
-- [`pilots/`](pilots/README.md) contains the exploratory studies, including the [failure-time extension](pilots/failure-time-extension/README.md). That pilot extended one low-buffer DPDRF run to see when full recomputation would first fail to give every active user at least one task. The run reached its 150-second wall-clock limit without a failure.
-
-The [historical archive](../obsoloted-trajectories/README.md) preserves superseded comparisons.
+- [`pilots/`](pilots/README.md) contains the DPDRF parameter-development studies, including the [failure-time extension](pilots/failure-time-extension/README.md).
+- [Superseded experimental tracks](../obsoloted-trajectories/README.md) indexes the preserved comparator studies and earlier measurements.

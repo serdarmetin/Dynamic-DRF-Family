@@ -13,10 +13,9 @@ These pilots helped shape the study’s allocation policies, parameter choices, 
 | [Reserve search](reserve-search/README.md) | Initial comparison of extension reserve levels using cutoff-based newcomer allocations. |
 | [Reserve refinement](reserve-refinement/README.md) | Finer reserve comparisons and regressions; informed the representative 7.5% reserve choice while retaining reserve size as a use-case-dependent parameter. |
 | [Capacity sensitivity](capacity-sensitivity/README.md) | Comparison of initial subcycle multipliers 1.001, 1.5 and 1.999; informed the historical baseline choice of 1.5. |
-| [Timing pilot](timing-pilot/README.md) | Matched timing replays and checks of the breakdown of waiting time. |
 
-The [benchmark run index](../runs/README.md) covers the later comparative experiments.
+The [experiment index](../README.md) covers the later comparative experiments.
 
 The [historical archive](../../obsoloted-trajectories/README.md) contains superseded experiments.
 
-Pilot-specific scripts are stored with their studies. See the [shared Python implementation](../../implementations/simulated%20timing/python/README.md) for reference code and archive tools. Some runners also use the allocation engine in the failure-time extension.
+Pilot-specific scripts are stored with their studies. See the [shared Python implementation](../../obsoloted-trajectories/2026-12-06-drf-rdrf-benchmark/implementations/simulated%20timing/python/README.md) for reference code and archive tools. Some runners also use the allocation engine in the failure-time extension.
