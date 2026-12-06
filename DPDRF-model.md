@@ -1,347 +1,74 @@
-# DPDRF: problem definition, preliminaries, and mechanisms
+# Dynamic Precomputed Dominant Resource Fairness
 
-Model notes, 28 November 2026. This document follows the manuscript narrative. The [roadmap](docs/archive/ROADMAP.md) records the development plan at that stage; the [analysis](docs/plain-policy-analysis.md) gives the plain-policy derivations. Experimental corrections and redesign are identified separately from the mathematical model.
+DPDRF allocates tasks in a shared resource pool as users arrive and depart. A full Precomputed Dominant Resource Fairness (PDRF) calculation sets a common allocation level. Between full calculations, the scheduler uses that level to size newcomers' allocations and admits them from residual capacity when they fit. A full reallocation applies only the changes in task counts.
 
-## 1. Problem and contribution
+This guide follows the [4 December submission](manuscript/draft-04.12.2026/). The manuscript provides the proofs, timing model, and evaluation. The [28 November model notes](docs/archive/model-notes-2026-11-28.md) record the earlier presentation.
 
-Shared computing systems must distribute several resource types among users with heterogeneous task requirements. Aggregate resource utilisation describes how much capacity is occupied; it does not describe how service is distributed among users.
+## Resource and session model
 
-In a changing user pool, retaining allocations avoids interruption but can preserve shares acquired under earlier, lower competition. Reallocating can readjust service, at the cost of scheduling work and task allocation changes. DPDRF uses PDRF precomputation and residual capacity to manage this trade-off.
+The pool has fixed capacities $R_r$ for $m$ resource types. Each user $i$ declares a fixed, nonzero vector $d_i$ of nonnegative integer demands per task. Allocating $g_i$ tasks assigns $g_i d_{ir}$ units of resource $r$. Tasks are indivisible. Sessions end externally and release all of the user's resources.
 
-The narrative is:
+The per-task dominant share is $ds_i=\max_r d_{ir}/R_r$. The allocated dominant share is $q_i=g_i ds_i$. For active users $I$, the allocated and residual quantities are $C_r=\sum_{i\in I}g_i d_{ir}$ and $L_r=R_r-C_r$. Dominant shares use the total capacities $R_r$, including when the extension is configured with a reserve.
 
-1. Define users, tasks, sessions, and dominant shares.
-2. Explain how the dynamic DRF policies retain or readjust allocations.
-3. Introduce plain DPDRF: residual capacity admits newcomers between full computations.
-4. Establish the plain mechanism's service condition, share bounds, and arrival–departure analysis.
-5. Introduce the PDRF extension and a configurable reserve.
-6. Evaluate utilisation, lower-end service, response, computation, and task changes under independently controlled workloads.
+| Policy | How allocations change |
+| --- | --- |
+| DRF | Retains incumbent allocations and assigns additional tasks in dominant-share order as capacity permits. A newcomer may wait for capacity. |
+| Resetting DRF (rDRF) | Releases incumbent allocations and rebuilds them when a newcomer cannot be served under the reset rule. |
+| DPDRF | Uses the retained level and residual capacity for direct admissions. A full recomputation sets a new target and adjusts the task counts that change. |
 
-The algorithmic mechanism, analytical properties, and empirical results have distinct roles. Historical measurements motivate the design; corrected experiments will support the revised numerical conclusions.
+## Plain DPDRF
 
-## 2. System model and preliminaries
+### Establish the allocation level
 
-### 2.1 Resources, users, and tasks
+Let $ds^*=\max_{i\in I}ds_i$ for a nonempty pool. One PDRF subcycle contains $ds^*/ds_i$ task equivalents for each user, so its requirement for resource $r$ is $S_r=\sum_{i\in I}(ds^*/ds_i)d_{ir}$. A pivot is any user with per-task dominant share $ds^*$ and contributes one task to the subcycle. The full calculation is
 
-There are m resource types with fixed capacities R_r > 0. User i declares a fixed, nonzero demand vector with nonnegative integer components:
+$$
+k=\min_{r:S_r>0}\frac{R_r}{S_r},\qquad
+h=k\,ds^*,\qquad
+p_i=\left\lfloor\frac{h}{ds_i}\right\rfloor.
+$$
 
-```math
-d_i=(d_{i1},\ldots,d_{im}),\qquad d_{ir}\in\mathbb Z_{\ge0}.
-```
+Rounding each target count $p_i$ down makes the allocation feasible. The scheduler stores the unrounded level $h$ and the actual allocated quantities as reference totals $C_r^{\mathrm{ref}}$.
 
-One task requires the full vector in fixed proportions: these are Leontief resource requirements. Allocating g_i tasks requires g_i d_ir units of resource r.
+The base allocation gives every active user at least one task exactly when $k\ge 1$. A pivot receives $\lfloor k\rfloor$ tasks. A triggered full computation with $k<1$ records a service-guarantee failure and stops the modelled observation before the candidate is applied.
 
-Users do not declare explicit maximum task counts. The mechanism determines how many tasks they may be allocated within the fairness scheme and finite capacities.
+### Handle arrivals and departures
 
-Each allocated task continuously utilises resources according to its declared vector. Reported utilisation is modelled consumption under that assumption, not hardware-consumption measurements from execution traces.
+- **Arrival.** Compute the newcomer's proposal $p_i=\lfloor h/ds_i\rfloor$. Admit it if $p_i\ge 1$ and $p_i d_{ir}\le L_r$ for every resource. Otherwise recompute over the whole active pool, including the newcomer. A system starting without a retained level computes one on its first arrival.
+- **Departure.** Release the departing user's allocation. If users remain, recompute when $C_r<(1-\varepsilon)C_r^{\mathrm{ref}}$ for every resource with a positive reference total. The study uses $\varepsilon=0.10$, a relative drop from the last full allocation. An empty pool retains its last level and references.
+- **Full reallocation.** Apply decreases before increases, retaining tasks common to the old and new allocations. Store the new level and reference totals. Direct admissions and ordinary departures leave those references intact.
 
-### 2.2 Dominant shares and the fairness criterion
+With instantaneous event handling, plain DPDRF maintains $h-ds_i<q_i\le h$ between successful full reallocations. Full computation costs $O(nm)$ for $n$ active users and $m$ resource types. Direct admission and departure handling without recomputation cost $O(m)$.
 
-The per-task dominant share and currently allocated dominant share are
+## DPDRF with a configurable reserve
 
-```math
-ds_i=\max_{1\le r\le m}\frac{d_{ir}}{R_r},
-\qquad q_i(t)=g_i(t)ds_i.
-```
+After a successful base allocation, the extension visits users once in ascending order of their base allocated dominant shares $p_i ds_i$, breaking ties by user ID. It grants at most one extra task per user, subject to
 
-A resource attaining the maximum is a dominant resource of user i. All shares use total fixed capacity; residual capacity and reserve parameters do not change their denominator.
+$$
+C_r+d_{ir}\le(1-\beta)R_r \qquad \text{for every resource }r,
+$$
 
-Max-min fairness recursively maximises the smallest shares: maximise the minimum, preserve that value while maximising the next-smallest share, and continue. Equivalently, the sorted shares are lexicographically maximised. DRF applies the criterion to dominant shares.
+where $\beta\in[0,1)$ is the reserve parameter and $C_r$ includes extras already assigned. If an extra task fails the budget check, the pass skips it and continues. Base allocations are retained even if they already exceed the extension budget.
 
-For the task-by-task DRF procedure that stops at an infeasible minimum-share assignment, the allocated shares satisfy
+The scheduler stores $c$, the **base** allocated dominant share of the last user granted an extra task. At arrival, a feasible base proposal may receive one extra task if $c$ exists, $p_i ds_i\le c$, and the combined proposal fits the physical residual capacity. If the extra task fails the fit check, the scheduler admits the base allocation. A failed base proposal triggers recomputation. The departure rule uses post-extension reference totals, and $h$ remains the base level.
 
-```math
-q_i-ds_i\le\min_j q_j
-```
+The extended share bounds are $h-ds_i<q_i\le h+ds_i$ under instantaneous event handling. Sorting raises the full computation cost to $O(nm+n\log n)$. Direct admission and ordinary departure handling still cost $O(m)$.
 
-for every allocated user. This task-level property is distinct from the skip rule used for continued dynamic filling in the comparison policies below.
+Plain DPDRF leaves all base residual capacity available for admissions. At zero reserve, the extension uses the full physical capacity as its budget for extra tasks. A positive reserve limits the extra pass, which can leave more room for arrivals and reduce recomputations at the cost of lower utilisation. The main comparison evaluates the extension at **0% and 7.5% reserve**.
 
-### 2.3 Sessions and events
+### Worked example
 
-User i arrives at a_i and departs at b_i > a_i. Define
+Take capacities $(11,11)$ and two users with per-task demands $(4,2)$ and $(2,4)$. Both have $ds_i=4/11$, so one subcycle uses $(6,6)$. Then $k=11/6$, $h=2/3$, and each user receives one base task. A newcomer requesting $(4,4)$ per task has $ds_i=4/11$ and receives a one-task base proposal. Assume the user with demand $(4,2)$ comes first in the extension's tie order.
 
-```math
-\ell_i=b_i-a_i,\qquad
-\mathcal I(t)=\{i:a_i\le t<b_i\},\qquad
-n(t)=|\mathcal I(t)|.
-```
+| Policy at the last full allocation | Residual capacity before arrival | Newcomer |
+| --- | --- | --- |
+| Plain DPDRF | $(5,5)$ | One task fits directly. |
+| Extension with zero reserve | $(1,3)$ after the first user receives an extra task | The base proposal triggers a full recomputation. |
+| Extension with an illustrative 10% reserve | $(5,5)$ because either extra task would exceed the $(9.9,9.9)$ budget | One task fits directly. |
 
-A session is the user's residence in the system. Its duration is externally determined; allocating more tasks increases delivered service without shortening the session.
+## Further reading
 
-Tasks hold their resources until the scheduler removes their allocation or the user departs. At departure all that user's allocations are released. There are no separate within-session task-completion events. Users may receive several concurrent tasks, and their task counts may change.
-
-### 2.4 Allocated resources, utilisation, and residual capacity
-
-```math
-C_r(t)=\sum_{i\in\mathcal I(t)}g_i(t)d_{ir},
-\qquad
-u_r(t)=\frac{C_r(t)}{R_r},
-\qquad
-L_r(t)=R_r-C_r(t).
-```
-
-Feasibility requires C_r(t) <= R_r for every r. L_r is an absolute quantity, whereas u_r and ds_i are fractions.
-
-For an observed interval,
-
-```math
-U_r(t_0,t_1)=
-\frac1{t_1-t_0}\int_{t_0}^{t_1}u_r(t)\,dt.
-```
-
-The residual capacity used to admit newcomers is a capacity buffer, not a waiting-task queue. Utilisation remains measured against total capacity.
-
-### 2.5 Service, response, and operational measurements
-
-For a completed session,
-
-```math
-J_i=\int_{a_i}^{b_i}q_i(t)\,dt,
-\qquad
-\bar q_i=\frac{J_i}{\ell_i}.
-```
-
-J_i measures accumulated dominant-share service; average share measures allocation intensity. Waiting with zero tasks contributes zero. Completed-user service distributions give each user equal weight and retain zero service. Initial and later-arrival cohorts, unserved departures, and incomplete sessions are distinguished.
-
-First-service waiting is elapsed absolute time from arrival to the first positive allocation. It is not duration-weighted. Users departing unserved are reported separately from observed waits among served users.
-
-Scheduler computation and execution of allocation changes are separate costs. Report full attempts, successful computations, assignment/fit steps, busy time, starts, and stops with explicit counting conventions. Do not equate task-unit changes with individual OS context switches or infer hardware switching delays from CPU computation.
-
-## 3. Plain DPDRF
-
-### 3.1 Full PDRF calculation
-
-For a nonempty active set I, define
-
-```math
-ds^{\ast}=\max_{i\in I}ds_i,\qquad
-S_r=\sum_{i\in I}\frac{ds^{\ast}}{ds_i}d_{ir},\qquad
-k=\min_{r:S_r>0}\frac{R_r}{S_r}.
-```
-
-A user attaining ds* is a pivot. In the [PDRF terminology](https://arxiv.org/abs/2507.08846), the collection of scaled demand bundles, one per user, is a subcycle. These subcycles may contain fractional task equivalents. The subcycle is scaled by k to the available capacities, and integer task counts are obtained afterward:
-
-```math
-h=kds^{\ast},\qquad
-p_i=\left\lfloor k\frac{ds^{\ast}}{ds_i}\right\rfloor
-=\left\lfloor\frac h{ds_i}\right\rfloor.
-```
-
-Round only the final task count; do not floor k first. The implementation retains h without rounding for subsequent admissions.
-
-Feasibility follows from
-
-```math
-\sum_i p_i d_{ir}\le kS_r\le R_r.
-```
-
-### 3.2 Minimum service and the stopping condition
-
-Capacity for at least one complete subcycle iteration means k >= 1. This is equivalent to every user receiving at least one task from the full PDRF calculation: every ratio ds*/ds_i is at least one, and a pivot receives floor(k) tasks.
-
-Initialisation must satisfy this condition. The first later triggered computation with k < 1 is service-guarantee failure; observation stops before applying the failed allocation candidate.
-
-This is an algorithmic service condition. It does not establish that every feasible allocation serving all users has become impossible. Existing positive allocations can remain feasible even when a fresh PDRF calculation fails its subcycle condition.
-
-### 3.3 Stored state and direct admission
-
-After a successful full allocation, retain:
-
-- the allocation level h;
-- each user's task count;
-- residual quantities L_r;
-- reference totals C_r^ref equal to the actual allocated quantities after that full allocation.
-
-For newcomer i, propose floor(h/ds_i). Admit directly if that count is positive and its whole resource bundle fits the residual capacities. Incumbent counts, h, and reference totals remain unchanged.
-
-A zero or non-fitting base proposal triggers full PDRF on the enlarged pool. A successful computation replaces h and the references.
-
-An initially empty system initialises upon its first arrival. If a previously initialised pool empties, retain the last h and references; skip the departure trigger until users remain.
-
-### 3.4 Departures and the relative-drop trigger
-
-A departure releases its user's entire allocation. If survivors remain, full recomputation is triggered when
-
-```math
-C_r<(1-\varepsilon)C_r^{\mathrm{ref}}
-\quad\text{for every }r\text{ with }C_r^{\mathrm{ref}}>0.
-```
-
-The retained setting is epsilon = 0.10: a strict relative drop exceeding 10% on every positive-reference resource, not a ten-percentage-point utilisation drop. DPDRF uses this trigger because ordinary departures otherwise leave survivor counts unchanged.
-
-Direct arrivals and ordinary departures do not reset references. Every successful full allocation does. A triggered failure stops observation without applying the failed allocation candidate.
-
-### 3.5 Net allocation changes
-
-For a successful recomputation, apply
-
-```math
-\Delta g_i=p_i-g_i,\qquad
-N_{\mathrm{start}}=\sum_i[\Delta g_i]_+,\qquad
-N_{\mathrm{stop}}=\sum_i[-\Delta g_i]_+.
-```
-
-Here [x]_+ = max(x,0), the newcomer's old count is zero, and departure recomputations include survivors only. Ordinary departure releases are counted separately.
-
-Apply decreases before increases. This keeps intermediate resource totals bounded by the feasible final allocation. Tasks retained in both old and new allocations need not be interrupted.
-
-### 3.6 Share bounds and cost
-
-PDRF's fixed-pool discrepancy bounds compare its count p_i with the corresponding original DRF count:
-
-```math
--1\le p_i-g_i^{\mathrm{DRF}}<\frac{ds^{\ast}}{ds_i}.
-```
-
-The rounding formula also gives
-
-```math
-h-ds_i<p_i ds_i\le h.
-```
-
-Plain DPDRF preserves the latter bound between full allocations: direct arrivals use the retained formula and departures leave surviving counts unchanged. Thus every active user is less than its own per-task dominant share below the largest current allocated dominant share. The level can change on recomputation; there is no historical-service offset.
-
-Full PDRF requires O(nm) arithmetic work; a direct admission or ordinary departure requires O(m). For fixed m these are linear and constant time in n, respectively.
-
-## 4. Arrival–departure analysis
-
-The [detailed analysis](docs/plain-policy-analysis.md) develops the plain-policy arrival–departure model.
-
-Its workload is independent Poisson arrivals of rate lambda, independent exponential session durations of rate delta, and independent demands from a finite distribution pi(d). It starts after valid initialisation and treats event handling as instantaneous.
-
-The state contains demand-type counts, h, and the reference totals. It distinguishes ordinary events, successful full attempts, and failures. This yields:
-
-- expected duration T(S) and integrated utilisation Q_r(S) until the next full attempt;
-- expected directly admitted arrivals within that interval;
-- first-failure time zeta, its expected lifetime, and accumulated utilisation;
-- finite-horizon and rolling measurements, operation counts, and aggregation across intervals.
-
-The detailed document retains the mathematical derivations. Demand generation for experiments is specified separately; the theory allows a general finite demand law.
-
-## 5. Extension and reserve control
-
-### 5.1 Full allocation
-
-Compute the unchanged base PDRF counts and level h. Fix an ascending order of base allocated dominant shares p_i ds_i, with user ID breaking ties.
-
-Make one pass. For each user, grant at most one additional task if the resulting totals satisfy
-
-```math
-C_r+d_{ir}\le(1-\beta)R_r
-\quad\text{for every }r,\qquad \beta\in[0,1).
-```
-
-Update totals after every successful extra. A non-fitting extra is skipped, and the pass continues.
-
-The reserve limits extras; it does not reduce base counts to force an exact residual fraction. Later arrivals can consume the residual reserve.
-
-Retain the pre-extra allocated dominant share of the last user granted an extra as c. If none receives an extra, c is undefined. Store the actual post-extension totals as departure-trigger references. Retain the unrounded base h.
-
-### 5.2 Newcomers and the zero-reserve boundary
-
-First calculate floor(h/ds_i). A zero or physically non-fitting base proposal triggers full recomputation. Otherwise the newcomer is eligible for one extra when c exists and its base allocated dominant share is at most c. Grant that extra only when it physically fits.
-
-The comparison with c is made before the extra. If only the extra fails to fit, keep the feasible base proposal without triggering recomputation. Direct admission retains h, c, references, and incumbent counts.
-
-At beta = 0 the extension protects no reserve target, although indivisible tasks and the one-pass limit can leave residual capacity. Zero reserve is a setting of the extension, not a separate algorithm. Plain DPDRF omits the extra pass and threshold altogether.
-
-The base service test k >= 1 is checked before applying the extension. Each instantaneous extended allocation is either the base count or one more, giving
-
-```math
-h-ds_i<q_i\le h+ds_i.
-```
-
-Full extension costs O(nm + n log n), or O(n log n) for fixed resource count. Direct admission remains O(m).
-
-## 6. DRF comparison policies
-
-This section specifies the corrected comparators. The Python timing engine and the new C implementation omit the DRF departure-drop reset; replacement calibration and experiments remain pending.
-
-### 6.1 Heap-based task assignment
-
-Eligible users are ordered in a minimum heap by (allocated dominant share, unique user ID). IDs increase in arrival order; initial IDs follow input order. Ties therefore favour earlier IDs.
-
-A processed arrival enters at zero allocation. Each assignment step selects the minimum, attempts one task, and reinserts the user with its updated share after success. A user whose next task does not fit moves to a blocked set and is reconsidered after resource releases. Her existing allocation is retained.
-
-Arrivals can enter between iterative assignments. A zero-share newcomer precedes positive-share users at the next selection; it does not cancel an assignment already being computed. Direct DPDRF admission instead calculates a complete proposed task count without repeated heap selection.
-
-### 6.2 Non-resetting DRF
-
-Start initial filling from zero. Retain incumbent task counts until departure, and resume feasible heap assignments when resources are available. No full reset or reserved capacity is imposed after initialisation.
-
-### 6.3 Resetting DRF
-
-Use the same heap procedure. Outside an ongoing fill, a newcomer whose first task cannot fit triggers release of all allocations and filling from zero. Arrivals during filling join without restarting it.
-
-**DRF has no departure-induced utilisation-drop reset.** A departure releases resources and wakes incremental filling; this already restores utilisation without discarding incumbent allocations. No capacity reserve is imposed.
-
-### 6.4 Implementation and validation status
-
-The [Python scheduling reference](implementations/simulated%20timing/python/scheduling_reference.py) no longer applies the relative departure-drop test to DRF. The trigger remains exclusive to DPDRF. An instantaneous initial failure now reports undefined zero-duration utilisation as null rather than dividing by zero.
-
-The [C implementation](implementations/simulated%20timing/c/README.md) ports both DRF policies, plain and extended DPDRF, and the shared event engine. It retains exact rational allocation arithmetic and integer heap ordering. Across 140 small deterministic comparisons, event/completion allocations, full-allocation records, resource integrals, per-user service, and operation counts match corrected Python.
-
-These checks are not workload experiments or performance evidence. Native C timing coverage and calibration must be reviewed before approved replacement comparisons. Historical measurements used the earlier implementation and remain unchanged.
-
-## 7. Numerical evaluation: established criteria and pending design
-
-### 7.1 Independent temporal parameters
-
-Plan two separate series:
-
-- Vary mean session duration while keeping arrival rate fixed.
-- Vary arrival rate while keeping the session-duration distribution fixed.
-
-Choose ranges in relation to measured execution times of full allocation, iterative filling, and direct event handling. The expected population is lambda times mean session duration. Capacity handling, initial conditions, horizons, repetitions, and the timing protocol must therefore be settled before running.
-
-The former one-second/one-minute mappings scaled arrivals and sessions together. They did not isolate a session-duration effect. The one-minute setting is removed altogether from the revised study.
-
-Demand-spread, capacity/task-scale, and duration-heterogeneity series remain part of the protocol discussion. A fixed-mean duration mixture is distinct from changing mean session duration.
-
-### 7.2 Demand generation and capacities
-
-The recorded generator uses two resources and a grid G_d = 10^4. Choose a reference coordinate with equal probability. Draw integer magnitude ell in {1,...,G_d} with probability proportional to
-
-```math
-\exp\left[-\frac{(\ell/G_d-0.5)^2}{2\sigma^2}\right].
-```
-
-Assign ell to that coordinate and draw the other uniformly from {0,...,ell-1}. These are absolute integer demands. After capacity calibration, the selected reference coordinate need not remain dominant. Sigma controls the generating distribution, not the actual post-calibration dominant-share standard deviation.
-
-For the initial pool, bisection chooses z = R_1/R_2 satisfying
-
-```math
-\sum_{i\in I_0}
-\frac{d_{i1}-z d_{i2}}{\max(d_{i1},z d_{i2})}=0.
-```
-
-This makes the resource quantities required for one full subcycle iteration proportional to their respective capacities. Freeze the ratio and choose an absolute capacity scale. Actual dominant shares are computed from the resulting capacities.
-
-The previous initial k0 and capacity multipliers are recorded historical settings. Their treatment under changing expected population is an open protocol decision.
-
-### 7.3 Matched observations and timing
-
-Within a comparison, policies receive identical declared demands, arrivals, session departures, capacities, and observation windows. Sessions continue to age while users wait.
-
-The finite-computation clock must allow events during scheduling. DPDRF retains incumbents during a snapshot computation and applies net changes; DRF assigns tasks as individual computations complete. Event-dispatch semantics, pending-event handling, initial filling, and ties in physical time must be documented.
-
-The revised calibration must cover the corrected executable operations on a common basis. Existing Python microbenchmarks are historical calibration data. Hardware switching, migration, and checkpoint costs remain separate from computation.
-
-Report interval and total utilisation, actual buffers, directly served arrivals, service distributions, absolute waiting, unserved users, trigger-specific attempts, task operations, incomplete work, and censored lifetimes. A completed-only mean interval and attempt count divided by total observed time are different summaries when observation ends during an interval.
-
-### 7.4 Evidence and application scope
-
-Saved pilots, sweeps, tables, and plots remain available through the [experiment index](experiments/README.md). Comparative numerical conclusions must be revisited after implementation correction and approved replacement runs.
-
-Potential multi-agent AI applications belong in the discussion: resource-distribution effects may matter where poorly served components limit a joint result. The study does not measure agent reliability or output quality.
-
-## 8. Work status and source integration
-
-The model foundations are recorded here and in the detailed analysis. [ROADMAP.md](docs/archive/ROADMAP.md) records the work planned at that stage.
-
-The manuscript directory now contains the author's uploaded working copy, with separate related-work, discussion and conclusion files, renumbered main inputs, consolidated back matter, and adjusted DRF pseudocode placement. The earlier repository draft is archived as the AI-generated initial draft. Appendix notation alignment and the experimental corrections remain pending; the structural import preserves the author's text and existing numerical assets.
-
-No workload execution, replay, calibration, public release, or manuscript submission is authorised by this documentation update.
-
-
-
+- [System model](manuscript/draft-04.12.2026/sections/03-model.tex)
+- [Plain DPDRF](manuscript/draft-04.12.2026/sections/04-plain.tex) and [reserve extension](manuscript/draft-04.12.2026/sections/05-extension.tex)
+- [Plain-policy arrival–departure derivations](docs/plain-policy-analysis.md)
+- [Implementation guide](implementations/README.md) and [experiment index](experiments/README.md)
