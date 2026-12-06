@@ -12,7 +12,7 @@ The [4 December manuscript source](manuscript/draft-04.12.2026/) and the [supers
 
 ## Current benchmark
 
-The revised comparison runs double-heap DRF and DPDRF at 0%, 2%, 4%, and 7.5% reserve on 18 matched workloads. Double-heap DRF achieved the highest mean utilisation at all three capacity multipliers. Its scheduler time rose from 9.49 to 35.99 ms as capacity quadrupled, while DPDRF scheduler time stayed comparatively stable at each reserve setting, which is consistent with the static capacity-scaling findings of the PDRF paper ([PDRF repository](https://github.com/serdarmetin/Precomputed-Dominant-Resource-Fairness)). DPDRF used fewer scheduler-induced task stops at each multiplier. All five settings served every completed newcomer.
+The revised comparison runs double-heap DRF and DPDRF at 0%, 2%, 4%, and 7.5% reserve on 18 matched workloads. Double-heap DRF achieved the highest mean utilisation at all three capacity multipliers. Its scheduler time rose from 9.49 to 35.99 ms as capacity quadrupled, while DPDRF scheduler time stayed comparatively stable at each reserve setting, which is consistent with the static capacity-scaling findings of the [PDRF study](https://github.com/serdarmetin/Precomputed-Dominant-Resource-Fairness). DPDRF used fewer scheduler-induced task stops at each multiplier. All five settings served every completed newcomer.
 
 The [benchmark directory](experiments/runs/double-heap-benchmark/README.md) contains all 90 raw trial outputs, per-case summaries, the service-continuity analysis, and instructions to reproduce the runs.
 
