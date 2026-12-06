@@ -94,7 +94,7 @@ static void commit_change(Engine *s, User *u, unsigned long count) {
     }
 }
 
-static int fraction_compare(unsigned long an, unsigned long ad,
+int fraction_compare(unsigned long an, unsigned long ad,
                             unsigned long bn, unsigned long bd) {
     int direction = 1;
     for (;;) {

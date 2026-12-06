@@ -1,16 +1,23 @@
-# DPDRF with measured scheduler time
+# Dynamic schedulers with measured scheduler time
 
-This directory contains the C scheduler and timing controller used for DPDRF. The scheduler accepts a configurable reserve, including the 0% and 7.5% settings used in the manuscript.
+The C executables share a timing controller and accept the same JSON workload format.
 
-From this directory on Linux, build the scheduler and run the example workload.
+| Executable | Scheduler |
+| --- | --- |
+| `target_drf` | Target-based DRF records the incumbent minimum at each arrival and uses it as a catch-up target. It ranks donors by their current share and searches for another candidate if the heap head cannot donate. |
+| `reverse_drf` | Reverse-order DRF ranks donors by their share after removing one task. Its settled allocation matches fresh non-skipping DRF under the same tie-breakers and fixed active set. |
+| `dpdrf` | DPDRF accepts a configurable reserve. |
+| `balanced_drf` | Original double-heap DRF with a one-task tolerance and a first-service override. This target reproduces the earlier benchmark. |
+
+Both current DRF variants favour larger per-task dominant shares on assignment ties and smaller per-task dominant shares on reclamation ties. They apply one task start or stop at a time.
+
+From this directory on Linux, build the schedulers and run the example workload.
 
 ```sh
 make
+python3 run_c.py example-workload.json --binary ./target_drf
+python3 run_c.py example-workload.json --binary ./reverse_drf
 python3 run_c.py example-workload.json
 ```
 
-The example emits JSONL records with resource use, scheduler timings, and per-user service. The [6 December archive](../../../obsoloted-trajectories/2026-12-06-drf-rdrf-benchmark/README.md) contains the earlier comparator implementations and benchmark reproductions.
-
-## Double-heap DRF
-
-The `balanced_drf` executable implements double-heap DRF. It schedules individual task grants and reclaims using two heaps keyed by allocated dominant share. The one-task tolerance has an override for first service. Both executables use the same timing controller. See the [matched benchmark](../../../experiments/runs/double-heap-benchmark/README.md) for replay instructions.
+The controller emits JSONL records with resource use, scheduler timings, and per-user service. See the [current comparison](../../../experiments/runs/dynamic-drf-comparison/README.md) and the [original benchmark](../../../experiments/runs/double-heap-benchmark/README.md) for replay instructions.

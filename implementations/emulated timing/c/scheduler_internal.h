@@ -132,6 +132,8 @@ struct Engine {
 bool fits(Engine *s, User *u, unsigned long count);
 bool fits_pending(Engine *s, User *u, unsigned long count);
 void change(Engine *s, size_t id, unsigned long count);
+int fraction_compare(unsigned long an, unsigned long ad,
+                     unsigned long bn, unsigned long bd);
 int compare(Engine *s, size_t a, size_t b, bool candidate);
 void push(Engine *s, size_t id);
 size_t pop(Engine *s);
