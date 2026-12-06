@@ -8,7 +8,7 @@ This study compares two ways to maintain fair allocations as users arrive and de
 
 We developed double-heap DRF as a stronger benchmark for the study. It can respond to a blocked newcomer by reclaiming individual tasks from high-share users and reconsidering the allocation after each change. That superseded the previous non-resetting and resetting DRF benchmark variants. We revised the manuscript, implementation, and evaluation around this benchmark to give dynamic DRF a fuller treatment.
 
-We withdrew the 4 December arXiv submission. Its [manuscript source](manuscript/draft-04.12.2026/) and the [superseded implementations, results, and supporting documents](obsoloted-trajectories/2026-12-06-drf-rdrf-benchmark/README.md) remain available as a record of the earlier study.
+The [4 December manuscript source](manuscript/draft-04.12.2026/) and the [superseded implementations, results, and supporting documents](obsoloted-trajectories/2026-12-06-drf-rdrf-benchmark/README.md) remain available as a record of the earlier study.
 
 ## Current benchmark
 
