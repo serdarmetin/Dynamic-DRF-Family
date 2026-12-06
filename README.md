@@ -1,6 +1,6 @@
 # The Dynamic DRF Family
 
-[Working manuscript](manuscript/working-draft/README.md) · [Current replay instructions](experiments/runs/dynamic-drf-comparison/README.md) · [Scheduler implementations](implementations/README.md)
+[Working manuscript](manuscript/working-draft/README.md) · [Current replay instructions](experiments/runs/spread-replication/README.md) · [Scheduler implementations](implementations/README.md)
 
 This study compares dynamic schedulers that maintain fair allocations as users arrive and depart from a shared resource pool.
 
@@ -16,7 +16,7 @@ The [4 December manuscript source](manuscript/draft-04.12.2026/) and the [supers
 
 ## Current benchmark
 
-The [current comparison](experiments/runs/dynamic-drf-comparison/README.md) replays 18 matched workloads at capacity multipliers of 1×, 2×, and 4×. The main comparison uses both DRF variants and DPDRF at 0% and 2% reserve. The reserve sensitivity comparison also includes 4% and 7.5%. Scheduler time rose with capacity for both DRF variants and stayed comparatively stable for DPDRF, consistent with the static capacity-scaling findings of the [PDRF study](https://github.com/serdarmetin/Precomputed-Dominant-Resource-Fairness).
+The [current comparison](experiments/runs/spread-replication/README.md) replays 180 matched workloads spanning 20 fresh blocks, three demand spreads, and three capacity multipliers. The four main configurations account for 720 runs, with a separate base-capacity supplement for the 4% and 7.5% reserves. Wider demand spread increased task stops under all four main configurations at four times base capacity, and Catch-up DDRF had the smallest proportional increase. The [earlier 18-workload comparison](experiments/runs/dynamic-drf-comparison/README.md) remains available.
 
 ## Repository contents
 

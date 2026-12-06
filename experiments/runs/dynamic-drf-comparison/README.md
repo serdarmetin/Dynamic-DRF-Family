@@ -11,4 +11,6 @@ python3 experiments/runs/dynamic-drf-comparison/replay.py --output ./dynamic-drf
 
 The replay defaults to the tracked workload definitions in the [benchmark archive](../../../obsoloted-trajectories/2026-12-06-drf-rdrf-benchmark/experiments/runs/revised-execution-results/run/main/). With a sparse checkout, include that directory or pass `--workloads` with the directory containing the same 18 case folders. The output directory must be new. It receives 108 compressed run outputs, their per-case summaries, and a manifest with environment, source, and workload hashes.
 
-The manuscript uses the [matched results](results.json) with their [manifest](manifest.json). The 1× reserve check is recorded in the [rerun results](reserve-c1-rerun.json) and [rerun manifest](reserve-c1-rerun-manifest.json).
+The earlier comparison uses the [matched results](results.json) with their [manifest](manifest.json). The 1× reserve check is recorded in the [rerun results](reserve-c1-rerun.json) and [rerun manifest](reserve-c1-rerun-manifest.json).
+
+The current manuscript uses the [20-block demand spread replication](../spread-replication/README.md).

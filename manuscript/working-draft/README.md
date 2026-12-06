@@ -6,4 +6,4 @@ This revision compares Rollback DDRF, Catch-up DDRF, and Precomputed DDRF. The m
 latexmk -pdf main.tex
 ```
 
-See the [matched benchmark](../../experiments/runs/dynamic-drf-comparison/README.md) for the results and replay commands. The [4 December manuscript](../draft-04.12.2026/) records the earlier study.
+See the [matched benchmark](../../experiments/runs/spread-replication/README.md) for the results and replay commands. The [4 December manuscript](../draft-04.12.2026/) records the earlier study.
