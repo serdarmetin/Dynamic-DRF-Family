@@ -48,7 +48,7 @@ Precomputed DDRF (2\%) & 89.95 & 92.36 & 1.59 & 0.547 & 2,142.0 & 3.37 \\
 \end{table*}
 Both iterative variants achieved higher mean utilisation than either precomputed setting at every capacity multiplier. Their utilisation differed by less than 0.2 percentage points per resource. At $\alpha=4$, catch-up reduced median scheduler time from 52.43 to 33.95 ms and median task stops from 24,794.5 to 15,904 relative to rollback. All completed newcomers received first service in these workloads.
 
-As capacity quadrupled, median scheduler time rose from 9.42 to 33.95 ms for catch-up and from 14.61 to 52.43 ms for rollback. Precomputed scheduler time stayed comparatively stable at each reserve setting, consistent with the capacity-scaling results for static PDRF \cite{metin2025precomputed}. Its task stops rose with capacity despite the relatively stable scheduler time.
+As capacity quadrupled, median scheduler time rose from 9.42 to 33.95 ms for CDDRF and from 14.61 to 52.43 ms for RDDRF. Zero-reserve PDDRF stayed comparatively stable at 16.16, 15.89, and 16.90 ms across the three multipliers. The rise in scheduler time for the heap-based variants accounts for the crossover. Both were faster than zero-reserve PDDRF at base capacity, and zero-reserve PDDRF was faster at twice and four times base capacity. This scaling pattern is consistent with the results for static PDRF \cite{metin2025precomputed}. PDDRF task stops rose as capacity increased.
 
 \subsection{Reserve sensitivity}
 
