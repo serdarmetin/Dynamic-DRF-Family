@@ -3,14 +3,17 @@
 Run the manuscript's one-second comparison from the repository root on Linux:
 
 ```sh
-python3 experiments/runs/full_timing.py --seconds-per-unit 1 --output experiments/runs/full-timing-laptop-1s
+python3 experiments/runs/full_timing.py --seconds-per-unit 1 --output ./dpdrf-replay-1s
 ```
+
+Choose a fresh output directory for a new run. The repository's saved laptop
+results have a manifest for the original run and host.
 
 The runner builds the schedulers and pins itself and its child processes to one
 logical CPU. This command runs 72 main trials and 32 duration-mixture trials.
-Omitting the selector also runs the archived one-minute workload mapping. Use
+Omitting `--seconds-per-unit` runs both the one-second and one-minute mappings. Use
 `--study main` or `--study duration` to run either study separately. To resume,
-rerun the command with the same output directory and source checkout. Finished
+rerun the command with the same output directory, source checkout, and runtime environment. Finished
 configurations are skipped. Use one runner per output directory.
 
 Every case saves the matched workload and capacities, compressed raw JSONL,
