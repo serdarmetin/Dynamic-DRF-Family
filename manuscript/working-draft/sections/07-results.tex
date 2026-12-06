@@ -1,16 +1,16 @@
 \section{Results}
 \label{sec:results}
-Tables~\ref{tab:capacity-1}--\ref{tab:capacity-4} compare four configurations separately at each capacity multiplier. Each table covers 60 matched workloads across three spread settings and 20 blocks. Utilisation is a per-resource mean, and other columns report workload medians. Wait is mean first-service wait among served completed newcomers. Stops exclude ordinary departures.
+Tables~\ref{tab:capacity-1}--\ref{tab:capacity-4} compare four configurations separately at each capacity multiplier. Each table covers 60 matched workloads across three spread settings and 20 blocks. All columns report arithmetic means across workloads. Utilisation is reported separately for each resource. Wait is mean first-service wait among served completed newcomers. Stops exclude ordinary departures.
 \begin{table*}[t]
 \centering\small
 \begin{tabular}{lrrrrr}
 \toprule
 Policy & R1 (\%) & R2 (\%) & Wait ($\mu$s) & Stops & Scheduler (ms) \\
 \midrule
-Catch-up DDRF & 97.45 & 96.76 & 2.06 & 3,277.5 & 17.24 \\
-Rollback DDRF & 97.44 & 96.66 & 2.77 & 6,345.0 & 25.36 \\
-Precomputed DDRF (0\%) & 94.44 & 93.78 & 12.64 & 1,122.0 & 25.84 \\
-Precomputed DDRF (2\%) & 93.39 & 92.73 & 2.78 & 734.5 & 5.76 \\
+Catch-up DDRF & 97.45 & 96.76 & 4.54 & 3,316.6 & 17.24 \\
+Rollback DDRF & 97.44 & 96.66 & 6.35 & 7,975.9 & 29.55 \\
+Precomputed DDRF (0\%) & 94.44 & 93.78 & 12.75 & 1,319.6 & 25.78 \\
+Precomputed DDRF (2\%) & 93.39 & 92.73 & 2.85 & 918.5 & 5.96 \\
 \bottomrule
 \end{tabular}
 \caption{Results at capacity multiplier $\alpha=1$ across 60 matched workloads.}
@@ -22,10 +22,10 @@ Precomputed DDRF (2\%) & 93.39 & 92.73 & 2.78 & 734.5 & 5.76 \\
 \toprule
 Policy & R1 (\%) & R2 (\%) & Wait ($\mu$s) & Stops & Scheduler (ms) \\
 \midrule
-Catch-up DDRF & 97.54 & 96.90 & 2.00 & 7,108.5 & 30.53 \\
-Rollback DDRF & 97.53 & 96.81 & 2.80 & 12,309.0 & 47.27 \\
-Precomputed DDRF (0\%) & 93.94 & 93.27 & 12.05 & 1,414.5 & 24.91 \\
-Precomputed DDRF (2\%) & 92.76 & 92.13 & 2.33 & 1,162.5 & 5.14 \\
+Catch-up DDRF & 97.54 & 96.90 & 8.63 & 7,207.6 & 31.08 \\
+Rollback DDRF & 97.53 & 96.81 & 3.04 & 15,412.5 & 52.99 \\
+Precomputed DDRF (0\%) & 93.94 & 93.27 & 12.38 & 1,776.9 & 24.90 \\
+Precomputed DDRF (2\%) & 92.76 & 92.13 & 2.46 & 1,320.9 & 5.30 \\
 \bottomrule
 \end{tabular}
 \caption{Results at capacity multiplier $\alpha=2$ across 60 matched workloads.}
@@ -37,24 +37,24 @@ Precomputed DDRF (2\%) & 92.76 & 92.13 & 2.33 & 1,162.5 & 5.14 \\
 \toprule
 Policy & R1 (\%) & R2 (\%) & Wait ($\mu$s) & Stops & Scheduler (ms) \\
 \midrule
-Catch-up DDRF & 97.56 & 96.91 & 2.29 & 15,886.5 & 62.82 \\
-Rollback DDRF & 97.55 & 96.86 & 2.84 & 24,777.5 & 94.15 \\
-Precomputed DDRF (0\%) & 93.41 & 92.77 & 11.69 & 2,110.5 & 24.29 \\
-Precomputed DDRF (2\%) & 92.27 & 91.64 & 2.09 & 1,806.5 & 4.62 \\
+Catch-up DDRF & 97.56 & 96.91 & 7.17 & 15,666.8 & 63.84 \\
+Rollback DDRF & 97.55 & 96.86 & 3.62 & 30,785.5 & 106.69 \\
+Precomputed DDRF (0\%) & 93.41 & 92.77 & 12.26 & 2,853.7 & 24.65 \\
+Precomputed DDRF (2\%) & 92.27 & 91.64 & 2.17 & 2,142.9 & 4.66 \\
 \bottomrule
 \end{tabular}
 \caption{Results at capacity multiplier $\alpha=4$ across 60 matched workloads.}
 \label{tab:capacity-4}
 \end{table*}
-Both heap-based variants achieved higher mean utilisation than the precomputed configurations at each capacity. At four times base capacity, CDDRF used 62.82 ms of median scheduler time and incurred 15,886.5 median task stops, compared with 94.15 ms and 24,777.5 stops for RDDRF. Among completed newcomer sessions, four ended without first service under CDDRF, one under each of the two main PDDRF configurations, and none under RDDRF.
+Both heap-based variants achieved higher mean utilisation than the precomputed configurations at each capacity. At four times base capacity, CDDRF used 63.84 ms of mean scheduler time and incurred 15,666.8 mean task stops, compared with 106.69 ms and 30,785.5 stops for RDDRF. Among completed newcomer sessions, four ended without first service under CDDRF, one under each of the two main PDDRF configurations, and none under RDDRF.
 
-As capacity quadrupled, median scheduler time rose from 17.24 to 62.82 ms for CDDRF and from 25.36 to 94.15 ms for RDDRF. Zero-reserve PDDRF stayed comparatively stable at 25.84, 24.91, and 24.29 ms. At base capacity, CDDRF was faster than zero-reserve PDDRF, and their ordering reversed at the larger capacities as CDDRF's scheduler time rose. RDDRF and zero-reserve PDDRF had similar medians at base capacity, differing by less than 0.5 ms, before separating at the larger capacities. The stable scheduler time of PDDRF is consistent with the capacity-scaling results for static PDRF \cite{metin2025precomputed}.
+As capacity quadrupled, mean scheduler time rose from 17.24 to 63.84 ms for CDDRF and from 29.55 to 106.69 ms for RDDRF. Zero-reserve PDDRF stayed comparatively stable at 25.78, 24.90, and 24.65 ms. CDDRF was faster than zero-reserve PDDRF at base capacity, and their ordering reversed at the larger capacities as CDDRF's scheduler time rose. RDDRF was slower than zero-reserve PDDRF at all three multipliers. The stable scheduler time of PDDRF is consistent with the capacity-scaling results for static PDRF \cite{metin2025precomputed}.
 
 \subsection{Sensitivity to demand spread}
 
 Tables~\ref{tab:spread-1}--\ref{tab:spread-4} report scheduler time and task stops separately by spread at each capacity. At four times base capacity, increasing spread from 0.05 to 0.25 increased task stops in all 20 blocks for each main configuration (all Holm-adjusted $p=1.34\times10^{-5}$). The median paired high-to-low stop ratios were 1.24 for CDDRF, 2.75 for RDDRF, and 2.57 for each of the two PDDRF configurations. The proportional increase for CDDRF was smaller than for RDDRF and zero-reserve PDDRF in all 20 blocks and smaller than for 2\% PDDRF in 19 of 20 (adjusted $p\le4.01\times10^{-5}$). The absolute median increase for CDDRF exceeded that of either PDDRF configuration, which started from lower stop counts.
 
-At four times base capacity, the median scheduler time between the lowest and highest spreads rose from 51.11 to 71.96 ms for CDDRF and from 60.19 to 146.76 ms for RDDRF. Median PDDRF time changed from 22.54 to 25.49 ms at zero reserve and from 4.78 to 4.69 ms at 2\% reserve.
+At four times base capacity, mean scheduler time between the lowest and highest spreads rose from 53.14 to 74.14 ms for CDDRF and from 62.15 to 163.00 ms for RDDRF. Mean PDDRF time changed from 22.94 to 26.15 ms at zero reserve and from 4.73 to 4.72 ms at 2\% reserve.
 
 \begin{table*}[t]
 \centering\small
@@ -64,13 +64,13 @@ At four times base capacity, the median scheduler time between the lowest and hi
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
 Policy & 0.05 & 0.15 & 0.25 & 0.05 & 0.15 & 0.25 \\
 \midrule
-Catch-up DDRF & 15.43 & 17.61 & 17.80 & 3,311.5 & 3,463.0 & 3,036.0 \\
-Rollback DDRF & 18.25 & 25.12 & 39.65 & 3,550.5 & 6,345.0 & 11,449.0 \\
-Precomputed DDRF (0\%) & 23.87 & 25.70 & 27.58 & 773.0 & 1,122.0 & 1,924.5 \\
-Precomputed DDRF (2\%) & 5.68 & 5.35 & 6.47 & 502.5 & 732.0 & 1,332.5 \\
+Catch-up DDRF & 15.85 & 17.30 & 18.57 & 3,449.4 & 3,405.4 & 3,094.8 \\
+Rollback DDRF & 18.93 & 25.19 & 44.52 & 3,728.2 & 6,412.9 & 13,786.7 \\
+Precomputed DDRF (0\%) & 23.69 & 25.43 & 28.23 & 759.0 & 1,119.8 & 2,080.0 \\
+Precomputed DDRF (2\%) & 5.80 & 5.50 & 6.57 & 500.1 & 748.9 & 1,506.7 \\
 \bottomrule
 \end{tabular}
-\caption{Median scheduler time and task stops by demand spread at capacity multiplier $\alpha=1$. Each spread uses 20 matched workload blocks.}
+\caption{Mean scheduler time and task stops by demand spread at capacity multiplier $\alpha=1$. Each spread uses 20 matched workload blocks.}
 \label{tab:spread-1}
 \end{table*}
 
@@ -82,13 +82,13 @@ Precomputed DDRF (2\%) & 5.68 & 5.35 & 6.47 & 502.5 & 732.0 & 1,332.5 \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
 Policy & 0.05 & 0.15 & 0.25 & 0.05 & 0.15 & 0.25 \\
 \midrule
-Catch-up DDRF & 27.41 & 30.68 & 33.61 & 6,797.0 & 7,543.0 & 7,369.5 \\
-Rollback DDRF & 30.54 & 47.27 & 72.02 & 7,543.5 & 12,309.0 & 20,872.5 \\
-Precomputed DDRF (0\%) & 22.95 & 23.00 & 25.16 & 1,003.5 & 1,414.5 & 2,401.0 \\
-Precomputed DDRF (2\%) & 5.12 & 5.32 & 5.04 & 753.5 & 1,162.5 & 1,769.5 \\
+Catch-up DDRF & 27.65 & 31.08 & 34.52 & 6,844.9 & 7,494.4 & 7,283.4 \\
+Rollback DDRF & 31.52 & 49.52 & 77.93 & 7,707.7 & 12,508.1 & 26,021.7 \\
+Precomputed DDRF (0\%) & 23.75 & 24.92 & 26.04 & 1,025.9 & 1,401.7 & 2,903.1 \\
+Precomputed DDRF (2\%) & 5.19 & 5.46 & 5.25 & 764.0 & 1,125.7 & 2,072.9 \\
 \bottomrule
 \end{tabular}
-\caption{Median scheduler time and task stops by demand spread at capacity multiplier $\alpha=2$. Each spread uses 20 matched workload blocks.}
+\caption{Mean scheduler time and task stops by demand spread at capacity multiplier $\alpha=2$. Each spread uses 20 matched workload blocks.}
 \label{tab:spread-2}
 \end{table*}
 
@@ -100,20 +100,20 @@ Precomputed DDRF (2\%) & 5.12 & 5.32 & 5.04 & 753.5 & 1,162.5 & 1,769.5 \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
 Policy & 0.05 & 0.15 & 0.25 & 0.05 & 0.15 & 0.25 \\
 \midrule
-Catch-up DDRF & 51.11 & 64.09 & 71.96 & 13,552.0 & 16,574.5 & 16,396.5 \\
-Rollback DDRF & 60.19 & 94.15 & 146.76 & 15,284.0 & 24,777.5 & 42,426.0 \\
-Precomputed DDRF (0\%) & 22.54 & 24.76 & 25.49 & 1,585.0 & 2,110.5 & 3,778.0 \\
-Precomputed DDRF (2\%) & 4.78 & 4.45 & 4.69 & 1,201.5 & 1,828.5 & 2,819.0 \\
+Catch-up DDRF & 53.14 & 64.24 & 74.14 & 13,587.6 & 16,532.0 & 16,880.8 \\
+Rollback DDRF & 62.15 & 94.92 & 163.00 & 15,512.5 & 24,930.1 & 51,914.0 \\
+Precomputed DDRF (0\%) & 22.94 & 24.87 & 26.15 & 1,520.3 & 2,311.6 & 4,729.1 \\
+Precomputed DDRF (2\%) & 4.73 & 4.52 & 4.72 & 1,180.5 & 1,812.5 & 3,435.6 \\
 \bottomrule
 \end{tabular}
-\caption{Median scheduler time and task stops by demand spread at capacity multiplier $\alpha=4$. Each spread uses 20 matched workload blocks.}
+\caption{Mean scheduler time and task stops by demand spread at capacity multiplier $\alpha=4$. Each spread uses 20 matched workload blocks.}
 \label{tab:spread-4}
 \end{table*}
 
 \FloatBarrier
 \subsection{Reserve sensitivity}
 
-Table~\ref{tab:reserve-sensitivity} compares the four reserves on the 60 base-capacity workloads. A 2\% reserve reduced median scheduler time by 78\% relative to zero reserve, with mean utilisation about 1.05 percentage points lower on each resource. At base capacity, larger reserves further reduced median scheduler time, task stops, and mean utilisation. Each positive reserve also had lower median scheduler time and fewer stops than either heap-based variant at base capacity, and the 2\% setting retained both advantages at the larger multipliers.
+Table~\ref{tab:reserve-sensitivity} compares the four reserves on the 60 base-capacity workloads. A 2\% reserve reduced mean scheduler time by 77\% relative to zero reserve, with mean utilisation about 1.05 percentage points lower on each resource. At base capacity, larger reserves further reduced mean scheduler time, task stops, and mean utilisation. Each positive reserve also had lower mean scheduler time and fewer stops than either heap-based variant at base capacity, and the 2\% setting retained both advantages at the larger multipliers.
 
 \begin{table*}[t]
 \centering\small
@@ -121,10 +121,10 @@ Table~\ref{tab:reserve-sensitivity} compares the four reserves on the 60 base-ca
 \toprule
 Reserve & R1 (\%) & R2 (\%) & Scheduler (ms) & Stops \\
 \midrule
-0\% & 94.44 & 93.78 & 25.84 & 1,122.0 \\
-2\% & 93.39 & 92.73 & 5.76 & 734.5 \\
-4\% & 92.29 & 91.66 & 3.41 & 694.5 \\
-7.5\% & 90.66 & 90.02 & 2.04 & 686.5 \\
+0\% & 94.44 & 93.78 & 25.78 & 1,319.6 \\
+2\% & 93.39 & 92.73 & 5.96 & 918.5 \\
+4\% & 92.29 & 91.66 & 3.41 & 804.5 \\
+7.5\% & 90.66 & 90.02 & 2.07 & 742.8 \\
 \bottomrule
 \end{tabular}
 \caption{Precomputed DDRF reserve sensitivity at base capacity ($\alpha=1$) across 60 matched workloads.}

@@ -48,12 +48,12 @@ def main():
                                 "share_p05_pct", "unserved")}
         capacity_rows.append(dict(capacity=capacity, policy=policy,
                                   **{f: stats.mean(pooled[f]) for f in ("cpu_pct", "memory_pct")},
-                                  **{f: stats.median(pooled[f]) if pooled[f] else None
+                                  **{f: stats.mean(pooled[f]) if pooled[f] else None
                                      for f in ("scheduler_ms", "stops", "wait_us", "share_p05_pct")},
                                   unserved=int(sum(pooled["unserved"]))))
         for spread in SPREADS:
             spread_rows.append(dict(capacity=capacity, spread=spread, policy=policy,
-                                    **{f: stats.median(values(spread, capacity, policy, f))
+                                    **{f: stats.mean(values(spread, capacity, policy, f))
                                        for f in ("scheduler_ms", "stops")}))
 
     primary = []
