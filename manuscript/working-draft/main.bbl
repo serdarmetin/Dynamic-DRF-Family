@@ -1,0 +1,96 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{ghodsi2011drf}
+A.~Ghodsi, M.~Zaharia, B.~Hindman, A.~Konwinski, S.~Shenker, I.~Stoica,
+  Dominant resource fairness: Fair allocation of multiple resource types, in:
+  8th USENIX Symposium on Networked Systems Design and Implementation, USENIX
+  Association, 2011.
+
+\bibitem{metin2025precomputed}
+S.~Metin, Precomputed dominant resource fairness, arXiv:2507.08846v5, revised 2
+  November 2026. \url{https://arxiv.org/abs/2507.08846v5} (2025).
+
+\bibitem{parkes2015beyond}
+D.~C. Parkes, A.~D. Procaccia, N.~Shah, Beyond dominant resource fairness:
+  Extensions, limitations, and indivisibilities, ACM Transactions on Economics
+  and Computation 3~(1) (2015) 1--22, \url{https://doi.org/10.1145/2739040}.
+\newblock \href {https://doi.org/10.1145/2739040} {\path{doi:10.1145/2739040}}.
+
+\bibitem{wang2013drfh}
+W.~Wang, B.~Li, B.~Liang, Dominant resource fairness in cloud computing systems
+  with heterogeneous servers, arXiv:1308.0083,
+  \url{https://arxiv.org/abs/1308.0083} (2013).
+
+\bibitem{kash2014dynamic}
+I.~Kash, A.~D. Procaccia, N.~Shah, No agent left behind: Dynamic fair division
+  of multiple resources, Journal of Artificial Intelligence Research 51 (2014)
+  579--603, \url{https://doi.org/10.1613/jair.4405}.
+
+\bibitem{li2015note}
+W.~Li, X.~Liu, X.~Zhang, X.~Zhang, A note on the dynamic dominant resource
+  fairness mechanism, arXiv:1509.07935, \url{https://arxiv.org/abs/1509.07935}
+  (2015).
+
+\bibitem{li2015bounded}
+W.~Li, X.~Liu, X.~Zhang, X.~Zhang, Dynamic fair allocation of multiple
+  resources with bounded number of tasks in cloud computing systems, Multiagent
+  and Grid Systems 11~(4), \url{https://doi.org/10.3233/MGS-150238} (2015).
+\newblock \href {https://doi.org/10.3233/MGS-150238}
+  {\path{doi:10.3233/MGS-150238}}.
+
+\bibitem{psomas2017dynamic}
+C.~A. Psomas, Algorithmic mechanism design in dynamic environments, Ph.D.
+  thesis, University of California, Berkeley,
+  \url{https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/EECS-2017-89.html}
+  (2017).
+
+\bibitem{fikioris2024dynamic}
+G.~Fikioris, R.~Agarwal, {\'E}.~Tardos, Incentives in dominant resource fair
+  allocation under dynamic demands, in: Algorithmic Game Theory, Springer,
+  2024, pp. 108--125, \url{https://doi.org/10.1007/978-3-031-71033-9_7}.
+\newblock \href {https://doi.org/10.1007/978-3-031-71033-9_7}
+  {\path{doi:10.1007/978-3-031-71033-9_7}}.
+
+\bibitem{vuppalapati2023karma}
+M.~Vuppalapati, G.~Fikioris, R.~Agarwal, A.~Cidon, A.~Khandelwal,
+  {\'E}.~Tardos, Karma: Resource allocation for dynamic demands, in: 17th
+  USENIX Symposium on Operating Systems Design and Implementation, 2023,
+  \url{https://www.usenix.org/conference/osdi23/presentation/vuppalapati}.
+
+\bibitem{vardi2022dynamic}
+S.~Vardi, A.~Psomas, E.~Friedman, Dynamic fair resource division, Mathematics
+  of Operations Research 47~(2) (2022) 945--968,
+  \url{https://doi.org/10.1287/moor.2021.1155}.
+\newblock \href {https://doi.org/10.1287/moor.2021.1155}
+  {\path{doi:10.1287/moor.2021.1155}}.
+
+\bibitem{im2020disruptions}
+S.~Im, B.~Moseley, K.~Munagala, K.~Pruhs, Dynamic weighted fairness with
+  minimal disruptions, arXiv:2001.06841, \url{https://arxiv.org/abs/2001.06841}
+  (2020).
+
+\bibitem{friedman2017controlled}
+E.~J. Friedman, C.-A. Psomas, S.~Vardi, Controlled dynamic fair division, in:
+  Proceedings of the 2017 ACM Conference on Economics and Computation, 2017,
+  \url{https://www.cs.cmu.edu/~cpsomas/EC17_CDFD.pdf}.
+
+\bibitem{kueuefairsharing}
+{Kubernetes SIG Scheduling}, Kueue fair sharing, Kueue documentation, version
+  0.21, \url{https://kueue.sigs.k8s.io/v0.21/docs/concepts/fair_sharing/}.
+
+\bibitem{hadoopfairscheduler}
+{Apache Software Foundation}, Apache hadoop fair scheduler, Apache Hadoop
+  documentation, version 3.5.0,
+  \url{https://hadoop.apache.org/docs/current/hadoop-yarn/hadoop-yarn-site/FairScheduler}.
+
+\bibitem{zeidan2026dependency}
+B.~Zeidan, F.~Fossati, S.~Hoteit, S.~Secci, Dependency-aware dominant resource
+  fairness for multi-tenant multi-resource systems, arXiv:2606.25540,
+  \url{https://arxiv.org/abs/2606.25540} (2026).
+
+\end{thebibliography}
