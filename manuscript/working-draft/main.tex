@@ -24,7 +24,7 @@
 
 \usepackage{microtype}
 \usepackage{xcolor}
-\usepackage[pdftex,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
 \usepackage{enumitem}
 \usepackage{placeins}
 \setlist{nosep}
@@ -35,15 +35,15 @@
 \newcommand{\Prb}{\mathbb P}
 \newcommand{\ind}{\mathbf 1}
 \newcommand{\pos}[1]{[#1]_+}
-\newcommand{\DP}{DPDRF}
+\newcommand{\DP}{Precomputed DDRF}
 \newcommand{\repo}{\url{https://github.com/serdarmetin/Dynamic-Precomputed-Dominant-Resource-Fairness}}
 \setlength{\emergencystretch}{2em}
-\hypersetup{pdftitle={Dynamic Dominant Resource Fairness with Double-Heap Rebalancing and Precomputed Allocation},
+\hypersetup{pdftitle={The Dynamic DRF Family: Rollback, Catch-up, and Precomputed Allocation},
             pdfauthor={Serdar Metin},pdfsubject={Working research manuscript}}
-\newcommand{\ManuscriptTitle}{Dynamic Dominant Resource Fairness with Double-Heap Rebalancing and Precomputed Allocation}
+\newcommand{\ManuscriptTitle}{The Dynamic DRF Family: Rollback, Catch-up, and Precomputed Allocation}
 \newcommand{\ManuscriptAuthor}{Serdar Metin}
 \newcommand{\ManuscriptAbstract}{%
-In a dynamic resource pool, incumbent allocations can preserve an advantage for early arrivals and leave newcomers waiting. We compare double-heap Dominant Resource Fairness (DRF) with Dynamic Precomputed Dominant Resource Fairness (DPDRF). Double-heap DRF grants or reclaims one task at a time using heaps ordered by allocated dominant share. It rests within a one-task tolerance, with priority for users awaiting first service. DPDRF admits users from residual capacity at a retained allocation level and applies net task-count changes when it recomputes. A configurable reserve trades immediate utilisation for room to admit later arrivals. Across 18 matched workload cases, all five evaluated settings served every completed newcomer. Double-heap DRF achieved higher mean utilisation on both resources than DPDRF at each tested reserve (0\%, 2\%, 4\%, and 7.5\%). Double-heap DRF stopped more tasks at every capacity multiplier, and its median scheduler time rose from 9.49 to 35.99 ms as capacity quadrupled. DPDRF scheduler time stayed comparatively stable at each reserve setting. A 2\% reserve cut DPDRF median scheduler time by about 75--80\% relative to zero reserve while reducing mean utilisation by about 1.1--1.2 percentage points per resource. The comparison quantifies the trade-off between utilisation and the frequency of task interruptions.
+Arrivals and departures change the allocations needed to maintain dominant resource fairness. We study three dynamic variants. Rollback DDRF and Catch-up DDRF use two heaps for bidirectional iteration, assigning tasks through the forward heap and reclaiming them through the backward heap. Rollback DDRF reproduces fresh non-skipping DRF once rebalancing settles. Catch-up DDRF uses the incumbent minimum share at arrival as a reclamation target. Precomputed DDRF computes target counts directly, admits newcomers from residual capacity, and applies net changes at recomputation. Across 18 matched workloads, scheduler time rose with capacity for both double-heap variants and stayed comparatively stable for Precomputed DDRF at each reserve setting. The double-heap variants achieved higher mean resource utilisation, and Catch-up DDRF used less scheduler time and stopped fewer tasks than Rollback DDRF. At four times the base capacity, a 2\% reserve reduced Precomputed DDRF scheduler time from 16.90 to 3.37 ms relative to zero reserve, with a utilisation reduction of about 1.2 percentage points per resource.
 }
 
 
@@ -59,7 +59,7 @@ In a dynamic resource pool, incumbent allocations can preserve an advantage for 
 \input{sections/01-introduction}
 \input{sections/02-related-work}
 \input{sections/03-model}
-\input{sections/03-two-heap}
+\input{sections/03-iterative}
 \input{sections/04-plain}
 \input{sections/05-extension}
 \input{sections/06-experimental-design}

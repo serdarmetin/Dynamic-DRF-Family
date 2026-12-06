@@ -1,12 +1,12 @@
-# Dynamic Precomputed Dominant Resource Fairness
+# The Dynamic DRF Family
 
 [Working manuscript](manuscript/working-draft/README.md) · [Current replay instructions](experiments/runs/dynamic-drf-comparison/README.md) · [Scheduler implementations](implementations/README.md)
 
 This study compares dynamic schedulers that maintain fair allocations as users arrive and depart from a shared resource pool.
 
-- **Target-based DRF** uses the minimum allocated dominant share at the time of arrival as the newcomer's catch-up target. It ranks potential donors by their current allocated share.
-- **Reverse-order DRF** ranks donors by their share after removing one task. When the next task cannot fit, it reclaims a running task only if that task comes later in the static assignment order. With the same deterministic tie-breakers and a fixed active set during rebalancing, the settled allocation matches fresh non-skipping DRF.
-- **Dynamic Precomputed Dominant Resource Fairness (DPDRF)** computes target task counts directly, admits users from residual capacity between recomputations, and applies net task-count changes. A configurable reserve trades immediate utilisation for room to admit later arrivals.
+- **Catch-up DDRF** uses the minimum allocated dominant share at the time of arrival as the newcomer's catch-up target. It ranks potential donors by their current allocated share.
+- **Rollback DDRF** ranks donors by their share after removing one task. When the next task cannot fit, it reclaims a running task only if that task comes later in the static assignment order. With the same deterministic tie-breakers and a fixed active set during rebalancing, the settled allocation matches fresh non-skipping DRF.
+- **Precomputed DDRF** computes target task counts directly, admits users from residual capacity between recomputations, and applies net task-count changes. A configurable reserve trades immediate utilisation for room to admit later arrivals.
 
 ## Benchmark development
 
@@ -22,7 +22,7 @@ The [current comparison](experiments/runs/dynamic-drf-comparison/README.md) repl
 
 | Directory | Contents |
 | --- | --- |
-| [`manuscript/working-draft/`](manuscript/working-draft/README.md) | LaTeX manuscript for the original double-heap comparison. |
+| [`manuscript/working-draft/`](manuscript/working-draft/README.md) | Working LaTeX manuscript for Rollback, Catch-up, and Precomputed DDRF. |
 | [`implementations/`](implementations/README.md) | Dynamic DRF variants, DPDRF, the shared C timing controller, and analysis tools. |
 | [`experiments/`](experiments/README.md) | Benchmark index and earlier pilot studies. |
 | [`docs/`](docs/README.md) | Development notes and analyses. The [DPDRF model guide](DPDRF-model.md) documents the pre-transition model and benchmark. |

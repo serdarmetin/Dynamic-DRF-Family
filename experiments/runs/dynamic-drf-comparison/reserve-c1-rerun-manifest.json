@@ -1,0 +1,25 @@
+{
+  "base_commit": "a5832124a7f3eb390ca154d2574558e0a278e6d0",
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": 0,
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "source_sha256": {
+    "Makefile": "74cf15ce0667c55c7d147e1d843226c2c22c81e7c4ae133eaf7b082d65e1d2f8",
+    "controller.c": "ad8b7d6e40743be83aae8f44bd702724a5a727d6b9e32f1dfe958149176bd54d",
+    "run_c.py": "5c1a95942714b699177cede466aba25383e4f8f66f6ad1e86e21f3946e6359e3",
+    "scheduler_balanced_drf.c": "685343238017b6537aba4bd511597e6a96fe30c4e137a8e5e729d4fd1e598db7",
+    "scheduler_dpdrf.c": "8f337cfea03163c0e6c4d81c9616cde2737b6bc31800971b9ae53950d1103caf",
+    "scheduler_dpdrf.h": "36738a2e9c51b8eeb04d5b11e90d79a27a787f00ab0d119dfa797f34b02a8e0f",
+    "scheduler_internal.h": "9090738ed14c01ffbc5e737d24d5f50f022f698d05d7e13778e8638b269c2e73",
+    "scheduler_reverse_drf.c": "37056d6919f2a9f0aa562e06ab35907f014353d9c9f9994479674ed7d6439ba8",
+    "scheduler_target_drf.c": "67e86b58d637a14251893cda7cd93efa79bb346add2283d0bfacb946ff289717"
+  },
+  "workload_sha256": {
+    "r0-s0.05-c1-t1-exponential": "11178d7643094a0133e480fda17f67510afc7f5bd5132c0c8f057b7a674e1192",
+    "r0-s0.15-c1-t1-exponential": "251a1bc9bcd62bb9fb7d6de880432acd0492f36cf7f39c267f1c6cabacfcd692",
+    "r0-s0.25-c1-t1-exponential": "5ad7eebc71dda12235087789d20063ea71ab3f02eed541b8532a6493aa88bdbf",
+    "r1-s0.05-c1-t1-exponential": "df67a9a83d74423bd74c92d20be26442a471f2f2a9aedbf9a5bf4e8e68856c8c",
+    "r1-s0.15-c1-t1-exponential": "b4f8fc78ed3d357edb3eec504c08039366704950a36122679d3072bfca27c30d",
+    "r1-s0.25-c1-t1-exponential": "00189dd590593150cc39fbb6c7d294ee4de75b21b7d8a3f4c1a66b901c05398d"
+  }
+}

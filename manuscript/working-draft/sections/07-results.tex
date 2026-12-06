@@ -1,73 +1,71 @@
 \section{Results}
 \label{sec:results}
-
-Tables~\ref{tab:capacity-1}--\ref{tab:capacity-4} compare the five settings separately at each capacity multiplier. Each table covers six matched workloads, comprising three demand spreads and two workload blocks. Utilisation is reported as the mean for each resource. Other columns report workload medians. Wait is the workload mean first-service wait among served completed newcomers. Share p05 is the fifth percentile of session-average share among completed newcomers. Long/short compares the mean service of the longest and shortest duration quarters. Stops exclude ordinary departures.
-
+Tables~\ref{tab:capacity-1}--\ref{tab:capacity-4} compare four configurations separately at each capacity multiplier. Each table covers six matched workloads. Utilisation is a per-resource mean, and other columns report workload medians. Wait is mean first-service wait among served completed newcomers. Share p05 is the fifth percentile of session-average allocated dominant share. Stops exclude ordinary departures.
 \begin{table*}[t]
-\centering
-\small
-\begin{tabular}{lrrrrrrr}
+\centering\small
+\begin{tabular}{lrrrrrr}
 \toprule
-Policy & R1 (\%) & R2 (\%) & Wait ($\mu$s) & Share p05 (\%) & Stops & Scheduler (ms) & Long/short \\
+Policy & R1 (\%) & R2 (\%) & Wait ($\mu$s) & Share p05 (\%) & Stops & Scheduler (ms) \\
 \midrule
-Double-heap DRF & 94.39 & 97.23 & 1.00 & 0.499 & 3,430.5 & 9.49 & 1.052 \\
-DPDRF (0\%) & 91.63 & 94.49 & 8.37 & 0.506 & 1,307.5 & 16.24 & 0.949 \\
-DPDRF (2\%) & 90.55 & 93.31 & 1.82 & 0.486 & 865.5 & 4.01 & 0.930 \\
-DPDRF (4\%) & 89.27 & 91.92 & 1.07 & 0.475 & 696.0 & 2.31 & 0.934 \\
-DPDRF (7.5\%) & 87.18 & 89.91 & 0.52 & 0.472 & 620.5 & 1.17 & 0.911 \\
+Catch-up DDRF & 94.40 & 97.23 & 1.09 & 0.499 & 3,213.0 & 9.42 \\
+Rollback DDRF & 94.23 & 97.15 & 1.54 & 0.516 & 6,501.0 & 14.61 \\
+Precomputed DDRF (0\%) & 91.63 & 94.49 & 8.19 & 0.506 & 1,307.5 & 16.16 \\
+Precomputed DDRF (2\%) & 90.55 & 93.31 & 1.79 & 0.486 & 865.5 & 3.82 \\
 \bottomrule
 \end{tabular}
-\caption{Results for capacity multiplier $\alpha=1$ across six matched workloads.}
+\caption{Results at capacity multiplier $\alpha=1$ across six matched workloads.}
 \label{tab:capacity-1}
 \end{table*}
-
 \begin{table*}[t]
-\centering
-\small
-\begin{tabular}{lrrrrrrr}
+\centering\small
+\begin{tabular}{lrrrrrr}
 \toprule
-Policy & R1 (\%) & R2 (\%) & Wait ($\mu$s) & Share p05 (\%) & Stops & Scheduler (ms) & Long/short \\
+Policy & R1 (\%) & R2 (\%) & Wait ($\mu$s) & Share p05 (\%) & Stops & Scheduler (ms) \\
 \midrule
-Double-heap DRF & 94.65 & 97.16 & 1.01 & 0.560 & 8,035.0 & 18.23 & 1.013 \\
-DPDRF (0\%) & 91.37 & 93.89 & 8.01 & 0.539 & 1,638.0 & 15.87 & 0.967 \\
-DPDRF (2\%) & 90.32 & 92.75 & 1.90 & 0.537 & 1,476.0 & 3.93 & 0.954 \\
-DPDRF (4\%) & 88.62 & 90.99 & 0.82 & 0.523 & 1,111.0 & 1.78 & 0.954 \\
-DPDRF (7.5\%) & 87.83 & 90.09 & 0.51 & 0.521 & 1,156.0 & 1.16 & 0.945 \\
+Catch-up DDRF & 94.66 & 97.16 & 1.15 & 0.559 & 7,107.0 & 17.45 \\
+Rollback DDRF & 94.50 & 97.14 & 1.43 & 0.562 & 12,439.5 & 26.35 \\
+Precomputed DDRF (0\%) & 91.37 & 93.89 & 8.03 & 0.539 & 1,638.0 & 15.89 \\
+Precomputed DDRF (2\%) & 90.32 & 92.75 & 1.91 & 0.537 & 1,476.0 & 3.97 \\
 \bottomrule
 \end{tabular}
-\caption{Results for capacity multiplier $\alpha=2$ across six matched workloads.}
+\caption{Results at capacity multiplier $\alpha=2$ across six matched workloads.}
 \label{tab:capacity-2}
 \end{table*}
-
 \begin{table*}[t]
-\centering
-\small
-\begin{tabular}{lrrrrrrr}
+\centering\small
+\begin{tabular}{lrrrrrr}
 \toprule
-Policy & R1 (\%) & R2 (\%) & Wait ($\mu$s) & Share p05 (\%) & Stops & Scheduler (ms) & Long/short \\
+Policy & R1 (\%) & R2 (\%) & Wait ($\mu$s) & Share p05 (\%) & Stops & Scheduler (ms) \\
 \midrule
-Double-heap DRF & 94.66 & 97.15 & 1.03 & 0.570 & 17,711.5 & 35.99 & 1.005 \\
-DPDRF (0\%) & 91.17 & 93.60 & 8.65 & 0.547 & 3,000.5 & 17.00 & 0.981 \\
-DPDRF (2\%) & 89.95 & 92.36 & 1.56 & 0.547 & 2,142.0 & 3.41 & 0.968 \\
-DPDRF (4\%) & 89.15 & 91.49 & 0.82 & 0.546 & 2,199.0 & 1.89 & 0.969 \\
-DPDRF (7.5\%) & 87.54 & 89.77 & 0.42 & 0.523 & 1,572.5 & 1.22 & 0.997 \\
+Catch-up DDRF & 94.67 & 97.15 & 1.12 & 0.570 & 15,904.0 & 33.95 \\
+Rollback DDRF & 94.57 & 97.12 & 1.55 & 0.568 & 24,794.5 & 52.43 \\
+Precomputed DDRF (0\%) & 91.17 & 93.60 & 8.57 & 0.547 & 3,000.5 & 16.90 \\
+Precomputed DDRF (2\%) & 89.95 & 92.36 & 1.59 & 0.547 & 2,142.0 & 3.37 \\
 \bottomrule
 \end{tabular}
-\caption{Results for capacity multiplier $\alpha=4$ across six matched workloads.}
+\caption{Results at capacity multiplier $\alpha=4$ across six matched workloads.}
 \label{tab:capacity-4}
 \end{table*}
+Both iterative variants achieved higher mean utilisation than either precomputed setting at every capacity multiplier. Their utilisation differed by less than 0.2 percentage points per resource. At $\alpha=4$, catch-up reduced median scheduler time from 52.43 to 33.95 ms and median task stops from 24,794.5 to 15,904 relative to rollback. All completed newcomers received first service in these workloads.
 
+As capacity quadrupled, median scheduler time rose from 9.42 to 33.95 ms for catch-up and from 14.61 to 52.43 ms for rollback. Precomputed scheduler time stayed comparatively stable at each reserve setting, consistent with the capacity-scaling results for static PDRF \cite{metin2025precomputed}. Its task stops rose with capacity despite the relatively stable scheduler time.
 
-Every completed newcomer received service. Double-heap DRF achieved the highest mean utilisation on both resources at every capacity multiplier. Relative to zero-reserve DPDRF, a 2\% reserve gave up about 1.1--1.2 percentage points of utilisation per resource at each multiplier. Median scheduler time fell by about 75--80\%, and lower-end newcomer shares remained close to the zero-reserve results. The larger reserves further reduced mean utilisation and median scheduler time. Median task stops did not decrease at every reserve increment within each multiplier.
+\subsection{Reserve sensitivity}
 
-Double-heap DRF's scheduling work grew approximately in proportion to capacity over the tested range. As $\alpha$ doubled from 1 to 2 to 4, median scheduler time rose from 9.49 to 18.23 to 35.99 ms, and median task stops rose from about 3,431 to 8,035 to 17,712. Double-heap DRF was faster than unreserved DPDRF at $\alpha=1$, with the ordering reversing at the larger multipliers.
+Table~\ref{tab:reserve-sensitivity} compares the four reserves at the base capacity. A 2\% reserve reduced median scheduler time by 76\% relative to zero reserve, with mean utilisation 1.08 percentage points lower on resource 1 and 1.18 points lower on resource 2. At base capacity, larger reserves further reduced scheduler time, task stops, and mean utilisation. The 4\% median was higher at base capacity than at the larger multipliers. A matched rerun of all four settings at base capacity gave a 4\% median of 2.32 ms, close to the original 2.33 ms.
 
-At each reserve setting, DPDRF scheduler time stayed comparatively stable across capacity multipliers. For unreserved DPDRF the medians were 16.24, 15.87, and 17.00 ms. Its task stops also rose, from about 1,308 to 3,001 between $\alpha=1$ and $\alpha=4$, and remained below those of double-heap DRF at each multiplier. The scheduler-time pattern is in line with the findings for the static setting in the PDRF paper \cite{metin2025precomputed}. The iterative DRF implementation processes individual task changes, whereas PDRF computes the task counts directly. Increasing the capacities can therefore increase the number of task assignments without increasing the number of per-user calculations in a PDRF recomputation.
-
-\subsection{Continuity of newcomer service}
-
-After receiving a first task, no completed newcomer spent positive workload time with zero allocated tasks under any setting. A user can still lose individual tasks while retaining service from its other tasks. To measure this, we repeated the matched workloads with a per-user scheduler-stop counter and checked that the counts summed to each scheduler's recorded total. The counter excludes ordinary departure releases.
-
-At $\alpha=1$, double-heap DRF removed at least one task from 23.1\% of completed newcomers, compared with 28.3--36.1\% across DPDRF settings. The ordering reversed at $\alpha=2$, with 49.2\% under double-heap DRF and 38.8--45.3\% under DPDRF. At $\alpha=4$, the fractions were 75.7\% and 39.8--57.2\%, respectively. Each percentage gives equal weight to the six workloads at its multiplier. Thus, at larger capacities, DPDRF reduced both the total number of scheduler-induced stops and the fraction of newcomers who lost a task. At the smallest capacity, double-heap DRF affected fewer newcomers despite making more task stops overall.
-
-The median long-to-short share ratios stayed near one at each capacity multiplier. This comparison concerns the duration of completed newcomer sessions. Incumbent advantage after an arrival surge remains a separate question.
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Reserve & R1 (\%) & R2 (\%) & Scheduler (ms) & Stops \\
+\midrule
+0\% & 91.63 & 94.49 & 16.16 & 1,307.5 \\
+2\% & 90.55 & 93.31 & 3.82 & 865.5 \\
+4\% & 89.27 & 91.92 & 2.33 & 696.0 \\
+7.5\% & 87.18 & 89.91 & 1.21 & 620.5 \\
+\bottomrule
+\end{tabular}
+\caption{Precomputed DDRF reserve sensitivity at base capacity ($\alpha=1$) across six matched workloads.}
+\label{tab:reserve-sensitivity}
+\end{table*}

@@ -1,7 +1,7 @@
-\section{Plain DPDRF: Residual Capacity as an Admission Buffer}
+\section{Plain Precomputed DDRF: Residual Capacity as an Admission Buffer}
 \label{sec:plain}
 
-DPDRF uses full PDRF allocations to establish an allocation level
+Precomputed DDRF uses full PDRF allocations to establish an allocation level
 for the active user pool. Between full computations, it retains
 this level and uses residual capacity to admit newcomers.
 Departures replenish the residual capacity. A full recomputation
@@ -9,7 +9,7 @@ is triggered when a newcomer cannot be served at the retained
 level or when departures cause a sufficiently large utilisation
 drop.
 
-We first describe plain DPDRF, which uses PDRF without the
+We first describe plain Precomputed DDRF, which uses PDRF without the
 heuristic extension. The extension and its reserve parameter
 are introduced separately.
 
@@ -88,7 +88,7 @@ possible allocation serving all users is infeasible.
 
 \subsection{Retained allocation level and arrival handling}
 
-Following a successful full allocation, DPDRF stores $h$
+Following a successful full allocation, Precomputed DDRF stores $h$
 and the actual allocated resource totals
 \[
 C_r^{\mathrm{ref}}=\sum_{i\in I}p_i d_{ir}.
@@ -97,7 +97,7 @@ The superscript $\mathrm{ref}$ identifies these totals as
 the reference values established by the last full allocation.
 
 Suppose a new user $i$ arrives. Using the retained level,
-DPDRF calculates
+Precomputed DDRF calculates
 \[
 p_i=\left\lfloor\frac{h}{ds_i}\right\rfloor.
 \]
@@ -116,7 +116,7 @@ and the residual capacities are updated accordingly.
 A direct admission leaves incumbent allocations, the
 retained level $h$, and the reference totals unchanged.
 If the proposed allocation is zero or does not fit,
-DPDRF recomputes PDRF over the current pool, including
+Precomputed DDRF recomputes PDRF over the current pool, including
 the newcomer.
 
 \subsection{Departures and the utilisation-drop trigger}
@@ -204,7 +204,7 @@ instantaneous; the numerical evaluation separately
 accounts for scheduler computation time.
 
 \begin{algorithm}[t]
-	\caption{Plain DPDRF}
+	\caption{Plain Precomputed DDRF}
 	\label{alg:plain}
 	\begin{lstlisting}
 Recompute($I$):
@@ -248,7 +248,7 @@ The rounding formula also gives
 \[
 h-ds_i<p_i ds_i\le h.
 \]
-The following proposition shows that plain DPDRF preserves
+The following proposition shows that plain Precomputed DDRF preserves
 this latter bound between full reallocations.
 
 \begin{proposition}[Allocated dominant shares] 
@@ -310,7 +310,7 @@ reallocation conditions is met.
 
 \subsection{Preliminary evaluation}
 
-An initial pilot tested plain DPDRF over 32 independent
+An initial pilot tested plain Precomputed DDRF over 32 independent
 trajectories, each lasting 100 mean-session time units.
 Direct admissions from the residual buffer served 638,928 of
 638,961 arrivals (99.9948\%). The remaining 33 arrivals
@@ -324,5 +324,5 @@ arrivals under the tested conditions. The unused capacity also
 motivated the extension in Section~\ref{sec:extension}, which
 uses part of the residual capacity to increase utilisation while
 retaining a reserve for admissions. The subsequent experiments
-therefore focus on extended DPDRF and examine how the reserve
+therefore focus on extended Precomputed DDRF and examine how the reserve
 affects utilisation and recomputation frequency.

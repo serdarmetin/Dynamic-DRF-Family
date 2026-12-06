@@ -1,7 +1,7 @@
 \section{Controlling the Buffer with the PDRF Extension}
 \label{sec:extension}
 
-Plain DPDRF uses the residual capacity left by PDRF as
+Plain Precomputed DDRF uses the residual capacity left by PDRF as
 an admission buffer. Its size depends on the demand pool,
 resource capacities, and rounding of task counts.
 The plain mechanism does not independently control how
@@ -118,7 +118,7 @@ only if
 If the additional task does not fit, the newcomer receives the feasible base allocation without triggering a full recomputation. This follows the same skipping rule as the extension pass. Had the newcomer been part of the original allocation set, the pass could likewise have skipped its additional task.
 
 Departures and the relative utilisation-drop trigger
-operate as in plain DPDRF. Every triggered full
+operate as in plain Precomputed DDRF. Every triggered full
 computation now includes the extension and establishes
 new reference totals and a new threshold.
 
@@ -173,7 +173,7 @@ frequency at the cost of lower immediate and total utilisation.
 The resulting buffer size and its operational effects
 are measured in the evaluation.
 
-Plain DPDRF resides at the opposite extreme from zero-reserve extended DPDRF, leaving all residual capacity available to admit arrivals. It performs no additional-task pass and retains no threshold \(c\). It remains an option for systems where the lower scheduling overhead achieved by omitting the extension’s sorting and additional assignments is preferable to higher resource utilisation.
+Plain Precomputed DDRF resides at the opposite extreme from zero-reserve extended Precomputed DDRF, leaving all residual capacity available to admit arrivals. It performs no additional-task pass and retains no threshold \(c\). It remains an option for systems where the lower scheduling overhead achieved by omitting the extension’s sorting and additional assignments is preferable to higher resource utilisation.
 
 The minimum-service check remains $k\ge1$, as defined
 for the base PDRF allocation. The extension is applied
@@ -232,4 +232,4 @@ and a possible extra feasibility check to direct
 admission. Arrival handling therefore remains
 $\mathcal{O}(m)$, or constant time for a fixed number
 of resource types. Ordinary departure handling has
-the same cost as in plain DPDRF.
+the same cost as in plain Precomputed DDRF.
