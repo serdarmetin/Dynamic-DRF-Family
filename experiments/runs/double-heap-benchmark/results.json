@@ -1,0 +1,1352 @@
+[
+  {
+    "case": "r0-s0.05-c1-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 1.1558355575302717,
+    "newcomer_share_p05_pct": 0.4062183339373634,
+    "long_short_share_ratio": 0.9984813847969157,
+    "utilization_percent": [
+      99.5795680370102,
+      95.3051116747916
+    ],
+    "scheduler_stops": 3350,
+    "scheduler_ms": 8.49981221620551
+  },
+  {
+    "case": "r0-s0.05-c1-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 7.450289255471741,
+    "newcomer_share_p05_pct": 0.39318128309697115,
+    "long_short_share_ratio": 0.9751374697645265,
+    "utilization_percent": [
+      96.53898791012315,
+      93.53809281689249
+    ],
+    "scheduler_stops": 784,
+    "scheduler_ms": 15.55166841887773
+  },
+  {
+    "case": "r0-s0.05-c1-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 1.6516414965867838,
+    "newcomer_share_p05_pct": 0.3940429410613718,
+    "long_short_share_ratio": 0.9609257292934301,
+    "utilization_percent": [
+      95.3562995841107,
+      92.4100517376377
+    ],
+    "scheduler_stops": 516,
+    "scheduler_ms": 3.5073562690613755
+  },
+  {
+    "case": "r0-s0.05-c1-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 1.1022220752859764,
+    "newcomer_share_p05_pct": 0.3950544428311314,
+    "long_short_share_ratio": 0.9515574690669854,
+    "utilization_percent": [
+      94.76474247257507,
+      91.9473133069491
+    ],
+    "scheduler_stops": 518,
+    "scheduler_ms": 2.4436307765409633
+  },
+  {
+    "case": "r0-s0.05-c1-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.672122096985499,
+    "newcomer_share_p05_pct": 0.38898549965005297,
+    "long_short_share_ratio": 0.9180990134354883,
+    "utilization_percent": [
+      92.72541245515464,
+      90.07442382519343
+    ],
+    "scheduler_stops": 497,
+    "scheduler_ms": 1.4352126101838132
+  },
+  {
+    "case": "r0-s0.05-c2-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 8.281199373752843,
+    "newcomer_share_p05_pct": 0.5285931059166934,
+    "long_short_share_ratio": 0.9701724923100825,
+    "utilization_percent": [
+      96.32992132396522,
+      91.37309224318491
+    ],
+    "scheduler_stops": 1279,
+    "scheduler_ms": 16.78897224402059
+  },
+  {
+    "case": "r0-s0.05-c2-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 1.6365277833737075,
+    "newcomer_share_p05_pct": 0.5232662270145204,
+    "long_short_share_ratio": 0.9557021103501159,
+    "utilization_percent": [
+      94.92675257593754,
+      89.89625190351836
+    ],
+    "scheduler_stops": 879,
+    "scheduler_ms": 3.343649991938928
+  },
+  {
+    "case": "r0-s0.05-c2-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.8268164160141089,
+    "newcomer_share_p05_pct": 0.50992260436682,
+    "long_short_share_ratio": 0.9580075260393984,
+    "utilization_percent": [
+      93.2479345653939,
+      88.05009305932127
+    ],
+    "scheduler_stops": 764,
+    "scheduler_ms": 1.7631881878470819
+  },
+  {
+    "case": "r0-s0.05-c2-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.5862365687614404,
+    "newcomer_share_p05_pct": 0.4999232140185771,
+    "long_short_share_ratio": 0.9334156359502461,
+    "utilization_percent": [
+      92.64672200353638,
+      87.60814825614793
+    ],
+    "scheduler_stops": 952,
+    "scheduler_ms": 1.3870286621379027
+  },
+  {
+    "case": "r0-s0.05-c2-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 1.1293061069358163,
+    "newcomer_share_p05_pct": 0.5493164357707789,
+    "long_short_share_ratio": 1.0070588747454632,
+    "utilization_percent": [
+      99.75534095643143,
+      94.50471137400686
+    ],
+    "scheduler_stops": 6953,
+    "scheduler_ms": 15.457908912246888
+  },
+  {
+    "case": "r0-s0.05-c4-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 1.4155991516490543,
+    "newcomer_share_p05_pct": 0.5485078677320883,
+    "long_short_share_ratio": 0.9687062693404642,
+    "utilization_percent": [
+      94.15635636671934,
+      89.14610064310978
+    ],
+    "scheduler_stops": 1232,
+    "scheduler_ms": 2.963382981224644
+  },
+  {
+    "case": "r0-s0.05-c4-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.7068140551960026,
+    "newcomer_share_p05_pct": 0.5327961505831252,
+    "long_short_share_ratio": 0.9722153257381864,
+    "utilization_percent": [
+      93.80265383883233,
+      88.81248149042811
+    ],
+    "scheduler_stops": 1195,
+    "scheduler_ms": 1.655689341357293
+  },
+  {
+    "case": "r0-s0.05-c4-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.41983535940519445,
+    "newcomer_share_p05_pct": 0.5213808942531204,
+    "long_short_share_ratio": 0.9915776854325332,
+    "utilization_percent": [
+      91.90777881827178,
+      87.0373791017154
+    ],
+    "scheduler_stops": 1068,
+    "scheduler_ms": 1.0846707373164848
+  },
+  {
+    "case": "r0-s0.05-c4-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 1.1430974328117778,
+    "newcomer_share_p05_pct": 0.5639692318800427,
+    "long_short_share_ratio": 0.9996505435334916,
+    "utilization_percent": [
+      99.76302653033972,
+      94.31153321448656
+    ],
+    "scheduler_stops": 14330,
+    "scheduler_ms": 30.10759130001289
+  },
+  {
+    "case": "r0-s0.05-c4-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 9.822288846216178,
+    "newcomer_share_p05_pct": 0.5486551467721398,
+    "long_short_share_ratio": 0.9824495208876362,
+    "utilization_percent": [
+      96.460910924363,
+      91.24436151091484
+    ],
+    "scheduler_stops": 2306,
+    "scheduler_ms": 20.482213233367563
+  },
+  {
+    "case": "r0-s0.15-c1-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.7123894896482977,
+    "newcomer_share_p05_pct": 0.4865644394729225,
+    "long_short_share_ratio": 0.9570434931926897,
+    "utilization_percent": [
+      92.66510614620913,
+      91.89693725121269
+    ],
+    "scheduler_stops": 527,
+    "scheduler_ms": 1.6403984427705502
+  },
+  {
+    "case": "r0-s0.15-c1-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.28460275837419696,
+    "newcomer_share_p05_pct": 0.4813090696170536,
+    "long_short_share_ratio": 0.9459436523740945,
+    "utilization_percent": [
+      90.02100303232393,
+      89.40602998753083
+    ],
+    "scheduler_stops": 290,
+    "scheduler_ms": 0.648889855102178
+  },
+  {
+    "case": "r0-s0.15-c1-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 1.059854602759895,
+    "newcomer_share_p05_pct": 0.5030364002726687,
+    "long_short_share_ratio": 1.059538329423551,
+    "utilization_percent": [
+      97.65332774130813,
+      97.45446487120935
+    ],
+    "scheduler_stops": 3867,
+    "scheduler_ms": 9.694617328571944
+  },
+  {
+    "case": "r0-s0.15-c1-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 8.109906444761032,
+    "newcomer_share_p05_pct": 0.5100314933266892,
+    "long_short_share_ratio": 0.9641372480658286,
+    "utilization_percent": [
+      95.21498776259294,
+      94.55882252269643
+    ],
+    "scheduler_stops": 1207,
+    "scheduler_ms": 16.44670608669406
+  },
+  {
+    "case": "r0-s0.15-c1-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 1.4191112591938606,
+    "newcomer_share_p05_pct": 0.4987992623994677,
+    "long_short_share_ratio": 0.9347872650670684,
+    "utilization_percent": [
+      93.90133420602666,
+      93.13988416078057
+    ],
+    "scheduler_stops": 764,
+    "scheduler_ms": 3.1021518801532095
+  },
+  {
+    "case": "r0-s0.15-c2-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.5258862887954897,
+    "newcomer_share_p05_pct": 0.5200479305376373,
+    "long_short_share_ratio": 0.9450479253995219,
+    "utilization_percent": [
+      91.3609244073103,
+      91.02675216081047
+    ],
+    "scheduler_stops": 1103,
+    "scheduler_ms": 1.2168399028164751
+  },
+  {
+    "case": "r0-s0.15-c2-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 1.0797988843179411,
+    "newcomer_share_p05_pct": 0.556883320457354,
+    "long_short_share_ratio": 1.0119017233284429,
+    "utilization_percent": [
+      97.87575790844673,
+      97.42560278500585
+    ],
+    "scheduler_stops": 8728,
+    "scheduler_ms": 18.70679715632954
+  },
+  {
+    "case": "r0-s0.15-c2-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 6.546279204727111,
+    "newcomer_share_p05_pct": 0.5397089895690269,
+    "long_short_share_ratio": 0.9773362121210086,
+    "utilization_percent": [
+      94.39099676577402,
+      94.01994203465844
+    ],
+    "scheduler_stops": 1370,
+    "scheduler_ms": 13.099597026377735
+  },
+  {
+    "case": "r0-s0.15-c2-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 1.1374044787536053,
+    "newcomer_share_p05_pct": 0.5347199474039657,
+    "long_short_share_ratio": 0.9687896389544784,
+    "utilization_percent": [
+      92.9497091032755,
+      92.53801049074889
+    ],
+    "scheduler_stops": 853,
+    "scheduler_ms": 2.5249298097705584
+  },
+  {
+    "case": "r0-s0.15-c2-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.6708212207703897,
+    "newcomer_share_p05_pct": 0.5337105027728128,
+    "long_short_share_ratio": 0.9643715097228528,
+    "utilization_percent": [
+      91.11067267743763,
+      90.8704487120406
+    ],
+    "scheduler_stops": 919,
+    "scheduler_ms": 1.7104034446532146
+  },
+  {
+    "case": "r0-s0.15-c4-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 1.1002415691095613,
+    "newcomer_share_p05_pct": 0.5679170674033232,
+    "long_short_share_ratio": 1.0018477940999717,
+    "utilization_percent": [
+      97.87169169145449,
+      97.45750217776155
+    ],
+    "scheduler_stops": 17966,
+    "scheduler_ms": 36.12704537005827
+  },
+  {
+    "case": "r0-s0.15-c4-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 8.920655994861383,
+    "newcomer_share_p05_pct": 0.5516310717642882,
+    "long_short_share_ratio": 0.9829204231998117,
+    "utilization_percent": [
+      94.62894602035968,
+      94.17586192531823
+    ],
+    "scheduler_stops": 2899,
+    "scheduler_ms": 17.85597512650022
+  },
+  {
+    "case": "r0-s0.15-c4-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 1.2877484103149945,
+    "newcomer_share_p05_pct": 0.5447356984643985,
+    "long_short_share_ratio": 0.9789453926829148,
+    "utilization_percent": [
+      93.11935973492511,
+      92.66981796081309
+    ],
+    "scheduler_stops": 1801,
+    "scheduler_ms": 3.1805382824236603
+  },
+  {
+    "case": "r0-s0.15-c4-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.828927491974908,
+    "newcomer_share_p05_pct": 0.545278240378451,
+    "long_short_share_ratio": 0.9655870055941431,
+    "utilization_percent": [
+      92.80536080259714,
+      92.4105003155323
+    ],
+    "scheduler_stops": 1929,
+    "scheduler_ms": 1.8830788543675083
+  },
+  {
+    "case": "r0-s0.15-c4-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.33171989684287617,
+    "newcomer_share_p05_pct": 0.5246268709311217,
+    "long_short_share_ratio": 0.995304186470466,
+    "utilization_percent": [
+      90.55773906727035,
+      90.1845755880905
+    ],
+    "scheduler_stops": 1391,
+    "scheduler_ms": 1.3560553130613855
+  },
+  {
+    "case": "r0-s0.25-c1-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 8.941217142906375,
+    "newcomer_share_p05_pct": 0.4944489071011462,
+    "long_short_share_ratio": 0.954377214316242,
+    "utilization_percent": [
+      96.73284279676825,
+      88.9806104456969
+    ],
+    "scheduler_stops": 1876,
+    "scheduler_ms": 18.343497458571637
+  },
+  {
+    "case": "r0-s0.25-c1-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 2.6713390716959253,
+    "newcomer_share_p05_pct": 0.4914568560755358,
+    "long_short_share_ratio": 0.9265639988578992,
+    "utilization_percent": [
+      96.31123085329499,
+      88.57636804410129
+    ],
+    "scheduler_stops": 1622,
+    "scheduler_ms": 5.422615746428734
+  },
+  {
+    "case": "r0-s0.25-c1-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 1.0938455996900436,
+    "newcomer_share_p05_pct": 0.469922054009195,
+    "long_short_share_ratio": 0.9309634710296739,
+    "utilization_percent": [
+      94.49414119242417,
+      86.94115513173477
+    ],
+    "scheduler_stops": 1259,
+    "scheduler_ms": 2.506097834122605
+  },
+  {
+    "case": "r0-s0.25-c1-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.4907062965301705,
+    "newcomer_share_p05_pct": 0.4628430382965858,
+    "long_short_share_ratio": 0.9163496760173749,
+    "utilization_percent": [
+      90.18342535941812,
+      82.96116983298916
+    ],
+    "scheduler_stops": 1026,
+    "scheduler_ms": 1.3429914550001425
+  },
+  {
+    "case": "r0-s0.25-c1-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.8797893819048844,
+    "newcomer_share_p05_pct": 0.45711576902777334,
+    "long_short_share_ratio": 1.0757498389493327,
+    "utilization_percent": [
+      99.67250335428115,
+      91.79394090391864
+    ],
+    "scheduler_stops": 3099,
+    "scheduler_ms": 9.40049450498135
+  },
+  {
+    "case": "r0-s0.25-c2-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 1.8874668098814136,
+    "newcomer_share_p05_pct": 0.5231297109843142,
+    "long_short_share_ratio": 0.9531328262124777,
+    "utilization_percent": [
+      95.80553981428287,
+      88.34902389421856
+    ],
+    "scheduler_stops": 2073,
+    "scheduler_ms": 3.9599391037552665
+  },
+  {
+    "case": "r0-s0.25-c2-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.6809498078331434,
+    "newcomer_share_p05_pct": 0.5237365944153082,
+    "long_short_share_ratio": 0.9499170732285552,
+    "utilization_percent": [
+      93.96961249639405,
+      86.70066100163379
+    ],
+    "scheduler_stops": 1303,
+    "scheduler_ms": 1.6793827702246347
+  },
+  {
+    "case": "r0-s0.25-c2-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.38027807049578277,
+    "newcomer_share_p05_pct": 0.5016087744701404,
+    "long_short_share_ratio": 0.9556002744306368,
+    "utilization_percent": [
+      91.80388977483659,
+      84.6662193449716
+    ],
+    "scheduler_stops": 1209,
+    "scheduler_ms": 0.962378470285858
+  },
+  {
+    "case": "r0-s0.25-c2-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.8939247811359619,
+    "newcomer_share_p05_pct": 0.5371935020640021,
+    "long_short_share_ratio": 1.0251365005732265,
+    "utilization_percent": [
+      99.74163696479678,
+      92.02593571652635
+    ],
+    "scheduler_stops": 7893,
+    "scheduler_ms": 18.67417049738198
+  },
+  {
+    "case": "r0-s0.25-c2-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 8.610149001215856,
+    "newcomer_share_p05_pct": 0.5261964364021664,
+    "long_short_share_ratio": 0.9621110130340093,
+    "utilization_percent": [
+      96.56905477553117,
+      89.1582756260604
+    ],
+    "scheduler_stops": 2481,
+    "scheduler_ms": 17.2628647167349
+  },
+  {
+    "case": "r0-s0.25-c4-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.7094524635348023,
+    "newcomer_share_p05_pct": 0.530304981215617,
+    "long_short_share_ratio": 0.968520544728096,
+    "utilization_percent": [
+      93.8571574195107,
+      86.64283041871623
+    ],
+    "scheduler_stops": 2673,
+    "scheduler_ms": 1.7190789508573
+  },
+  {
+    "case": "r0-s0.25-c4-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.3843015070516834,
+    "newcomer_share_p05_pct": 0.5117482503482879,
+    "long_short_share_ratio": 0.9961238520009151,
+    "utilization_percent": [
+      92.79467831595235,
+      85.62783153352339
+    ],
+    "scheduler_stops": 1754,
+    "scheduler_ms": 1.045695984102189
+  },
+  {
+    "case": "r0-s0.25-c4-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 0.9736251493729569,
+    "newcomer_share_p05_pct": 0.5499873844259315,
+    "long_short_share_ratio": 1.0062545553440576,
+    "utilization_percent": [
+      99.77772794939787,
+      92.01558502876888
+    ],
+    "scheduler_stops": 18214,
+    "scheduler_ms": 38.66625404188265
+  },
+  {
+    "case": "r0-s0.25-c4-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 6.969515893400804,
+    "newcomer_share_p05_pct": 0.5326941174548198,
+    "long_short_share_ratio": 0.979762154184284,
+    "utilization_percent": [
+      95.9986416717723,
+      88.49071767635368
+    ],
+    "scheduler_stops": 3350,
+    "scheduler_ms": 13.869351645643073
+  },
+  {
+    "case": "r0-s0.25-c4-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "unserved": 0,
+    "mean_first_wait_us": 1.685872243152483,
+    "newcomer_share_p05_pct": 0.5330064833724352,
+    "long_short_share_ratio": 0.9678015259374037,
+    "utilization_percent": [
+      94.95459005289113,
+      87.61377379432126
+    ],
+    "scheduler_stops": 3268,
+    "scheduler_ms": 3.638085118163432
+  },
+  {
+    "case": "r1-s0.05-c1-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.5527384373239869,
+    "newcomer_share_p05_pct": 0.42655569424218476,
+    "long_short_share_ratio": 0.9050134109125122,
+    "utilization_percent": [
+      84.38520503260186,
+      91.77104615304832
+    ],
+    "scheduler_stops": 439,
+    "scheduler_ms": 1.109842831418499
+  },
+  {
+    "case": "r1-s0.05-c1-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 1.115613291944499,
+    "newcomer_share_p05_pct": 0.5112253237374524,
+    "long_short_share_ratio": 0.9967952688520203,
+    "utilization_percent": [
+      90.12438647929021,
+      99.47851666370714
+    ],
+    "scheduler_stops": 3461,
+    "scheduler_ms": 8.566077777399055
+  },
+  {
+    "case": "r1-s0.05-c1-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 8.45286098555098,
+    "newcomer_share_p05_pct": 0.5066805953067164,
+    "long_short_share_ratio": 0.9228796461523443,
+    "utilization_percent": [
+      88.004900774101,
+      96.63417568031585
+    ],
+    "scheduler_stops": 972,
+    "scheduler_ms": 16.031037811796114
+  },
+  {
+    "case": "r1-s0.05-c1-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 1.833862729612562,
+    "newcomer_share_p05_pct": 0.4593393098260228,
+    "long_short_share_ratio": 0.929470898255605,
+    "utilization_percent": [
+      86.94285607117328,
+      95.37319390472807
+    ],
+    "scheduler_stops": 644,
+    "scheduler_ms": 4.273909471428728
+  },
+  {
+    "case": "r1-s0.05-c1-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 1.0419983672527762,
+    "newcomer_share_p05_pct": 0.41226193187954113,
+    "long_short_share_ratio": 0.9311158712414405,
+    "utilization_percent": [
+      85.76851602811192,
+      93.38197128227414
+    ],
+    "scheduler_stops": 550,
+    "scheduler_ms": 2.1773549191327985
+  },
+  {
+    "case": "r1-s0.05-c2-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 1.0859831033088607,
+    "newcomer_share_p05_pct": 0.5638764660625566,
+    "long_short_share_ratio": 1.0078870193979212,
+    "utilization_percent": [
+      90.78588605645876,
+      99.52522363241849
+    ],
+    "scheduler_stops": 6995,
+    "scheduler_ms": 15.367854193286298
+  },
+  {
+    "case": "r1-s0.05-c2-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 7.732215152113737,
+    "newcomer_share_p05_pct": 0.5507798972941578,
+    "long_short_share_ratio": 0.9740499521289637,
+    "utilization_percent": [
+      87.57713878813894,
+      96.0221131498303
+    ],
+    "scheduler_stops": 1248,
+    "scheduler_ms": 14.958329969438957
+  },
+  {
+    "case": "r1-s0.05-c2-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 2.1757049445574084,
+    "newcomer_share_p05_pct": 0.5456389702147346,
+    "long_short_share_ratio": 0.9800935928703721,
+    "utilization_percent": [
+      86.8838416523506,
+      95.32290986617497
+    ],
+    "scheduler_stops": 1152,
+    "scheduler_ms": 4.6942720472705695
+  },
+  {
+    "case": "r1-s0.05-c2-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.8082233464013248,
+    "newcomer_share_p05_pct": 0.52165498390218,
+    "long_short_share_ratio": 0.966521334796332,
+    "utilization_percent": [
+      85.09362751462267,
+      93.13944869946906
+    ],
+    "scheduler_stops": 739,
+    "scheduler_ms": 1.7934130292960637
+  },
+  {
+    "case": "r1-s0.05-c2-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.45850685943262764,
+    "newcomer_share_p05_pct": 0.5212405250147847,
+    "long_short_share_ratio": 0.9455802191266981,
+    "utilization_percent": [
+      84.35201071495158,
+      92.22108358258721
+    ],
+    "scheduler_stops": 628,
+    "scheduler_ms": 1.1110272135256463
+  },
+  {
+    "case": "r1-s0.05-c4-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 6.506128799795166,
+    "newcomer_share_p05_pct": 0.5460382253954538,
+    "long_short_share_ratio": 0.9877304676016329,
+    "utilization_percent": [
+      86.95627045379413,
+      95.51229146202724
+    ],
+    "scheduler_stops": 1680,
+    "scheduler_ms": 12.37816438553079
+  },
+  {
+    "case": "r1-s0.05-c4-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 1.8326175080237903,
+    "newcomer_share_p05_pct": 0.5484489882227733,
+    "long_short_share_ratio": 0.9781496927622747,
+    "utilization_percent": [
+      86.40671632533605,
+      94.83832731721249
+    ],
+    "scheduler_stops": 1706,
+    "scheduler_ms": 3.7322628644899534
+  },
+  {
+    "case": "r1-s0.05-c4-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 1.0135982986311887,
+    "newcomer_share_p05_pct": 0.5500452966654662,
+    "long_short_share_ratio": 0.9697731480447342,
+    "utilization_percent": [
+      85.18256642152352,
+      93.40192015546651
+    ],
+    "scheduler_stops": 1695,
+    "scheduler_ms": 2.2229167717501577
+  },
+  {
+    "case": "r1-s0.05-c4-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.4244848551965148,
+    "newcomer_share_p05_pct": 0.5297156182416729,
+    "long_short_share_ratio": 1.007244734768587,
+    "utilization_percent": [
+      82.88666827627648,
+      90.6987586860255
+    ],
+    "scheduler_stops": 1024,
+    "scheduler_ms": 1.0672220372960657
+  },
+  {
+    "case": "r1-s0.05-c4-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 1.075386379632129,
+    "newcomer_share_p05_pct": 0.5875342517434616,
+    "long_short_share_ratio": 1.0052811068336456,
+    "utilization_percent": [
+      90.78007946409713,
+      99.5295361389843
+    ],
+    "scheduler_stops": 14744,
+    "scheduler_ms": 29.83489487466824
+  },
+  {
+    "case": "r1-s0.15-c1-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 1.80858940437418,
+    "newcomer_share_p05_pct": 0.47956165221388314,
+    "long_short_share_ratio": 0.9308667061522358,
+    "utilization_percent": [
+      82.08691949814383,
+      94.45845774750242
+    ],
+    "scheduler_stops": 967,
+    "scheduler_ms": 3.7524728214287264
+  },
+  {
+    "case": "r1-s0.15-c1-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.971209955762643,
+    "newcomer_share_p05_pct": 0.48004125868638936,
+    "long_short_share_ratio": 0.9362791732457023,
+    "utilization_percent": [
+      80.63757495085763,
+      93.03664693522943
+    ],
+    "scheduler_stops": 842,
+    "scheduler_ms": 2.1418193351838237
+  },
+  {
+    "case": "r1-s0.15-c1-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.46417076875754315,
+    "newcomer_share_p05_pct": 0.5031336652719429,
+    "long_short_share_ratio": 0.8697623494889752,
+    "utilization_percent": [
+      80.12260322131803,
+      92.47113137399471
+    ],
+    "scheduler_stops": 744,
+    "scheduler_ms": 1.0407421765715696
+  },
+  {
+    "case": "r1-s0.15-c1-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.9424896041198504,
+    "newcomer_share_p05_pct": 0.4988285517131189,
+    "long_short_share_ratio": 1.0454512248873995,
+    "utilization_percent": [
+      87.17268249948532,
+      99.84179170634623
+    ],
+    "scheduler_stops": 3803,
+    "scheduler_ms": 9.571630493470643
+  },
+  {
+    "case": "r1-s0.15-c1-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 8.283381550664405,
+    "newcomer_share_p05_pct": 0.5046501553513335,
+    "long_short_share_ratio": 0.9414980148257508,
+    "utilization_percent": [
+      83.66057894863465,
+      96.24490126925315
+    ],
+    "scheduler_stops": 1408,
+    "scheduler_ms": 15.812868529428755
+  },
+  {
+    "case": "r1-s0.15-c2-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.9388381182823947,
+    "newcomer_share_p05_pct": 0.5145236289035495,
+    "long_short_share_ratio": 0.9416310827202884,
+    "utilization_percent": [
+      81.13581288352174,
+      92.92482856248499
+    ],
+    "scheduler_stops": 1377,
+    "scheduler_ms": 1.9129681758062742
+  },
+  {
+    "case": "r1-s0.15-c2-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.4979631099248713,
+    "newcomer_share_p05_pct": 0.5247918726195056,
+    "long_short_share_ratio": 0.9469843119021657,
+    "utilization_percent": [
+      80.75684586567172,
+      92.26850580940203
+    ],
+    "scheduler_stops": 1236,
+    "scheduler_ms": 1.1280505690562164
+  },
+  {
+    "case": "r1-s0.15-c2-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.9493301114260662,
+    "newcomer_share_p05_pct": 0.5628902815264648,
+    "long_short_share_ratio": 1.0134895654676372,
+    "utilization_percent": [
+      87.40932335670443,
+      99.92246170113933
+    ],
+    "scheduler_stops": 8177,
+    "scheduler_ms": 17.795579953407717
+  },
+  {
+    "case": "r1-s0.15-c2-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 7.398869299924887,
+    "newcomer_share_p05_pct": 0.5374787946937839,
+    "long_short_share_ratio": 0.957099282537769,
+    "utilization_percent": [
+      83.87042609448199,
+      96.0677879893777
+    ],
+    "scheduler_stops": 1906,
+    "scheduler_ms": 14.526127079576748
+  },
+  {
+    "case": "r1-s0.15-c2-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 1.9537102606288397,
+    "newcomer_share_p05_pct": 0.5391654015553259,
+    "long_short_share_ratio": 0.9461293202795639,
+    "utilization_percent": [
+      83.146703190784,
+      95.21413193538103
+    ],
+    "scheduler_stops": 1800,
+    "scheduler_ms": 4.141755239464445
+  },
+  {
+    "case": "r1-s0.15-c4-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.6138327707574703,
+    "newcomer_share_p05_pct": 0.5104850252897157,
+    "long_short_share_ratio": 1.0017384161474507,
+    "utilization_percent": [
+      80.91936162974086,
+      92.2752360359681
+    ],
+    "scheduler_stops": 2000,
+    "scheduler_ms": 1.4348903759185203
+  },
+  {
+    "case": "r1-s0.15-c4-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.9824002810134962,
+    "newcomer_share_p05_pct": 0.5730101834787236,
+    "long_short_share_ratio": 1.0041959911082186,
+    "utilization_percent": [
+      87.4328686315046,
+      99.95539519724153
+    ],
+    "scheduler_stops": 17457,
+    "scheduler_ms": 35.860758881021646
+  },
+  {
+    "case": "r1-s0.15-c4-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 8.383599382745322,
+    "newcomer_share_p05_pct": 0.5406984522936248,
+    "long_short_share_ratio": 0.9797261054956251,
+    "utilization_percent": [
+      83.6316857232698,
+      95.73385526682821
+    ],
+    "scheduler_stops": 3102,
+    "scheduler_ms": 16.142367690515524
+  },
+  {
+    "case": "r1-s0.15-c4-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 1.4294971215179104,
+    "newcomer_share_p05_pct": 0.5418948619940773,
+    "long_short_share_ratio": 0.9632957452047738,
+    "utilization_percent": [
+      82.63381019292783,
+      94.4766337228387
+    ],
+    "scheduler_stops": 2483,
+    "scheduler_ms": 3.0892980008215876
+  },
+  {
+    "case": "r1-s0.15-c4-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.8149626899214225,
+    "newcomer_share_p05_pct": 0.5458740923421448,
+    "long_short_share_ratio": 0.9661657367487284,
+    "utilization_percent": [
+      82.20322707697792,
+      93.87551027281822
+    ],
+    "scheduler_stops": 2469,
+    "scheduler_ms": 1.9018949100001563
+  },
+  {
+    "case": "r1-s0.25-c1-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.846471083579584,
+    "newcomer_share_p05_pct": 0.4990071073445705,
+    "long_short_share_ratio": 1.0780668117368486,
+    "utilization_percent": [
+      92.15905482364968,
+      99.52304970719568
+    ],
+    "scheduler_stops": 3400,
+    "scheduler_ms": 10.25982781222141
+  },
+  {
+    "case": "r1-s0.25-c1-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 9.840456210218905,
+    "newcomer_share_p05_pct": 0.5294781679018196,
+    "long_short_share_ratio": 0.94406131689365,
+    "utilization_percent": [
+      89.6506624845992,
+      97.00921711204987
+    ],
+    "scheduler_stops": 3171,
+    "scheduler_ms": 19.677014433811447
+  },
+  {
+    "case": "r1-s0.25-c1-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 2.3053289791437996,
+    "newcomer_share_p05_pct": 0.5317626219857937,
+    "long_short_share_ratio": 0.9197937757825406,
+    "utilization_percent": [
+      88.71090409744846,
+      95.9303819854852
+    ],
+    "scheduler_stops": 2516,
+    "scheduler_ms": 4.823779459500164
+  },
+  {
+    "case": "r1-s0.25-c1-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 1.2048192039544443,
+    "newcomer_share_p05_pct": 0.5258639635073874,
+    "long_short_share_ratio": 0.8967340086241654,
+    "utilization_percent": [
+      87.30941565902917,
+      94.30582760895884
+    ],
+    "scheduler_stops": 1941,
+    "scheduler_ms": 2.5536433817144357
+  },
+  {
+    "case": "r1-s0.25-c1-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.5836070571229843,
+    "newcomer_share_p05_pct": 0.5169812759046549,
+    "long_short_share_ratio": 0.8900534735397192,
+    "utilization_percent": [
+      85.62239153463028,
+      92.75898817991921
+    ],
+    "scheduler_stops": 1729,
+    "scheduler_ms": 1.2396053221021799
+  },
+  {
+    "case": "r1-s0.25-c2-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 8.817847548155218,
+    "newcomer_share_p05_pct": 0.5611036607128188,
+    "long_short_share_ratio": 0.9647980796649388,
+    "utilization_percent": [
+      89.47141084893293,
+      96.69086731103376
+    ],
+    "scheduler_stops": 5005,
+    "scheduler_ms": 17.467090470530835
+  },
+  {
+    "case": "r1-s0.25-c2-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 1.9045404983222898,
+    "newcomer_share_p05_pct": 0.5608422977363348,
+    "long_short_share_ratio": 0.9435558965041069,
+    "utilization_percent": [
+      88.19680561906877,
+      95.20483324956678
+    ],
+    "scheduler_stops": 3560,
+    "scheduler_ms": 3.9097331830358795
+  },
+  {
+    "case": "r1-s0.25-c2-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.9671429696239319,
+    "newcomer_share_p05_pct": 0.560262681680571,
+    "long_short_share_ratio": 0.933585132312484,
+    "utilization_percent": [
+      87.16774942610003,
+      94.23874370354845
+    ],
+    "scheduler_stops": 3242,
+    "scheduler_ms": 2.07718187800015
+  },
+  {
+    "case": "r1-s0.25-c2-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.5191800626379225,
+    "newcomer_share_p05_pct": 0.5492291598746131,
+    "long_short_share_ratio": 0.9200105263594333,
+    "utilization_percent": [
+      86.04306178340204,
+      92.75774188221425
+    ],
+    "scheduler_stops": 2811,
+    "scheduler_ms": 1.19196039832667
+  },
+  {
+    "case": "r1-s0.25-c2-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.9466187716808534,
+    "newcomer_share_p05_pct": 0.5684165615544443,
+    "long_short_share_ratio": 1.0256838761895493,
+    "utilization_percent": [
+      92.33755665617733,
+      99.56281777615177
+    ],
+    "scheduler_stops": 8915,
+    "scheduler_ms": 21.274124820739573
+  },
+  {
+    "case": "r1-s0.25-c4-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 1.7158501475388814,
+    "newcomer_share_p05_pct": 0.5691576372669391,
+    "long_short_share_ratio": 0.9626774119865508,
+    "utilization_percent": [
+      88.42000928982468,
+      95.41634157421777
+    ],
+    "scheduler_stops": 6972,
+    "scheduler_ms": 3.785563686127726
+  },
+  {
+    "case": "r1-s0.25-c4-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.9091419607369787,
+    "newcomer_share_p05_pct": 0.5634870293875724,
+    "long_short_share_ratio": 0.9716809672192319,
+    "utilization_percent": [
+      87.0609963911709,
+      93.8053522888975
+    ],
+    "scheduler_stops": 6381,
+    "scheduler_ms": 2.0005084088777103
+  },
+  {
+    "case": "r1-s0.25-c4-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.6744984528568689,
+    "newcomer_share_p05_pct": 0.5379912454832508,
+    "long_short_share_ratio": 0.9988430267641613,
+    "utilization_percent": [
+      86.20267381393646,
+      92.82251959814971
+    ],
+    "scheduler_stops": 6373,
+    "scheduler_ms": 1.624491150377708
+  },
+  {
+    "case": "r1-s0.25-c4-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 0.9551161163229912,
+    "newcomer_share_p05_pct": 0.5872898080550344,
+    "long_short_share_ratio": 1.01263458176182,
+    "utilization_percent": [
+      92.32767573626009,
+      99.60610369681231
+    ],
+    "scheduler_stops": 21189,
+    "scheduler_ms": 44.98337112124272
+  },
+  {
+    "case": "r1-s0.25-c4-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "unserved": 0,
+    "mean_first_wait_us": 9.119976147693977,
+    "newcomer_share_p05_pct": 0.5675005535792351,
+    "long_short_share_ratio": 0.9784373730011694,
+    "utilization_percent": [
+      89.3649296069731,
+      96.41482943316043
+    ],
+    "scheduler_stops": 9178,
+    "scheduler_ms": 18.32701382714309
+  }
+]

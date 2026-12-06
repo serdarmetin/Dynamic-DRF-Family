@@ -1,0 +1,41 @@
+{
+  "base_commit": "d6483a7e89fea38619cc5298d7029e758d997d8e",
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": 0,
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "source_sha256": {
+    "Makefile": "6ffa39cfbb4e6bba3b0dd64b9b10e08f1a2dc71c7191208103daa77d54a6bcda",
+    "analyse_results.py": "5a83c8070c2edc54b3fbec8204686943ae38dd7eb5f52f91a309eef89c070237",
+    "controller.c": "0da4d2a4771c0985428c7ce12e7fc352bc3c23f66a19ba88c341c9d9733bf08f",
+    "run_c.py": "5c1a95942714b699177cede466aba25383e4f8f66f6ad1e86e21f3946e6359e3",
+    "run_experiment.py": "1a73f6e904470ac12618cf45bc59ee608ac65ef7a1b9ea315e20a87c8d4056a2",
+    "scheduler_balanced_drf.c": "685343238017b6537aba4bd511597e6a96fe30c4e137a8e5e729d4fd1e598db7",
+    "scheduler_dpdrf.c": "8f337cfea03163c0e6c4d81c9616cde2737b6bc31800971b9ae53950d1103caf",
+    "scheduler_dpdrf.h": "36738a2e9c51b8eeb04d5b11e90d79a27a787f00ab0d119dfa797f34b02a8e0f",
+    "scheduler_drf.c": "7ffc36d58ff7c8e50751a27da1962fe7ccfae007666de4af3467ce1370868ebe",
+    "scheduler_drf.h": "15ef7d4df15421e5409d37439f2f2234f9a8bc3bf9cd45b570cef6642b6a7c8f",
+    "scheduler_internal.h": "e56c150286bcded583e6e1530bab59f8e245bebd1848d61000cc55798a12c077",
+    "scheduler_rdrf.c": "54e46451f9300c26392f79123bf449a20354817d1a49e61e99f3514c5f3adabb",
+    "scheduler_rdrf.h": "1e88d77001acb7382f0dd86dc5c4752002826754b34c06fd63bc0c03f5d07630"
+  },
+  "workload_sha256": {
+    "r0-s0.05-c1-t1-exponential": "11178d7643094a0133e480fda17f67510afc7f5bd5132c0c8f057b7a674e1192",
+    "r0-s0.05-c2-t1-exponential": "841abc1974c9b5a037837a06dfa55ccd0c4eee1e7ea67601d5bd541417d63103",
+    "r0-s0.05-c4-t1-exponential": "3f488453a9e0617c4f911cc79440539c3b8825af97f0272f2f37f5a45b37613d",
+    "r0-s0.15-c1-t1-exponential": "251a1bc9bcd62bb9fb7d6de880432acd0492f36cf7f39c267f1c6cabacfcd692",
+    "r0-s0.15-c2-t1-exponential": "ab91a17227cb8d105e148f03d49a84b200d9959931f44e0ed5dee10e67d9743b",
+    "r0-s0.15-c4-t1-exponential": "940454e8247c760821b05c2df908a3f24852097226b24a80c9f299287ea77ce0",
+    "r0-s0.25-c1-t1-exponential": "5ad7eebc71dda12235087789d20063ea71ab3f02eed541b8532a6493aa88bdbf",
+    "r0-s0.25-c2-t1-exponential": "4b5515fa55d4a5c11ee7aa24aebabe3d0cf53516a7d5ea1dd1d4a3e85f078668",
+    "r0-s0.25-c4-t1-exponential": "1db190f1a3b5a5ebc31e82c136a925379e9fd30937615a087b824628dd87f28c",
+    "r1-s0.05-c1-t1-exponential": "df67a9a83d74423bd74c92d20be26442a471f2f2a9aedbf9a5bf4e8e68856c8c",
+    "r1-s0.05-c2-t1-exponential": "e77036cd869b92579ecd841648bc6d13141b4b8dabf14f576e7101667901bf31",
+    "r1-s0.05-c4-t1-exponential": "a52e969c85863eaa153ed376ea4bb3d725b00a5370990be06d314a0b8df7e2a7",
+    "r1-s0.15-c1-t1-exponential": "b4f8fc78ed3d357edb3eec504c08039366704950a36122679d3072bfca27c30d",
+    "r1-s0.15-c2-t1-exponential": "67ccd55a002899e34881d079d64b3d6648f5c1b928070ff0233b0eb7eae63d56",
+    "r1-s0.15-c4-t1-exponential": "d5807e24d7afefc7d25499bb9a8024dc08dfa9acdfdcd968a8457ae0c7b1168c",
+    "r1-s0.25-c1-t1-exponential": "00189dd590593150cc39fbb6c7d294ee4de75b21b7d8a3f4c1a66b901c05398d",
+    "r1-s0.25-c2-t1-exponential": "75d5ddb828225ffda5cc31f289fb2610453f39668b6bf73b5fe6953ad5686b59",
+    "r1-s0.25-c4-t1-exponential": "44e06ae69537711efa916577677ae649c91e0801e44460c840788b63c9488f27"
+  }
+}

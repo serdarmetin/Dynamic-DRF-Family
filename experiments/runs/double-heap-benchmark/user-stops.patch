@@ -1,0 +1,11 @@
+--- a/scheduler_internal.h
++++ b/scheduler_internal.h
+@@ -15,0 +16 @@
++    unsigned long scheduler_stops;
+--- a/controller.c
++++ b/controller.c
+@@ -86,0 +87 @@
++        u->scheduler_stops += difference;
+@@ -582 +583 @@
+-        puts("}");
++        printf(",\"user_scheduler_stops\":%lu}\n", u->scheduler_stops);

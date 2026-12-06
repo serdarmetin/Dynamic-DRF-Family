@@ -1,0 +1,812 @@
+[
+  {
+    "case": "r0-s0.05-c1-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 413,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 500,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.05-c1-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 377,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 457,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.05-c1-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 385,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 455,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.05-c1-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 409,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 460,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.05-c1-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 442,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 475,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.05-c2-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 675,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 830,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.05-c2-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 661,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 758,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.05-c2-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 590,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 678,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.05-c2-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 742,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 847,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.05-c2-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 841,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1021,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.05-c4-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 829,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1039,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.05-c4-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 788,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 958,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.05-c4-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 689,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 836,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.05-c4-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 1300,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1605,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.05-c4-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 1052,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1317,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.15-c1-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 406,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 492,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.15-c1-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 247,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 286,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.15-c1-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 390,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 466,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.15-c1-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 545,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 660,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.15-c1-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 546,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 644,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.15-c2-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 814,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 945,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.15-c2-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 889,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1100,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.15-c2-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 665,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 837,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.15-c2-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 567,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 723,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.15-c2-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 567,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 748,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.15-c4-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 1430,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1767,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.15-c4-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 1084,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1335,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.15-c4-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 893,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1179,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.15-c4-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 997,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1248,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.15-c4-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 669,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 922,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.25-c1-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 780,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 935,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.25-c1-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 942,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1130,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.25-c1-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 781,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 930,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.25-c1-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 686,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 841,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.25-c1-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 326,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 419,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.25-c2-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 1014,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1243,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.25-c2-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 781,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 961,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.25-c2-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 708,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 848,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.25-c2-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 916,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1159,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.25-c2-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 972,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1193,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.25-c4-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 1095,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1381,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.25-c4-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 685,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 893,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.25-c4-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 1444,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1778,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.25-c4-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 1068,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1321,
+    "all_users": 2233
+  },
+  {
+    "case": "r0-s0.25-c4-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1821,
+    "newcomers_with_stops": 1201,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1464,
+    "all_users": 2233
+  },
+  {
+    "case": "r1-s0.05-c1-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 380,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 428,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.05-c1-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 480,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 557,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.05-c1-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 481,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 568,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.05-c1-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 462,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 553,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.05-c1-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 419,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 502,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.05-c2-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 867,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1025,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.05-c2-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 674,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 800,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.05-c2-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 745,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 897,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.05-c2-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 570,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 615,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.05-c2-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 518,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 575,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.05-c4-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 792,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 981,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.05-c4-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 875,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1109,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.05-c4-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 899,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1095,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.05-c4-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 572,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 689,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.05-c4-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 1282,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1559,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.15-c1-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 650,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 760,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.15-c1-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 565,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 694,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.15-c1-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 597,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 646,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.15-c1-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 457,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 551,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.15-c1-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 639,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 773,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.15-c2-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 786,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 885,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.15-c2-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 741,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 843,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.15-c2-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 905,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1114,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.15-c2-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 773,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 994,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.15-c2-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 896,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1089,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.15-c4-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 794,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 928,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.15-c4-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 1349,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1683,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.15-c4-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 982,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1295,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.15-c4-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 933,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1258,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.15-c4-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 892,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1202,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.25-c1-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 423,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 495,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.25-c1-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 866,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1036,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.25-c1-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 914,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1087,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.25-c1-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 849,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 993,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.25-c1-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 706,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 768,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.25-c2-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 973,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1216,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.25-c2-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 1012,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1228,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.25-c2-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 894,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1092,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.25-c2-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 894,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 983,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.25-c2-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 899,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1100,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.25-c4-t1-exponential",
+    "policy": "dpdrf_02",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 1178,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1493,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.25-c4-t1-exponential",
+    "policy": "dpdrf_04",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 954,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1147,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.25-c4-t1-exponential",
+    "policy": "dpdrf_075",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 889,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1070,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.25-c4-t1-exponential",
+    "policy": "two_heap_drf",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 1379,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1709,
+    "all_users": 2165
+  },
+  {
+    "case": "r1-s0.25-c4-t1-exponential",
+    "policy": "dpdrf_0",
+    "completed_newcomers": 1782,
+    "newcomers_with_stops": 1203,
+    "newcomers_with_service_gap": 0,
+    "all_users_with_stops": 1520,
+    "all_users": 2165
+  }
+]

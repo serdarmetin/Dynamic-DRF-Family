@@ -1,0 +1,27 @@
+\section{Double-heap DRF}
+\label{sec:double-heap}
+
+\subsection{The one-task bound}
+
+The fixed-pool DRF bound in Section~6.3.1 of the PDRF paper \cite{metin2025precomputed} motivates the double-heap stop rule. Consider a fixed pool in which DRF starts from zero, always selects a user with minimum allocated dominant share, and stops if that user's next task cannot fit. Let $q_i=g_i ds_i$ and $q_{\min}=\min_i q_i$. For each user $j$ with a positive allocation,
+\begin{equation}
+ q_j-q_{\min}\le ds_j .
+ \label{eq:one-task-gap}
+\end{equation}
+Immediately before receiving its most recent task, user $j$ had share $q_j-ds_j$ and was a minimum-share user. Successful assignments only increase shares, so the minimum cannot decrease during that fill. Hence $q_j-ds_j\le q_{\min}$. Users with zero tasks satisfy the bound as well.
+
+This gives a task-sized reference for rebalancing a dynamic pool. If the maximum-share user $j$ has $q_j-q_{\min}\le ds_j$, reclaiming one task would bring its share to or below the current minimum. If the gap exceeds $ds_j$, the same reclaim leaves it strictly above the minimum. A reclaim in the latter case can make capacity available for a low-share user without first moving the donor to the bottom of the share order. The fixed-pool inequality motivates the stop rule. Arrivals, departures, and reclamations can change the ordering, so the inequality is not assumed to hold throughout a dynamic run.
+
+\subsection{Task grants, reclamation, and rest}
+
+The scheduler maintains two indexed heaps over the active users. The minimum heap chooses the next recipient, while the maximum heap chooses a potential donor. Both keys use the current allocated dominant share $q_i=g_i ds_i$. Among users with zero tasks, the minimum heap gives priority to users awaiting first service, then uses increasing user ID. Other minimum ties also favour the lower ID. The maximum heap breaks ties in favour of the higher ID. The heaps store positions so a change to a user's task count can update both keys.
+
+At a scheduling step, let $i$ be the minimum user and $j$ the maximum user. If the next task for $i$ fits the residual capacity, grant that user one task. Otherwise, the scheduler can reclaim one task from $j$ if $j\ne i$, $g_j>0$, and a task of $i$ can fit in the total pool. For a user who has already received service, reclamation additionally requires
+\[
+q_j-ds_j>q_i.
+\]
+Equivalently, the gap must exceed one task of the proposed donor. When the minimum-share user cannot be granted another task and the maximum-share donor lies within this band, ordinary rebalancing rests until the next event. If $i$ is still awaiting first service, the scheduler can reclaim even within the band. An incumbent task has already delivered some service, so the policy gives priority to a newcomer that has yet to receive any.
+
+Each step makes at most one change. A reclaim releases capacity, after which the heaps and residual capacity are updated. The next step selects again from the current heaps. A reclaim need not release enough of the required resource in a single step. The next step may also follow a departure, which frees capacity without another reclaim. When no operation is eligible, the scheduler rests until an event changes the pool. At initial filling, the prototype uses direct grants and the first-service override. Ordinary tolerance-based reclamation begins after initial filling ends.
+
+Updating the two heaps takes $O(\log n)$ per changed allocation for $n$ active users, with a resource fit check taking $O(m)$ for $m$ resource types. A sequence of reclaims and assignments can require many steps. Under heterogeneous demands the model does not establish that this rule reaches a global optimum or that the share gap is always within the tolerance. The benchmark measures how often task allocations change and what service the resulting policy delivers.

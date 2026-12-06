@@ -1,6 +1,6 @@
 # Dynamic Precomputed Dominant Resource Fairness
 
-[**4 December arXiv submission source**](manuscript/draft-04.12.2026/) · [DPDRF model guide](DPDRF-model.md) · [Working manuscript](manuscript/working-draft/README.md) · [Experiment index](experiments/README.md)
+[**4 December arXiv submission source**](manuscript/draft-04.12.2026/) · [DPDRF model guide](DPDRF-model.md) · [Working manuscript](manuscript/working-draft/README.md) · [Double-heap benchmark](experiments/runs/double-heap-benchmark/README.md) · [Experiment index](experiments/README.md)
 
 Dynamic Precomputed Dominant Resource Fairness (DPDRF) adapts PDRF to users who arrive and depart. It uses residual capacity to admit newcomers while retaining incumbent allocations. When a full reallocation is needed, it computes the target directly and applies only the task-count changes. An optional reserve trades some resource utilisation for fewer full reallocations.
 
