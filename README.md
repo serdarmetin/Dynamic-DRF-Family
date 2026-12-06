@@ -1,33 +1,36 @@
 # Dynamic Precomputed Dominant Resource Fairness
 
-[**4 December arXiv submission source**](manuscript/draft-04.12.2026/) · [DPDRF model guide](DPDRF-model.md) · [Working manuscript](manuscript/working-draft/README.md) · [Double-heap benchmark](experiments/runs/double-heap-benchmark/README.md) · [Experiment index](experiments/README.md)
+[Working manuscript](manuscript/working-draft/README.md) · [Benchmark and replay instructions](experiments/runs/double-heap-benchmark/README.md) · [Scheduler implementations](implementations/README.md)
 
-Dynamic Precomputed Dominant Resource Fairness (DPDRF) adapts PDRF to users who arrive and depart. It uses residual capacity to admit newcomers while retaining incumbent allocations. When a full reallocation is needed, it computes the target directly and applies only the task-count changes. An optional reserve trades some resource utilisation for fewer full reallocations.
+This study compares two ways to maintain fair allocations as users arrive and depart from a shared resource pool. **Double-heap DRF** grants or reclaims one task at a time using heaps ordered by allocated dominant share. A one-task tolerance limits exchanges, with priority for users awaiting first service. **Dynamic Precomputed Dominant Resource Fairness (DPDRF)** computes target task counts directly, admits users from residual capacity between recomputations, and applies net task-count changes. Its configurable reserve trades immediate utilisation for room to admit later arrivals.
 
-The 4 December manuscript and its DRF/rDRF benchmark document the earlier stage of the study. On 6 December 2026, the benchmark was superseded by a matched comparison of double-heap DRF and DPDRF. See the [benchmark transition note](obsoloted-trajectories/2026-12-06-drf-rdrf-benchmark/README.md).
+## What changed on 6 December 2026
 
-The [DPDRF model guide](DPDRF-model.md) brings together the system model, allocation policies, and the benchmark findings that explain the scheduling trade-offs.
+We developed double-heap DRF as a stronger benchmark for the study. It can respond to a blocked newcomer by reclaiming individual tasks from high-share users and reconsidering the allocation after each change. That superseded the previous non-resetting and resetting DRF benchmark variants. We revised the manuscript, implementation, and evaluation around this benchmark to give dynamic DRF a fuller treatment.
 
-## Repository structure
+We withdrew the 4 December arXiv submission. Its [manuscript source](manuscript/draft-04.12.2026/) and the [superseded implementations, results, and supporting documents](obsoloted-trajectories/2026-12-06-drf-rdrf-benchmark/README.md) remain available as a record of the earlier study.
+
+## Current benchmark
+
+The revised comparison runs double-heap DRF and DPDRF at 0%, 2%, 4%, and 7.5% reserve on 18 matched workloads. Double-heap DRF achieved the highest mean utilisation at all three capacity multipliers. Its scheduler time rose from 9.49 to 35.99 ms as capacity quadrupled, while DPDRF scheduler time stayed comparatively stable at each reserve setting. DPDRF used fewer scheduler-induced task stops at each multiplier. All five settings served every completed newcomer.
+
+The [benchmark directory](experiments/runs/double-heap-benchmark/README.md) contains all 90 raw trial outputs, per-case summaries, the service-continuity analysis, and instructions to reproduce the runs.
+
+## Repository contents
 
 | Directory | Contents |
 | --- | --- |
-| [`manuscript/`](manuscript/) | Submission source, working manuscript, and earlier drafts. |
-| [`implementations/`](implementations/) | Scheduler implementations. The current DPDRF implementation uses the [C schedulers and controller](implementations/emulated%20timing/c/). |
-| [`experiments/`](experiments/README.md) | Experiment index and pilot studies. |
-| [`experiments/pilots/`](experiments/pilots/) | Exploratory studies that informed the benchmark design and parameter choices. |
-| [`docs/`](docs/README.md) | Model notes, analysis, and development history. |
-| [`obsoloted-trajectories/`](obsoloted-trajectories/) | Earlier experimental designs and results retained for reference. |
+| [`manuscript/working-draft/`](manuscript/working-draft/README.md) | Revised LaTeX manuscript. |
+| [`implementations/`](implementations/README.md) | Double-heap DRF, DPDRF, the shared C timing controller, and analysis tools. |
+| [`experiments/`](experiments/README.md) | Benchmark index and earlier pilot studies. |
+| [`docs/`](docs/README.md) | Development notes and analyses. The [DPDRF model guide](DPDRF-model.md) documents the pre-transition model and benchmark. |
+| [`obsoloted-trajectories/`](obsoloted-trajectories/README.md) | Superseded studies and preserved reproduction materials. |
 
-## Build the submission source
+## Build the working manuscript
 
-From the repository root, run the following with LaTeX, BibTeX, `elsarticle`, and `adjustbox` installed.
+From the repository root, with LaTeX, BibTeX, `latexmk`, `elsarticle`, and `adjustbox` installed, run:
 
 ```sh
-cd manuscript/draft-04.12.2026
+cd manuscript/working-draft
 latexmk -pdf main.tex
 ```
-
-## Earlier benchmark data and reproduction
-
-The [6 December benchmark archive](obsoloted-trajectories/2026-12-06-drf-rdrf-benchmark/README.md) indexes the original scheduler sources, workload definitions, saved outputs, and reproduction instructions for the 4 December manuscript.
