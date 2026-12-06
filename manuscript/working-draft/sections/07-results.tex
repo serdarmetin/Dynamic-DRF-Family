@@ -105,7 +105,7 @@ PDDRF (2\%) & 5.19 & 5.46 & 5.25 & 764.0 & 1,125.7 & 2,072.9 \\
 \label{tab:spread-2}
 \end{resulttable}
 
-Table~\ref{tab:spread-4} shows the spread comparison at four times base capacity. At four times base capacity, mean scheduler time between the lowest and highest spreads rose from 53.14 to 74.14 ms for CDDRF and from 62.15 to 163.00 ms for RDDRF. Mean PDDRF time changed from 22.94 to 26.15 ms at zero reserve and from 4.73 to 4.72 ms at 2\% reserve.
+Table~\ref{tab:spread-4} shows the spread comparison at four times base capacity. Across all three capacities, raising spread from 0.05 to 0.25 increased mean scheduler time for both heap-based variants. The absolute increase for CDDRF was 2.72, 6.87, and 21.00 ms at one, two, and four times base capacity, respectively. For RDDRF, it was 25.59, 46.41, and 100.85 ms. Thus the spread effect is present at each capacity, and higher capacity amplifies it. This is the capacity--spread interaction in scheduler time. At four times base capacity, mean PDDRF time changed from 22.94 to 26.15 ms at zero reserve and from 4.73 to 4.72 ms at 2\% reserve.
 
 \begin{resulttable}[H]
 \centering\small
