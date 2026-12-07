@@ -2,6 +2,7 @@
 
 The main experiment crosses 20 fresh workload blocks with three spreads and three capacity multipliers. Each of the 180 workload cases is replayed under all four main configurations, yielding 720 runs. The 120 supplementary runs use the same 60 base-capacity workloads at 4% and 7.5% reserve. The two earlier pilot blocks are excluded from this analysis.
 
+- [Complete results tables](complete-breakdown.md)
 - [Main run metrics](results.csv) and [manifest](manifest.json)
 - [Reserve supplement metrics](reserve-supplement.csv) and [manifest](reserve-supplement-manifest.json)
 - [Capacity and spread estimates and paired tests](analysis.json)
