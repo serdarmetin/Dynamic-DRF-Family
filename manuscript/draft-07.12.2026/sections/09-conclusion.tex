@@ -1,0 +1,6 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Rollback DDRF reproduces the static DRF allocation once rebalancing settles with a fixed active set. In the matched workloads, Catch-up DDRF came closest to Rollback DDRF in session-average task counts and dominant shares at all three capacities, while reducing scheduler time and task stops.
+
+Precomputed DDRF also delivered similar session-average service. With zero reserve, its mean absolute per-user gap from Rollback DDRF was no larger than about 0.55 concurrent tasks and 0.028 percentage points of dominant share, with mean resource occupancy about 3--4 percentage points lower per resource. A 2\% reserve widened those gaps and further reduced scheduler time and task stops. At a fixed reserve, Precomputed DDRF's scheduler time remained comparatively stable as capacity increased.

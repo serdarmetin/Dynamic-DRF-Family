@@ -1,0 +1,27 @@
+\section{Introduction}
+
+Shared computing systems allocate several resources, such as CPU and memory, to users whose tasks demand them in different proportions. An equal number of tasks can give users very different fractions of the system's capacity. A fair allocation therefore needs a way to compare users' allocations across resource types while respecting the capacity of each resource.
+
+Dominant Resource Fairness (DRF) addresses this problem by extending max--min fairness to multiple resources. It compares users by their allocated dominant shares, each of which is the largest fraction of any resource consumed by that user's allocation \cite{ghodsi2011drf}. In the original setting, the users and their fixed per-task resource demands are given. The algorithm uses a minimum heap to select the user with the smallest allocated dominant share, assigns that user one task, and reinserts the user with the updated share. It repeats this process until the next task cannot fit.
+
+To the best of our knowledge, DRF has yet to be generalised to a setting with unrestricted arrivals and departures. We adapt DRF to this setting. The scheduler has no prior knowledge of future users, their number, or their demand vectors. As in the original setting, each user can use any number of tasks. Users continuously consume their current allocations and release all allocated resources upon departure.
+
+When a user arrives, the scheduler must decide which incumbent users to reclaim capacity from to serve the newcomer. Leaving those tasks in place can favour earlier arrivals, while stopping them interrupts service. The choice also affects how much work the scheduler does as the resource pool grows. Our aim is to preserve fair allocations while limiting task stops and scheduling overhead.
+
+We first developed Precomputed DDRF (PDDRF) by extending Precomputed DRF (PDRF) to this setting. PDRF approximates the static DRF allocation within established bounds by computing task counts directly, bypassing the assignment loop \cite{metin2025precomputed}. In developing a benchmark for PDDRF, we arrived at two further algorithms that extend the original DRF assignment mechanism to the dynamic setting.
+
+A property of the original DRF allocation motivated these two algorithms. A user's allocated dominant share can exceed the smallest allocated dominant share by at most one of that user's own task shares \cite{metin2025precomputed}. This bound suggests reclaiming capacity one task at a time. Undoing the latest assignment in the forward DRF order leaves the preceding assignments intact. We add a maximum heap to the original minimum heap to identify candidates for reclamation. The two heaps let the scheduler adjust allocations in either direction.
+
+The resulting heap-based schedulers serve different roles. We see Rollback DDRF (RDDRF) as a natural extension of the original DRF algorithm. It retains the original assignment order and uses that same order in reverse to reclaim tasks. RDDRF provides the benchmark. If the active set remains fixed during rebalancing, its settled allocation matches fresh static DRF on that set. Catch-up DDRF (CDDRF) uses a heuristic to approximate this allocation. While RDDRF is exact, CDDRF offers certain important performance advantages over it.
+
+The three schedulers differ in how they reclaim capacity and admit newcomers.
+
+\begin{itemize}
+\item \emph{Rollback DDRF} reclaims tasks in reverse DRF assignment order by ranking donors by the dominant share they would hold before claiming their last task.
+\item \emph{Catch-up DDRF} uses the least-served user's share as a catch-up target, inheriting the outstanding target if that user is still catching up.
+\item \emph{Precomputed DDRF} admits newcomers from residual capacity between recomputations. A configurable reserve leaves capacity available for future arrivals.
+\end{itemize}
+
+We evaluate the three schedulers on 180 matched workloads spanning three task-demand spreads and three capacity multipliers. The comparison measures both the service received by individual users and the system-level costs of providing it, including occupancy, scheduler time, and task stops.
+
+The rest of this paper is organised as follows. Section 2 reviews related work. Section~\ref{sec:model} introduces the dynamic allocation model and evaluation criteria. Section~\ref{sec:iterative} presents Rollback and Catch-up DDRF. Sections~\ref{sec:plain} and~\ref{sec:extension} develop Precomputed DDRF and its reserve extension. Sections~\ref{sec:evaluation} and~\ref{sec:results} describe the experimental design and report the results. Section~\ref{sec:discussion} discusses the findings, and Section~\ref{sec:conclusion} concludes the paper.

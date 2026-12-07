@@ -1,0 +1,168 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Per-user differences from RDDRF}
+
+Of the schedulers compared with RDDRF, CDDRF gave completed newcomers the closest session-average allocations at all three capacities. Its mean absolute gaps were at most about 0.25 concurrent tasks and 0.020 percentage points of dominant share. PDDRF also gave newcomers similar session-average allocations at lower resource occupancy. With zero reserve, its mean resource occupancy was about 3--4 percentage points lower per resource, and the mean absolute per-user gaps across the tested capacities were no larger than about 0.55 concurrent tasks and 0.028 percentage points of dominant share. With a 2\% reserve, the occupancy gap widened to about 4--5.3 percentage points and the corresponding per-user gaps reached 0.68 tasks and 0.035 percentage points.
+
+Table~\ref{tab:paired-service} compares each newcomer who completed a session in a separate replay of the same 180 workloads with that same user under RDDRF. We average task counts and allocated dominant shares over the full session, including the wait for first service, and subtract the RDDRF values. The signed and absolute differences give each of the 60 workloads at each capacity equal weight.
+
+\begin{resulttable}[H]
+\centering\small
+\begin{resulttabular}{llrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Tasks} & \multicolumn{2}{c}{Dominant share (pp)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+$\alpha$ & Policy & Mean & MAE & Mean & MAE \\
+\midrule
+1 & CDDRF & -0.03 & 0.15 & -0.0084 & 0.0200 \\
+ & PDDRF (0\%) & +0.11 & 0.26 & -0.0108 & 0.0277 \\
+ & PDDRF (2\%) & +0.10 & 0.30 & -0.0135 & 0.0349 \\
+\midrule
+2 & CDDRF & +0.06 & 0.18 & -0.0027 & 0.0126 \\
+ & PDDRF (0\%) & -0.05 & 0.30 & -0.0177 & 0.0232 \\
+ & PDDRF (2\%) & -0.09 & 0.36 & -0.0226 & 0.0303 \\
+\midrule
+4 & CDDRF & +0.14 & 0.25 & -0.0009 & 0.0070 \\
+ & PDDRF (0\%) & -0.40 & 0.55 & -0.0246 & 0.0258 \\
+ & PDDRF (2\%) & -0.50 & 0.68 & -0.0301 & 0.0320 \\
+\bottomrule
+\end{resulttabular}
+\caption{Paired differences from RDDRF in session-average tasks and dominant share. MAE denotes mean absolute error relative to RDDRF.}
+\label{tab:paired-service}
+\end{resulttable}
+
+At four times base capacity, the mean absolute task difference was 0.25 for CDDRF and 0.55 and 0.68 for the two PDDRF settings. The corresponding dominant-share differences were 0.0070, 0.0258, and 0.0320 percentage points. At base capacity, both PDDRF settings gave the average newcomer about 0.10 more tasks while reducing mean dominant share. The two measures weight tasks differently because per-task dominant shares vary across users.
+
+The signed mean task gaps were at most about half a task in magnitude, and the 95th percentiles of the absolute gaps ranged from 0.60 to 1.33 tasks. A small number of extreme task-count differences accounted for most of the variation, as shown in Section~\ref{sec:gap-variance}.
+
+\subsection{Variation in per-user differences}
+\label{sec:gap-variance}
+
+Table~\ref{tab:gap-variance} reports the pooled within-workload standard deviation of the signed gaps. For each capacity, we centre the gaps in each of the 60 workloads on that workload's mean. If $\Delta_{wi}$ is the signed gap for user $i$ and $n_w$ is the number of matched users in workload $w$, the pooled variance is $\sum_w\sum_i(\Delta_{wi}-\bar{\Delta}_w)^2/\sum_w(n_w-1)$. The 95th percentile uses the absolute gaps pooled across the matched user observations.
+
+\begin{resulttable}[H]
+\centering\small
+\begin{resulttabular}{llrrrrr}
+\toprule
+ & & \multicolumn{4}{c}{Tasks} & Dominant share \\
+\cmidrule(lr){3-6}
+$\alpha$ & Policy & SD & 95th pct. & $|\Delta|>10$ & SS share (\%) & SD (pp) \\
+\midrule
+1 & CDDRF & 3.10 & 0.65 & 79 & 98 & 0.0497 \\
+ & PDDRF (0\%) & 10.80 & 0.75 & 159 & 99 & 0.0620 \\
+ & PDDRF (2\%) & 11.24 & 0.87 & 168 & 99 & 0.0722 \\
+\midrule
+2 & CDDRF & 2.69 & 0.60 & 92 & 97 & 0.0242 \\
+ & PDDRF (0\%) & 9.42 & 0.85 & 117 & 99 & 0.0374 \\
+ & PDDRF (2\%) & 9.75 & 0.98 & 114 & 99 & 0.0444 \\
+\midrule
+4 & CDDRF & 6.89 & 0.61 & 163 & 99 & 0.0113 \\
+ & PDDRF (0\%) & 9.46 & 1.23 & 135 & 99 & 0.0247 \\
+ & PDDRF (2\%) & 12.08 & 1.33 & 169 & 99 & 0.0274 \\
+\bottomrule
+\end{resulttabular}
+\caption{Dispersion of paired gaps from RDDRF. The count $|\Delta|>10$ identifies absolute task gaps above 10. SS share is a lower bound on the percentage of the within-workload task sum of squares contributed by those observations.}
+\label{tab:gap-variance}
+\end{resulttable}
+
+The task-count SDs ranged from 2.69 to 12.08 tasks. In each comparison, fewer than 0.16\% of matched observations had absolute gaps above 10 tasks, and those observations contributed at least 97\% of the within-workload task sum of squares. We bounded their contribution using $|\Delta_{wi}-\bar{\Delta}_w|\geq\bigl||\Delta_{wi}|-|\bar{\Delta}_w|\bigr|$. In the most extreme case, 2\% PDDRF gave a user about 2,927 more concurrent tasks on average at four times base capacity, 6.4\% above RDDRF. The user's per-task dominant share was $1.23\times10^{-7}$, so the difference amounted to about 0.036 percentage points of dominant share.
+
+Table~\ref{tab:gap-signs} pools matched observations across workloads and reports the mean gap separately for positive and negative differences. The two metrics have the same direction for a given user because each user's per-task dominant share is fixed. We omit ties from the conditional means. At base capacity most newcomers under PDDRF gained tasks, while the mean dominant-share loss among those who received less exceeded the mean gain among those who received more. At four times base capacity, about 83\% received fewer tasks under either PDDRF setting.
+
+\begin{resulttable}[H]
+\centering\small
+\begin{resulttabular}{llrrrrr}
+\toprule
+ & & & \multicolumn{2}{c}{Tasks} & \multicolumn{2}{c}{Dominant share (pp)} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$\alpha$ & Policy & More (\%) & Positive & Negative & Positive & Negative \\
+\midrule
+1 & CDDRF & 43.7 & +0.139 & -0.157 & +0.0133 & -0.0252 \\
+ & PDDRF (0\%) & 63.4 & +0.293 & -0.214 & +0.0134 & -0.0527 \\
+ & PDDRF (2\%) & 68.9 & +0.291 & -0.315 & +0.0155 & -0.0778 \\
+\midrule
+2 & CDDRF & 51.5 & +0.230 & -0.121 & +0.0095 & -0.0157 \\
+ & PDDRF (0\%) & 42.8 & +0.295 & -0.305 & +0.0064 & -0.0357 \\
+ & PDDRF (2\%) & 44.1 & +0.305 & -0.402 & +0.0087 & -0.0473 \\
+\midrule
+4 & CDDRF & 52.3 & +0.375 & -0.115 & +0.0058 & -0.0083 \\
+ & PDDRF (0\%) & 17.1 & +0.435 & -0.574 & +0.0035 & -0.0304 \\
+ & PDDRF (2\%) & 16.7 & +0.530 & -0.709 & +0.0056 & -0.0372 \\
+\bottomrule
+\end{resulttabular}
+\caption{Mean signed gaps from RDDRF conditional on their direction. The percentage receiving more uses all matched observations as its denominator.}
+\label{tab:gap-signs}
+\end{resulttable}
+
+The signed and mean absolute task-count differences were small. The 95th percentiles support their representativeness as a summary of the close agreement with RDDRF for most matched users. In every comparison, about 95\% of the absolute gaps were within 1.33 concurrent tasks. Rare, extreme gaps accounted for most of the within-workload task-count variance.
+
+\subsection{Capacity comparison}
+
+Table~\ref{tab:capacity-4} illustrates the comparison at four times base capacity, where the scheduler-time gap is largest. Each capacity comparison covers 60 matched workloads across three spreads and 20 blocks. The table reports arithmetic means. Occupancy is reported separately for each resource. Wait is the mean first-service wait among served completed newcomers. Stops exclude ordinary departures. The \href{https://github.com/serdarmetin/Dynamic-Precomputed-Dominant-Resource-Fairness/blob/main/experiments/runs/spread-replication/complete-breakdown.md}{complete breakdown} includes the other capacities.
+
+\begin{resulttable}[H]
+\centering\small
+\begin{resulttabular}{lrrrrr}
+\toprule
+Policy & R1 occ. (\%) & R2 occ. (\%) & Wait ($\mu$s) & Stops & Time (ms) \\
+\midrule
+RDDRF & 97.55 & 96.86 & 3.08 & 30,801.4 & 101.50 \\
+CDDRF & 97.56 & 96.91 & 2.11 & 15,734.5 & 61.04 \\
+PDDRF (0\%) & 93.41 & 92.77 & 11.70 & 2,851.5 & 23.60 \\
+PDDRF (2\%) & 92.28 & 91.64 & 2.04 & 2,097.6 & 4.52 \\
+\bottomrule
+\end{resulttabular}
+\caption{Results at capacity multiplier $\alpha=4$ across 60 matched workloads.}
+\label{tab:capacity-4}
+\end{resulttable}
+
+Both heap-based variants achieved higher mean occupancy than the precomputed configurations at each capacity. PDDRF incurred fewer task stops than either heap-based variant at each capacity, and the 2\% setting had the lowest mean scheduler time at all three multipliers. Among completed newcomer sessions, the numbers ending without first service were 0 for RDDRF, 0 for CDDRF, 1 for zero-reserve PDDRF, and 0 for 2\% PDDRF.
+
+As capacity quadrupled, mean scheduler time rose from 17.64 to 61.04 ms for CDDRF and from 27.42 to 101.50 ms for RDDRF. Zero-reserve PDDRF stayed comparatively stable at 25.18, 24.09, and 23.60 ms. CDDRF was faster than zero-reserve PDDRF at base capacity, and their ordering reversed at the larger capacities as CDDRF's scheduler time rose. RDDRF was slower than zero-reserve PDDRF at all three multipliers. The stable scheduler time of PDDRF is consistent with the capacity-scaling results for static PDRF \cite{metin2025precomputed}.
+
+\subsection{Sensitivity to demand spread}
+
+Table~\ref{tab:spread-4} shows the spread comparison at four times base capacity. Across all three capacities, raising spread from 0.05 to 0.25 increased mean scheduler time for both heap-based variants. The absolute increase was 3.91, 5.36, and 20.15 ms for CDDRF and 23.11, 45.17, and 94.94 ms for RDDRF at one, two, and four times base capacity, respectively. Higher capacity amplified the spread effect. At four times base capacity, mean PDDRF time ranged from 22.52 to 24.48 ms at zero reserve and from 4.46 to 4.63 ms at 2\% reserve.
+
+\begin{resulttable}[H]
+\centering\small
+\begin{resulttabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Scheduler time (ms)} & \multicolumn{3}{c}{Task stops} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Policy & 0.05 & 0.15 & 0.25 & 0.05 & 0.15 & 0.25 \\
+\midrule
+RDDRF & 58.39 & 92.77 & 153.33 & 15,512.5 & 24,933.5 & 51,958.3 \\
+CDDRF & 50.18 & 62.60 & 70.33 & 13,631.0 & 16,604.8 & 16,967.6 \\
+PDDRF (0\%) & 22.52 & 23.80 & 24.48 & 1,521.2 & 2,310.2 & 4,723.0 \\
+PDDRF (2\%) & 4.46 & 4.47 & 4.63 & 1,181.0 & 1,811.4 & 3,300.3 \\
+\bottomrule
+\end{resulttabular}
+\caption{Mean scheduler time and task stops by demand spread at capacity multiplier $\alpha=4$. Each spread uses 20 matched workload blocks.}
+\label{tab:spread-4}
+\end{resulttable}
+
+Moving from the lowest to the highest spread increased mean task stops for RDDRF and both PDDRF settings at every capacity. For CDDRF, stops fell by 355.2 at base capacity, then increased by 438.5 at twice and 3,336.6 at four times base capacity.
+
+At four times base capacity, increasing spread from 0.05 to 0.25 increased task stops in all 20 blocks for each main configuration (largest Holm-adjusted p-value $1.34\times10^{-5}$). The median paired high-to-low stop ratios were 2.75 for RDDRF, 1.25 for CDDRF, 2.57 for zero-reserve PDDRF, and 2.60 for 2\% PDDRF. CDDRF had the smaller proportional increase in 20, 20, and 19 of the 20 blocks against RDDRF, zero-reserve PDDRF, and 2\% PDDRF, respectively (largest Holm-adjusted p-value $4.01\times10^{-5}$). The absolute median increase for CDDRF exceeded that of either PDDRF configuration, which started from lower stop counts.
+
+\subsection{Reserve sensitivity}
+
+Table~\ref{tab:reserve-sensitivity} compares the four reserves on the 60 base-capacity workloads. A 2\% reserve reduced mean scheduler time by 77\% relative to zero reserve, with mean occupancy about 1.05 percentage points lower on each resource. At base capacity, larger reserves further reduced mean scheduler time, task stops, and mean occupancy. Each positive reserve also had lower mean scheduler time and fewer stops than either heap-based variant at base capacity, and the 2\% setting retained both advantages at the larger multipliers.
+
+\begin{resulttable}[H]
+\centering\small
+\begin{resulttabular}{lrrrr}
+\toprule
+Reserve & R1 occ. (\%) & R2 occ. (\%) & Time (ms) & Stops \\
+\midrule
+0\% & 94.44 & 93.78 & 25.18 & 1,319.5 \\
+2\% & 93.37 & 92.72 & 5.68 & 915.1 \\
+4\% & 92.32 & 91.69 & 3.46 & 807.6 \\
+7.5\% & 90.67 & 90.02 & 1.98 & 739.3 \\
+\bottomrule
+\end{resulttabular}
+\caption{Precomputed DDRF reserve sensitivity at base capacity ($\alpha=1$) across 60 matched workloads.}
+\label{tab:reserve-sensitivity}
+\end{resulttable}
