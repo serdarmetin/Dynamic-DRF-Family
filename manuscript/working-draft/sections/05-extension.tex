@@ -117,7 +117,7 @@ only if
 
 If the additional task does not fit, the newcomer receives the feasible base allocation without triggering a full recomputation. This follows the same skipping rule as the extension pass. Had the newcomer been part of the original allocation set, the pass could likewise have skipped its additional task.
 
-Departures and the relative utilisation-drop trigger
+Departures and the relative occupancy-drop trigger
 operate as in plain Precomputed DDRF. Every triggered full
 computation now includes the extension and establishes
 new reference totals and a new threshold.
@@ -169,11 +169,11 @@ the single-pass limit.
 A positive reserve limits additional assignments
 after a full computation, leaving capacity available
 for later arrivals. This can reduce reallocation
-frequency at the cost of lower immediate and total utilisation.
+frequency at the cost of lower immediate and total occupancy.
 The resulting buffer size and its operational effects
 are measured in the evaluation.
 
-Plain Precomputed DDRF resides at the opposite extreme from zero-reserve extended Precomputed DDRF, leaving all residual capacity available to admit arrivals. It performs no additional-task pass and retains no threshold \(c\). It remains an option for systems where the lower scheduling overhead achieved by omitting the extension’s sorting and additional assignments is preferable to higher resource utilisation.
+Plain Precomputed DDRF resides at the opposite extreme from zero-reserve extended Precomputed DDRF, leaving all residual capacity available to admit arrivals. It performs no additional-task pass and retains no threshold \(c\). It remains an option for systems where the lower scheduling overhead achieved by omitting the extension’s sorting and additional assignments is preferable to higher resource occupancy.
 
 The minimum-service check remains $k\ge1$, as defined
 for the base PDRF allocation. The extension is applied
