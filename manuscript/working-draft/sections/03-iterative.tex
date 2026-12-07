@@ -36,7 +36,7 @@ This stopping condition can leave a later task running when rollback would recla
 
 One specific problem arises when a second user arrives before the first newcomer has finished catching up. If the first newcomer is at the head of the forward heap, her current allocated dominant share may give the second newcomer a very low target, or even a target of zero. A low target can end reclamation after only one assignment, and a zero target prevents reclamation altogether. If more users arrive before a departure frees enough capacity, each can take its target from another newcomer who still holds few or no tasks. Reclamation can remain blocked across successive arrivals.
 
-To prevent this, an arriving user inherits the outstanding target of the user at the head of the forward heap if that user is still catching up. Successive arrivals can then share a target, and the forward heap progressively fills them towards that level by selecting the least-served user at each assignment. Inheritance requires one check of the heap head per arrival.
+To prevent this, an arriving user inherits the outstanding target of the user at the head of the forward heap if that user is still catching up. Successive arrivals can then share a target, and the forward heap progressively fills them towards that level by selecting the least-served user at each assignment. Each user clears her own target once she reaches or exceeds it. When the last user still pursuing the shared target catches up, that target is no longer carried forward. Inheritance requires one check of the heap head per arrival.
 
 \subsection{Dependence on capacity}
 
