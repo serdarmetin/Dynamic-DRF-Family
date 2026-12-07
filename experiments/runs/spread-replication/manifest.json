@@ -33,9 +33,15 @@
     2,
     4
   ],
+  "policies": [
+    "target",
+    "reverse",
+    "dpdrf_0",
+    "dpdrf_02"
+  ],
   "demand_seed": 2026120600,
   "event_seed": 20261206,
-  "commit": "ebe2dc0978fa5f02883615f9357347d0a8daf2f2",
+  "commit": "1df376b6efd7114144b0e8e98367156df0060177",
   "python": "3.12.16",
   "compiler": "cc (Debian 14.2.0-19) 14.2.0",
   "workload_hashes": {
@@ -219,5 +225,7 @@
     "19-0.25-1": "d216f6326ca3c94300eecb9f0286e21e569d4b1e1c608c768b77def7b9e0e068",
     "19-0.25-2": "77e32b32ad33eaf31a70a34bf135b3dff66632219f7c2225fc084ff882edf0ce",
     "19-0.25-4": "df4f388fcf450e043abd0a105061840384ab20761db711dcef9888003d1fce59"
-  }
+  },
+  "cddrf_target_inheritance": true,
+  "cddrf_source_sha256": "50af401147f2e9f60b20428379cab01d3e3596e4428dbb7c49cfd7494e45d4c7"
 }

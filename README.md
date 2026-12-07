@@ -4,7 +4,7 @@
 
 This study compares dynamic schedulers that maintain fair allocations as users arrive and depart from a shared resource pool.
 
-- **Catch-up DDRF** uses the minimum allocated dominant share at the time of arrival as the newcomer's catch-up target. It ranks potential donors by their current allocated share.
+- **Catch-up DDRF** uses the minimum allocated dominant share as the newcomer's catch-up target, inheriting an outstanding target when the least-served user is still catching up. It ranks potential donors by their current allocated share.
 - **Rollback DDRF** ranks donors by their share after removing one task. When the next task cannot fit, it reclaims a running task only if that task comes later in the static assignment order. With the same deterministic tie-breakers and a fixed active set during rebalancing, the settled allocation matches fresh non-skipping DRF.
 - **Precomputed DDRF** computes target task counts directly, admits users from residual capacity between recomputations, and applies net task-count changes. A configurable reserve trades immediate utilisation for room to admit later arrivals.
 

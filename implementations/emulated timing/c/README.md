@@ -4,7 +4,7 @@ The C executables share a timing controller and accept the same JSON workload fo
 
 | Executable | Scheduler |
 | --- | --- |
-| `target_drf` | Target-based DRF records the incumbent minimum at each arrival and uses it as a catch-up target. It ranks donors by their current share and searches for another candidate if the heap head cannot donate. |
+| `target_drf` | Catch-up DDRF takes its target from the forward-heap head, inheriting an outstanding target or using the head's current allocated dominant share. It ranks donors by their current share and searches for another candidate if the heap head cannot donate. |
 | `reverse_drf` | Reverse-order DRF ranks donors by their share after removing one task. Its settled allocation matches fresh non-skipping DRF under the same tie-breakers and fixed active set. |
 | `dpdrf` | DPDRF accepts a configurable reserve. |
 | `balanced_drf` | Original double-heap DRF with a one-task tolerance and a first-service override. This target reproduces the earlier benchmark. |

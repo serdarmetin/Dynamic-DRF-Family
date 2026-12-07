@@ -99,8 +99,11 @@ static void initialise(Engine *s, bool departure) {
 static void arrival(Engine *s, size_t id) {
     operation_begin(s, DRF_DECISION);
     if (minimum.count) {
-        User *incumbent = &s->u[minimum.ids[0]];
-        catchup_target[id] = incumbent->tasks * task_share(s, incumbent);
+        size_t head = minimum.ids[0];
+        User *incumbent = &s->u[head];
+        catchup_target[id] = catchup_target[head] > 0
+            ? catchup_target[head]
+            : incumbent->tasks * task_share(s, incumbent);
     }
     pool_add(s, id);
     insert(s, &minimum, id);
