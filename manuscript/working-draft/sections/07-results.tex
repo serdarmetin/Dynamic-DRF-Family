@@ -5,36 +5,95 @@
 
 Of the schedulers compared with RDDRF, CDDRF gave completed newcomers the closest session-average allocations at all three capacities. Its mean absolute gaps were at most about 0.25 concurrent tasks and 0.020 percentage points of dominant share. PDDRF also gave newcomers similar session-average allocations at lower resource occupancy. With zero reserve, its mean resource occupancy was about 3--4 percentage points lower per resource, and the mean absolute per-user gaps across the tested capacities were no larger than about 0.55 concurrent tasks and 0.028 percentage points of dominant share. With a 2\% reserve, the occupancy gap widened to about 4--5.3 percentage points and the corresponding per-user gaps reached 0.68 tasks and 0.035 percentage points.
 
-Table~\ref{tab:paired-service} compares each newcomer who completed a session in a separate replay of the same 180 workloads with that same user under RDDRF. We average task counts and allocated dominant shares over the full session, including the wait for first service, and subtract the RDDRF values. The signed and absolute differences give each of the 60 workloads at each capacity equal weight. The standard deviation pools the within-workload variances of the signed differences, weighted by their degrees of freedom ($n_w-1$ for $n_w$ matched users).
+Table~\ref{tab:paired-service} compares each newcomer who completed a session in a separate replay of the same 180 workloads with that same user under RDDRF. We average task counts and allocated dominant shares over the full session, including the wait for first service, and subtract the RDDRF values. The signed and absolute differences give each of the 60 workloads at each capacity equal weight.
 
 \begin{resulttable}[H]
 \centering\small
-\begin{resulttabular}{llrrrrrr}
+\begin{resulttabular}{llrrrr}
 \toprule
- & & \multicolumn{3}{c}{Tasks} & \multicolumn{3}{c}{Dominant share (pp)} \\
-\cmidrule(lr){3-5}\cmidrule(lr){6-8}
-$\alpha$ & Policy & Mean & MAE & SD & Mean & MAE & SD \\
+ & & \multicolumn{2}{c}{Tasks} & \multicolumn{2}{c}{Dominant share (pp)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+$\alpha$ & Policy & Mean & MAE & Mean & MAE \\
 \midrule
-1 & CDDRF & -0.03 & 0.15 & 3.10 & -0.0084 & 0.0200 & 0.0497 \\
- & PDDRF (0\%) & +0.11 & 0.26 & 10.80 & -0.0108 & 0.0277 & 0.0620 \\
- & PDDRF (2\%) & +0.10 & 0.30 & 11.24 & -0.0135 & 0.0349 & 0.0722 \\
+1 & CDDRF & -0.03 & 0.15 & -0.0084 & 0.0200 \\
+ & PDDRF (0\%) & +0.11 & 0.26 & -0.0108 & 0.0277 \\
+ & PDDRF (2\%) & +0.10 & 0.30 & -0.0135 & 0.0349 \\
 \midrule
-2 & CDDRF & +0.06 & 0.18 & 2.69 & -0.0027 & 0.0126 & 0.0242 \\
- & PDDRF (0\%) & -0.05 & 0.30 & 9.42 & -0.0177 & 0.0232 & 0.0374 \\
- & PDDRF (2\%) & -0.09 & 0.36 & 9.75 & -0.0226 & 0.0303 & 0.0444 \\
+2 & CDDRF & +0.06 & 0.18 & -0.0027 & 0.0126 \\
+ & PDDRF (0\%) & -0.05 & 0.30 & -0.0177 & 0.0232 \\
+ & PDDRF (2\%) & -0.09 & 0.36 & -0.0226 & 0.0303 \\
 \midrule
-4 & CDDRF & +0.14 & 0.25 & 6.89 & -0.0009 & 0.0070 & 0.0113 \\
- & PDDRF (0\%) & -0.40 & 0.55 & 9.46 & -0.0246 & 0.0258 & 0.0247 \\
- & PDDRF (2\%) & -0.50 & 0.68 & 12.08 & -0.0301 & 0.0320 & 0.0274 \\
+4 & CDDRF & +0.14 & 0.25 & -0.0009 & 0.0070 \\
+ & PDDRF (0\%) & -0.40 & 0.55 & -0.0246 & 0.0258 \\
+ & PDDRF (2\%) & -0.50 & 0.68 & -0.0301 & 0.0320 \\
 \bottomrule
 \end{resulttabular}
-\caption{Paired differences from RDDRF in session-average tasks and dominant share. MAE is the mean absolute difference. SD is the pooled within-workload standard deviation.}
+\caption{Paired differences from RDDRF in session-average tasks and dominant share. MAE denotes mean absolute error relative to RDDRF.}
 \label{tab:paired-service}
 \end{resulttable}
 
 At four times base capacity, the mean absolute task difference was 0.25 for CDDRF and 0.55 and 0.68 for the two PDDRF settings. The corresponding dominant-share differences were 0.0070, 0.0258, and 0.0320 percentage points. At base capacity, both PDDRF settings gave the average newcomer about 0.10 more tasks while reducing mean dominant share. The two measures weight tasks differently because per-task dominant shares vary across users.
 
-Task-count differences were concentrated near zero for most users, with a long tail. Across the nine comparisons, the pooled 95th percentile of the absolute task difference ranged from 0.60 to 1.33 tasks. The largest difference was about 2,927 tasks for a user whose per-task dominant share was only $1.23\times10^{-7}$ of capacity. Differences of this kind help explain the large task-count standard deviations alongside the small mean absolute differences.
+The signed mean task gaps were at most about half a task in magnitude, and the 95th percentiles of the absolute gaps ranged from 0.60 to 1.33 tasks. A small number of extreme task-count differences accounted for most of the variation, as shown in Section~\ref{sec:gap-variance}.
+
+\subsection{Variation in per-user differences}
+\label{sec:gap-variance}
+
+Table~\ref{tab:gap-variance} reports the pooled within-workload standard deviation of the signed gaps. For each capacity, we centre the gaps in each of the 60 workloads on that workload's mean. If $\Delta_{wi}$ is the signed gap for user $i$ and $n_w$ is the number of matched users in workload $w$, the pooled variance is $\sum_w\sum_i(\Delta_{wi}-\bar{\Delta}_w)^2/\sum_w(n_w-1)$. The 95th percentile uses the absolute gaps pooled across the matched user observations.
+
+\begin{resulttable}[H]
+\centering\small
+\begin{resulttabular}{llrrrrr}
+\toprule
+ & & \multicolumn{4}{c}{Tasks} & Dominant share \\
+\cmidrule(lr){3-6}
+$\alpha$ & Policy & SD & 95th pct. & $|\Delta|>10$ & SS share (\%) & SD (pp) \\
+\midrule
+1 & CDDRF & 3.10 & 0.65 & 79 & 98 & 0.0497 \\
+ & PDDRF (0\%) & 10.80 & 0.75 & 159 & 99 & 0.0620 \\
+ & PDDRF (2\%) & 11.24 & 0.87 & 168 & 99 & 0.0722 \\
+\midrule
+2 & CDDRF & 2.69 & 0.60 & 92 & 97 & 0.0242 \\
+ & PDDRF (0\%) & 9.42 & 0.85 & 117 & 99 & 0.0374 \\
+ & PDDRF (2\%) & 9.75 & 0.98 & 114 & 99 & 0.0444 \\
+\midrule
+4 & CDDRF & 6.89 & 0.61 & 163 & 99 & 0.0113 \\
+ & PDDRF (0\%) & 9.46 & 1.23 & 135 & 99 & 0.0247 \\
+ & PDDRF (2\%) & 12.08 & 1.33 & 169 & 99 & 0.0274 \\
+\bottomrule
+\end{resulttabular}
+\caption{Dispersion of paired gaps from RDDRF. The count $|\Delta|>10$ identifies absolute task gaps above 10. SS share is a lower bound on the percentage of the within-workload task sum of squares contributed by those observations.}
+\label{tab:gap-variance}
+\end{resulttable}
+
+The task-count SDs ranged from 2.69 to 12.08 tasks. In each comparison, fewer than 0.16\% of matched observations had absolute gaps above 10 tasks, and those observations contributed at least 97\% of the within-workload task sum of squares. We bounded their contribution using $|\Delta_{wi}-\bar{\Delta}_w|\geq\bigl||\Delta_{wi}|-|\bar{\Delta}_w|\bigr|$. In the most extreme case, 2\% PDDRF gave a user about 2,927 more concurrent tasks on average at four times base capacity, 6.4\% above RDDRF. The user's per-task dominant share was $1.23\times10^{-7}$, so the difference amounted to about 0.036 percentage points of dominant share.
+
+Table~\ref{tab:gap-signs} pools matched observations across workloads and reports the mean gap separately for positive and negative differences. The two metrics have the same direction for a given user because each user's per-task dominant share is fixed. We omit ties from the conditional means. At base capacity most newcomers under PDDRF gained tasks, while the mean dominant-share loss among those who received less exceeded the mean gain among those who received more. At four times base capacity, about 83\% received fewer tasks under either PDDRF setting.
+
+\begin{resulttable}[H]
+\centering\small
+\begin{resulttabular}{llrrrrr}
+\toprule
+ & & & \multicolumn{2}{c}{Tasks} & \multicolumn{2}{c}{Dominant share (pp)} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$\alpha$ & Policy & More (\%) & Positive & Negative & Positive & Negative \\
+\midrule
+1 & CDDRF & 43.7 & +0.139 & -0.157 & +0.0133 & -0.0252 \\
+ & PDDRF (0\%) & 63.4 & +0.293 & -0.214 & +0.0134 & -0.0527 \\
+ & PDDRF (2\%) & 68.9 & +0.291 & -0.315 & +0.0155 & -0.0778 \\
+\midrule
+2 & CDDRF & 51.5 & +0.230 & -0.121 & +0.0095 & -0.0157 \\
+ & PDDRF (0\%) & 42.8 & +0.295 & -0.305 & +0.0064 & -0.0357 \\
+ & PDDRF (2\%) & 44.1 & +0.305 & -0.402 & +0.0087 & -0.0473 \\
+\midrule
+4 & CDDRF & 52.3 & +0.375 & -0.115 & +0.0058 & -0.0083 \\
+ & PDDRF (0\%) & 17.1 & +0.435 & -0.574 & +0.0035 & -0.0304 \\
+ & PDDRF (2\%) & 16.7 & +0.530 & -0.709 & +0.0056 & -0.0372 \\
+\bottomrule
+\end{resulttabular}
+\caption{Mean signed gaps from RDDRF conditional on their direction. The percentage receiving more uses all matched observations as its denominator.}
+\label{tab:gap-signs}
+\end{resulttable}
 
 \subsection{Capacity comparison}
 
