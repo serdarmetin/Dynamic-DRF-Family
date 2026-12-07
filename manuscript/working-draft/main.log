@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.25)  6 DEC 2026 23:17
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.25)  7 DEC 2026 05:24
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1051,38 +1051,39 @@ LaTeX Font Info:    Trying to load font information for U+txsyc on input line 5
 (/usr/share/texlive/texmf-dist/tex/latex/txfonts/utxsyc.fd
 File: utxsyc.fd 2000/12/15 v3.1
 )
-(./sections/01-introduction.tex
+(./sections/01-introduction.tex [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdfte
+x.map}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}
+
+
+]
 LaTeX Font Info:    Trying to load font information for TS1+txr on input line 1
-0.
+8.
 
 (/usr/share/texlive/texmf-dist/tex/latex/txfonts/ts1txr.fd
 File: ts1txr.fd 2000/12/15 v3.1
 ))
-(./sections/02-related-work.tex [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdfte
-x.map}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}
-
-
-])
-(./sections/03-model.tex [2]) (./sections/03-iterative.tex [3])
-(./sections/04-plain.tex [4]
+(./sections/02-related-work.tex) (./sections/03-model.tex [2] [3])
+(./sections/03-iterative.tex [4]) (./sections/04-plain.tex [5]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
 put line 207.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [5{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}]) (./sections/05
--extension.tex [6] [7])
-(./sections/06-experimental-design.tex) (./sections/07-results.tex [8] [9])
-(./sections/08-discussion.tex) (./sections/09-conclusion.tex)
-(./sections/10-back-matter.tex (./main.bbl
+ [6{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}]) (./sections/05
+-extension.tex
+[7] [8]) (./sections/06-experimental-design.tex
+Underfull \hbox (badness 7256) in paragraph at lines 18--19
+[]\T1/txr/m/n/10 (+20) The con-troller mea-sures sched-uler op-er-a-tions with
+ []
+
+[9]) (./sections/07-results.tex) (./sections/08-discussion.tex [10])
+(./sections/09-conclusion.tex) (./sections/10-back-matter.tex (./main.bbl
 Underfull \hbox (badness 2443) in paragraph at lines 15--17
 []\T1/txr/m/n/10 (+20) S. Metin, Pre-com-puted dom-i-nant re-source fair-ness,
  []
 
-[10
-
-]
+[11]
 Underfull \hbox (badness 10000) in paragraph at lines 53--58
 [][]$\T1/cmtt/m/n/10 https : / / doi . org / 10 . 1007 / 978-[]3-[]031-[]71033-
 []9 _ 7$[][]\T1/txr/m/n/10 (+20) .
@@ -1120,22 +1121,24 @@ Underfull \hbox (badness 3746) in paragraph at lines 87--90
 \T1/txr/m/n/10 (+20) sched-uler, Apache Hadoop doc-u-men-ta-tion, ver-sion
  []
 
-)) [11] (./main.aux)
+)) [12
+
+] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: B0356B12EDAFEAEF7CC2E260EE085AB3;6548.
+(rerunfilecheck)             Checksum: C7771EB1C290AFA78087F72B0105B373;7579.
  ) 
 Here is how much of TeX's memory you used:
- 18734 strings out of 467533
- 283682 string characters out of 5422137
- 880759 words of memory out of 5000000
- 46769 multiletter control sequences out of 15000+600000
- 703460 words of font info for 401 fonts, out of 8000000 for 9000
+ 18775 strings out of 467533
+ 284173 string characters out of 5422137
+ 880359 words of memory out of 5000000
+ 46778 multiletter control sequences out of 15000+600000
+ 704637 words of font info for 424 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,10n,79p,1962b,1207s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,10n,79p,2021b,1207s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb
 ></usr/share/texlive/texmf-dist/fonts/type1/public/txfonts/rtcxr.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/txfonts/rtxb.pfb></usr/share/texlive/te
@@ -1147,10 +1150,10 @@ e/texmf-dist/fonts/type1/public/txfonts/txex.pfb></usr/share/texlive/texmf-dist
 /fonts/type1/public/txfonts/txsy.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr
 8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (11 pages, 205329 bytes).
+Output written on main.pdf (12 pages, 218768 bytes).
 PDF statistics:
- 463 PDF objects out of 1000 (max. 8388607)
- 419 compressed objects within 5 object streams
- 149 named destinations out of 1000 (max. 500000)
- 89353 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 487 PDF objects out of 1000 (max. 8388607)
+ 442 compressed objects within 5 object streams
+ 151 named destinations out of 1000 (max. 500000)
+ 89393 words of extra memory for PDF output out of 106986 (max. 10000000)
 
