@@ -1,6 +1,8 @@
 \section{Introduction}
 
-Dominant Resource Fairness (DRF) distributes resources among users with different task demands by comparing their allocated dominant shares \cite{ghodsi2011drf}. When users arrive and depart, the scheduler must decide how to adjust tasks that are already running. Keeping them in place can favour earlier arrivals, while stopping them interrupts service. The choice also determines how much work the scheduler does as the pool grows.
+Shared computing systems allocate several resources, such as CPU and memory, to users whose tasks demand them in different proportions. An equal number of tasks can give users very different fractions of the system's capacity. A fair allocation therefore needs a way to compare users' allocations across resource types while respecting the capacity of each resource.
+
+Dominant Resource Fairness (DRF) addresses this problem by extending max--min fairness to multiple resources. It compares users by their dominant shares, which reflect the largest fraction of any resource that their allocations consume \cite{ghodsi2011drf}. When users arrive and depart, the scheduler must decide how to adjust tasks that are already running. Keeping them in place can favour earlier arrivals, while stopping them interrupts service. The choice also determines how much work the scheduler does as the pool grows.
 
 A property of the original DRF allocation motivates our approach. A user's allocated dominant share can exceed the smallest allocated dominant share by at most one of that user's own task shares \cite{metin2025precomputed}. The bound suggests looking back one task at a time. By undoing the latest assignment in the forward DRF order, we can reclaim capacity while leaving the preceding assignments in that order intact.
 
