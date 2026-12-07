@@ -3,7 +3,7 @@
 
 \subsection{Per-user differences from RDDRF}
 
-PDDRF gave completed newcomers similar session-average allocations to RDDRF. With zero reserve, it used about 3--4 percentage points less of each resource, while the mean absolute per-user gaps across the tested capacities were no larger than about 0.55 concurrent tasks and 0.028 percentage points of dominant share. With a 2\% reserve, the utilisation gap widened to about 4--5.3 percentage points and the corresponding per-user gaps reached 0.68 tasks and 0.035 percentage points.
+Of the schedulers compared with RDDRF, CDDRF gave completed newcomers the closest session-average allocations at all three capacities. Its mean absolute gaps were at most about 0.25 concurrent tasks and 0.020 percentage points of dominant share. PDDRF also gave newcomers similar allocations while using less of each resource. With zero reserve, its mean utilisation was about 3--4 percentage points lower per resource, and the mean absolute per-user gaps across the tested capacities were no larger than about 0.55 concurrent tasks and 0.028 percentage points of dominant share. With a 2\% reserve, the utilisation gap widened to about 4--5.3 percentage points and the corresponding per-user gaps reached 0.68 tasks and 0.035 percentage points.
 
 Table~\ref{tab:paired-service} compares each newcomer who completed a session in a separate replay of the same 180 workloads with that same user under RDDRF. We average task counts and allocated dominant shares over the full session, including the wait for first service, and subtract the RDDRF values. The signed and absolute differences give each of the 60 workloads at each capacity equal weight. The standard deviation pools the within-workload variances of the signed differences, weighted by their degrees of freedom ($n_w-1$ for $n_w$ matched users).
 
@@ -32,7 +32,7 @@ $\alpha$ & Policy & Mean & MAE & SD & Mean & MAE & SD \\
 \label{tab:paired-service}
 \end{resulttable}
 
-CDDRF had the smallest mean absolute difference from RDDRF in both measures at all three capacities. At four times base capacity, the mean absolute task difference was 0.25 for CDDRF and 0.55 and 0.68 for the two PDDRF settings. The corresponding dominant-share differences were 0.0070, 0.0258, and 0.0320 percentage points. At base capacity, both PDDRF settings gave the average newcomer about 0.10 more tasks while reducing mean dominant share. The two measures weight tasks differently because per-task dominant shares vary across users.
+At four times base capacity, the mean absolute task difference was 0.25 for CDDRF and 0.55 and 0.68 for the two PDDRF settings. The corresponding dominant-share differences were 0.0070, 0.0258, and 0.0320 percentage points. At base capacity, both PDDRF settings gave the average newcomer about 0.10 more tasks while reducing mean dominant share. The two measures weight tasks differently because per-task dominant shares vary across users.
 
 Task-count differences were concentrated near zero for most users, with a long tail. Across the nine comparisons, the pooled 95th percentile of the absolute task difference ranged from 0.60 to 1.33 tasks. The largest difference was about 2,927 tasks for a user whose per-task dominant share was only $1.23\times10^{-7}$ of capacity. Differences of this kind help explain the large task-count standard deviations alongside the small mean absolute differences.
 
