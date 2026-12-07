@@ -6,4 +6,6 @@ This revision compares Rollback DDRF, Catch-up DDRF, and Precomputed DDRF. The m
 latexmk -pdf main.tex
 ```
 
+The [Results section](sections/07-results.tex) reports paired session-average allocation gaps from Rollback DDRF, resource occupancy, scheduler time, and task stops. It also examines the rare task-count gaps that account for most of the within-workload variance.
+
 See the [matched benchmark](../../experiments/runs/spread-replication/README.md) for the results and replay commands. The [4 December manuscript](../draft-04.12.2026/) records the earlier study.
