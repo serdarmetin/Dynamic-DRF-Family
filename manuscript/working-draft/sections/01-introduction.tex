@@ -2,9 +2,9 @@
 
 Dominant Resource Fairness (DRF) distributes resources among users with different task demands by comparing their allocated dominant shares \cite{ghodsi2011drf}. When users arrive and depart, the scheduler must decide how to adjust tasks that are already running. Keeping them in place can favour earlier arrivals, while stopping them interrupts service. The choice also determines how much work the scheduler does as the pool grows.
 
-Iterative DRF uses a minimum heap to select the next user for a task during filling. To adapt this design to dynamic workloads, we add a second heap. This maximum heap selects candidates from whom the scheduler can reclaim tasks to make room for newcomers. Together, the two heaps let the scheduler adjust the allocation one task at a time in both directions.
+A property of the original DRF allocation motivates our approach. A user's allocated dominant share can exceed the smallest allocated dominant share by at most one of that user's own task shares \cite{metin2025precomputed}. The bound suggests looking back one task at a time. By undoing the latest assignment in the forward DRF order, we can reclaim capacity while leaving the preceding assignments in that order intact.
 
-Our static DRF reference stops when the next task in the allocation order cannot fit in the remaining capacity. In the resulting allocation, a user's allocated dominant share can exceed the smallest allocated dominant share by at most one of that user's own task shares \cite{metin2025precomputed}. This bound motivates looking back one task when deciding whether an incumbent can give up capacity.
+The original DRF uses a minimum heap to select the next user during filling. To make reclamation possible as users arrive and depart, we add a second heap. This maximum heap identifies candidates from whom the scheduler can reclaim tasks. The two heaps let the scheduler adjust allocations one task at a time in both directions.
 
 We contribute three dynamic DRF (DDRF) algorithms. Rollback DDRF and Catch-up DDRF use the two heaps with different reclamation rules. Precomputed DDRF computes allocations directly.
 
@@ -19,3 +19,5 @@ We evaluate the algorithms on 180 matched workloads spanning three task-demand s
 PDDRF inherits from static PDRF the ability to compute task counts directly for each active user rather than assign one task at a time \cite{metin2025precomputed}. Increasing capacity can therefore increase the number of tasks in an allocation without requiring a computation for each additional task. In our dynamic experiments, PDDRF scheduler time at a fixed reserve varies less with capacity and demand spread than that of the heap-based algorithms. Its task-stop counts still respond to both factors.
 
 The rest of this paper is organised as follows: in the next section, we review the literature for relevant work. In Section~\ref{sec:model} we describe the model and the evaluation criteria. Section~\ref{sec:iterative} develops the two iterative schedulers. Sections~\ref{sec:plain} and~\ref{sec:extension} specify the precomputed scheduler and its reserve extension. Sections~\ref{sec:evaluation} and~\ref{sec:results} present the matched comparison.
+
+Throughout this paper, the static DRF reference stops when the next task in the allocation order cannot fit in the remaining capacity.
