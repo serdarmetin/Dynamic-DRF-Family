@@ -1,6 +1,39 @@
 \section{Results}
 \label{sec:results}
 
+\subsection{Per-user differences from RDDRF}
+
+PDDRF stayed close to RDDRF in the service received by individual users over their sessions. Across capacities, the mean absolute difference for zero-reserve PDDRF was no larger than about 0.55 concurrently allocated tasks and 0.028 percentage points of dominant share, alongside a gap of about 3--4 percentage points in mean utilisation per resource. At a 2\% reserve, the corresponding per-user differences were at most 0.68 tasks and 0.035 percentage points, and the utilisation gap was about 4--5.3 percentage points. In a separate replay of the same 180 workloads, for each completed newcomer we divide accumulated task-time and dominant-share-time by the full session duration, including time spent waiting for first service. We match users by identity within each workload and subtract their RDDRF values from the corresponding CDDRF and PDDRF values. Table~\ref{tab:paired-service} reports the mean signed difference and mean absolute difference, giving each of the 60 workloads at a given capacity equal weight. The standard deviation pools the within-workload variances of the signed differences, weighting each variance by its degrees of freedom ($n_w-1$ for $n_w$ matched users).
+
+\begin{resulttable}[H]
+\centering\small
+\begin{resulttabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Tasks} & \multicolumn{3}{c}{Dominant share (pp)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+$\alpha$ & Policy & Mean & MAE & SD & Mean & MAE & SD \\
+\midrule
+1 & CDDRF & -0.03 & 0.15 & 3.10 & -0.0084 & 0.0200 & 0.0497 \\
+ & PDDRF (0\%) & +0.11 & 0.26 & 10.80 & -0.0108 & 0.0277 & 0.0620 \\
+ & PDDRF (2\%) & +0.10 & 0.30 & 11.24 & -0.0135 & 0.0349 & 0.0722 \\
+\midrule
+2 & CDDRF & +0.06 & 0.18 & 2.69 & -0.0027 & 0.0126 & 0.0242 \\
+ & PDDRF (0\%) & -0.05 & 0.30 & 9.42 & -0.0177 & 0.0232 & 0.0374 \\
+ & PDDRF (2\%) & -0.09 & 0.36 & 9.75 & -0.0226 & 0.0303 & 0.0444 \\
+\midrule
+4 & CDDRF & +0.14 & 0.25 & 6.89 & -0.0009 & 0.0070 & 0.0113 \\
+ & PDDRF (0\%) & -0.40 & 0.55 & 9.46 & -0.0246 & 0.0258 & 0.0247 \\
+ & PDDRF (2\%) & -0.50 & 0.68 & 12.08 & -0.0301 & 0.0320 & 0.0274 \\
+\bottomrule
+\end{resulttabular}
+\caption{Paired differences from RDDRF in session-average tasks and dominant share. MAE is the mean absolute difference. SD is the pooled within-workload standard deviation.}
+\label{tab:paired-service}
+\end{resulttable}
+
+CDDRF had the smallest mean absolute difference from RDDRF in both measures at all three capacities. At four times base capacity, the mean absolute task difference was 0.25 for CDDRF and 0.55 and 0.68 for the two PDDRF settings. The corresponding dominant-share differences were 0.0070, 0.0258, and 0.0320 percentage points. At base capacity, both PDDRF settings gave the average newcomer about 0.10 more tasks while reducing mean dominant share. The two measures weight tasks differently because per-task dominant shares vary across users.
+
+Task-count differences were concentrated near zero for most users, with a long tail. Across the nine comparisons, the pooled 95th percentile of the absolute task difference ranged from 0.60 to 1.33 tasks. The largest difference was about 2,927 tasks for a user whose per-task dominant share was only $1.23\times10^{-7}$ of capacity. Differences of this kind help explain the large task-count standard deviations alongside the small mean absolute differences.
+
 \subsection{Capacity comparison}
 
 Table~\ref{tab:capacity-4} illustrates the comparison at four times base capacity, where the scheduler-time gap is largest. Each capacity comparison covers 60 matched workloads across three spreads and 20 blocks. The table reports arithmetic means. Utilisation is reported separately for each resource. Wait is the mean first-service wait among served completed newcomers. Stops exclude ordinary departures. The \href{https://github.com/serdarmetin/Dynamic-Precomputed-Dominant-Resource-Fairness/blob/main/experiments/runs/spread-replication/complete-breakdown.md}{complete breakdown} includes the other capacities.
