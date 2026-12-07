@@ -14,17 +14,22 @@ static long double *catchup_target;
 static long double task_share(Engine *s, User *user);
 static unsigned long searches, examined, found;
 
-static int ranked_share_order(Engine *s, size_t a, size_t b) {
+static int share_order(Engine *s, size_t a, unsigned long a_tasks,
+                       size_t b, unsigned long b_tasks) {
     const User *u = &s->u[a];
     const User *v = &s->u[b];
     int ar = fraction_compare(u->d[0], s->cap[0], u->d[1], s->cap[1]) >= 0 ? 0 : 1;
     int br = fraction_compare(v->d[0], s->cap[0], v->d[1], s->cap[1]) >= 0 ? 0 : 1;
-    int order = fraction_compare(u->tasks * u->d[ar], s->cap[ar],
-                                 v->tasks * v->d[br], s->cap[br]);
+    int order = fraction_compare(a_tasks * u->d[ar], s->cap[ar],
+                                 b_tasks * v->d[br], s->cap[br]);
     if (!order) {
         order = fraction_compare(v->d[br], s->cap[br], u->d[ar], s->cap[ar]);
     }
     return order ? order : (a > b) - (a < b);
+}
+
+static int ranked_share_order(Engine *s, size_t a, size_t b) {
+    return share_order(s, a, s->u[a].tasks, b, s->u[b].tasks);
 }
 
 static bool precedes(Engine *s, ShareHeap *heap, size_t a, size_t b) {
@@ -132,12 +137,11 @@ static size_t find_donor(Engine *s, size_t recipient_id) {
     }
     if (s->initial || catchup_target[recipient_id] == 0) return SIZE_MAX;
 
-    long double smallest = recipient->tasks * task_share(s, recipient);
     searches++;
     size_t selected = SIZE_MAX;
     User *head = &s->u[highest];
     examined++;
-    if ((head->tasks - 1) * task_share(s, head) - smallest > LDBL_EPSILON) {
+    if (share_order(s, highest, head->tasks - 1, recipient_id, recipient->tasks) > 0) {
         found++;
         return highest;
     }
@@ -146,7 +150,7 @@ static size_t find_donor(Engine *s, size_t recipient_id) {
         User *donor = &s->u[id];
         examined++;
         if (id != recipient_id && donor->tasks &&
-            (donor->tasks - 1) * task_share(s, donor) - smallest > LDBL_EPSILON &&
+            share_order(s, id, donor->tasks - 1, recipient_id, recipient->tasks) > 0 &&
             (selected == SIZE_MAX || ranked_share_order(s, id, selected) > 0)) {
             selected = id;
         }

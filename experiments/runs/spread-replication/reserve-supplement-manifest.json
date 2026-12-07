@@ -37,7 +37,7 @@
   ],
   "demand_seed": 2026120600,
   "event_seed": 20261206,
-  "commit": "1df376b6efd7114144b0e8e98367156df0060177",
+  "commit": "d5cd3d3821c2b1c6a71995db37c3e481541c1fa9",
   "python": "3.12.16",
   "compiler": "cc (Debian 14.2.0-19) 14.2.0",
   "workload_hashes": {
@@ -103,5 +103,6 @@
     "19-0.25-1": "d216f6326ca3c94300eecb9f0286e21e569d4b1e1c608c768b77def7b9e0e068"
   },
   "cddrf_target_inheritance": true,
-  "cddrf_source_sha256": "50af401147f2e9f60b20428379cab01d3e3596e4428dbb7c49cfd7494e45d4c7"
+  "cddrf_forward_tie_break_at_equality": true,
+  "cddrf_source_sha256": "623a2d5ac531e22fc7536fc4cca0e6703567d22aa61e42cd92c21c3dd0f5892f"
 }

@@ -1,6 +1,6 @@
 # Demand spread replication
 
-The main experiment crosses 20 fresh workload blocks with three spreads and three capacity multipliers. Each of the 180 workload cases is replayed under all four main configurations, yielding 720 runs. The 120 supplementary runs use the same 60 base-capacity workloads at 4% and 7.5% reserve. The two earlier pilot blocks are excluded from this analysis. CDDRF uses catch-up target inheritance, and all 20 workload blocks from the original replication are retained.
+The main experiment crosses 20 fresh workload blocks with three spreads and three capacity multipliers. Each of the 180 workload cases is replayed under all four main configurations, yielding 720 runs. The 120 supplementary runs use the same 60 base-capacity workloads at 4% and 7.5% reserve. The two earlier pilot blocks are excluded from this analysis. CDDRF uses catch-up target inheritance and applies the forward DRF tie-breaker when a potential donor’s share after reclamation equals the recipient’s share, and all 20 workload blocks from the original replication are retained.
 
 - [Complete results tables](complete-breakdown.md)
 - [Main run metrics](results.csv) and [manifest](manifest.json)

@@ -11,23 +11,23 @@ Table~\ref{tab:capacity-4} illustrates the comparison at four times base capacit
 \toprule
 Policy & R1 (\%) & R2 (\%) & Wait ($\mu$s) & Stops & Time (ms) \\
 \midrule
-RDDRF & 97.55 & 96.86 & 3.63 & 30,776.8 & 105.98 \\
-CDDRF & 97.56 & 96.91 & 2.50 & 15,731.6 & 62.26 \\
-PDDRF (0\%) & 93.42 & 92.77 & 11.72 & 2,851.2 & 23.74 \\
-PDDRF (2\%) & 92.28 & 91.64 & 2.24 & 2,144.6 & 4.75 \\
+RDDRF & 97.55 & 96.86 & 3.08 & 30,801.4 & 101.50 \\
+CDDRF & 97.56 & 96.91 & 2.11 & 15,734.5 & 61.04 \\
+PDDRF (0\%) & 93.41 & 92.77 & 11.70 & 2,851.5 & 23.60 \\
+PDDRF (2\%) & 92.28 & 91.64 & 2.04 & 2,097.6 & 4.52 \\
 \bottomrule
 \end{resulttabular}
 \caption{Results at capacity multiplier $\alpha=4$ across 60 matched workloads.}
 \label{tab:capacity-4}
 \end{resulttable}
 
-Both heap-based variants achieved higher mean utilisation than the precomputed configurations at each capacity. PDDRF incurred fewer task stops than either heap-based variant at each capacity, and the 2\% setting had the lowest mean scheduler time at all three multipliers. Among completed newcomer sessions, one ended without first service under zero-reserve PDDRF, and all completed sessions under the other three configurations received first service.
+Both heap-based variants achieved higher mean utilisation than the precomputed configurations at each capacity. PDDRF incurred fewer task stops than either heap-based variant at each capacity, and the 2\% setting had the lowest mean scheduler time at all three multipliers. Among completed newcomer sessions, the numbers ending without first service were 0 for RDDRF, 0 for CDDRF, 1 for zero-reserve PDDRF, and 0 for 2\% PDDRF.
 
-As capacity quadrupled, mean scheduler time rose from 17.05 to 62.26 ms for CDDRF and from 27.27 to 105.98 ms for RDDRF. Zero-reserve PDDRF stayed comparatively stable at 26.56, 24.92, and 23.74 ms. CDDRF was faster than zero-reserve PDDRF at base capacity, and their ordering reversed at the larger capacities as CDDRF's scheduler time rose. RDDRF was slower than zero-reserve PDDRF at all three multipliers. The stable scheduler time of PDDRF is consistent with the capacity-scaling results for static PDRF \cite{metin2025precomputed}.
+As capacity quadrupled, mean scheduler time rose from 17.64 to 61.04 ms for CDDRF and from 27.42 to 101.50 ms for RDDRF. Zero-reserve PDDRF stayed comparatively stable at 25.18, 24.09, and 23.60 ms. CDDRF was faster than zero-reserve PDDRF at base capacity, and their ordering reversed at the larger capacities as CDDRF's scheduler time rose. RDDRF was slower than zero-reserve PDDRF at all three multipliers. The stable scheduler time of PDDRF is consistent with the capacity-scaling results for static PDRF \cite{metin2025precomputed}.
 
 \subsection{Sensitivity to demand spread}
 
-Table~\ref{tab:spread-4} shows the spread comparison at four times base capacity. Across all three capacities, raising spread from 0.05 to 0.25 increased mean scheduler time for both heap-based variants. The absolute increase for CDDRF was 3.11, 6.14, and 19.20 ms at one, two, and four times base capacity, respectively. For RDDRF, it was 23.74, 43.48, and 102.26 ms. Thus the spread effect is present at each capacity, and higher capacity amplifies it. This is the capacity--spread interaction in scheduler time. At four times base capacity, mean PDDRF time changed from 23.25 to 24.42 ms at zero reserve and from 4.94 to 4.64 ms at 2\% reserve.
+Table~\ref{tab:spread-4} shows the spread comparison at four times base capacity. Across all three capacities, raising spread from 0.05 to 0.25 increased mean scheduler time for both heap-based variants. The absolute increase was 3.91, 5.36, and 20.15 ms for CDDRF and 23.11, 45.17, and 94.94 ms for RDDRF at one, two, and four times base capacity, respectively. Higher capacity amplified the spread effect. At four times base capacity, mean PDDRF time ranged from 22.52 to 24.48 ms at zero reserve and from 4.46 to 4.63 ms at 2\% reserve.
 
 \begin{resulttable}[H]
 \centering\small
@@ -37,23 +37,23 @@ Table~\ref{tab:spread-4} shows the spread comparison at four times base capacity
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
 Policy & 0.05 & 0.15 & 0.25 & 0.05 & 0.15 & 0.25 \\
 \midrule
-RDDRF & 60.37 & 94.94 & 162.62 & 15,512.3 & 24,923.8 & 51,894.4 \\
-CDDRF & 52.08 & 63.44 & 71.28 & 13,628.1 & 16,602.7 & 16,964.1 \\
-PDDRF (0\%) & 23.25 & 23.56 & 24.42 & 1,521.3 & 2,310.2 & 4,722.1 \\
-PDDRF (2\%) & 4.94 & 4.67 & 4.64 & 1,180.2 & 1,812.2 & 3,441.4 \\
+RDDRF & 58.39 & 92.77 & 153.33 & 15,512.5 & 24,933.5 & 51,958.3 \\
+CDDRF & 50.18 & 62.60 & 70.33 & 13,631.0 & 16,604.8 & 16,967.6 \\
+PDDRF (0\%) & 22.52 & 23.80 & 24.48 & 1,521.2 & 2,310.2 & 4,723.0 \\
+PDDRF (2\%) & 4.46 & 4.47 & 4.63 & 1,181.0 & 1,811.4 & 3,300.3 \\
 \bottomrule
 \end{resulttabular}
 \caption{Mean scheduler time and task stops by demand spread at capacity multiplier $\alpha=4$. Each spread uses 20 matched workload blocks.}
 \label{tab:spread-4}
 \end{resulttable}
 
-Moving from the lowest to the highest spread increased mean task stops for RDDRF and both PDDRF settings at every capacity. For CDDRF, stops fell from 3,451.8 to 3,097.3 at base capacity, then increased between those same spread settings at twice and four times base capacity.
+Moving from the lowest to the highest spread increased mean task stops for RDDRF and both PDDRF settings at every capacity. For CDDRF, stops fell by 355.2 at base capacity, then increased by 438.5 at twice and 3,336.6 at four times base capacity.
 
-At four times base capacity, increasing spread from 0.05 to 0.25 increased task stops in all 20 blocks for each main configuration (all Holm-adjusted $p=1.34\times10^{-5}$). The median paired high-to-low stop ratios were 1.25 for CDDRF, 2.75 for RDDRF, 2.55 for zero-reserve PDDRF, and 2.59 for 2\% PDDRF. The proportional increase for CDDRF was smaller than for RDDRF and zero-reserve PDDRF in all 20 blocks and smaller than for 2\% PDDRF in 19 of 20 (adjusted $p\le4.01\times10^{-5}$). The absolute median increase for CDDRF exceeded that of either PDDRF configuration, which started from lower stop counts.
+At four times base capacity, increasing spread from 0.05 to 0.25 increased task stops in all 20 blocks for each main configuration (largest Holm-adjusted p-value $1.34\times10^{-5}$). The median paired high-to-low stop ratios were 2.75 for RDDRF, 1.25 for CDDRF, 2.57 for zero-reserve PDDRF, and 2.60 for 2\% PDDRF. CDDRF had the smaller proportional increase in 20, 20, and 19 of the 20 blocks against RDDRF, zero-reserve PDDRF, and 2\% PDDRF, respectively (largest Holm-adjusted p-value $4.01\times10^{-5}$). The absolute median increase for CDDRF exceeded that of either PDDRF configuration, which started from lower stop counts.
 
 \subsection{Reserve sensitivity}
 
-Table~\ref{tab:reserve-sensitivity} compares the four reserves on the 60 base-capacity workloads. A 2\% reserve reduced mean scheduler time by 78\% relative to zero reserve, with mean utilisation about 1.05 percentage points lower on each resource. At base capacity, larger reserves further reduced mean scheduler time, task stops, and mean utilisation. Each positive reserve also had lower mean scheduler time and fewer stops than either heap-based variant at base capacity, and the 2\% setting retained both advantages at the larger multipliers.
+Table~\ref{tab:reserve-sensitivity} compares the four reserves on the 60 base-capacity workloads. A 2\% reserve reduced mean scheduler time by 77\% relative to zero reserve, with mean utilisation about 1.05 percentage points lower on each resource. At base capacity, larger reserves further reduced mean scheduler time, task stops, and mean utilisation. Each positive reserve also had lower mean scheduler time and fewer stops than either heap-based variant at base capacity, and the 2\% setting retained both advantages at the larger multipliers.
 
 \begin{resulttable}[H]
 \centering\small
@@ -61,10 +61,10 @@ Table~\ref{tab:reserve-sensitivity} compares the four reserves on the 60 base-ca
 \toprule
 Reserve & R1 (\%) & R2 (\%) & Time (ms) & Stops \\
 \midrule
-0\% & 94.44 & 93.78 & 26.56 & 1,318.9 \\
-2\% & 93.38 & 92.73 & 5.91 & 915.2 \\
-4\% & 92.27 & 91.64 & 3.28 & 808.1 \\
-7.5\% & 90.65 & 90.00 & 1.99 & 745.5 \\
+0\% & 94.44 & 93.78 & 25.18 & 1,319.5 \\
+2\% & 93.37 & 92.72 & 5.68 & 915.1 \\
+4\% & 92.32 & 91.69 & 3.46 & 807.6 \\
+7.5\% & 90.67 & 90.02 & 1.98 & 739.3 \\
 \bottomrule
 \end{resulttabular}
 \caption{Precomputed DDRF reserve sensitivity at base capacity ($\alpha=1$) across 60 matched workloads.}
